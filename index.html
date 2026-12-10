@@ -440,7 +440,31 @@ async function toggleFavorite(item,button){
   favoriteIds.add(item.listing_id);
  });
 }
+async function showFavorites(){
+ if(!currentUser){
+  openAuth();
+  setMessage("auth-message","Please log in to view your favorites.");
+  return;
+ }
 
+ await loadFavorites();
+
+ const savedListings=allListings.filter(item=>
+  favoriteIds.has(item.id)
+ );
+
+ $("product-heading").textContent="My Favorites";
+ $("search").value="";
+ renderListings(savedListings);
+
+ $("products").scrollIntoView({behavior:"smooth"});
+}
+
+$("favorites-mobile").onclick=event=>{
+ event.preventDefault();
+ showFavorites();
+};
+ 
 function renderListings(items){
  const list=$("product-list");
  list.replaceChildren();
