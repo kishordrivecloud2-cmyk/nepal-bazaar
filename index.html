@@ -358,12 +358,69 @@ $("logout-button").onclick=async()=>{
  await loadListings();
 };
 
-
 /* PRODUCT LISTINGS */
  
-
 async function loadFavorites(){
  favoriteIds = new Set();
+
+ if(!currentUser || !db) return;
+
+ const {data,error} = await db
+  .from("favorites")
+  .select("listing_id")
+  .eq("user_id",currentUser.id);
+
+ if(error){
+  console.error("Favorites loading error:",error.message);
+  return;
+ }
+
+ (data||[]).forEach(item=>{
+  favoriteIds.add(item.listing_id);
+ });
+}
+
+async function toggleFavorite(item,button){
+ if(!currentUser){
+  openAuth();
+  setMessage("auth-message","Please log in to save favorites.");
+  return;
+ }
+
+ const isSaved=favoriteIds.has(item.id);
+ button.disabled=true;
+
+ try{
+  if(isSaved){
+   const {error}=await db.from("favorites")
+    .delete()
+    .eq("user_id",currentUser.id)
+    .eq("listing_id",item.id);
+
+   if(error)throw error;
+
+   favoriteIds.delete(item.id);
+   button.textContent="♡";
+
+  }else{
+   const {error}=await db.from("favorites")
+    .insert({
+     user_id:currentUser.id,
+     listing_id:item.id
+    });
+
+   if(error)throw error;
+
+   favoriteIds.add(item.id);
+   button.textContent="♥";
+  }
+
+ }catch(error){
+  alert("Could not update favorite: "+error.message);
+ }finally{
+  button.disabled=false;
+ }
+}
 
  if(!currentUser || !db) return;
 
@@ -425,10 +482,12 @@ function renderListings(items){
   heart.textContent="♡";
   heart.setAttribute("aria-label","Favorite");
 
-  heart.onclick=event=>{
-   event.stopPropagation();
-   heart.textContent=heart.textContent==="♡"?"♥":"♡";
-  };
+  heart.textContent=favoriteIds.has(item.id)?"♥":"♡";
+
+heart.onclick=event=>{
+ event.stopPropagation();
+ toggleFavorite(item,heart);
+};
 
   info.append(title,price,location);
   card.append(img,heart,info);
