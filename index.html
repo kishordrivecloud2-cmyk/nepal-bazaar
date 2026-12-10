@@ -363,22 +363,7 @@ $("logout-button").onclick=async()=>{
 async function loadFavorites(){
  favoriteIds = new Set();
 
- if(!currentUser || !db) return;
-
- const {data,error} = await db
-  .from("favorites")
-  .select("listing_id")
-  .eq("user_id",currentUser.id);
-
- if(error){
-  console.error("Favorites loading error:",error.message);
-  return;
- }
-
- (data||[]).forEach(item=>{
-  favoriteIds.add(item.listing_id);
- });
-}
+ 
 
 async function toggleFavorite(item,button){
  if(!currentUser){
