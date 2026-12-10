@@ -418,22 +418,49 @@ function renderListings(items){
  });
 }
 
-
 async function loadListings(){
  if(!db)return;
+
  $("product-list").innerHTML='<div class="empty">Loading products...</div>';
+
  const {data,error}=await db.from("listings")
-  .select("id,title,description,price,category,condition,location,image_urls,created_at")
+  .select("id,user_id,title,description,price,category,condition,location,image_urls,created_at")
   .eq("status","active")
   .order("created_at",{ascending:false});
+
  if(error){
   $("product-list").textContent="Could not load listings: "+error.message;
   return;
  }
+
  allListings=data||[];
+
+ const userIds=[...new Set(allListings.map(item=>item.user_id).filter(Boolean))];
+
+ if(userIds.length){
+  const {data:profiles,error:profileError}=await db
+   .from("profiles")
+   .select("id,username,full_name,location")
+   .in("id",userIds);
+
+  if(profileError){
+   console.log("Could not load seller profiles:",profileError.message);
+  }
+
+  const profileMap={};
+  (profiles||[]).forEach(profile=>{
+   profileMap[profile.id]=profile;
+  });
+
+  allListings.forEach(item=>{
+   item.seller=profileMap[item.user_id]||null;
+  });
+ }
+
  renderListings(allListings);
 }
 
+ 
 $("search").addEventListener("input",()=>{
  const query=$("search").value.toLowerCase().trim();
  $("product-heading").textContent=query?"Search results":"Fresh Recommendations";
