@@ -510,10 +510,11 @@ function renderListings(items){
 
   heart.textContent=favoriteIds.has(item.id)?"♥":"♡";
 
-heart.onclick=event=>{
+heart.addEventListener("click",async event=>{
+ event.preventDefault();
  event.stopPropagation();
- toggleFavorite(item,heart);
-};
+ await toggleFavorite(item,heart);
+});
 
   info.append(title,price,location);
   card.append(img,heart,info);
