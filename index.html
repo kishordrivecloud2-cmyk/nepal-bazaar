@@ -221,6 +221,7 @@ let db = null;
 let currentUser = null;
 let allListings = [];
 let signupMode = false;
+let favoriteIds = new Set();
 
 const $ = id => document.getElementById(id);
 const money = value => "रु " + Number(value).toLocaleString("en-IN");
