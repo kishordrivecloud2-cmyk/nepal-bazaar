@@ -401,22 +401,59 @@ function renderListings(items){
    const condition=document.createElement("p");
    condition.textContent="Condition: "+(item.condition||"Used");
    
-const sellerTitle=document.createElement("h3");
-sellerTitle.textContent="Seller Information";
 
-const sellerName=document.createElement("p");
-sellerName.textContent="Seller: "+(
- item.seller?.full_name||
- item.seller?.username||
- "Nepal Bazaar Seller"
+const sellerCard=document.createElement("div");
+sellerCard.style.cssText="background:#f8f8f8;border:1px solid #e5e5e5;border-radius:14px;padding:16px;margin:18px 0;";
+
+const sellerHeading=document.createElement("h3");
+sellerHeading.textContent="Seller Information";
+sellerHeading.style.cssText="margin:0 0 14px;font-size:17px;";
+
+const sellerRow=document.createElement("div");
+sellerRow.style.cssText="display:flex;align-items:center;gap:12px;";
+
+const sellerAvatar=document.createElement("div");
+sellerAvatar.textContent=(item.seller?.full_name||item.seller?.username||"S").charAt(0).toUpperCase();
+sellerAvatar.style.cssText="width:46px;height:46px;border-radius:50%;background:#e34b45;color:white;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;flex-shrink:0;";
+
+const sellerDetails=document.createElement("div");
+
+const sellerName=document.createElement("div");
+sellerName.textContent=item.seller?.full_name||item.seller?.username||"Nepal Bazaar Seller";
+sellerName.style.cssText="font-size:16px;font-weight:bold;";
+
+const sellerLocation=document.createElement("div");
+sellerLocation.textContent="📍 "+(item.seller?.location||item.location||"Nepal");
+sellerLocation.style.cssText="font-size:13px;color:#777;margin-top:5px;";
+
+sellerDetails.append(sellerName,sellerLocation);
+sellerRow.append(sellerAvatar,sellerDetails);
+sellerCard.append(sellerHeading,sellerRow);
+
+
+   const place=document.createElement("p");
+   place.textContent="Location: "+(item.location||"Nepal");
+
+   close.onclick=()=>overlay.remove();
+   overlay.onclick=(event)=>{
+    if(event.target===overlay) overlay.remove();
+   };
+
+   
+
+panel.append(
+ close,photo,heading,detailPrice,description,
+ category,condition,sellerCard,place
 );
 
-const sellerLocation=document.createElement("p");
-sellerLocation.textContent="Seller location: "+(
- item.seller?.location||
- item.location||
- "Nepal"
-);
+
+   overlay.appendChild(panel);
+   document.body.appendChild(overlay);
+  };
+
+  list.appendChild(card);
+ });
+}
 
 
    const place=document.createElement("p");
