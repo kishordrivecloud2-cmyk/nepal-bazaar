@@ -320,9 +320,11 @@ $("logout-button").onclick=async()=>{
  hideModal("auth-modal");
 };
 
+
 function renderListings(items){
  const list=$("product-list");
  list.replaceChildren();
+
  if(!items.length){
   const empty=document.createElement("div");
   empty.className="empty";
@@ -330,33 +332,92 @@ function renderListings(items){
   list.appendChild(empty);
   return;
  }
+
  items.forEach(item=>{
   const card=document.createElement("article");
   card.className="product";
+  card.style.cursor="pointer";
+
   const img=document.createElement("img");
   img.alt=item.title;
   img.src=item.image_urls?.[0]||"https://placehold.co/500x350?text=Nepal+Bazaar";
   img.onerror=()=>{img.src="https://placehold.co/500x350?text=Nepal+Bazaar"};
+
   const info=document.createElement("div");
   info.className="product-info";
+
   const title=document.createElement("h3");
   title.textContent=item.title;
+
   const price=document.createElement("div");
   price.className="price";
   price.textContent=money(item.price);
+
   const location=document.createElement("div");
   location.className="location";
   location.textContent="📍 "+(item.location||"Nepal")+" · "+(item.condition||"Used");
+
   const heart=document.createElement("button");
   heart.className="heart";
   heart.textContent="♡";
   heart.setAttribute("aria-label","Favorite");
-  heart.onclick=()=>{heart.textContent=heart.textContent==="♡"?"♥":"♡"};
+  heart.onclick=(event)=>{
+   event.stopPropagation();
+   heart.textContent=heart.textContent==="♡"?"♥":"♡";
+  };
+
   info.append(title,price,location);
   card.append(img,heart,info);
+
+  card.onclick=()=>{
+   const overlay=document.createElement("div");
+   overlay.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px;";
+
+   const panel=document.createElement("div");
+   panel.style.cssText="background:white;color:#222;width:100%;max-width:500px;max-height:90vh;overflow:auto;border-radius:16px;padding:18px;";
+
+   const close=document.createElement("button");
+   close.textContent="✕ Close";
+   close.style.cssText="display:block;margin-left:auto;padding:10px 15px;border:0;border-radius:8px;background:#eee;font-size:16px;";
+
+   const photo=document.createElement("img");
+   photo.src=item.image_urls?.[0]||"https://placehold.co/500x350?text=Nepal+Bazaar";
+   photo.alt=item.title;
+   photo.style.cssText="width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-top:12px;";
+
+   const heading=document.createElement("h2");
+   heading.textContent=item.title;
+
+   const detailPrice=document.createElement("h2");
+   detailPrice.textContent=money(item.price);
+   detailPrice.style.color="#e34b45";
+
+   const description=document.createElement("p");
+   description.textContent=item.description||"No description provided.";
+
+   const category=document.createElement("p");
+   category.textContent="Category: "+(item.category||"Other");
+
+   const condition=document.createElement("p");
+   condition.textContent="Condition: "+(item.condition||"Used");
+
+   const place=document.createElement("p");
+   place.textContent="Location: "+(item.location||"Nepal");
+
+   close.onclick=()=>overlay.remove();
+   overlay.onclick=(event)=>{
+    if(event.target===overlay) overlay.remove();
+   };
+
+   panel.append(close,photo,heading,detailPrice,description,category,condition,place);
+   overlay.appendChild(panel);
+   document.body.appendChild(overlay);
+  };
+
   list.appendChild(card);
  });
 }
+
 
 async function loadListings(){
  if(!db)return;
