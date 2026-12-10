@@ -848,12 +848,14 @@ async function startApp(){
   currentUser=data.session?.user||null;
 updateAccount();
 
-db.auth.onAuthStateChange(async (_event,session)=>{
+db.auth.onAuthStateChange((_event,session)=>{
  currentUser=session?.user||null;
  updateAccount();
 
- await loadFavorites();
- await loadListings();
+ setTimeout(async()=>{
+  await loadFavorites();
+  await loadListings();
+ },0);
 });
 
 await loadFavorites();
