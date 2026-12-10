@@ -359,7 +359,8 @@ $("logout-button").onclick=async()=>{
 };
 
 /* PRODUCT LISTINGS */
- 
+ async function loadFavorites(){
+ favoriteIds = new Set();
 
 async function loadFavorites(){
  favoriteIds = new Set();
