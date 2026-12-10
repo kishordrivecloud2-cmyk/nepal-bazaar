@@ -388,21 +388,19 @@ async function toggleFavorite(item,button){
   return;
  }
 
- const isSaved=favoriteIds.has(item.id);
  button.disabled=true;
 
  try{
-  if(isSaved){
+  if(favoriteIds.has(item.id)){
    const {error}=await db.from("favorites")
     .delete()
     .eq("user_id",currentUser.id)
     .eq("listing_id",item.id);
 
-   if(error)throw error;
+   if(error) throw error;
 
    favoriteIds.delete(item.id);
    button.textContent="♡";
-
   }else{
    const {error}=await db.from("favorites")
     .insert({
@@ -410,14 +408,13 @@ async function toggleFavorite(item,button){
      listing_id:item.id
     });
 
-   if(error)throw error;
+   if(error) throw error;
 
    favoriteIds.add(item.id);
    button.textContent="♥";
   }
-
  }catch(error){
-  alert("Could not update favorite: "+error.message);
+  alert("Favorite error: "+error.message);
  }finally{
   button.disabled=false;
  }
