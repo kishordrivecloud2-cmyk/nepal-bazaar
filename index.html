@@ -541,28 +541,6 @@ $("category-list").addEventListener("click",e=>{
 });
 
 $("show-all").onclick=()=>{
- $("search").value="";
- $("product-heading").textContent="Fresh Recommendations";
- renderListings(allListings);
-};
-
-$("listing-form").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!db||!currentUser){setMessage("listing-message","Please log in first.");return;}
- const button=$("publish-button");
- const file=$("listing-image").files[0];
- if(!file){setMessage("listing-message","Please choose a product photo.");return;}
- if(!file.type.startsWith("image/")){setMessage("listing-message","Please select an image file.");return;}
- if(file.size>5*1024*1024){setMessage("listing-message","Image must be smaller than 5 MB.");return;}
- button.disabled=true;
- button.textContent="Uploading...";
- try{
-  const extension=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
-  const path=currentUser.id+"/"+crypto.randomUUID()+"."+extension;
-  const {error:uploadError}=await db.storage.from("product-images").upload(path,file,{contentType:file.type,upsert:false});
-  if(uploadError)throw uploadError;
-  const {data:urlData}=db.storage.from("product-images").getPublicUrl(path);
-  const listing={
 
 <script>
 const SUPABASE_URL = "https://wefnapnaxovixekjocoa.supabase.co";
