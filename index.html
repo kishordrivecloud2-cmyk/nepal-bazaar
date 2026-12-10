@@ -563,6 +563,496 @@ $("listing-form").addEventListener("submit",async e=>{
   if(uploadError)throw uploadError;
   const {data:urlData}=db.storage.from("product-images").getPublicUrl(path);
   const listing={
+
+<script>
+const SUPABASE_URL = "https://wefnapnaxovixekjocoa.supabase.co";
+const SUPABASE_KEY = "sb_publishable_r_cVknvX2hmV4Duo3g_J7w__zrPM5sx";
+
+let db = null;
+let currentUser = null;
+let allListings = [];
+let signupMode = false;
+
+const $ = id => document.getElementById(id);
+const money = value => "रु " + Number(value).toLocaleString("en-IN");
+
+function showModal(id){
+ $(id).classList.add("open");
+}
+
+function hideModal(id){
+ $(id).classList.remove("open");
+}
+
+document.querySelectorAll("[data-close]").forEach(button=>{
+ button.addEventListener("click",()=>hideModal(button.dataset.close));
+});
+
+function setMessage(id,message,isError=true){
+ $(id).textContent=message;
+ $(id).style.color=isError?"#d34b42":"#18834b";
+}
+
+function updateAccount(){
+ $("account-top").textContent=currentUser?"My Account":"Login";
+ $("account-status").textContent=currentUser?"Signed in: "+currentUser.email:"";
+ $("logout-button").style.display=currentUser?"block":"none";
+}
+
+function openAuth(){
+ $("auth-message").textContent="";
+ $("auth-title").textContent=currentUser?"Your account":"Welcome to Nepal Bazaar";
+ $("auth-form").style.display=currentUser?"none":"block";
+ $("auth-switch").style.display=currentUser?"none":"inline";
+ $("auth-switch-text").style.display=currentUser?"none":"inline";
+ showModal("auth-modal");
+}
+
+function openSell(){
+ if(!currentUser){
+  openAuth();
+  setMessage("auth-message","Please log in before selling.");
+  return;
+ }
+ $("listing-message").textContent="";
+ showModal("sell-modal");
+}
+
+$("account-top").onclick=openAuth;
+$("account-mobile").onclick=e=>{
+ e.preventDefault();
+ openAuth();
+};
+
+$("sell-top").onclick=openSell;
+$("sell-main").onclick=openSell;
+$("sell-mobile").onclick=e=>{
+ e.preventDefault();
+ openSell();
+};
+
+$("auth-switch").onclick=e=>{
+ e.preventDefault();
+ signupMode=!signupMode;
+ $("name-field").style.display=signupMode?"block":"none";
+ $("auth-title").textContent=signupMode?"Create your account":"Welcome back";
+ $("auth-submit").textContent=signupMode?"Create account":"Login";
+ $("auth-switch-text").textContent=signupMode?"Already registered?":"New here?";
+ $("auth-switch").textContent=signupMode?"Login":"Create an account";
+ $("auth-message").textContent="";
+};
+
+$("auth-form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!db)return;
+
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ const button=$("auth-submit");
+
+ button.disabled=true;
+ button.textContent="Please wait...";
+
+ try{
+  if(signupMode){
+   const fullName=$("full-name").value.trim();
+
+   const {data,error}=await db.auth.signUp({
+    email,
+    password,
+    options:{data:{full_name:fullName}}
+   });
+
+   if(error)throw error;
+
+   if(data.session){
+    currentUser=data.user;
+    updateAccount();
+    hideModal("auth-modal");
+   }else{
+    setMessage("auth-message","Account created. Check your email to confirm your account.",false);
+   }
+  }else{
+   const {data,error}=await db.auth.signInWithPassword({
+    email,
+    password
+   });
+
+   if(error)throw error;
+
+   currentUser=data.user;
+   updateAccount();
+   hideModal("auth-modal");
+  }
+ }catch(error){
+  setMessage("auth-message",error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent=signupMode?"Create account":"Login";
+ }
+});
+
+$("logout-button").onclick=async()=>{
+ if(!db)return;
+
+ const {error}=await db.auth.signOut();
+
+ if(error){
+  setMessage("auth-message",error.message);
+  return;
+ }
+
+ currentUser=null;
+ updateAccount();
+ hideModal("auth-modal");
+ await loadListings();
+};
+
+
+/* PRODUCT LISTINGS */
+
+function renderListings(items){
+ const list=$("product-list");
+ list.replaceChildren();
+
+ if(!items.length){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent="No listings yet. Be the first to sell something!";
+  list.appendChild(empty);
+  return;
+ }
+
+ items.forEach(item=>{
+  const card=document.createElement("article");
+  card.className="product";
+  card.style.cursor="pointer";
+
+  const img=document.createElement("img");
+  img.alt=item.title;
+  img.src=item.image_urls?.[0]||"https://placehold.co/500x350?text=Nepal+Bazaar";
+  img.onerror=()=>{
+   img.src="https://placehold.co/500x350?text=Nepal+Bazaar";
+  };
+
+  const info=document.createElement("div");
+  info.className="product-info";
+
+  const title=document.createElement("h3");
+  title.textContent=item.title;
+
+  const price=document.createElement("div");
+  price.className="price";
+  price.textContent=money(item.price);
+
+  const location=document.createElement("div");
+  location.className="location";
+  location.textContent="📍 "+(item.location||"Nepal")+" · "+(item.condition||"Used");
+
+  const heart=document.createElement("button");
+  heart.className="heart";
+  heart.textContent="♡";
+  heart.setAttribute("aria-label","Favorite");
+
+  heart.onclick=event=>{
+   event.stopPropagation();
+   heart.textContent=heart.textContent==="♡"?"♥":"♡";
+  };
+
+  info.append(title,price,location);
+  card.append(img,heart,info);
+
+  /* PRODUCT DETAILS */
+
+  card.onclick=()=>{
+   const overlay=document.createElement("div");
+
+   overlay.style.cssText=
+    "position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px;";
+
+   const panel=document.createElement("div");
+
+   panel.style.cssText=
+    "background:white;color:#222;width:100%;max-width:500px;max-height:90vh;overflow:auto;border-radius:16px;padding:18px;";
+
+   const close=document.createElement("button");
+   close.textContent="✕ Close";
+   close.style.cssText=
+    "display:block;margin-left:auto;padding:10px 15px;border:0;border-radius:8px;background:#eee;font-size:16px;";
+
+   const photo=document.createElement("img");
+   photo.src=item.image_urls?.[0]||"https://placehold.co/500x350?text=Nepal+Bazaar";
+   photo.alt=item.title;
+   photo.style.cssText=
+    "width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-top:12px;";
+
+   const heading=document.createElement("h2");
+   heading.textContent=item.title;
+   heading.style.margin="15px 0";
+
+   const detailPrice=document.createElement("h2");
+   detailPrice.textContent=money(item.price);
+   detailPrice.style.cssText="color:#e34b45;margin-bottom:15px;";
+
+   const description=document.createElement("p");
+   description.textContent=item.description||"No description provided.";
+   description.style.cssText="margin:12px 0;line-height:1.6;";
+
+   const category=document.createElement("p");
+   category.textContent="Category: "+(item.category||"Other");
+   category.style.margin="8px 0";
+
+   const condition=document.createElement("p");
+   condition.textContent="Condition: "+(item.condition||"Used");
+   condition.style.margin="8px 0";
+
+   /* SELLER CARD */
+
+   const sellerCard=document.createElement("div");
+
+   sellerCard.style.cssText=
+    "background:#f8f8f8;border:1px solid #e5e5e5;border-radius:14px;padding:16px;margin:18px 0;";
+
+   const sellerHeading=document.createElement("h3");
+   sellerHeading.textContent="Seller Information";
+   sellerHeading.style.cssText="margin:0 0 14px;font-size:17px;";
+
+   const sellerRow=document.createElement("div");
+   sellerRow.style.cssText="display:flex;align-items:center;gap:12px;";
+
+   const sellerAvatar=document.createElement("div");
+   sellerAvatar.textContent=(
+    item.seller?.full_name||
+    item.seller?.username||
+    "S"
+   ).charAt(0).toUpperCase();
+
+   sellerAvatar.style.cssText=
+    "width:46px;height:46px;border-radius:50%;background:#e34b45;color:white;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;flex-shrink:0;";
+
+   const sellerDetails=document.createElement("div");
+
+   const sellerName=document.createElement("div");
+   sellerName.textContent=
+    item.seller?.full_name||
+    item.seller?.username||
+    "Nepal Bazaar Seller";
+
+   sellerName.style.cssText="font-size:16px;font-weight:bold;";
+
+   const sellerLocation=document.createElement("div");
+   sellerLocation.textContent="📍 "+(
+    item.seller?.location||
+    item.location||
+    "Nepal"
+   );
+
+   sellerLocation.style.cssText=
+    "font-size:13px;color:#777;margin-top:5px;";
+
+   sellerDetails.append(sellerName,sellerLocation);
+   sellerRow.append(sellerAvatar,sellerDetails);
+   sellerCard.append(sellerHeading,sellerRow);
+
+   const place=document.createElement("p");
+   place.textContent="Location: "+(item.location||"Nepal");
+   place.style.margin="12px 0";
+
+   close.onclick=()=>overlay.remove();
+
+   overlay.onclick=event=>{
+    if(event.target===overlay)overlay.remove();
+   };
+
+   panel.append(
+    close,
+    photo,
+    heading,
+    detailPrice,
+    description,
+    category,
+    condition,
+    sellerCard,
+    place
+   );
+
+   overlay.appendChild(panel);
+   document.body.appendChild(overlay);
+  };
+
+  list.appendChild(card);
+ });
+}
+
+
+/* LOAD PRODUCTS AND SELLER PROFILES */
+
+async function loadListings(){
+ if(!db)return;
+
+ $("product-list").innerHTML=
+  '<div class="empty">Loading products...</div>';
+
+ try{
+  const {data,error}=await db.from("listings")
+   .select("id,user_id,title,description,price,category,condition,location,image_urls,created_at")
+   .eq("status","active")
+   .order("created_at",{ascending:false});
+
+  if(error)throw error;
+
+  allListings=data||[];
+
+  const userIds=[
+   ...new Set(allListings.map(item=>item.user_id).filter(Boolean))
+  ];
+
+  if(userIds.length){
+   const {data:profiles,error:profileError}=await db
+    .from("profiles")
+    .select("id,username,full_name,location")
+    .in("id",userIds);
+
+   if(profileError){
+    console.log("Seller profiles:",profileError.message);
+   }
+
+   const profileMap={};
+
+   (profiles||[]).forEach(profile=>{
+    profileMap[profile.id]=profile;
+   });
+
+   allListings.forEach(item=>{
+    item.seller=profileMap[item.user_id]||null;
+   });
+  }
+
+  renderListings(allListings);
+
+ }catch(error){
+  console.error("Loading error:",error);
+
+  $("product-list").innerHTML="";
+
+  const errorBox=document.createElement("div");
+  errorBox.className="empty";
+  errorBox.textContent="Could not load products: "+error.message;
+
+  $("product-list").appendChild(errorBox);
+ }
+}
+
+
+/* SEARCH */
+
+$("search").addEventListener("input",()=>{
+ const query=$("search").value.toLowerCase().trim();
+
+ $("product-heading").textContent=
+  query?"Search results":"Fresh Recommendations";
+
+ renderListings(allListings.filter(p=>
+  [
+   p.title,
+   p.description,
+   p.category,
+   p.location
+  ].join(" ").toLowerCase().includes(query)
+ ));
+});
+
+
+/* CATEGORIES */
+
+$("category-list").addEventListener("click",e=>{
+ const category=e.target.closest("[data-category]");
+ if(!category)return;
+
+ const name=category.dataset.category;
+
+ $("search").value="";
+ $("product-heading").textContent=name;
+
+ renderListings(allListings.filter(p=>p.category===name));
+
+ $("products").scrollIntoView({behavior:"smooth"});
+});
+
+
+/* SHOW ALL PRODUCTS */
+
+$("show-all").onclick=()=>{
+ $("search").value="";
+ $("product-heading").textContent="Fresh Recommendations";
+ renderListings(allListings);
+};
+
+
+/* PUBLISH A PRODUCT */
+
+$("listing-form").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ if(!db||!currentUser){
+  setMessage("listing-message","Please log in first.");
+  return;
+ }
+
+ const button=$("publish-button");
+ const file=$("listing-image").files[0];
+
+ if(!file){
+  setMessage("listing-message","Please choose a product photo.");
+  return;
+ }
+
+ if(!file.type.startsWith("image/")){
+  setMessage("listing-message","Please select an image file.");
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  setMessage("listing-message","Image must be smaller than 5 MB.");
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Uploading...";
+
+ try{
+  const extension=(file.name.split(".").pop()||"jpg")
+   .toLowerCase()
+   .replace(/[^a-z0-9]/g,"");
+
+  const path=currentUser.id+"/"+crypto.randomUUID()+"."+extension;
+
+  const {error:uploadError}=await db.storage
+   .from("product-images")
+   .upload(path,file,{
+    contentType:file.type,
+    upsert:false
+   });
+
+  if(uploadError)throw uploadError;
+
+  const {data:urlData}=db.storage
+   .from("product-images")
+   .getPublicUrl(path);
+
+  const emailName=currentUser.email
+   ?currentUser.email.split("@")[0]
+   :"Seller";
+
+  const {error:profileError}=await db.from("profiles").upsert({
+   id:currentUser.id,
+   username:emailName,
+   full_name:currentUser.user_metadata?.full_name||emailName
+  },{onConflict:"id"});
+
+  if(profileError)throw profileError;
+
+  const listing={
    user_id:currentUser.id,
    title:$("listing-title").value.trim(),
    description:$("listing-description").value.trim(),
@@ -573,48 +1063,75 @@ $("listing-form").addEventListener("submit",async e=>{
    image_urls:[urlData.publicUrl],
    status:"active"
   };
-  
-const {error:profileError}=await db.from("profiles").upsert({
- id:currentUser.id,
- username:currentUser.email.split("@")[0],
- full_name:currentUser.user_metadata?.full_name||currentUser.email.split("@")[0]
-},{onConflict:"id"});
 
-if(profileError)throw profileError;
+  const {error:insertError}=await db
+   .from("listings")
+   .insert(listing);
 
-  const {error:insertError}=await db.from("listings").insert(listing);
   if(insertError)throw insertError;
+
   $("listing-form").reset();
   hideModal("sell-modal");
+
   $("product-heading").textContent="Fresh Recommendations";
   $("search").value="";
+
   await loadListings();
+
   $("products").scrollIntoView({behavior:"smooth"});
+
   alert("Your product has been published!");
+
  }catch(error){
+  console.error("Publish error:",error);
   setMessage("listing-message",error.message);
+
  }finally{
   button.disabled=false;
   button.textContent="Publish listing";
  }
 });
 
+
+/* START NEPAL BAZAAR */
+
 async function startApp(){
- if(!SUPABASE_URL.startsWith("https://")||SUPABASE_KEY.startsWith("YOUR_")){
-  $("product-list").innerHTML='<div class="empty">Add your Supabase Project URL and Publishable Key in the code to connect Nepal Bazaar.</div>';
-  return;
- }
- db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
- const {data}=await db.auth.getSession();
- currentUser=data.session?.user||null;
- updateAccount();
- db.auth.onAuthStateChange((_event,session)=>{
-  currentUser=session?.user||null;
+ try{
+  if(
+   !SUPABASE_URL.startsWith("https://")||
+   SUPABASE_KEY.startsWith("YOUR_")
+  ){
+   $("product-list").textContent=
+    "Please check your Supabase settings.";
+   return;
+  }
+
+  db=window.supabase.createClient(
+   SUPABASE_URL,
+   SUPABASE_KEY
+  );
+
+  const {data,error}=await db.auth.getSession();
+
+  if(error)throw error;
+
+  currentUser=data.session?.user||null;
   updateAccount();
- });
- await loadListings();
+
+  db.auth.onAuthStateChange((_event,session)=>{
+   currentUser=session?.user||null;
+   updateAccount();
+  });
+
+  await loadListings();
+
+ }catch(error){
+  console.error("App startup error:",error);
+
+  $("product-list").textContent=
+   "Connection error: "+error.message;
+ }
 }
+
 startApp();
 </script>
-</body>
-</html>
