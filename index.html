@@ -485,6 +485,15 @@ $("listing-form").addEventListener("submit",async e=>{
    image_urls:[urlData.publicUrl],
    status:"active"
   };
+  
+const {error:profileError}=await db.from("profiles").upsert({
+ id:currentUser.id,
+ username:currentUser.email.split("@")[0],
+ full_name:currentUser.user_metadata?.full_name||currentUser.email.split("@")[0]
+},{onConflict:"id"});
+
+if(profileError)throw profileError;
+
   const {error:insertError}=await db.from("listings").insert(listing);
   if(insertError)throw insertError;
   $("listing-form").reset();
