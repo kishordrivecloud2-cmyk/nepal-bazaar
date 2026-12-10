@@ -846,14 +846,18 @@ async function startApp(){
   if(error)throw error;
 
   currentUser=data.session?.user||null;
-  updateAccount();
+updateAccount();
 
-  db.auth.onAuthStateChange((_event,session)=>{
-   currentUser=session?.user||null;
-   updateAccount();
-  });
+db.auth.onAuthStateChange(async (_event,session)=>{
+ currentUser=session?.user||null;
+ updateAccount();
 
-  await loadListings();
+ await loadFavorites();
+ await loadListings();
+});
+
+await loadFavorites();
+await loadListings();
 
  }catch(error){
   console.error("App startup error:",error);
