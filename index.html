@@ -400,6 +400,24 @@ function renderListings(items){
 
    const condition=document.createElement("p");
    condition.textContent="Condition: "+(item.condition||"Used");
+   
+const sellerTitle=document.createElement("h3");
+sellerTitle.textContent="Seller Information";
+
+const sellerName=document.createElement("p");
+sellerName.textContent="Seller: "+(
+ item.seller?.full_name||
+ item.seller?.username||
+ "Nepal Bazaar Seller"
+);
+
+const sellerLocation=document.createElement("p");
+sellerLocation.textContent="Seller location: "+(
+ item.seller?.location||
+ item.location||
+ "Nepal"
+);
+
 
    const place=document.createElement("p");
    place.textContent="Location: "+(item.location||"Nepal");
@@ -409,7 +427,13 @@ function renderListings(items){
     if(event.target===overlay) overlay.remove();
    };
 
-   panel.append(close,photo,heading,detailPrice,description,category,condition,place);
+   
+panel.append(
+ close,photo,heading,detailPrice,description,
+ category,condition,sellerTitle,sellerName,
+ sellerLocation,place
+);
+
    overlay.appendChild(panel);
    document.body.appendChild(overlay);
   };
