@@ -1245,7 +1245,6 @@ $("category-list").addEventListener("click",e=>{
 
 
 
-
 /* SHOW ALL */
 
 $("show-all").onclick=()=>{
@@ -1255,11 +1254,15 @@ $("show-all").onclick=()=>{
   $("district-filter").innerHTML='<option value="">All Districts</option>';
   $("district-filter").disabled=true;
 
+  selectedCategory="";
+
   $("product-heading").textContent="Fresh Recommendations";
 
   renderListings(allListings);
 
 };
+
+
 
 
 /* PUBLISH LISTING */
