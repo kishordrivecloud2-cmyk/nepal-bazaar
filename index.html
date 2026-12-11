@@ -611,32 +611,9 @@ $("chat-form").style.display = "flex";
 $("chat-input").value = "";
 
 await loadChatMessages(conversation.id);
- 
-$("chat-form").onsubmit = async function(e){
+ $("chat-form").onsubmit = async function(e){
   e.preventDefault();
-
-  const input = $("chat-input");
-  const content = input.value.trim();
-
-  if(!content) return;
-
-  const {error} = await db
-    .from("messages")
-    .insert({
-      conversation_id: conversation.id,
-      sender_id: currentUser.id,
-      content: content
-    });
-
-  if(error){
-    alert("Message failed to send.");
-    console.error(error);
-    return;
-  }
-
-  input.value = "";
-
-  await loadChatMessages(conversation.id);
+  await sendChatMessage(conversation.id);
 };
   
 }
