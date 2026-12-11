@@ -476,20 +476,39 @@ async function loadChatMessages(conversationId){
     }
 
     if(message.attachment_path){
-      const {data: fileData, error: fileError} = await db.storage
-        .from("chat-files")
-        .createSignedUrl(message.attachment_path, 3600);
 
-      if(!fileError && fileData){
-        const link = document.createElement("a");
-        link.href = fileData.signedUrl;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "📎 " + (message.attachment_name || "Download attachment");
-        bubble.appendChild(link);
-      }
+  const {data: fileData, error: fileError} = await db.storage
+    .from("chat-files")
+    .createSignedUrl(message.attachment_path, 3600);
+
+  if(!fileError && fileData){
+
+    if(message.attachment_mime &&
+       message.attachment_mime.startsWith("image/")){
+
+      const img = document.createElement("img");
+      img.src = fileData.signedUrl;
+      img.alt = message.attachment_name || "Chat image";
+      img.style.maxWidth = "100%";
+      img.style.maxHeight = "300px";
+      img.style.borderRadius = "10px";
+      img.style.display = "block";
+      img.style.marginTop = "6px";
+
+      bubble.appendChild(img);
+
+    } else {
+
+      const link = document.createElement("a");
+      link.href = fileData.signedUrl;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "📎 " + (message.attachment_name || "Download attachment");
+
+      bubble.appendChild(link);
     }
-
+  }
+}
     body.appendChild(bubble);
   }
 
