@@ -719,6 +719,10 @@ function setMessage(id,message,isError=true){
 
 
 function updateAccount(){
+ function openAuth(){
+ $("auth-message").textContent="";
+ showModal("auth-modal");
+}
  $("account-top").textContent=currentUser?"My Account":"Login";
  $("account-status").textContent=currentUser?"Signed in: "+currentUser.email:"";
  $("logout-button").style.display=currentUser?"block":"none";
