@@ -1216,12 +1216,40 @@ e.stopPropagation();
 await toggleFavorite(item,heart);
 };
 
+
 info.append(title,price,location);
 card.append(img,heart,info);
+
+/* EDIT BUTTON FOR MY PRODUCTS */
+
+if(currentUser && item.user_id===currentUser.id){
+
+  card.style.position="relative";
+
+  const editButton=document.createElement("button");
+
+  editButton.textContent="✏️";
+  editButton.className="edit-listing";
+
+  editButton.style.cssText=
+    "position:absolute;right:50px;top:9px;border:0;background:white;border-radius:50%;width:34px;height:34px;font-size:17px;z-index:2;";
+
+  editButton.setAttribute("aria-label","Edit product");
+
+  editButton.onclick=e=>{
+    e.preventDefault();
+    e.stopPropagation();
+    openEditListing(item);
+  };
+
+  card.appendChild(editButton);
+
+}
 
 card.onclick=()=>{
 showProductDetails(item);
 };
+
 
 list.appendChild(card);
 
