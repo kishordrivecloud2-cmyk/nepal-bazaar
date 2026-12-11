@@ -1308,6 +1308,7 @@ $("listing-form").addEventListener("submit",async e=>{
 /* START NEPAL BAZAAR */
 
 async function startApp(){
+ $("product-list").textContent = "JavaScript is running!";
  try{
   if(
    !SUPABASE_URL.startsWith("https://")||
