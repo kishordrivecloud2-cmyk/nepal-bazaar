@@ -1484,7 +1484,10 @@ function applyAllFilters(){
 }
 
 $("search").addEventListener("input",applyAllFilters);
-
+$("search-button").onclick=()=>{
+  applyAllFilters();
+  $("products").scrollIntoView({behavior:"smooth"});
+};
 
 /* CATEGORY FILTERS */
 
