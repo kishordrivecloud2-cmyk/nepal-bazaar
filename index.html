@@ -419,7 +419,7 @@ async function openChat(){
   }
 
   $("chat-modal").classList.add("open");
- $("chat-unread").textContent = "0";
+ await markNotificationsRead();
   $("chat-heading").textContent = "💬 My Messages";
   $("chat-body").textContent = "Loading conversations...";
 
@@ -752,14 +752,40 @@ function updateAccount(){
  $("logout-button").style.display=currentUser?"block":"none";
 }
 
-function openAuth(){
- $("auth-message").textContent="";
- $("auth-title").textContent=currentUser?"Your account":"Welcome to Nepal Bazaar";
- $("auth-form").style.display=currentUser?"none":"block";
- $("auth-switch").style.display=currentUser?"none":"inline";
- $("auth-switch-text").style.display=currentUser?"none":"inline";
- showModal("auth-modal");
+
+function updateAccount(){
+  $("account-top").textContent=currentUser?"My Account":"Login";
+  $("account-status").textContent=currentUser?"Signed in: "+currentUser.email:"";
+  $("logout-button").style.display=currentUser?"block":"none";
+
+  if(window.notificationSubscription){
+    db.removeChannel(window.notificationSubscription);
+    window.notificationSubscription = null;
+  }
+
+  if(currentUser){
+    loadUnreadNotifications();
+
+    window.notificationSubscription = db
+      .channel("notifications-" + currentUser.id)
+      .on(
+        "postgres_changes",
+        {
+          event:"INSERT",
+          schema:"public",
+          table:"notifications",
+          filter:"user_id=eq." + currentUser.id
+        },
+        function(){
+          loadUnreadNotifications();
+        }
+      )
+      .subscribe();
+  } else {
+    $("chat-unread").textContent = "0";
+  }
 }
+
 
 function openSell(){
  if(!currentUser){
