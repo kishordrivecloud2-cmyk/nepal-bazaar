@@ -374,6 +374,7 @@ const money = value => "रु " + Number(value).toLocaleString("en-IN");
 
 let db = null;
 let currentUser = null;
+ let editingListing = null;
 let allListings = [];
 let favoriteIds = new Set();
 let signupMode = false;
@@ -526,6 +527,56 @@ function setupSellingLocations(){
 }
 
 setupSellingLocations();
+
+/* EDIT LOCATION DROPDOWNS */
+
+function setupEditLocations(){
+
+  const provinceSelect=$("edit-province");
+  const districtSelect=$("edit-district");
+
+  Object.keys(nepalLocations).forEach(province=>{
+
+    const option=document.createElement("option");
+    option.value=province;
+    option.textContent=province;
+
+    provinceSelect.appendChild(option);
+
+  });
+
+  provinceSelect.addEventListener("change",()=>{
+
+    const province=provinceSelect.value;
+
+    districtSelect.innerHTML=
+      '<option value="">Choose District</option>';
+
+    if(province){
+
+      nepalLocations[province].forEach(district=>{
+
+        const option=document.createElement("option");
+        option.value=district;
+        option.textContent=district;
+
+        districtSelect.appendChild(option);
+
+      });
+
+      districtSelect.disabled=false;
+
+    }else{
+
+      districtSelect.disabled=true;
+
+    }
+
+  });
+
+}
+
+setupEditLocations();
 
 
 /* MODALS */
@@ -1175,6 +1226,61 @@ showProductDetails(item);
 list.appendChild(card);
 
 });
+}
+
+ 
+/* OPEN EDIT LISTING */
+
+function openEditListing(item){
+
+  if(!currentUser || item.user_id !== currentUser.id){
+    alert("You can only edit your own products.");
+    return;
+  }
+
+  editingListing=item;
+
+  $("edit-title").value=item.title||"";
+  $("edit-description").value=item.description||"";
+  $("edit-price").value=item.price??"";
+  $("edit-category").value=item.category||"";
+  $("edit-condition").value=item.condition||"Used";
+  $("edit-image").value="";
+  $("edit-message").textContent="";
+
+  const parts=(item.location||"").split(",").map(s=>s.trim());
+
+  const district=parts[0]||"";
+  const province=parts.slice(1).join(", ")||"";
+
+  $("edit-province").value=province;
+
+  $("edit-district").innerHTML=
+    '<option value="">Choose District</option>';
+
+  if(province && nepalLocations[province]){
+
+    nepalLocations[province].forEach(d=>{
+
+      const option=document.createElement("option");
+      option.value=d;
+      option.textContent=d;
+
+      $("edit-district").appendChild(option);
+
+    });
+
+    $("edit-district").disabled=false;
+    $("edit-district").value=district;
+
+  }else{
+
+    $("edit-district").disabled=true;
+
+  }
+
+  showModal("edit-modal");
+
 }
 
 /* LOAD LISTINGS AND SELLER PROFILES */
