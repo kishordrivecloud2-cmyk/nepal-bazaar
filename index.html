@@ -1279,7 +1279,7 @@ description:$("listing-description").value.trim(),
 price:Number($("listing-price").value),
 category:$("listing-category").value,
 condition:$("listing-condition").value,
-location:$("listing-location").value.trim(),
+location:$("listing-district").value+", "+$("listing-province").value,
 image_urls:[urlData.publicUrl],
 status:"active"
 };
