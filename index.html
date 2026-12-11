@@ -471,11 +471,11 @@ async function loadChatMessages(conversationId){
 
   $("chat-heading").textContent = "💬 Conversation";
   $("chat-body").textContent = "";
+$("chat-form").style.display = "flex";
+$("chat-input").value = "";
 
-  await loadChatMessages(conversation.id);
-
-  $("chat-form").style.display = "flex";
-
+await loadChatMessages(conversation.id);
+  
   $("chat-form").onsubmit = async function(e){
     e.preventDefault();
 
