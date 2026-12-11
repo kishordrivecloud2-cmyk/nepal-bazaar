@@ -436,8 +436,9 @@ async function loadChatMessages(conversationId){
 
   if(!data || data.length === 0){
     body.textContent = "No messages yet. Say hello!";
+    $("chat-form").style.display = "flex";
     return;
-  }
+}
 
   data.forEach(message => {
     const bubble = document.createElement("div");
