@@ -1196,13 +1196,22 @@ $("products").scrollIntoView({behavior:"smooth"});
 
 });
 
+
 /* SHOW ALL */
 
 $("show-all").onclick=()=>{
-$("search").value="";
-$("product-heading").textContent="Fresh Recommendations";
-renderListings(allListings);
+
+  $("search").value="";
+  $("province-filter").value="";
+  $("district-filter").innerHTML='<option value="">All Districts</option>';
+  $("district-filter").disabled=true;
+
+  $("product-heading").textContent="Fresh Recommendations";
+
+  renderListings(allListings);
+
 };
+
 
 /* PUBLISH LISTING */
 
