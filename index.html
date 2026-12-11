@@ -550,10 +550,11 @@ async function startConversation(item){
       return;
     }
   }
-await loadChatMessages(conversation.id);
-
 $("chat-form").style.display = "flex";
+$("chat-input").value = "";
 
+await loadChatMessages(conversation.id);
+ 
 $("chat-form").onsubmit = async function(e){
   e.preventDefault();
 
