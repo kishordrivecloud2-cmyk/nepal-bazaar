@@ -236,8 +236,32 @@ footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#77
  <a href="#categories">▦<br>Categories</a>
  <a href="#" id="sell-mobile">＋<br>Sell</a>
  <a href="#" id="favorites-mobile">♡<br>Favorites</a>
+ <a href="#" id="chat-mobile">💬<br>Chat</a>
  <a href="#" id="account-mobile">👤<br>Account</a>
 </div>
+ 
+<!-- NEPAL BAZAAR CHAT -->
+<div class="chat-modal" id="chat-modal">
+ <div class="chat-window">
+  <div class="chat-header">
+   <h2 id="chat-heading">💬 Messages</h2>
+   <button class="btn light" id="chat-close">✕</button>
+  </div>
+
+  <div class="chat-body" id="chat-body">
+   <p>Loading conversations...</p>
+  </div>
+
+  <form class="chat-compose" id="chat-form" style="display:none">
+   <input type="file" id="chat-file"
+    accept="image/*,.pdf,.doc,.docx,.txt">
+   <input type="text" id="chat-input"
+    placeholder="Write a message...">
+   <button type="submit" id="chat-send">Send</button>
+  </form>
+ </div>
+</div>
+
 
 <!-- LOGIN AND SIGNUP -->
 <div class="modal" id="auth-modal">
