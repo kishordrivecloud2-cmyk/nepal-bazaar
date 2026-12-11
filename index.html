@@ -342,16 +342,67 @@ const money = value => "रु " + Number(value).toLocaleString("en-IN");
 
 /* CHAT WINDOW CONTROLS */
 
-function openChat(){
- if(!currentUser){
-  openAuth();
-  setMessage("auth-message","Please log in to use Chat.");
-  return;
- }
+async function openChat(){
+  if(!currentUser){
+    openAuth();
+    setMessage("auth-message","Please log in to use Chat.");
+    return;
+  }
 
- $("chat-modal").classList.add("open");
- $("chat-heading").textContent="💬 My Messages";
- $("chat-body").textContent="Loading conversations...";
+  $("chat-modal").classList.add("open");
+  $("chat-heading").textContent = "💬 My Messages";
+  $("chat-body").textContent = "Loading conversations...";
+
+  $("chat-form").style.display = "none";
+
+  const {data, error} = await db
+    .from("conversations")
+    .select("id,listing_id,buyer_id,seller_id,created_at")
+    .or(`buyer_id.eq.${currentUser.id},seller_id.eq.${currentUser.id}`)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    $("chat-body").textContent = "Could not load conversations.";
+    console.error(error);
+    return;
+  }
+
+  $("chat-body").textContent = "";
+
+  if(!data || data.length === 0){
+    $("chat-body").textContent = "No conversations yet.";
+    return;
+  }
+
+  const listingIds = [...new Set(data.map(c => c.listing_id))];
+
+  const {data:listings, error:listError} = await db
+    .from("listings")
+    .select("id,title")
+    .in("id",listingIds);
+
+  if(listError){
+    $("chat-body").textContent = "Could not load listings.";
+    console.error(listError);
+    return;
+  }
+
+  data.forEach(conversation => {
+    const listing = listings.find(
+      item => item.id === conversation.listing_id
+    );
+
+    const button = document.createElement("button");
+    button.className = "chat-list-item";
+    button.style.width = "100%";
+    button.style.padding = "15px";
+    button.style.textAlign = "left";
+    button.textContent = "💬 " + (listing?.title || "Marketplace conversation");
+
+    button.onclick = () => openExistingConversation(conversation.id);
+
+    $("chat-body").appendChild(button);
+  });
 }
 
 $("chat-top").onclick=openChat;
@@ -402,6 +453,53 @@ async function loadChatMessages(conversationId){
   });
 
   body.scrollTop = body.scrollHeight;
+}
+ async function openExistingConversation(conversationId){
+
+  const {data: conversation, error} = await db
+    .from("conversations")
+    .select("id")
+    .eq("id", conversationId)
+    .single();
+
+  if(error){
+    alert("Could not open conversation.");
+    console.error(error);
+    return;
+  }
+
+  $("chat-heading").textContent = "💬 Conversation";
+  $("chat-body").textContent = "";
+
+  await loadChatMessages(conversation.id);
+
+  $("chat-form").style.display = "flex";
+
+  $("chat-form").onsubmit = async function(e){
+    e.preventDefault();
+
+    const input = $("chat-input");
+    const content = input.value.trim();
+
+    if(!content) return;
+
+    const {error} = await db
+      .from("messages")
+      .insert({
+        conversation_id: conversation.id,
+        sender_id: currentUser.id,
+        content: content
+      });
+
+    if(error){
+      alert("Message failed to send.");
+      console.error(error);
+      return;
+    }
+
+    input.value = "";
+    await loadChatMessages(conversation.id);
+  };
 }
 async function startConversation(item){
   if(!currentUser){
