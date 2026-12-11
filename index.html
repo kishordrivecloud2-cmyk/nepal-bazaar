@@ -369,11 +369,11 @@ function setupLocationFilters(){
     }else{
       districtSelect.disabled=true;
     }
-
-    filterByLocation();
+applyAllFilters();
+    
   });
 
-  districtSelect.addEventListener("change",filterByLocation);
+ districtSelect.addEventListener("change",applyAllFilters);
 }
 
 function filterByLocation(){
@@ -1159,24 +1159,41 @@ $("product-list").appendChild(errorBox);
 }
 }
 
-/* SEARCH */
+/* SEARCH AND LOCATION FILTERS */
 
-$("search").addEventListener("input",()=>{
+function applyAllFilters(){
 
-const query=$("search").value.toLowerCase().trim();
+  const query=$("search").value.toLowerCase().trim();
+  const province=$("province-filter").value.toLowerCase();
+  const district=$("district-filter").value.toLowerCase();
 
-$("product-heading").textContent=query?"Search results":"Fresh Recommendations";
+  const filtered=allListings.filter(item=>{
 
-renderListings(allListings.filter(p=>
-[
-p.title,
-p.description,
-p.category,
-p.location
-].join(" ").toLowerCase().includes(query)
-));
+    const location=(item.location||"").toLowerCase();
 
-});
+    const matchesSearch=[
+      item.title,
+      item.description,
+      item.category,
+      item.location
+    ].join(" ").toLowerCase().includes(query);
+
+    const matchesProvince=!province||location.includes(province);
+    const matchesDistrict=!district||location.includes(district);
+
+    return matchesSearch&&matchesProvince&&matchesDistrict;
+
+  });
+
+  $("product-heading").textContent=
+    query?"Search results":"Products by Location";
+
+  renderListings(filtered);
+
+}
+
+$("search").addEventListener("input",applyAllFilters);
+
 
 /* CATEGORIES */
 
