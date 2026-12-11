@@ -518,14 +518,14 @@ showFavorites();
 
 /* PRODUCT DETAILS */
 
-function showProductDetails(item){
+/* PRODUCT DETAILS WITH SELLER REVIEWS */
+
+async function showProductDetails(item){
 
 const overlay=document.createElement("div");
-
 overlay.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px;";
 
 const panel=document.createElement("div");
-
 panel.style.cssText="background:white;color:#222;width:100%;max-width:500px;max-height:90vh;overflow:auto;border-radius:16px;padding:18px;";
 
 const close=document.createElement("button");
@@ -533,6 +533,11 @@ close.textContent="✕ Close";
 close.className="btn light";
 close.style.display="block";
 close.style.marginLeft="auto";
+close.onclick=()=>overlay.remove();
+
+overlay.onclick=e=>{
+if(e.target===overlay)overlay.remove();
+};
 
 const photo=document.createElement("img");
 photo.src=item.image_urls?.[0]||"https://placehold.co/500x350?text=Nepal+Bazaar";
@@ -576,23 +581,33 @@ sellerName.textContent=item.seller?.full_name||item.seller?.username||"Nepal Baz
 const sellerLocation=document.createElement("p");
 sellerLocation.textContent="📍 "+(item.seller?.location||item.location||"Nepal");
 
-sellerCard.append(sellerHeading,sellerName,sellerLocation);
-
 const messageButton=document.createElement("button");
 messageButton.textContent="💬 Message Seller";
 messageButton.className="btn primary";
 messageButton.style.cssText="width:100%;margin-top:15px;";
-
 messageButton.onclick=()=>{
 overlay.remove();
 startConversation(item);
 };
 
-close.onclick=()=>overlay.remove();
+sellerCard.append(sellerHeading,sellerName,sellerLocation,messageButton);
 
-overlay.onclick=e=>{
-if(e.target===overlay)overlay.remove();
-};
+/* SELLER REVIEWS */
+
+const reviewSection=document.createElement("div");
+reviewSection.style.cssText="margin-top:22px;border-top:1px solid #eee;padding-top:18px;";
+
+const reviewTitle=document.createElement("h3");
+reviewTitle.textContent="⭐ Seller Ratings & Reviews";
+reviewTitle.style.marginBottom="12px";
+
+const ratingSummary=document.createElement("p");
+ratingSummary.textContent="Loading ratings...";
+ratingSummary.style.cssText="font-size:15px;margin-bottom:15px;";
+
+const reviewList=document.createElement("div");
+
+reviewSection.append(reviewTitle,ratingSummary,reviewList);
 
 panel.append(
 close,
@@ -604,12 +619,242 @@ category,
 condition,
 place,
 sellerCard,
-messageButton
+reviewSection
 );
 
 overlay.appendChild(panel);
 document.body.appendChild(overlay);
+
+/* LOAD REVIEWS */
+
+async function loadReviews(){
+
+reviewList.replaceChildren();
+ratingSummary.textContent="Loading ratings...";
+
+const {data:reviews,error}=await db
+.from("seller_reviews")
+.select("id,reviewer_id,rating,review,created_at")
+.eq("seller_id",item.user_id)
+.order("created_at",{ascending:false});
+
+if(error){
+ratingSummary.textContent="Could not load reviews: "+error.message;
+return;
 }
+
+const reviewData=reviews||[];
+
+if(reviewData.length){
+
+const average=reviewData.reduce((sum,r)=>sum+Number(r.rating),0)/reviewData.length;
+
+ratingSummary.textContent=
+"⭐ "+average.toFixed(1)+" out of 5 · "+reviewData.length+
+(reviewData.length===1?" review":" reviews");
+
+}else{
+
+ratingSummary.textContent="No reviews yet. Be the first to review this seller!";
+
+}
+
+/* LOAD REVIEWER NAMES */
+
+const reviewerIds=[...new Set(reviewData.map(r=>r.reviewer_id))];
+let profileMap={};
+
+if(reviewerIds.length){
+
+const {data:profiles}=await db
+.from("profiles")
+.select("id,full_name,username")
+.in("id",reviewerIds);
+
+(profiles||[]).forEach(profile=>{
+profileMap[profile.id]=profile;
+});
+
+}
+
+/* DISPLAY REVIEWS */
+
+reviewData.forEach(r=>{
+
+const card=document.createElement("div");
+card.style.cssText="padding:12px 0;border-bottom:1px solid #eee;";
+
+const name=document.createElement("strong");
+const profile=profileMap[r.reviewer_id];
+
+name.textContent=profile?.full_name||profile?.username||"Buyer";
+
+const stars=document.createElement("p");
+stars.textContent="⭐".repeat(Number(r.rating));
+stars.style.margin="6px 0";
+
+const comment=document.createElement("p");
+comment.textContent=r.review||"No written comment.";
+comment.style.cssText="font-size:14px;line-height:1.5;color:#555;overflow-wrap:anywhere;";
+
+const date=document.createElement("small");
+date.textContent=new Date(r.created_at).toLocaleDateString();
+
+card.append(name,stars,comment,date);
+reviewList.appendChild(card);
+
+});
+
+}
+
+/* REVIEW FORM */
+
+const form=document.createElement("form");
+form.style.cssText="margin-top:20px;padding:15px;background:#f8f8f8;border-radius:12px;";
+
+const formTitle=document.createElement("h4");
+formTitle.textContent="Write a Seller Review";
+formTitle.style.marginBottom="12px";
+
+const ratingLabel=document.createElement("label");
+ratingLabel.textContent="Your rating";
+ratingLabel.style.cssText="display:block;font-weight:bold;font-size:13px;margin-bottom:6px;";
+
+const ratingSelect=document.createElement("select");
+ratingSelect.style.cssText="width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;background:white;";
+
+[
+["5","⭐⭐⭐⭐⭐ Excellent"],
+["4","⭐⭐⭐⭐ Good"],
+["3","⭐⭐⭐ Average"],
+["2","⭐⭐ Poor"],
+["1","⭐ Very poor"]
+].forEach(([value,label])=>{
+const option=document.createElement("option");
+option.value=value;
+option.textContent=label;
+ratingSelect.appendChild(option);
+});
+
+const reviewLabel=document.createElement("label");
+reviewLabel.textContent="Your comment";
+reviewLabel.style.cssText="display:block;font-weight:bold;font-size:13px;margin:12px 0 6px;";
+
+const reviewInput=document.createElement("textarea");
+reviewInput.placeholder="Share your experience with this seller...";
+reviewInput.maxLength=1000;
+reviewInput.style.cssText="width:100%;min-height:85px;padding:11px;border:1px solid #ddd;border-radius:8px;resize:vertical;";
+
+const submit=document.createElement("button");
+submit.type="submit";
+submit.className="btn primary";
+submit.textContent="Submit Review";
+submit.style.cssText="width:100%;margin-top:12px;";
+
+const formMessage=document.createElement("p");
+formMessage.style.cssText="font-size:13px;margin-top:10px;line-height:1.5;";
+
+form.append(
+formTitle,
+ratingLabel,
+ratingSelect,
+reviewLabel,
+reviewInput,
+submit,
+formMessage
+);
+
+reviewSection.appendChild(form);
+
+/* CHECK LOGIN AND PREVIOUS REVIEW */
+
+if(!currentUser){
+
+formMessage.textContent="Please log in to submit a review.";
+submit.disabled=true;
+
+}else if(currentUser.id===item.user_id){
+
+formMessage.textContent="You cannot review your own listing.";
+submit.disabled=true;
+
+}else{
+
+const {data:existing,error:existingError}=await db
+.from("seller_reviews")
+.select("rating,review")
+.eq("seller_id",item.user_id)
+.eq("reviewer_id",currentUser.id)
+.maybeSingle();
+
+if(existingError){
+formMessage.textContent="Could not check your previous review: "+existingError.message;
+}else if(existing){
+ratingSelect.value=String(existing.rating);
+reviewInput.value=existing.review||"";
+formTitle.textContent="Update Your Seller Review";
+submit.textContent="Update Review";
+}
+
+}
+
+/* SUBMIT OR UPDATE REVIEW */
+
+form.onsubmit=async e=>{
+
+e.preventDefault();
+
+if(!currentUser){
+formMessage.textContent="Please log in first.";
+return;
+}
+
+if(currentUser.id===item.user_id){
+formMessage.textContent="You cannot review yourself.";
+return;
+}
+
+submit.disabled=true;
+submit.textContent="Submitting...";
+formMessage.textContent="";
+
+try{
+
+const {error}=await db
+.from("seller_reviews")
+.upsert({
+seller_id:item.user_id,
+reviewer_id:currentUser.id,
+rating:Number(ratingSelect.value),
+review:reviewInput.value.trim()
+},{onConflict:"seller_id,reviewer_id"});
+
+if(error)throw error;
+
+formMessage.style.color="#18834b";
+formMessage.textContent="Your review was saved successfully!";
+
+await loadReviews();
+
+submit.textContent="Update Review";
+
+}catch(error){
+
+formMessage.style.color="#d34b42";
+formMessage.textContent="Review error: "+error.message;
+
+}finally{
+
+submit.disabled=false;
+
+}
+
+};
+
+await loadReviews();
+
+}
+
 
 /* RENDER PRODUCTS */
 
