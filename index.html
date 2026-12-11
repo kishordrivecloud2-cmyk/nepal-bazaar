@@ -338,6 +338,32 @@ let favoriteIds = new Set();
 
 const $ = id => document.getElementById(id);
 const money = value => "रु " + Number(value).toLocaleString("en-IN");
+ 
+
+/* CHAT WINDOW CONTROLS */
+
+function openChat(){
+ if(!currentUser){
+  openAuth();
+  setMessage("auth-message","Please log in to use Chat.");
+  return;
+ }
+
+ $("chat-modal").classList.add("open");
+ $("chat-heading").textContent="💬 My Messages";
+ $("chat-body").textContent="Loading conversations...";
+}
+
+$("chat-top").onclick=openChat;
+
+$("chat-mobile").onclick=e=>{
+ e.preventDefault();
+ openChat();
+};
+
+$("chat-close").onclick=()=>{
+ $("chat-modal").classList.remove("open");
+};
 
 function showModal(id){
  $(id).classList.add("open");
