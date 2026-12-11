@@ -1195,23 +1195,55 @@ function applyAllFilters(){
 $("search").addEventListener("input",applyAllFilters);
 
 
-/* CATEGORIES */
+/* CATEGORY FILTERS */
+
+let selectedCategory="";
+
+function applyAllFilters(){
+
+  const query=$("search").value.toLowerCase().trim();
+  const province=$("province-filter").value.toLowerCase();
+  const district=$("district-filter").value.toLowerCase();
+
+  const filtered=allListings.filter(item=>{
+
+    const location=(item.location||"").toLowerCase();
+
+    const matchesSearch=[
+      item.title,
+      item.description,
+      item.category,
+      item.location
+    ].join(" ").toLowerCase().includes(query);
+
+    const matchesProvince=!province||location.includes(province);
+    const matchesDistrict=!district||location.includes(district);
+    const matchesCategory=!selectedCategory||item.category===selectedCategory;
+
+    return matchesSearch&&matchesProvince&&matchesDistrict&&matchesCategory;
+
+  });
+
+  $("product-heading").textContent=
+    selectedCategory|| (query?"Search results":"Fresh Recommendations");
+
+  renderListings(filtered);
+
+}
 
 $("category-list").addEventListener("click",e=>{
 
-const category=e.target.closest("[data-category]");
-if(!category)return;
+  const category=e.target.closest("[data-category]");
+  if(!category)return;
 
-const name=category.dataset.category;
+  selectedCategory=category.dataset.category;
+  applyAllFilters();
 
-$("search").value="";
-$("product-heading").textContent=name;
-
-renderListings(allListings.filter(p=>p.category===name));
-
-$("products").scrollIntoView({behavior:"smooth"});
+  $("products").scrollIntoView({behavior:"smooth"});
 
 });
+
+
 
 
 /* SHOW ALL */
