@@ -435,14 +435,15 @@ $("chat-mobile").onclick=e=>{
 $("chat-close").onclick=()=>{
  $("chat-modal").classList.remove("open");
 };
+
+
 async function loadChatMessages(conversationId){
   const body = $("chat-body");
-
   body.textContent = "Loading messages...";
 
   const {data, error} = await db
     .from("messages")
-    .select("id,sender_id,content,created_at")
+    .select("id,sender_id,content,created_at,attachment_path,attachment_name,attachment_mime")
     .eq("conversation_id", conversationId)
     .order("created_at", {ascending:true});
 
@@ -451,7 +452,51 @@ async function loadChatMessages(conversationId){
     console.error(error);
     return;
   }
- 
+
+  body.textContent = "";
+
+  if(!data || data.length === 0){
+    body.textContent = "No messages yet. Say hello!";
+    $("chat-form").style.display = "flex";
+    return;
+  }
+
+  for(const message of data){
+    const bubble = document.createElement("div");
+    bubble.className = "chat-message";
+
+    if(message.sender_id === currentUser.id){
+      bubble.classList.add("mine");
+    }
+
+    if(message.content){
+      const text = document.createElement("div");
+      text.textContent = message.content;
+      bubble.appendChild(text);
+    }
+
+    if(message.attachment_path){
+      const {data: fileData, error: fileError} = await db.storage
+        .from("chat-files")
+        .createSignedUrl(message.attachment_path, 3600);
+
+      if(!fileError && fileData){
+        const link = document.createElement("a");
+        link.href = fileData.signedUrl;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "📎 " + (message.attachment_name || "Download attachment");
+        bubble.appendChild(link);
+      }
+    }
+
+    body.appendChild(bubble);
+  }
+
+  body.scrollTop = body.scrollHeight;
+}
+
+
 async function sendChatMessage(conversationId){
   const input = $("chat-input");
   const fileInput = $("chat-file");
@@ -509,30 +554,6 @@ async function sendChatMessage(conversationId){
   await loadChatMessages(conversationId);
 }
 
-
-  body.textContent = "";
-
-  if(!data || data.length === 0){
-    body.textContent = "No messages yet. Say hello!";
-    $("chat-form").style.display = "flex";
-    return;
-}
-
-  data.forEach(message => {
-    const bubble = document.createElement("div");
-
-    bubble.className = "chat-message";
-
-    if(message.sender_id === currentUser.id){
-      bubble.classList.add("mine");
-    }
-
-    bubble.textContent = message.content;
-    body.appendChild(bubble);
-  });
-
-  body.scrollTop = body.scrollHeight;
-}
  async function openExistingConversation(conversationId){
 
   const {data: conversation, error} = await db
