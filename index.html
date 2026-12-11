@@ -746,12 +746,6 @@ function setMessage(id,message,isError=true){
  $(id).style.color=isError?"#d34b42":"#18834b";
 }
 
-function updateAccount(){
- $("account-top").textContent=currentUser?"My Account":"Login";
- $("account-status").textContent=currentUser?"Signed in: "+currentUser.email:"";
- $("logout-button").style.display=currentUser?"block":"none";
-}
-
 
 function updateAccount(){
   $("account-top").textContent=currentUser?"My Account":"Login";
