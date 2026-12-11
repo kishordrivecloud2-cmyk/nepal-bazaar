@@ -259,7 +259,21 @@ footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#77
 <label>Condition</label>
 <select id="listing-condition"><option>Used</option><option>New</option></select>
 </div>
-<div class="field"><label>Location in Nepal</label><input id="listing-location" required placeholder="e.g. Kathmandu"></div>
+
+<div class="field">
+<label>Province</label>
+<select id="listing-province" required>
+<option value="">Choose Province</option>
+</select>
+</div>
+
+<div class="field">
+<label>District</label>
+<select id="listing-district" required disabled>
+<option value="">Choose District</option>
+</select>
+</div>
+
 <div class="field"><label>Product photo</label><input id="listing-image" type="file" accept="image/*" required></div>
 <button class="btn primary" style="width:100%" id="publish-button" type="submit">Publish listing</button>
 </form>
@@ -286,6 +300,103 @@ let favoriteIds = new Set();
 let signupMode = false;
 let currentConversationId = null;
 let chatSubscription = null;
+ 
+/* NEPAL PROVINCES AND DISTRICTS */
+
+const nepalLocations = {
+  "Koshi Province": [
+    "Bhojpur","Dhankuta","Ilam","Jhapa","Khotang",
+    "Morang","Okhaldhunga","Panchthar","Sankhuwasabha",
+    "Solukhumbu","Sunsari","Taplejung","Terhathum","Udayapur"
+  ],
+  "Madhesh Province": [
+    "Bara","Dhanusha","Mahottari","Parsa","Rautahat",
+    "Saptari","Sarlahi","Siraha"
+  ],
+  "Bagmati Province": [
+    "Bhaktapur","Chitwan","Dhading","Dolakha","Kathmandu",
+    "Kavrepalanchok","Lalitpur","Makwanpur","Nuwakot",
+    "Ramechhap","Rasuwa","Sindhuli","Sindhupalchok"
+  ],
+  "Gandaki Province": [
+    "Baglung","Gorkha","Kaski","Lamjung","Manang",
+    "Mustang","Myagdi","Nawalpur","Parbat","Syangja","Tanahun"
+  ],
+  "Lumbini Province": [
+    "Arghakhanchi","Banke","Bardiya","Dang","Eastern Rukum",
+    "Gulmi","Kapilvastu","Palpa","Parasi","Pyuthan",
+    "Rolpa","Rupandehi"
+  ],
+  "Karnali Province": [
+    "Dailekh","Dolpa","Humla","Jajarkot","Jumla",
+    "Kalikot","Mugu","Salyan","Surkhet","Western Rukum"
+  ],
+  "Sudurpashchim Province": [
+    "Achham","Baitadi","Bajhang","Bajura","Dadeldhura",
+    "Darchula","Doti","Kailali","Kanchanpur"
+  ]
+};
+
+/* LOCATION FILTERS */
+
+function setupLocationFilters(){
+
+  const provinceSelect=$("province-filter");
+  const districtSelect=$("district-filter");
+
+  Object.keys(nepalLocations).forEach(province=>{
+    const option=document.createElement("option");
+    option.value=province;
+    option.textContent=province;
+    provinceSelect.appendChild(option);
+  });
+
+  provinceSelect.addEventListener("change",()=>{
+
+    const province=provinceSelect.value;
+
+    districtSelect.innerHTML='<option value="">All Districts</option>';
+
+    if(province){
+      nepalLocations[province].forEach(district=>{
+        const option=document.createElement("option");
+        option.value=district;
+        option.textContent=district;
+        districtSelect.appendChild(option);
+      });
+
+      districtSelect.disabled=false;
+    }else{
+      districtSelect.disabled=true;
+    }
+
+    filterByLocation();
+  });
+
+  districtSelect.addEventListener("change",filterByLocation);
+}
+
+function filterByLocation(){
+
+  const province=$("province-filter").value.toLowerCase();
+  const district=$("district-filter").value.toLowerCase();
+
+  const filtered=allListings.filter(item=>{
+
+    const location=(item.location||"").toLowerCase();
+
+    return (!province||location.includes(province)) &&
+           (!district||location.includes(district));
+
+  });
+
+  $("product-heading").textContent="Products by Location";
+
+  renderListings(filtered);
+}
+
+setupLocationFilters();
+
 
 /* MODALS */
 
