@@ -417,7 +417,9 @@ async function startConversation(item){
   $("chat-body").textContent =
     "Conversation created successfully. Messages are coming next.";
 }
-
+function showModal(id){
+  $(id).classList.add("open");
+}
 function hideModal(id){
  $(id).classList.remove("open");
 }
