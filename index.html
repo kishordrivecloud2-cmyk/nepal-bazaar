@@ -280,6 +280,85 @@ footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#77
 <p class="message" id="listing-message"></p>
 <div class="actions"><button class="btn light" data-close="sell-modal">Close</button></div>
 </div>
+ 
+<!-- EDIT LISTING -->
+<div class="modal" id="edit-modal">
+  <div class="dialog">
+    <h2>Edit Your Product</h2>
+
+    <form id="edit-form">
+      <div class="field">
+        <label>Product title</label>
+        <input id="edit-title" required maxlength="100">
+      </div>
+
+      <div class="field">
+        <label>Description</label>
+        <textarea id="edit-description"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Price (NPR)</label>
+        <input id="edit-price" type="number" min="0" step="1" required>
+      </div>
+
+      <div class="field">
+        <label>Category</label>
+        <select id="edit-category" required>
+          <option value="">Choose category</option>
+          <option>Mobiles</option>
+          <option>Electronics</option>
+          <option>Fashion</option>
+          <option>Vehicles</option>
+          <option>Furniture</option>
+          <option>Home & Living</option>
+          <option>Sports</option>
+          <option>Books</option>
+          <option>Kids</option>
+          <option>Property</option>
+          <option>Services</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Condition</label>
+        <select id="edit-condition">
+          <option>Used</option>
+          <option>New</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Province</label>
+        <select id="edit-province" required>
+          <option value="">Choose Province</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>District</label>
+        <select id="edit-district" required disabled>
+          <option value="">Choose District</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Change Product Photo (optional)</label>
+        <input id="edit-image" type="file" accept="image/*">
+      </div>
+
+      <button class="btn primary" id="edit-save" type="submit" style="width:100%">
+        Save Changes
+      </button>
+    </form>
+
+    <p class="message" id="edit-message"></p>
+
+    <div class="actions">
+      <button class="btn light" type="button" data-close="edit-modal">Cancel</button>
+    </div>
+  </div>
 </div>
 
 <script>
