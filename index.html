@@ -365,8 +365,57 @@ $("chat-close").onclick=()=>{
  $("chat-modal").classList.remove("open");
 };
 
-function showModal(id){
- $(id).classList.add("open");
+async function startConversation(item){
+  if(!currentUser){
+    openAuth();
+    setMessage("auth-message","Please log in to message the seller.");
+    return;
+  }
+
+  if(item.user_id === currentUser.id){
+    alert("You cannot message yourself.");
+    return;
+  }
+
+  $("chat-modal").classList.add("open");
+  $("chat-heading").textContent = "💬 Messages";
+  $("chat-body").textContent = "Opening conversation...";
+
+  let {data: conversation, error} = await db
+    .from("conversations")
+    .select("id")
+    .eq("listing_id", item.id)
+    .eq("buyer_id", currentUser.id)
+    .maybeSingle();
+
+  if(error){
+    $("chat-body").textContent = "Could not open conversation.";
+    console.error(error);
+    return;
+  }
+
+  if(!conversation){
+    const result = await db
+      .from("conversations")
+      .insert({
+        listing_id: item.id,
+        buyer_id: currentUser.id,
+        seller_id: item.user_id
+      })
+      .select("id")
+      .single();
+
+    conversation = result.data;
+
+    if(result.error){
+      $("chat-body").textContent = "Could not create conversation.";
+      console.error(result.error);
+      return;
+    }
+  }
+
+  $("chat-body").textContent =
+    "Conversation created successfully. Messages are coming next.";
 }
 
 function hideModal(id){
