@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#ffffff">
 <title>Nepal Bazaar | Buy & Sell in Nepal</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f7f7f7;color:#252525}
@@ -43,7 +44,7 @@ nav a{color:#333;text-decoration:none;font-size:14px;font-weight:600}
 .price{font-size:18px;font-weight:800;color:#e64b45;margin:8px 0}
 .location{font-size:12px;color:#888}
 .heart{position:absolute;right:9px;top:9px;border:0;background:white;border-radius:50%;width:34px;height:34px;font-size:19px}
-.empty{grid-column:1/-1;background:white;padding:30px;text-align:center;color:#777;border-radius:12px}
+.empty{grid-column:1/-1;background:white;padding:30px;text-align:center;color:#777;border-radius:12px;overflow-wrap:anywhere}
 .panel{background:white;padding:25px;border-radius:14px}
 .panel p{color:#666;line-height:1.6}
 footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#777}
@@ -60,6 +61,21 @@ footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#77
 .message{font-size:13px;margin-top:12px;color:#d34b42;line-height:1.5}
 .mobile-nav{display:none}
 #account-status{font-size:12px;color:#666}
+.chat-button{border:0;background:#fff0ee;color:#e64b45;padding:10px 14px;border-radius:9px;font-weight:bold}
+#chat-unread{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:50%;background:#e60023;color:white;font-size:12px}
+.chat-modal{display:none;position:fixed;inset:0;background:#0008;z-index:1000;align-items:center;justify-content:center;padding:10px}
+.chat-modal.open{display:flex}
+.chat-window{width:100%;max-width:650px;height:85vh;max-height:750px;background:white;border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.chat-header{padding:15px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.chat-body{flex:1;overflow-y:auto;padding:14px}
+.chat-message{padding:10px 13px;border-radius:12px;margin:8px 0;max-width:85%;overflow-wrap:anywhere;background:#f1f1f1}
+.chat-message.mine{background:#ffe5e1;margin-left:auto}
+.chat-compose{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-top:1px solid #eee;background:white;flex-shrink:0}
+.chat-compose input[type=text]{flex:1;min-width:120px;padding:11px;border:1px solid #ddd;border-radius:8px}
+.chat-compose button{border:0;background:#e64b45;color:white;padding:10px 14px;border-radius:8px}
+.chat-list-item{padding:14px;border-bottom:1px solid #eee;cursor:pointer;background:white;border-left:0;border-right:0;border-top:0}
+.chat-list-item:hover{background:#fafafa}
+.chat-attachment{font-size:13px;margin-top:6px}
 @media(max-width:800px){
  nav{display:none}
  .hero{margin:15px;padding:28px 20px}
@@ -72,1296 +88,1219 @@ footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#77
  .mobile-nav a{text-decoration:none;color:#555;font-size:11px;text-align:center;line-height:1.6}
  footer{margin-bottom:50px}
 }
-
-/* NEPAL BAZAAR CHAT */
-.chat-button{
- border:0;
- background:#fff0ee;
- color:#e64b45;
- padding:10px 14px;
- border-radius:9px;
- font-weight:bold;
-}
-#chat-unread{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:20px;
-  height:20px;
-  padding:0 5px;
-  border-radius:50%;
-  background:#e60023;
-  color:white;
-  font-size:12px;
-  font-weight:bold;
-}
- 
-.chat-modal{
- display:none;
- position:fixed;
- inset:0;
- background:#0008;
- z-index:1000;
- align-items:center;
- justify-content:center;
- padding:10px;
-}
-.chat-modal.open{display:flex}
-.chat-window{
- width:100%;
- max-width:650px;
- height:85vh;
- max-height:750px;
- background:white;
- border-radius:14px;
- display:flex;
- flex-direction:column;
- overflow:hidden;
-}
-.chat-header{
- padding:15px;
- border-bottom:1px solid #eee;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-.chat-body{
- flex:1;
- overflow-y:auto;
- padding:14px;
-}
-.chat-message{
- padding:10px 13px;
- border-radius:12px;
- margin:8px 0;
- max-width:85%;
- overflow-wrap:anywhere;
- background:#f1f1f1;
-}
-.chat-message.mine{
- background:#ffe5e1;
- margin-left:auto;
-}
-.chat-compose{
- display:flex !important;
- flex-wrap:wrap;
- gap:8px;
- padding:12px;
- border-top:1px solid #eee;
- background:white;
- flex-shrink:0;
-}
-
-.chat-compose input[type=text]{
- flex:1;
- min-width:120px;
- padding:11px;
- border:1px solid #ddd;
- border-radius:8px;
-}
-
-.chat-compose button{
- display:block;
- border:0;
- background:#e64b45;
- color:white;
- padding:10px 18px;
- border-radius:8px;
-}
-.chat-compose input[type=text]{
- flex:1;
- min-width:0;
- padding:11px;
- border:1px solid #ddd;
- border-radius:8px;
-}
-.chat-compose button{
- border:0;
- background:#e64b45;
- color:white;
- padding:10px 14px;
- border-radius:8px;
-}
-.chat-attachment{
- font-size:13px;
- margin-top:6px;
-}
-.chat-list-item{
- padding:14px;
- border-bottom:1px solid #eee;
- cursor:pointer;
-}
-.chat-list-item:hover{background:#fafafa}
 @media(max-width:500px){
  .chat-window{height:95vh}
+ .chat-compose input[type=file]{max-width:100%;font-size:12px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="top">
-  <div class="logo">NEPAL <span>BAZAAR 🇳🇵</span></div>
-  <div class="search">🔍 <input id="search" placeholder="Search products, brands and more..."></div>
-  <nav>
-   <a href="#home">Home</a>
-   <a href="#categories">Categories</a>
-   <a href="#products">Explore</a>
-   <button class="chat-button" id="chat-top">
-  💬 Chat <span id="chat-unread">0</span>
-</button>
-   <button class="btn primary" id="sell-top">＋ Sell</button>
-   <button class="btn light" id="account-top">Login</button>
-  </nav>
- </div>
+<div class="top">
+<div class="logo">NEPAL <span>BAZAAR 🇳🇵</span></div>
+
+<div class="search">🔍
+<input id="search" placeholder="Search products, brands and more...">
+</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#products">Explore</a>
+<button class="chat-button" id="chat-top">💬 Chat <span id="chat-unread">0</span></button>
+<button class="btn primary" id="sell-top">＋ Sell</button>
+<button class="btn light" id="account-top">Login</button>
+</nav>
+</div>
 </header>
 
 <section class="hero" id="home">
- <div>
-  <h1>Buy & Sell Anything in Nepal!</h1>
-  <p>Discover great deals near you.<br>Give your things a second life.</p>
-  <button class="btn primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore Products →</button>
- </div>
- <div class="hero-art">🛍️</div>
+<div>
+<h1>Buy & Sell Anything in Nepal!</h1>
+<p>Discover great deals near you.<br>Give your things a second life.</p>
+<button class="btn primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore Products →</button>
+</div>
+<div class="hero-art">🛍️</div>
 </section>
 
 <section class="container" id="categories">
- <div class="heading"><h2>Explore Categories</h2></div>
- <div class="categories" id="category-list">
-  <div class="category" data-category="Mobiles"><span>📱</span><p>Mobiles</p></div>
-  <div class="category" data-category="Electronics"><span>💻</span><p>Electronics</p></div>
-  <div class="category" data-category="Fashion"><span>👕</span><p>Fashion</p></div>
-  <div class="category" data-category="Vehicles"><span>🚗</span><p>Vehicles</p></div>
-  <div class="category" data-category="Furniture"><span>🛋️</span><p>Furniture</p></div>
-  <div class="category" data-category="Home & Living"><span>🏠</span><p>Home & Living</p></div>
-  <div class="category" data-category="Sports"><span>⚽</span><p>Sports</p></div>
-  <div class="category" data-category="Books"><span>📚</span><p>Books</p></div>
-  <div class="category" data-category="Kids"><span>🧸</span><p>Kids</p></div>
-  <div class="category" data-category="Property"><span>🏡</span><p>Property</p></div>
-  <div class="category" data-category="Services"><span>🛠️</span><p>Services</p></div>
-  <div class="category" data-category="Other"><span>✨</span><p>Other</p></div>
- </div>
+<div class="heading"><h2>Explore Categories</h2></div>
+<div class="categories" id="category-list">
+<div class="category" data-category="Mobiles"><span>📱</span><p>Mobiles</p></div>
+<div class="category" data-category="Electronics"><span>💻</span><p>Electronics</p></div>
+<div class="category" data-category="Fashion"><span>👕</span><p>Fashion</p></div>
+<div class="category" data-category="Vehicles"><span>🚗</span><p>Vehicles</p></div>
+<div class="category" data-category="Furniture"><span>🛋️</span><p>Furniture</p></div>
+<div class="category" data-category="Home & Living"><span>🏠</span><p>Home & Living</p></div>
+<div class="category" data-category="Sports"><span>⚽</span><p>Sports</p></div>
+<div class="category" data-category="Books"><span>📚</span><p>Books</p></div>
+<div class="category" data-category="Kids"><span>🧸</span><p>Kids</p></div>
+<div class="category" data-category="Property"><span>🏡</span><p>Property</p></div>
+<div class="category" data-category="Services"><span>🛠️</span><p>Services</p></div>
+<div class="category" data-category="Other"><span>✨</span><p>Other</p></div>
+</div>
 </section>
 
 <section class="container" id="products">
- <div class="heading">
-  <h2 id="product-heading">Fresh Recommendations</h2>
-  <button class="btn light" id="show-all">See all</button>
- </div>
- <div class="products" id="product-list">
-  <div class="empty">Connecting to Nepal Bazaar...</div>
- </div>
+<div class="heading">
+<h2 id="product-heading">Fresh Recommendations</h2>
+<button class="btn light" id="show-all">See all</button>
+</div>
+<div class="products" id="product-list">
+<div class="empty">Connecting to Nepal Bazaar...</div>
+</div>
 </section>
 
 <section class="container">
- <div class="panel">
-  <h2>Ready to sell?</h2><br>
-  <p>List your items and connect with buyers throughout Nepal.</p><br>
-  <button class="btn primary" id="sell-main">＋ Start Selling</button>
- </div>
+<div class="panel">
+<h2>Ready to sell?</h2><br>
+<p>List your items and connect with buyers throughout Nepal.</p><br>
+<button class="btn primary" id="sell-main">＋ Start Selling</button>
+</div>
 </section>
 
 <footer>
- <div class="logo">NEPAL BAZAAR 🇳🇵</div>
- <p style="margin-top:10px">Buy • Sell • Connect</p>
- <p style="margin-top:12px">© 2026 Nepal Bazaar</p>
- <p id="account-status"></p>
+<div class="logo">NEPAL BAZAAR 🇳🇵</div>
+<p style="margin-top:10px">Buy • Sell • Connect</p>
+<p style="margin-top:12px">© 2026 Nepal Bazaar</p>
+<p id="account-status"></p>
 </footer>
+
 <div class="mobile-nav">
- <a href="#home">🏠<br>Home</a>
- <a href="#categories">▦<br>Categories</a>
- <a href="#" id="sell-mobile">＋<br>Sell</a>
- <a href="#" id="favorites-mobile">♡<br>Favorites</a>
- <a href="#" id="chat-mobile">💬<br>Chat</a>
- <a href="#" id="account-mobile">👤<br>Account</a>
+<a href="#home">🏠<br>Home</a>
+<a href="#categories">▦<br>Categories</a>
+<a href="#" id="sell-mobile">＋<br>Sell</a>
+<a href="#" id="favorites-mobile">♡<br>Favorites</a>
+<a href="#" id="chat-mobile">💬<br>Chat</a>
+<a href="#" id="account-mobile">👤<br>Account</a>
 </div>
- 
-<!-- NEPAL BAZAAR CHAT -->
+
+<!-- CHAT -->
 <div class="chat-modal" id="chat-modal">
- <div class="chat-window">
-  <div class="chat-header">
-   <h2 id="chat-heading">💬 Messages</h2>
-   <button class="btn light" id="chat-close">✕</button>
-  </div>
-
-  <div class="chat-body" id="chat-body">
-   <p>Loading conversations...</p>
-  </div>
-
-  <form class="chat-compose" id="chat-form" style="display:none">
-   <input type="file" id="chat-file"
-    accept="image/*,.pdf,.doc,.docx,.txt">
-   <input type="text" id="chat-input"
-    placeholder="Write a message...">
-   <button type="submit" id="chat-send">Send</button>
-  </form>
- </div>
+<div class="chat-window">
+<div class="chat-header">
+<h2 id="chat-heading">💬 Messages</h2>
+<button class="btn light" id="chat-close">✕</button>
 </div>
-
+<div class="chat-body" id="chat-body">Loading conversations...</div>
+<form class="chat-compose" id="chat-form" style="display:none">
+<input type="file" id="chat-file" accept="image/*,.pdf,.doc,.docx,.txt">
+<input type="text" id="chat-input" placeholder="Write a message...">
+<button type="submit" id="chat-send">Send</button>
+</form>
+</div>
+</div>
 
 <!-- LOGIN AND SIGNUP -->
 <div class="modal" id="auth-modal">
- <div class="dialog">
-  <h2 id="auth-title">Welcome to Nepal Bazaar</h2>
-  <form id="auth-form">
-   <div class="field" id="name-field" style="display:none">
-    <label>Your name</label>
-    <input id="full-name" placeholder="Full name">
-   </div>
-   <div class="field">
-    <label>Email address</label>
-    <input id="email" type="email" required placeholder="you@example.com">
-   </div>
-   <div class="field">
-    <label>Password</label>
-    <input id="password" type="password" required minlength="6" placeholder="At least 6 characters">
-   </div>
-   <button class="btn primary" style="width:100%" id="auth-submit">Login</button>
-  </form>
-  <p class="message" id="auth-message"></p>
-  <p style="margin-top:15px;font-size:14px">
-   <span id="auth-switch-text">New here?</span>
-   <a href="#" id="auth-switch" style="color:#e64b45;font-weight:bold">Create an account</a>
-  </p>
-  <div class="actions">
-   <button class="btn light" data-close="auth-modal">Close</button>
-   <button class="btn light" id="logout-button" style="display:none">Logout</button>
-  </div>
- </div>
+<div class="dialog">
+<h2 id="auth-title">Welcome to Nepal Bazaar</h2>
+<form id="auth-form">
+<div class="field" id="name-field" style="display:none">
+<label>Your name</label>
+<input id="full-name" placeholder="Full name">
+</div>
+<div class="field">
+<label>Email address</label>
+<input id="email" type="email" required placeholder="you@example.com">
+</div>
+<div class="field">
+<label>Password</label>
+<input id="password" type="password" required minlength="6" placeholder="At least 6 characters">
+</div>
+<button class="btn primary" style="width:100%" id="auth-submit" type="submit">Login</button>
+</form>
+<p class="message" id="auth-message"></p>
+<p style="margin-top:15px;font-size:14px">
+<span id="auth-switch-text">New here?</span>
+<a href="#" id="auth-switch" style="color:#e64b45;font-weight:bold">Create an account</a>
+</p>
+<div class="actions">
+<button class="btn light" data-close="auth-modal">Close</button>
+<button class="btn light" id="logout-button" style="display:none">Logout</button>
+</div>
+</div>
 </div>
 
 <!-- CREATE LISTING -->
 <div class="modal" id="sell-modal">
- <div class="dialog">
-  <h2>Sell an item</h2>
-  <form id="listing-form">
-   <div class="field"><label>Product title</label><input id="listing-title" required maxlength="100" placeholder="What are you selling?"></div>
-   <div class="field"><label>Description</label><textarea id="listing-description" placeholder="Describe your product"></textarea></div>
-   <div class="field"><label>Price (NPR)</label><input id="listing-price" type="number" min="0" step="1" required placeholder="Enter price"></div>
-   <div class="field">
-    <label>Category</label>
-    <select id="listing-category" required>
-     <option value="">Choose category</option>
-     <option>Mobiles</option><option>Electronics</option><option>Fashion</option>
-     <option>Vehicles</option><option>Furniture</option><option>Home & Living</option>
-     <option>Sports</option><option>Books</option><option>Kids</option>
-     <option>Property</option><option>Services</option><option>Other</option>
-    </select>
-   </div>
-   <div class="field">
-    <label>Condition</label>
-    <select id="listing-condition"><option>Used</option><option>New</option></select>
-   </div>
-   <div class="field"><label>Location in Nepal</label><input id="listing-location" required placeholder="e.g. Kathmandu"></div>
-   <div class="field"><label>Product photo</label><input id="listing-image" type="file" accept="image/*" required></div>
-   <button class="btn primary" style="width:100%" id="publish-button">Publish listing</button>
-  </form>
-  <p class="message" id="listing-message"></p>
-  <div class="actions"><button class="btn light" data-close="sell-modal">Close</button></div>
- </div>
+<div class="dialog">
+<h2>Sell an item</h2>
+<form id="listing-form">
+<div class="field"><label>Product title</label><input id="listing-title" required maxlength="100" placeholder="What are you selling?"></div>
+<div class="field"><label>Description</label><textarea id="listing-description" placeholder="Describe your product"></textarea></div>
+<div class="field"><label>Price (NPR)</label><input id="listing-price" type="number" min="0" step="1" required placeholder="Enter price"></div>
+<div class="field">
+<label>Category</label>
+<select id="listing-category" required>
+<option value="">Choose category</option>
+<option>Mobiles</option><option>Electronics</option><option>Fashion</option>
+<option>Vehicles</option><option>Furniture</option><option>Home & Living</option>
+<option>Sports</option><option>Books</option><option>Kids</option>
+<option>Property</option><option>Services</option><option>Other</option>
+</select>
 </div>
- 
-<script>
-document.getElementById("product-list").textContent = "TEST SCRIPT WORKS!";
-</script>
+<div class="field">
+<label>Condition</label>
+<select id="listing-condition"><option>Used</option><option>New</option></select>
+</div>
+<div class="field"><label>Location in Nepal</label><input id="listing-location" required placeholder="e.g. Kathmandu"></div>
+<div class="field"><label>Product photo</label><input id="listing-image" type="file" accept="image/*" required></div>
+<button class="btn primary" style="width:100%" id="publish-button" type="submit">Publish listing</button>
+</form>
+<p class="message" id="listing-message"></p>
+<div class="actions"><button class="btn light" data-close="sell-modal">Close</button></div>
+</div>
+</div>
 
 <script>
+"use strict";
+
+/* SUPABASE SETTINGS */
+
 const SUPABASE_URL = "https://wefnapnaxovixekjocoa.supabase.co";
-document.getElementById("product-list").textContent = "MAIN SCRIPT STARTS!";
- 
 const SUPABASE_KEY = "sb_publishable_r_cVknvX2hmV4Duo3g_J7w__zrPM5sx";
+
+const $ = id => document.getElementById(id);
+const money = value => "रु " + Number(value).toLocaleString("en-IN");
 
 let db = null;
 let currentUser = null;
 let allListings = [];
-let signupMode = false;
 let favoriteIds = new Set();
+let signupMode = false;
+let currentConversationId = null;
+let chatSubscription = null;
 
-const $ = id => document.getElementById(id);
-const money = value => "रु " + Number(value).toLocaleString("en-IN");
- 
+/* MODALS */
 
-/* CHAT WINDOW CONTROLS */
+function showModal(id){
+$(id).classList.add("open");
+}
+
+function hideModal(id){
+$(id).classList.remove("open");
+}
+
+function setMessage(id,message,isError=true){
+$(id).textContent=message;
+$(id).style.color=isError?"#d34b42":"#18834b";
+}
+
+document.querySelectorAll("[data-close]").forEach(button=>{
+button.addEventListener("click",()=>{
+hideModal(button.dataset.close);
+});
+});
+
+/* AUTHENTICATION */
+
+function openAuth(){
+$("auth-message").textContent="";
+showModal("auth-modal");
+}
+
+function updateAccount(){
+$("account-top").textContent=currentUser?"My Account":"Login";
+$("account-status").textContent=currentUser?"Signed in: "+currentUser.email:"";
+$("logout-button").style.display=currentUser?"block":"none";
+}
+
+async function logout(){
+if(!db)return;
+
+const {error}=await db.auth.signOut();
+
+if(error){
+setMessage("auth-message",error.message);
+return;
+}
+
+currentUser=null;
+favoriteIds.clear();
+updateAccount();
+hideModal("auth-modal");
+await loadListings();
+}
+
+$("account-top").onclick=openAuth;
+
+$("account-mobile").onclick=e=>{
+e.preventDefault();
+openAuth();
+};
+
+$("logout-button").onclick=logout;
+
+$("auth-switch").onclick=e=>{
+e.preventDefault();
+
+signupMode=!signupMode;
+
+$("name-field").style.display=signupMode?"block":"none";
+$("full-name").required=signupMode;
+$("auth-title").textContent=signupMode?"Create your account":"Welcome back";
+$("auth-submit").textContent=signupMode?"Create account":"Login";
+$("auth-switch-text").textContent=signupMode?"Already registered?":"New here?";
+$("auth-switch").textContent=signupMode?"Login":"Create an account";
+$("auth-message").textContent="";
+};
+
+$("auth-form").addEventListener("submit",async e=>{
+e.preventDefault();
+
+if(!db)return;
+
+const email=$("email").value.trim();
+const password=$("password").value;
+const button=$("auth-submit");
+
+button.disabled=true;
+button.textContent="Please wait...";
+
+try{
+if(signupMode){
+
+const fullName=$("full-name").value.trim();
+
+const {data,error}=await db.auth.signUp({
+email,
+password,
+options:{data:{full_name:fullName}}
+});
+
+if(error)throw error;
+
+if(data.session){
+currentUser=data.user;
+updateAccount();
+hideModal("auth-modal");
+await loadFavorites();
+await loadListings();
+}else{
+setMessage("auth-message","Account created. Please check your email to confirm your account.",false);
+}
+
+}else{
+
+const {data,error}=await db.auth.signInWithPassword({
+email,
+password
+});
+
+if(error)throw error;
+
+currentUser=data.user;
+updateAccount();
+hideModal("auth-modal");
+await loadFavorites();
+await loadListings();
+}
+
+}catch(error){
+setMessage("auth-message",error.message);
+}finally{
+button.disabled=false;
+button.textContent=signupMode?"Create account":"Login";
+}
+});
+
+/* SELLING */
+
+function openSell(){
+if(!currentUser){
+openAuth();
+setMessage("auth-message","Please log in before selling.");
+return;
+}
+
+$("listing-message").textContent="";
+showModal("sell-modal");
+}
+
+$("sell-top").onclick=openSell;
+$("sell-main").onclick=openSell;
+
+$("sell-mobile").onclick=e=>{
+e.preventDefault();
+openSell();
+};
+
+/* FAVORITES */
+
+async function loadFavorites(){
+favoriteIds=new Set();
+
+if(!currentUser||!db)return;
+
+const {data,error}=await db
+.from("favorites")
+.select("listing_id")
+.eq("user_id",currentUser.id);
+
+if(error){
+console.error("Favorites loading error:",error);
+return;
+}
+
+(data||[]).forEach(item=>{
+favoriteIds.add(item.listing_id);
+});
+}
+
+async function toggleFavorite(item,button){
+if(!currentUser){
+openAuth();
+setMessage("auth-message","Please log in to save favorites.");
+return;
+}
+
+button.disabled=true;
+
+try{
+
+if(favoriteIds.has(item.id)){
+
+const {error}=await db.from("favorites")
+.delete()
+.eq("user_id",currentUser.id)
+.eq("listing_id",item.id);
+
+if(error)throw error;
+
+favoriteIds.delete(item.id);
+button.textContent="♡";
+
+}else{
+
+const {error}=await db.from("favorites")
+.insert({
+user_id:currentUser.id,
+listing_id:item.id
+});
+
+if(error)throw error;
+
+favoriteIds.add(item.id);
+button.textContent="♥";
+}
+
+}catch(error){
+alert("Favorite error: "+error.message);
+}finally{
+button.disabled=false;
+}
+}
+
+async function showFavorites(){
+if(!currentUser){
+openAuth();
+setMessage("auth-message","Please log in to view your favorites.");
+return;
+}
+
+await loadFavorites();
+
+$("product-heading").textContent="My Favorites";
+$("search").value="";
+
+renderListings(allListings.filter(item=>favoriteIds.has(item.id)));
+
+$("products").scrollIntoView({behavior:"smooth"});
+}
+
+$("favorites-mobile").onclick=e=>{
+e.preventDefault();
+showFavorites();
+};
+
+/* PRODUCT DETAILS */
+
+function showProductDetails(item){
+
+const overlay=document.createElement("div");
+
+overlay.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px;";
+
+const panel=document.createElement("div");
+
+panel.style.cssText="background:white;color:#222;width:100%;max-width:500px;max-height:90vh;overflow:auto;border-radius:16px;padding:18px;";
+
+const close=document.createElement("button");
+close.textContent="✕ Close";
+close.className="btn light";
+close.style.display="block";
+close.style.marginLeft="auto";
+
+const photo=document.createElement("img");
+photo.src=item.image_urls?.[0]||"https://placehold.co/500x350?text=Nepal+Bazaar";
+photo.alt=item.title;
+photo.style.cssText="width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-top:12px;";
+
+const heading=document.createElement("h2");
+heading.textContent=item.title;
+heading.style.margin="15px 0";
+
+const price=document.createElement("h2");
+price.textContent=money(item.price);
+price.style.cssText="color:#e34b45;margin-bottom:15px;";
+
+const description=document.createElement("p");
+description.textContent=item.description||"No description provided.";
+description.style.cssText="margin:12px 0;line-height:1.6;";
+
+const category=document.createElement("p");
+category.textContent="Category: "+(item.category||"Other");
+category.style.margin="8px 0";
+
+const condition=document.createElement("p");
+condition.textContent="Condition: "+(item.condition||"Used");
+condition.style.margin="8px 0";
+
+const place=document.createElement("p");
+place.textContent="Location: "+(item.location||"Nepal");
+place.style.margin="12px 0";
+
+const sellerCard=document.createElement("div");
+sellerCard.style.cssText="background:#f8f8f8;border:1px solid #e5e5e5;border-radius:14px;padding:16px;margin:18px 0;";
+
+const sellerHeading=document.createElement("h3");
+sellerHeading.textContent="Seller Information";
+sellerHeading.style.marginBottom="12px";
+
+const sellerName=document.createElement("p");
+sellerName.textContent=item.seller?.full_name||item.seller?.username||"Nepal Bazaar Seller";
+
+const sellerLocation=document.createElement("p");
+sellerLocation.textContent="📍 "+(item.seller?.location||item.location||"Nepal");
+
+sellerCard.append(sellerHeading,sellerName,sellerLocation);
+
+const messageButton=document.createElement("button");
+messageButton.textContent="💬 Message Seller";
+messageButton.className="btn primary";
+messageButton.style.cssText="width:100%;margin-top:15px;";
+
+messageButton.onclick=()=>{
+overlay.remove();
+startConversation(item);
+};
+
+close.onclick=()=>overlay.remove();
+
+overlay.onclick=e=>{
+if(e.target===overlay)overlay.remove();
+};
+
+panel.append(
+close,
+photo,
+heading,
+price,
+description,
+category,
+condition,
+place,
+sellerCard,
+messageButton
+);
+
+overlay.appendChild(panel);
+document.body.appendChild(overlay);
+}
+
+/* RENDER PRODUCTS */
+
+function renderListings(items){
+
+const list=$("product-list");
+list.replaceChildren();
+
+if(!items.length){
+const empty=document.createElement("div");
+empty.className="empty";
+empty.textContent="No listings found.";
+list.appendChild(empty);
+return;
+}
+
+items.forEach(item=>{
+
+const card=document.createElement("article");
+card.className="product";
+card.style.cursor="pointer";
+
+const img=document.createElement("img");
+img.alt=item.title;
+img.src=item.image_urls?.[0]||"https://placehold.co/500x350?text=Nepal+Bazaar";
+
+img.onerror=()=>{
+img.onerror=null;
+img.src="https://placehold.co/500x350?text=Nepal+Bazaar";
+};
+
+const info=document.createElement("div");
+info.className="product-info";
+
+const title=document.createElement("h3");
+title.textContent=item.title;
+
+const price=document.createElement("div");
+price.className="price";
+price.textContent=money(item.price);
+
+const location=document.createElement("div");
+location.className="location";
+location.textContent="📍 "+(item.location||"Nepal")+" · "+(item.condition||"Used");
+
+const heart=document.createElement("button");
+heart.className="heart";
+heart.textContent=favoriteIds.has(item.id)?"♥":"♡";
+heart.setAttribute("aria-label","Favorite");
+
+heart.onclick=async e=>{
+e.preventDefault();
+e.stopPropagation();
+await toggleFavorite(item,heart);
+};
+
+info.append(title,price,location);
+card.append(img,heart,info);
+
+card.onclick=()=>{
+showProductDetails(item);
+};
+
+list.appendChild(card);
+
+});
+}
+
+/* LOAD LISTINGS AND SELLER PROFILES */
+
+async function loadListings(){
+
+if(!db)return;
+
+$("product-list").innerHTML='<div class="empty">Loading products...</div>';
+
+try{
+
+const {data,error}=await db.from("listings")
+.select("id,user_id,title,description,price,category,condition,location,image_urls,created_at")
+.eq("status","active")
+.order("created_at",{ascending:false});
+
+if(error)throw error;
+
+allListings=data||[];
+
+const userIds=[...new Set(allListings.map(item=>item.user_id).filter(Boolean))];
+
+if(userIds.length){
+
+const {data:profiles,error:profileError}=await db
+.from("profiles")
+.select("id,username,full_name,location")
+.in("id",userIds);
+
+if(profileError){
+console.error("Seller profiles:",profileError.message);
+}
+
+const profileMap={};
+
+(profiles||[]).forEach(profile=>{
+profileMap[profile.id]=profile;
+});
+
+allListings.forEach(item=>{
+item.seller=profileMap[item.user_id]||null;
+});
+
+}
+
+renderListings(allListings);
+
+}catch(error){
+
+console.error("Loading error:",error);
+
+$("product-list").innerHTML="";
+
+const errorBox=document.createElement("div");
+errorBox.className="empty";
+errorBox.textContent="Could not load products: "+error.message;
+
+$("product-list").appendChild(errorBox);
+
+}
+}
+
+/* SEARCH */
+
+$("search").addEventListener("input",()=>{
+
+const query=$("search").value.toLowerCase().trim();
+
+$("product-heading").textContent=query?"Search results":"Fresh Recommendations";
+
+renderListings(allListings.filter(p=>
+[
+p.title,
+p.description,
+p.category,
+p.location
+].join(" ").toLowerCase().includes(query)
+));
+
+});
+
+/* CATEGORIES */
+
+$("category-list").addEventListener("click",e=>{
+
+const category=e.target.closest("[data-category]");
+if(!category)return;
+
+const name=category.dataset.category;
+
+$("search").value="";
+$("product-heading").textContent=name;
+
+renderListings(allListings.filter(p=>p.category===name));
+
+$("products").scrollIntoView({behavior:"smooth"});
+
+});
+
+/* SHOW ALL */
+
+$("show-all").onclick=()=>{
+$("search").value="";
+$("product-heading").textContent="Fresh Recommendations";
+renderListings(allListings);
+};
+
+/* PUBLISH LISTING */
+
+$("listing-form").addEventListener("submit",async e=>{
+
+e.preventDefault();
+
+if(!db||!currentUser){
+setMessage("listing-message","Please log in first.");
+return;
+}
+
+const button=$("publish-button");
+const file=$("listing-image").files[0];
+
+if(!file){
+setMessage("listing-message","Please choose a product photo.");
+return;
+}
+
+if(!file.type.startsWith("image/")){
+setMessage("listing-message","Please select an image file.");
+return;
+}
+
+if(file.size>5*1024*1024){
+setMessage("listing-message","Image must be smaller than 5 MB.");
+return;
+}
+
+button.disabled=true;
+button.textContent="Uploading...";
+
+let uploadedPath=null;
+
+try{
+
+const extension=(file.name.split(".").pop()||"jpg")
+.toLowerCase().replace(/[^a-z0-9]/g,"");
+
+const path=currentUser.id+"/"+crypto.randomUUID()+"."+extension;
+
+const {error:uploadError}=await db.storage
+.from("product-images")
+.upload(path,file,{
+contentType:file.type,
+upsert:false
+});
+
+if(uploadError)throw uploadError;
+
+uploadedPath=path;
+
+const {data:urlData}=db.storage
+.from("product-images")
+.getPublicUrl(path);
+
+const emailName=currentUser.email
+?currentUser.email.split("@")[0]
+:"Seller";
+
+const {error:profileError}=await db.from("profiles").upsert({
+id:currentUser.id,
+username:emailName,
+full_name:currentUser.user_metadata?.full_name||emailName
+},{onConflict:"id"});
+
+if(profileError)throw profileError;
+
+const listing={
+user_id:currentUser.id,
+title:$("listing-title").value.trim(),
+description:$("listing-description").value.trim(),
+price:Number($("listing-price").value),
+category:$("listing-category").value,
+condition:$("listing-condition").value,
+location:$("listing-location").value.trim(),
+image_urls:[urlData.publicUrl],
+status:"active"
+};
+
+const {error:insertError}=await db
+.from("listings")
+.insert(listing);
+
+if(insertError)throw insertError;
+
+$("listing-form").reset();
+hideModal("sell-modal");
+
+$("product-heading").textContent="Fresh Recommendations";
+$("search").value="";
+
+await loadListings();
+
+$("products").scrollIntoView({behavior:"smooth"});
+
+alert("Your product has been published!");
+
+}catch(error){
+
+console.error("Publish error:",error);
+setMessage("listing-message",error.message);
+
+}finally{
+
+button.disabled=false;
+button.textContent="Publish listing";
+
+}
+
+});
+
+/* CHAT */
 
 async function openChat(){
-  if(!currentUser){
-    openAuth();
-    setMessage("auth-message","Please log in to use Chat.");
-    return;
-  }
 
-  $("chat-modal").classList.add("open");
-  $("chat-heading").textContent = "💬 My Messages";
-  $("chat-body").textContent = "Loading conversations...";
+if(!currentUser){
+openAuth();
+setMessage("auth-message","Please log in to use Chat.");
+return;
+}
 
-  $("chat-form").style.display = "none";
+$("chat-modal").classList.add("open");
+$("chat-heading").textContent="💬 My Messages";
+$("chat-body").textContent="Loading conversations...";
+$("chat-form").style.display="none";
 
-  const {data, error} = await db
-    .from("conversations")
-    .select("id,listing_id,buyer_id,seller_id,created_at")
-    .or(`buyer_id.eq.${currentUser.id},seller_id.eq.${currentUser.id}`)
-    .order("created_at",{ascending:false});
+const {data,error}=await db
+.from("conversations")
+.select("id,listing_id,buyer_id,seller_id,created_at")
+.or(`buyer_id.eq.${currentUser.id},seller_id.eq.${currentUser.id}`)
+.order("created_at",{ascending:false});
 
-  if(error){
-    $("chat-body").textContent = "Could not load conversations.";
-    console.error(error);
-    return;
-  }
+if(error){
+$("chat-body").textContent="Could not load conversations: "+error.message;
+console.error(error);
+return;
+}
 
-  $("chat-body").textContent = "";
+$("chat-body").textContent="";
 
-  if(!data || data.length === 0){
-    $("chat-body").textContent = "No conversations yet.";
-    return;
-  }
+if(!data||data.length===0){
+$("chat-body").textContent="No conversations yet.";
+return;
+}
 
-  const listingIds = [...new Set(data.map(c => c.listing_id))];
+const listingIds=[...new Set(data.map(c=>c.listing_id).filter(Boolean))];
 
-  const {data:listings, error:listError} = await db
-    .from("listings")
-    .select("id,title")
-    .in("id",listingIds);
+const {data:listings,error:listError}=await db
+.from("listings")
+.select("id,title")
+.in("id",listingIds);
 
-  if(listError){
-    $("chat-body").textContent = "Could not load listings.";
-    console.error(listError);
-    return;
-  }
+if(listError){
+$("chat-body").textContent="Could not load listings.";
+console.error(listError);
+return;
+}
 
-  data.forEach(conversation => {
-    const listing = listings.find(
-      item => item.id === conversation.listing_id
-    );
+data.forEach(conversation=>{
 
-    const button = document.createElement("button");
-    button.className = "chat-list-item";
-    button.style.width = "100%";
-    button.style.padding = "15px";
-    button.style.textAlign = "left";
-    button.textContent = "💬 " + (listing?.title || "Marketplace conversation");
+const listing=(listings||[]).find(item=>item.id===conversation.listing_id);
 
-    button.onclick = () => openExistingConversation(conversation.id);
+const button=document.createElement("button");
+button.className="chat-list-item";
+button.style.width="100%";
+button.style.textAlign="left";
+button.textContent="💬 "+(listing?.title||"Marketplace conversation");
 
-    $("chat-body").appendChild(button);
-  });
+button.onclick=()=>openExistingConversation(conversation.id);
+
+$("chat-body").appendChild(button);
+
+});
+
 }
 
 $("chat-top").onclick=openChat;
 
 $("chat-mobile").onclick=e=>{
- e.preventDefault();
- openChat();
+e.preventDefault();
+openChat();
 };
 
 $("chat-close").onclick=()=>{
- $("chat-modal").classList.remove("open");
+$("chat-modal").classList.remove("open");
 };
 
+/* LOAD CHAT MESSAGES */
 
 async function loadChatMessages(conversationId){
-  const body = $("chat-body");
-  body.textContent = "Loading messages...";
 
-  const {data, error} = await db
-    .from("messages")
-    .select("id,sender_id,content,created_at,attachment_path,attachment_name,attachment_mime")
-    .eq("conversation_id", conversationId)
-    .order("created_at", {ascending:true});
+const body=$("chat-body");
+body.textContent="Loading messages...";
 
-  if(error){
-    body.textContent = "Could not load messages.";
-    console.error(error);
-    return;
-  }
+const {data,error}=await db
+.from("messages")
+.select("id,sender_id,content,created_at,attachment_path,attachment_name,attachment_mime")
+.eq("conversation_id",conversationId)
+.order("created_at",{ascending:true});
 
-  body.textContent = "";
-
-  if(!data || data.length === 0){
-    body.textContent = "No messages yet. Say hello!";
-    $("chat-form").style.display = "flex";
-    return;
-  }
-
-  for(const message of data){
-    const bubble = document.createElement("div");
-    bubble.className = "chat-message";
-
-    if(message.sender_id === currentUser.id){
-      bubble.classList.add("mine");
-    }
-
-    if(message.content){
-      const text = document.createElement("div");
-      text.textContent = message.content;
-      bubble.appendChild(text);
-    }
-
-    if(message.attachment_path){
-
-  const {data: fileData, error: fileError} = await db.storage
-    .from("chat-files")
-    .createSignedUrl(message.attachment_path, 3600);
-
-  if(!fileError && fileData){
-
-    if(message.attachment_mime &&
-       message.attachment_mime.startsWith("image/")){
-
-      const img = document.createElement("img");
-      img.src = fileData.signedUrl;
-      img.alt = message.attachment_name || "Chat image";
-      img.style.maxWidth = "100%";
-      img.style.maxHeight = "300px";
-      img.style.borderRadius = "10px";
-      img.style.display = "block";
-      img.style.marginTop = "6px";
-
-      bubble.appendChild(img);
-
-    } else {
-
-      const link = document.createElement("a");
-      link.href = fileData.signedUrl;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "📎 " + (message.attachment_name || "Download attachment");
-
-      bubble.appendChild(link);
-    }
-  }
-}
-    body.appendChild(bubble);
-  }
-
-  body.scrollTop = body.scrollHeight;
+if(error){
+body.textContent="Could not load messages: "+error.message;
+console.error(error);
+return;
 }
 
+body.textContent="";
+
+if(!data||data.length===0){
+body.textContent="No messages yet. Say hello!";
+}
+
+for(const message of (data||[])){
+
+const bubble=document.createElement("div");
+bubble.className="chat-message";
+
+if(message.sender_id===currentUser.id){
+bubble.classList.add("mine");
+}
+
+if(message.content){
+const text=document.createElement("div");
+text.textContent=message.content;
+bubble.appendChild(text);
+}
+
+if(message.attachment_path){
+
+const {data:fileData,error:fileError}=await db.storage
+.from("chat-files")
+.createSignedUrl(message.attachment_path,3600);
+
+if(!fileError&&fileData){
+
+if(message.attachment_mime?.startsWith("image/")){
+
+const img=document.createElement("img");
+img.src=fileData.signedUrl;
+img.alt=message.attachment_name||"Chat image";
+img.style.cssText="max-width:100%;max-height:300px;border-radius:10px;display:block;margin-top:6px;";
+bubble.appendChild(img);
+
+}else{
+
+const link=document.createElement("a");
+link.href=fileData.signedUrl;
+link.target="_blank";
+link.rel="noopener";
+link.textContent="📎 "+(message.attachment_name||"Download attachment");
+bubble.appendChild(link);
+
+}
+
+}
+
+}
+
+body.appendChild(bubble);
+
+}
+
+body.scrollTop=body.scrollHeight;
+$("chat-form").style.display="flex";
+
+}
+
+/* SEND CHAT MESSAGE */
 
 async function sendChatMessage(conversationId){
-  const input = $("chat-input");
-  const fileInput = $("chat-file");
 
-  const content = input.value.trim();
-  const file = fileInput.files[0];
+const input=$("chat-input");
+const fileInput=$("chat-file");
 
-  if(!content && !file) return;
+const content=input.value.trim();
+const file=fileInput.files[0];
 
-  let attachment = {};
+if(!content&&!file)return;
 
-  if(file){
-    const path =
-      conversationId + "/" +
-      currentUser.id + "/" +
-      crypto.randomUUID() + "-" +
-      file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+const sendButton=$("chat-send");
+sendButton.disabled=true;
+sendButton.textContent="Sending...";
 
-    const {error:uploadError} = await db.storage
-      .from("chat-files")
-      .upload(path,file,{
-        contentType:file.type || "application/octet-stream",
-        upsert:false
-      });
+try{
 
-    if(uploadError){
-      alert("File upload failed: " + uploadError.message);
-      return;
-    }
+let attachment={};
 
-    attachment = {
-      attachment_path:path,
-      attachment_name:file.name,
-      attachment_mime:file.type
-    };
-  }
+if(file){
 
-  const {error} = await db
-    .from("messages")
-    .insert({
-      conversation_id:conversationId,
-      sender_id:currentUser.id,
-      content:content,
-      ...attachment
-    });
-
-  if(error){
-    alert("Message failed: " + error.message);
-    return;
-  }
-
-  input.value = "";
-  fileInput.value = "";
-
-  await loadChatMessages(conversationId);
+if(file.size>10*1024*1024){
+throw new Error("Attachment must be smaller than 10 MB.");
 }
 
- async function openExistingConversation(conversationId){
+const path=conversationId+"/"+currentUser.id+"/"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
 
-  const {data: conversation, error} = await db
-    .from("conversations")
-    .select("id")
-    .eq("id", conversationId)
-    .single();
+const {error:uploadError}=await db.storage
+.from("chat-files")
+.upload(path,file,{
+contentType:file.type||"application/octet-stream",
+upsert:false
+});
 
-  if(error){
-    alert("Could not open conversation.");
-    console.error(error);
-    return;
-  }
+if(uploadError)throw uploadError;
 
-  $("chat-heading").textContent = "💬 Conversation";
-  $("chat-body").textContent = "";
-$("chat-form").style.setProperty("display","flex","important");
-$("chat-input").value = "";
+attachment={
+attachment_path:path,
+attachment_name:file.name,
+attachment_mime:file.type
+};
+
+}
+
+const {error}=await db.from("messages").insert({
+conversation_id:conversationId,
+sender_id:currentUser.id,
+content:content,
+...attachment
+});
+
+if(error)throw error;
+
+input.value="";
+fileInput.value="";
+
+await loadChatMessages(conversationId);
+
+}catch(error){
+
+alert("Message failed: "+error.message);
+
+}finally{
+
+sendButton.disabled=false;
+sendButton.textContent="Send";
+
+}
+
+}
+
+/* OPEN EXISTING CONVERSATION */
+
+async function openExistingConversation(conversationId){
+
+const {data:conversation,error}=await db
+.from("conversations")
+.select("id")
+.eq("id",conversationId)
+.single();
+
+if(error){
+alert("Could not open conversation: "+error.message);
+return;
+}
+
+currentConversationId=conversation.id;
+
+if(chatSubscription){
+await db.removeChannel(chatSubscription);
+chatSubscription=null;
+}
+
+$("chat-heading").textContent="💬 Conversation";
+$("chat-input").value="";
+$("chat-file").value="";
+
+$("chat-form").style.display="flex";
 
 await loadChatMessages(conversation.id);
-if(window.chatSubscription){
-  db.removeChannel(window.chatSubscription);
+
+chatSubscription=db
+.channel("chat-"+conversation.id)
+.on("postgres_changes",{
+event:"INSERT",
+schema:"public",
+table:"messages",
+filter:"conversation_id=eq."+conversation.id
+},async payload=>{
+
+if(payload.new.sender_id!==currentUser.id){
+const badge=$("chat-unread");
+badge.textContent=Number(badge.textContent||0)+1;
 }
 
-window.chatSubscription = db
-  .channel("chat-" + conversation.id)
-  .on(
-    "postgres_changes",
-    {
-      event: "INSERT",
-      schema: "public",
-      table: "messages",
-      filter: "conversation_id=eq." + conversation.id
-    },
-    async function(payload){
-  const badge = $("chat-unread");
-  const count = Number(badge.textContent) || 0;
-  badge.textContent = count + 1;
+await loadChatMessages(conversation.id);
 
-  await loadChatMessages(conversation.id);
-}
-  )
-  .subscribe();
-  
-  $("chat-form").onsubmit = async function(e){
-  e.preventDefault();
-  await sendChatMessage(conversation.id);
+})
+.subscribe();
+
+$("chat-form").onsubmit=async e=>{
+e.preventDefault();
+await sendChatMessage(conversation.id);
 };
+
 }
+
+/* START NEW CONVERSATION */
+
 async function startConversation(item){
-  if(!currentUser){
-    openAuth();
-    setMessage("auth-message","Please log in to message the seller.");
-    return;
-  }
 
-  if(item.user_id === currentUser.id){
-    alert("You cannot message yourself.");
-    return;
-  }
-
-  $("chat-modal").classList.add("open");
-  $("chat-heading").textContent = "💬 Messages";
-  $("chat-body").textContent = "Opening conversation...";
-
-  let {data: conversation, error} = await db
-    .from("conversations")
-    .select("id")
-    .eq("listing_id", item.id)
-    .eq("buyer_id", currentUser.id)
-    .maybeSingle();
-
-  if(error){
-    $("chat-body").textContent = "Could not open conversation.";
-    console.error(error);
-    return;
-  }
-
-  if(!conversation){
-    const result = await db
-      .from("conversations")
-      .insert({
-        listing_id: item.id,
-        buyer_id: currentUser.id,
-        seller_id: item.user_id
-      })
-      .select("id")
-      .single();
-
-    conversation = result.data;
-
-    if(result.error){
-      $("chat-body").textContent = "Could not create conversation.";
-      console.error(result.error);
-      return;
-    }
-  }
-$("chat-form").style.display = "flex";
-$("chat-input").value = "";
-
-await loadChatMessages(conversation.id);
- $("chat-form").onsubmit = async function(e){
-  e.preventDefault();
-  await sendChatMessage(conversation.id);
-};
-  
-}
-function showModal(id){
-  $(id).classList.add("open");
-}
-function hideModal(id){
- $(id).classList.remove("open");
+if(!currentUser){
+openAuth();
+setMessage("auth-message","Please log in to message the seller.");
+return;
 }
 
-document.querySelectorAll("[data-close]").forEach(button=>{
- button.addEventListener("click",()=>hideModal(button.dataset.close));
-});
-
-function setMessage(id,message,isError=true){
- $(id).textContent=message;
- $(id).style.color=isError?"#d34b42":"#18834b";
+if(item.user_id===currentUser.id){
+alert("You cannot message yourself.");
+return;
 }
 
+$("chat-modal").classList.add("open");
+$("chat-heading").textContent="💬 Messages";
+$("chat-body").textContent="Opening conversation...";
 
-function updateAccount(){
- function openAuth(){
- $("auth-message").textContent="";
- showModal("auth-modal");
-}
- $("account-top").textContent=currentUser?"My Account":"Login";
- $("account-status").textContent=currentUser?"Signed in: "+currentUser.email:"";
- $("logout-button").style.display=currentUser?"block":"none";
-}
+let {data:conversation,error}=await db
+.from("conversations")
+.select("id")
+.eq("listing_id",item.id)
+.eq("buyer_id",currentUser.id)
+.maybeSingle();
 
-
-function openSell(){
- if(!currentUser){
-  openAuth();
-  setMessage("auth-message","Please log in before selling.");
-  return;
- }
- $("listing-message").textContent="";
- showModal("sell-modal");
+if(error){
+$("chat-body").textContent="Could not open conversation: "+error.message;
+return;
 }
 
-$("account-top").onclick=openAuth;
-$("account-mobile").onclick=e=>{
- e.preventDefault();
- openAuth();
-};
+if(!conversation){
 
-$("sell-top").onclick=openSell;
-$("sell-main").onclick=openSell;
-$("sell-mobile").onclick=e=>{
- e.preventDefault();
- openSell();
-};
+const result=await db
+.from("conversations")
+.insert({
+listing_id:item.id,
+buyer_id:currentUser.id,
+seller_id:item.user_id
+})
+.select("id")
+.single();
 
-$("auth-switch").onclick=e=>{
- e.preventDefault();
- signupMode=!signupMode;
- $("name-field").style.display=signupMode?"block":"none";
- $("auth-title").textContent=signupMode?"Create your account":"Welcome back";
- $("auth-submit").textContent=signupMode?"Create account":"Login";
- $("auth-switch-text").textContent=signupMode?"Already registered?":"New here?";
- $("auth-switch").textContent=signupMode?"Login":"Create an account";
- $("auth-message").textContent="";
-};
-
-$("auth-form").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!db)return;
-
- const email=$("email").value.trim();
- const password=$("password").value;
- const button=$("auth-submit");
-
- button.disabled=true;
- button.textContent="Please wait...";
-
- try{
-  if(signupMode){
-   const fullName=$("full-name").value.trim();
-
-   const {data,error}=await db.auth.signUp({
-    email,
-    password,
-    options:{data:{full_name:fullName}}
-   });
-
-   if(error)throw error;
-
-   if(data.session){
-    currentUser=data.user;
-    updateAccount();
-    hideModal("auth-modal");
-   }else{
-    setMessage("auth-message","Account created. Check your email to confirm your account.",false);
-   }
-  }else{
-   const {data,error}=await db.auth.signInWithPassword({
-    email,
-    password
-   });
-
-   if(error)throw error;
-
-   currentUser=data.user;
-   updateAccount();
-   hideModal("auth-modal");
-  }
- }catch(error){
-  setMessage("auth-message",error.message);
- }finally{
-  button.disabled=false;
-  button.textContent=signupMode?"Create account":"Login";
- }
-});
-
-$("logout-button").onclick=async()=>{
- if(!db)return;
-
- const {error}=await db.auth.signOut();
-
- if(error){
-  setMessage("auth-message",error.message);
-  return;
- }
-
- currentUser=null;
- updateAccount();
- hideModal("auth-modal");
- await loadListings();
-};
-
- 
-/* PRODUCT LISTINGS */
-
-async function loadFavorites(){
- favoriteIds = new Set();
-
- if(!currentUser || !db) return;
-
- const {data,error} = await db
-  .from("favorites")
-  .select("listing_id")
-  .eq("user_id",currentUser.id);
-
- if(error){
-  console.error("Favorites loading error:",error.message);
-  return;
- }
-
- (data||[]).forEach(item=>{
-  favoriteIds.add(item.listing_id);
- });
+if(result.error){
+$("chat-body").textContent="Could not create conversation: "+result.error.message;
+console.error(result.error);
+return;
 }
 
-async function toggleFavorite(item,button){
- if(!currentUser){
-  openAuth();
-  setMessage("auth-message","Please log in to save favorites.");
-  return;
- }
+conversation=result.data;
 
- button.disabled=true;
-
- try{
-  if(favoriteIds.has(item.id)){
-   const {error}=await db.from("favorites")
-    .delete()
-    .eq("user_id",currentUser.id)
-    .eq("listing_id",item.id);
-
-   if(error) throw error;
-
-   favoriteIds.delete(item.id);
-   button.textContent="♡";
-  }else{
-   const {error}=await db.from("favorites")
-    .insert({
-     user_id:currentUser.id,
-     listing_id:item.id
-    });
-
-   if(error) throw error;
-
-   favoriteIds.add(item.id);
-   button.textContent="♥";
-  }
- }catch(error){
-  alert("Favorite error: "+error.message);
- }finally{
-  button.disabled=false;
- }
 }
 
-async function showFavorites(){
- if(!currentUser){
-  openAuth();
-  setMessage("auth-message","Please log in to view your favorites.");
-  return;
- }
+await openExistingConversation(conversation.id);
 
- await loadFavorites();
-
- $("product-heading").textContent="My Favorites";
- $("search").value="";
-
- const savedListings=allListings.filter(item=>
-  favoriteIds.has(item.id)
- );
-
- renderListings(savedListings);
- $("products").scrollIntoView({behavior:"smooth"});
 }
 
-$("favorites-mobile").onclick=event=>{
- event.preventDefault();
- showFavorites();
-};
-
-function renderListings(items){
- const list=$("product-list");
- list.replaceChildren();
-
- if(!items.length){
-  const empty=document.createElement("div");
-  empty.className="empty";
-  empty.textContent="No listings yet. Be the first to sell something!";
-  list.appendChild(empty);
-  return;
- }
-
- items.forEach(item=>{
-  const card=document.createElement("article");
-  card.className="product";
-  card.style.cursor="pointer";
-
-  const img=document.createElement("img");
-  img.alt=item.title;
-  img.src=item.image_urls?.[0]||"https://placehold.co/500x350?text=Nepal+Bazaar";
-  img.onerror=()=>{
-   img.src="https://placehold.co/500x350?text=Nepal+Bazaar";
-  };
-
-  const info=document.createElement("div");
-  info.className="product-info";
-
-  const title=document.createElement("h3");
-  title.textContent=item.title;
-
-  const price=document.createElement("div");
-  price.className="price";
-  price.textContent=money(item.price);
-
-  const location=document.createElement("div");
-  location.className="location";
-  location.textContent="📍 "+(item.location||"Nepal")+" · "+(item.condition||"Used");
-
-  const heart=document.createElement("button");
-  heart.className="heart";
-  heart.textContent="♡";
-  heart.setAttribute("aria-label","Favorite");
-
-  heart.textContent=favoriteIds.has(item.id)?"♥":"♡";
-
-heart.addEventListener("click",async event=>{
- event.preventDefault();
- event.stopPropagation();
- await toggleFavorite(item,heart);
-});
-
-  info.append(title,price,location);
-  card.append(img,heart,info);
-
-  /* PRODUCT DETAILS */
-
-  card.onclick=()=>{
-   const overlay=document.createElement("div");
-
-   overlay.style.cssText=
-    "position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px;";
-
-   const panel=document.createElement("div");
-
-   panel.style.cssText=
-    "background:white;color:#222;width:100%;max-width:500px;max-height:90vh;overflow:auto;border-radius:16px;padding:18px;";
-
-   const close=document.createElement("button");
-   close.textContent="✕ Close";
-   close.style.cssText=
-    "display:block;margin-left:auto;padding:10px 15px;border:0;border-radius:8px;background:#eee;font-size:16px;";
-
-   const photo=document.createElement("img");
-   photo.src=item.image_urls?.[0]||"https://placehold.co/500x350?text=Nepal+Bazaar";
-   photo.alt=item.title;
-   photo.style.cssText=
-    "width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-top:12px;";
-
-   const heading=document.createElement("h2");
-   heading.textContent=item.title;
-   heading.style.margin="15px 0";
-
-   const detailPrice=document.createElement("h2");
-   detailPrice.textContent=money(item.price);
-   detailPrice.style.cssText="color:#e34b45;margin-bottom:15px;";
-
-   const description=document.createElement("p");
-   description.textContent=item.description||"No description provided.";
-   description.style.cssText="margin:12px 0;line-height:1.6;";
-
-   const category=document.createElement("p");
-   category.textContent="Category: "+(item.category||"Other");
-   category.style.margin="8px 0";
-
-   const condition=document.createElement("p");
-   condition.textContent="Condition: "+(item.condition||"Used");
-   condition.style.margin="8px 0";
-
-   /* SELLER CARD */
-
-   const sellerCard=document.createElement("div");
-
-   sellerCard.style.cssText=
-    "background:#f8f8f8;border:1px solid #e5e5e5;border-radius:14px;padding:16px;margin:18px 0;";
-
-   const sellerHeading=document.createElement("h3");
-   sellerHeading.textContent="Seller Information";
-   sellerHeading.style.cssText="margin:0 0 14px;font-size:17px;";
-
-   const sellerRow=document.createElement("div");
-   sellerRow.style.cssText="display:flex;align-items:center;gap:12px;";
-
-   const sellerAvatar=document.createElement("div");
-   sellerAvatar.textContent=(
-    item.seller?.full_name||
-    item.seller?.username||
-    "S"
-   ).charAt(0).toUpperCase();
-
-   sellerAvatar.style.cssText=
-    "width:46px;height:46px;border-radius:50%;background:#e34b45;color:white;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;flex-shrink:0;";
-
-   const sellerDetails=document.createElement("div");
-
-   const sellerName=document.createElement("div");
-   sellerName.textContent=
-    item.seller?.full_name||
-    item.seller?.username||
-    "Nepal Bazaar Seller";
-
-   sellerName.style.cssText="font-size:16px;font-weight:bold;";
-
-   const sellerLocation=document.createElement("div");
-   sellerLocation.textContent="📍 "+(
-    item.seller?.location||
-    item.location||
-    "Nepal"
-   );
-
-   sellerLocation.style.cssText=
-    "font-size:13px;color:#777;margin-top:5px;";
-
-   sellerDetails.append(sellerName,sellerLocation);
-   sellerRow.append(sellerAvatar,sellerDetails);
-   sellerCard.append(sellerHeading,sellerRow);
-
-   const place=document.createElement("p");
-   place.textContent="Location: "+(item.location||"Nepal");
-   place.style.margin="12px 0";
-
-   close.onclick=()=>overlay.remove();
-
-   overlay.onclick=event=>{
-    if(event.target===overlay)overlay.remove();
-   };
-   const messageSellerButton = document.createElement("button");
-
-messageSellerButton.textContent = "💬 Message Seller";
-messageSellerButton.className = "btn";
-messageSellerButton.style.width = "100%";
-messageSellerButton.style.marginTop = "15px";
-
-messageSellerButton.onclick = () => {
-  overlay.remove();
-  startConversation(item);
-};
-
-   panel.append(
-    close,
-    photo,
-    heading,
-    detailPrice,
-    description,
-    category,
-    condition,
-messageSellerButton,
-sellerCard,
-    
-    place
-   );
-
-   overlay.appendChild(panel);
-   document.body.appendChild(overlay);
-  };
-
-  list.appendChild(card);
- });
-}
-
-
-/* LOAD PRODUCTS AND SELLER PROFILES */
-
-async function loadListings(){
- if(!db)return;
-
- $("product-list").innerHTML=
-  '<div class="empty">Loading products...</div>';
-
- try{
-  const {data,error}=await db.from("listings")
-   .select("id,user_id,title,description,price,category,condition,location,image_urls,created_at")
-   .eq("status","active")
-   .order("created_at",{ascending:false});
-
-  if(error)throw error;
-
-  allListings=data||[];
-
-  const userIds=[
-   ...new Set(allListings.map(item=>item.user_id).filter(Boolean))
-  ];
-
-  if(userIds.length){
-   const {data:profiles,error:profileError}=await db
-    .from("profiles")
-    .select("id,username,full_name,location")
-    .in("id",userIds);
-
-   if(profileError){
-    console.log("Seller profiles:",profileError.message);
-   }
-
-   const profileMap={};
-
-   (profiles||[]).forEach(profile=>{
-    profileMap[profile.id]=profile;
-   });
-
-   allListings.forEach(item=>{
-    item.seller=profileMap[item.user_id]||null;
-   });
-  }
-
-  renderListings(allListings);
-
- }catch(error){
-  console.error("Loading error:",error);
-
-  $("product-list").innerHTML="";
-
-  const errorBox=document.createElement("div");
-  errorBox.className="empty";
-  errorBox.textContent="Could not load products: "+error.message;
-
-  $("product-list").appendChild(errorBox);
- }
-}
-
-
-/* SEARCH */
-
-$("search").addEventListener("input",()=>{
- const query=$("search").value.toLowerCase().trim();
-
- $("product-heading").textContent=
-  query?"Search results":"Fresh Recommendations";
-
- renderListings(allListings.filter(p=>
-  [
-   p.title,
-   p.description,
-   p.category,
-   p.location
-  ].join(" ").toLowerCase().includes(query)
- ));
-});
-
-
-/* CATEGORIES */
-
-$("category-list").addEventListener("click",e=>{
- const category=e.target.closest("[data-category]");
- if(!category)return;
-
- const name=category.dataset.category;
-
- $("search").value="";
- $("product-heading").textContent=name;
-
- renderListings(allListings.filter(p=>p.category===name));
-
- $("products").scrollIntoView({behavior:"smooth"});
-});
-
-
-/* SHOW ALL PRODUCTS */
-
-$("show-all").onclick=()=>{
- $("search").value="";
- $("product-heading").textContent="Fresh Recommendations";
- renderListings(allListings);
-};
-
-
-/* PUBLISH A PRODUCT */
-
-$("listing-form").addEventListener("submit",async e=>{
- e.preventDefault();
-
- if(!db||!currentUser){
-  setMessage("listing-message","Please log in first.");
-  return;
- }
-
- const button=$("publish-button");
- const file=$("listing-image").files[0];
-
- if(!file){
-  setMessage("listing-message","Please choose a product photo.");
-  return;
- }
-
- if(!file.type.startsWith("image/")){
-  setMessage("listing-message","Please select an image file.");
-  return;
- }
-
- if(file.size>5*1024*1024){
-  setMessage("listing-message","Image must be smaller than 5 MB.");
-  return;
- }
-
- button.disabled=true;
- button.textContent="Uploading...";
-
- try{
-  const extension=(file.name.split(".").pop()||"jpg")
-   .toLowerCase()
-   .replace(/[^a-z0-9]/g,"");
-
-  const path=currentUser.id+"/"+crypto.randomUUID()+"."+extension;
-
-  const {error:uploadError}=await db.storage
-   .from("product-images")
-   .upload(path,file,{
-    contentType:file.type,
-    upsert:false
-   });
-
-  if(uploadError)throw uploadError;
-
-  const {data:urlData}=db.storage
-   .from("product-images")
-   .getPublicUrl(path);
-
-  const emailName=currentUser.email
-   ?currentUser.email.split("@")[0]
-   :"Seller";
-
-  const {error:profileError}=await db.from("profiles").upsert({
-   id:currentUser.id,
-   username:emailName,
-   full_name:currentUser.user_metadata?.full_name||emailName
-  },{onConflict:"id"});
-
-  if(profileError)throw profileError;
-
-  const listing={
-   user_id:currentUser.id,
-   title:$("listing-title").value.trim(),
-   description:$("listing-description").value.trim(),
-   price:Number($("listing-price").value),
-   category:$("listing-category").value,
-   condition:$("listing-condition").value,
-   location:$("listing-location").value.trim(),
-   image_urls:[urlData.publicUrl],
-   status:"active"
-  };
-
-  const {error:insertError}=await db
-   .from("listings")
-   .insert(listing);
-
-  if(insertError)throw insertError;
-
-  $("listing-form").reset();
-  hideModal("sell-modal");
-
-  $("product-heading").textContent="Fresh Recommendations";
-  $("search").value="";
-
-  await loadListings();
-
-  $("products").scrollIntoView({behavior:"smooth"});
-
-  alert("Your product has been published!");
-
- }catch(error){
-  console.error("Publish error:",error);
-  setMessage("listing-message",error.message);
-
- }finally{
-  button.disabled=false;
-  button.textContent="Publish listing";
- }
-});
-
-
-/* START NEPAL BAZAAR */
+/* START APPLICATION */
 
 async function startApp(){
- $("product-list").textContent = "JavaScript is running!";
- try{
-  if(
-   !SUPABASE_URL.startsWith("https://")||
-   SUPABASE_KEY.startsWith("YOUR_")
-  ){
-   $("product-list").textContent=
-    "Please check your Supabase settings.";
-   return;
-  }
 
-  db=window.supabase.createClient(
-   SUPABASE_URL,
-   SUPABASE_KEY
-  );
+try{
 
-  const {data,error}=await db.auth.getSession();
+if(!window.supabase){
+throw new Error("Supabase library did not load. Please refresh the page.");
+}
 
-  if(error)throw error;
+if(!SUPABASE_URL||!SUPABASE_KEY){
+throw new Error("Supabase settings are missing.");
+}
 
-  currentUser=data.session?.user||null;
+db=window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const {data,error}=await db.auth.getSession();
+
+if(error)throw error;
+
+currentUser=data.session?.user||null;
+
 updateAccount();
 
 db.auth.onAuthStateChange((_event,session)=>{
- currentUser=session?.user||null;
- updateAccount();
 
- setTimeout(async()=>{
-  await loadFavorites();
-  await loadListings();
- },0);
+currentUser=session?.user||null;
+
+updateAccount();
+
+setTimeout(async()=>{
+await loadFavorites();
+await loadListings();
+},0);
+
 });
 
 await loadFavorites();
 await loadListings();
 
- }catch(error){
-  console.error("App startup error:",error);
+}catch(error){
 
-  $("product-list").textContent=
-   "Connection error: "+error.message;
- }
+console.error("App startup error:",error);
+
+$("product-list").innerHTML="";
+
+const errorBox=document.createElement("div");
+errorBox.className="empty";
+errorBox.textContent="Connection error: "+error.message;
+
+$("product-list").appendChild(errorBox);
+
 }
 
-document.getElementById("product-list").textContent = "MAIN SCRIPT FINISHED!";
+}
+
+/* RUN */
 
 startApp();
+
 </script>
+
+</body>
+</html>
