@@ -364,7 +364,45 @@ $("chat-mobile").onclick=e=>{
 $("chat-close").onclick=()=>{
  $("chat-modal").classList.remove("open");
 };
+async function loadChatMessages(conversationId){
+  const body = $("chat-body");
 
+  body.textContent = "Loading messages...";
+
+  const {data, error} = await db
+    .from("messages")
+    .select("id,sender_id,content,created_at")
+    .eq("conversation_id", conversationId)
+    .order("created_at", {ascending:true});
+
+  if(error){
+    body.textContent = "Could not load messages.";
+    console.error(error);
+    return;
+  }
+
+  body.textContent = "";
+
+  if(!data || data.length === 0){
+    body.textContent = "No messages yet. Say hello!";
+    return;
+  }
+
+  data.forEach(message => {
+    const bubble = document.createElement("div");
+
+    bubble.className = "chat-message";
+
+    if(message.sender_id === currentUser.id){
+      bubble.classList.add("mine");
+    }
+
+    bubble.textContent = message.content;
+    body.appendChild(bubble);
+  });
+
+  body.scrollTop = body.scrollHeight;
+}
 async function startConversation(item){
   if(!currentUser){
     openAuth();
@@ -413,9 +451,37 @@ async function startConversation(item){
       return;
     }
   }
+await loadChatMessages(conversation.id);
 
-  $("chat-body").textContent =
-    "Conversation created successfully. Messages are coming next.";
+$("chat-form").style.display = "flex";
+
+$("chat-form").onsubmit = async function(e){
+  e.preventDefault();
+
+  const input = $("chat-input");
+  const content = input.value.trim();
+
+  if(!content) return;
+
+  const {error} = await db
+    .from("messages")
+    .insert({
+      conversation_id: conversation.id,
+      sender_id: currentUser.id,
+      content: content
+    });
+
+  if(error){
+    alert("Message failed to send.");
+    console.error(error);
+    return;
+  }
+
+  input.value = "";
+
+  await loadChatMessages(conversation.id);
+};
+  
 }
 function showModal(id){
   $(id).classList.add("open");
