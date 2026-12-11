@@ -788,6 +788,17 @@ heart.addEventListener("click",async event=>{
    overlay.onclick=event=>{
     if(event.target===overlay)overlay.remove();
    };
+   const messageSellerButton = document.createElement("button");
+
+messageSellerButton.textContent = "💬 Message Seller";
+messageSellerButton.className = "btn";
+messageSellerButton.style.width = "100%";
+messageSellerButton.style.marginTop = "15px";
+
+messageSellerButton.onclick = () => {
+  overlay.remove();
+  startConversation(item);
+};
 
    panel.append(
     close,
@@ -797,7 +808,9 @@ heart.addEventListener("click",async event=>{
     description,
     category,
     condition,
-    sellerCard,
+messageSellerButton,
+sellerCard,
+    
     place
    );
 
