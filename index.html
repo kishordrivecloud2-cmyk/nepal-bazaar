@@ -148,6 +148,19 @@ footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#77
 <h2 id="product-heading">Fresh Recommendations</h2>
 <button class="btn light" id="show-all">See all</button>
 </div>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+
+<select id="province-filter" style="flex:1;min-width:140px;padding:12px;border:1px solid #ddd;border-radius:8px;background:white">
+<option value="">All Provinces</option>
+</select>
+
+<select id="district-filter" style="flex:1;min-width:140px;padding:12px;border:1px solid #ddd;border-radius:8px;background:white" disabled>
+<option value="">All Districts</option>
+</select>
+
+</div>
+
 <div class="products" id="product-list">
 <div class="empty">Connecting to Nepal Bazaar...</div>
 </div>
