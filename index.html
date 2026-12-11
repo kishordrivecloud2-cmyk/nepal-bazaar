@@ -491,7 +491,7 @@ async function loadChatMessages(conversationId){
 
   $("chat-heading").textContent = "💬 Conversation";
   $("chat-body").textContent = "";
-$("chat-form").style.display = "flex";
+$("chat-form").style.setProperty("display","flex","important");
 $("chat-input").value = "";
 
 await loadChatMessages(conversation.id);
