@@ -116,27 +116,6 @@ font-size:13px;
  .chat-compose input[type=file]{max-width:100%;font-size:12px}
 }
 
-/* SEARCH BUTTON DESIGN */
-#search-btn {
-  background: #ffffff;
-  color: #ffffff;
-  border: 1.5px solid #e64b45;
-  border-radius: 25px;
-  padding: 7px 15px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-  cursor: pointer;
-  font-weight: bold;
-}
-
-/* YELLOW ROUND SEARCH TEXT */
-#search-btn span {
-  background: #f5c928;
-  color: #ffffff;
-  padding: 5px 13px;
-  border-radius: 20px;
-  display: inline-block;
-}
-
 .search {
   display: flex;
   align-items: center;
@@ -149,7 +128,7 @@ font-size:13px;
 }
 
 .search-icon {
-  background: #f5c928;
+  background: #e64b45;
   color: #fff;
   border: none;
   border-radius: 25px;
@@ -166,7 +145,7 @@ font-size:13px;
   border: none !important;
   outline: none;
   background: transparent;
-  padding: 9px 5px;
+  padding: 9px 8px;
 }
 
 
@@ -184,10 +163,12 @@ font-size:13px;
 </button>
 
 <div class="search">
+  <input id="search" placeholder="Search products, brands and more...">
   <button type="button" class="search-icon"
     onclick="document.getElementById('search').focus()">
     SEARCH
   </button>
+</div>
   <input id="search" placeholder="Search products, brands and more...">
 </div>
 <nav>
