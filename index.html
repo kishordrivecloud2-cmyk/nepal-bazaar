@@ -1815,6 +1815,17 @@ ratingSummary.style.cssText="font-size:15px;margin-bottom:15px;";
 const reviewList=document.createElement("div");
 
 reviewSection.append(reviewTitle,ratingSummary,reviewList);
+  ratingSummary.style.display="none";
+reviewList.style.display="none";
+
+reviewTitle.style.cursor="pointer";
+
+reviewTitle.onclick=()=>{
+  const isHidden=ratingSummary.style.display==="none";
+
+  ratingSummary.style.display=isHidden?"block":"none";
+  reviewList.style.display=isHidden?"block":"none";
+};
 
 panel.append(
 close,
