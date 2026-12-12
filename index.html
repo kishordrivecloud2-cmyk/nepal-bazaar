@@ -59,6 +59,47 @@ footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#77
 .actions button{flex:1}
 .message{font-size:13px;margin-top:12px;color:#d34b42;line-height:1.5}
 .mobile-nav{display:none}
+ /* FIXED LEFT FAVOURITES BUTTON */
+
+.favorites-side{
+position:fixed;
+left:0;
+top:45%;
+z-index:25;
+display:flex;
+align-items:center;
+gap:7px;
+padding:13px 12px;
+background:#fff;
+color:#e64b45;
+border:1px solid #eee;
+border-left:0;
+border-radius:0 12px 12px 0;
+box-shadow:0 3px 12px #0002;
+font-weight:bold;
+font-size:13px;
+}
+
+.favorites-side span{
+font-size:20px;
+}
+
+@media(max-width:800px){
+.favorites-side{
+top:42%;
+width:38px;
+min-height:105px;
+padding:10px 5px;
+flex-direction:column;
+justify-content:center;
+gap:7px;
+}
+
+.favorites-side .favorites-label{
+writing-mode:vertical-rl;
+font-size:11px;
+}
+}
 #account-status{font-size:12px;color:#666}
 .chat-button{border:0;background:#fff0ee;color:#e64b45;padding:10px 14px;border-radius:9px;font-weight:bold}
 #chat-unread{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:50%;background:#e60023;color:white;font-size:12px}
@@ -172,19 +213,24 @@ footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#77
 <button class="btn primary" id="sell-main">＋ Start Selling</button>
 </div>
 </section>
-
+ 
+<button class="favorites-side" id="favorites-side">
+<span>♥</span>
+<span class="favorites-label">Favorites</span>
+</button>
 <footer>
 <div class="logo">NEPAL BAZAAR 🇳🇵</div>
 <p style="margin-top:10px">Buy • Sell • Connect</p>
 <p style="margin-top:12px">© 2026 Nepal Bazaar</p>
 <p id="account-status"></p>
+ 
 </footer>
 
 <div class="mobile-nav">
 <a href="#home">🏠<br>Home</a>
 <a href="#categories">▦<br>Categories</a>
 <a href="#" id="sell-mobile">＋<br>Sell</a>
-<a href="#" id="favorites-mobile">♡<br>Favorites</a>
+
 <a href="#" id="chat-mobile">💬<br>Chat</a>
 <a href="#" id="account-mobile">👤<br>Account</a>
 </div>
@@ -816,11 +862,9 @@ renderListings(allListings.filter(item=>favoriteIds.has(item.id)));
 $("products").scrollIntoView({behavior:"smooth"});
 }
 
-$("favorites-mobile").onclick=e=>{
-e.preventDefault();
+$("favorites-side").onclick=()=>{
 showFavorites();
 };
-
 /* PRODUCT DETAILS */
 
 /* PRODUCT DETAILS WITH SELLER REVIEWS */
