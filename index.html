@@ -1293,6 +1293,64 @@ async function checkAdminAccess(){
     button.style.display = "block";
   }
 }
+  async function loadAdminSellers(){
+
+  const results = $("admin-seller-results");
+  const search = $("admin-seller-search").value.trim().toLowerCase();
+
+  results.textContent = "Loading sellers...";
+
+  const {data,error} = await db
+    .from("profiles")
+    .select("id,full_name,username,is_verified")
+    .order("full_name");
+
+  if(error){
+    results.textContent = "Could not load sellers: " + error.message;
+    return;
+  }
+
+  results.innerHTML = "";
+
+  const sellers = (data || []).filter(seller => {
+    const name = (seller.full_name || "").toLowerCase();
+    const username = (seller.username || "").toLowerCase();
+    return name.includes(search) || username.includes(search);
+  });
+
+  if(!sellers.length){
+    results.textContent = "No sellers found.";
+    return;
+  }
+
+  sellers.forEach(seller => {
+
+    const item = document.createElement("div");
+
+    item.style.cssText =
+      "padding:14px;border:1px solid #eee;border-radius:10px;margin-bottom:10px;";
+
+    const name = document.createElement("strong");
+    name.textContent = seller.full_name || seller.username || "Unnamed Seller";
+
+    const status = document.createElement("p");
+    status.style.cssText = "font-size:13px;margin-top:5px;color:#777;";
+    status.textContent = seller.is_verified ? "✓ Verified Seller" : "Not Verified";
+
+    item.appendChild(name);
+    item.appendChild(status);
+    results.appendChild(item);
+
+  });
+
+}
+
+$("admin-panel-button").addEventListener("click", async () => {
+  showModal("admin-panel-modal");
+  await loadAdminSellers();
+});
+
+$("admin-seller-search").addEventListener("input", loadAdminSellers);
 function updateAccount(){
 $("account-top").textContent=currentUser?"My Account":"Login";
 $("account-status").textContent=currentUser?"Signed in: "+currentUser.email:"";
