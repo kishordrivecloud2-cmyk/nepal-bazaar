@@ -820,7 +820,30 @@ footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#77
     </div>
   </div>
 </div>
+<!-- SELLER VERIFICATION ADMIN PANEL -->
+<div class="modal" id="admin-panel-modal">
+  <div class="dialog" style="max-width:600px;">
+    <h2 style="color:#9A7418;">🛡️ Seller Verification</h2>
 
+    <p style="margin:12px 0;color:#666;">
+      Search for a seller to review their verification status.
+    </p>
+
+    <input
+      id="admin-seller-search"
+      type="text"
+      placeholder="Search seller by name or username..."
+      style="width:100%;padding:12px;margin-bottom:15px;"
+    >
+
+    <div id="admin-seller-results"></div>
+
+    <button class="btn light" data-close="admin-panel-modal"
+      style="width:100%;margin-top:20px;">
+      Close
+    </button>
+  </div>
+</div>
 <div class="modal" id="auth-modal">
 <div class="dialog">
 <h2 id="auth-title">Welcome to Nepal Bazaar</h2>
