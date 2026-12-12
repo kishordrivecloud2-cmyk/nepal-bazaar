@@ -547,6 +547,78 @@ font-size:13px;
     font-weight: bold;
   }
 }
+/* MOBILE TRENDING PRODUCT CARDS */
+@media (max-width: 800px) {
+
+  #products {
+    background: #fff;
+    margin: 15px 12px 25px;
+    padding: 0;
+  }
+
+  #product-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #product-list .product {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #e9eaf0;
+    border-radius: 17px;
+    background: #f8f9fd;
+    box-shadow: 0 2px 7px rgba(0,0,0,.04);
+  }
+
+  #product-list .product img {
+    display: block;
+    width: 100%;
+    height: 145px;
+    padding: 5px;
+    object-fit: contain;
+    background: #f0f2fa;
+  }
+
+  #product-list .product-info {
+    padding: 10px;
+    background: #f8f9fd;
+  }
+
+  #product-list .product h3 {
+    font-size: 13px;
+    line-height: 1.35;
+    min-height: 34px;
+    color: #20202a;
+  }
+
+  #product-list .product .price {
+    font-size: 17px;
+    font-weight: 800;
+    color: #e71935;
+    margin: 7px 0;
+  }
+
+  #product-list .product .location {
+    font-size: 11px;
+    line-height: 1.4;
+    color: #777;
+  }
+
+  #product-list .product .heart {
+    top: 9px;
+    right: 9px;
+    width: 34px;
+    height: 34px;
+    background: white;
+    color: #596477;
+    border: 1px solid #eee;
+    font-size: 22px;
+    z-index: 3;
+  }
+
+}
+ 
 </style>
 </head>
 
