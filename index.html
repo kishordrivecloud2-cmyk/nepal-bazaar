@@ -804,6 +804,11 @@ footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#77
           style="text-align:left;padding:15px;">
           ✏️ Edit Profile
         </button>
+        <button class="btn light" id="admin-panel-button"
+  style="display:none;text-align:left;padding:15px;
+  border:1px solid #D4AF37;color:#9A7418;font-weight:bold;">
+  🛡️ Seller Verification Admin
+</button>
 
       </div>
 
@@ -1242,11 +1247,34 @@ function openAuth(){
 $("auth-message").textContent="";
 showModal("auth-modal");
 }
+async function checkAdminAccess(){
 
+  const button = $("admin-panel-button");
+
+  button.style.display = "none";
+
+  if(!currentUser || !db) return;
+
+  const {data,error} = await db
+    .from("site_admins")
+    .select("user_id")
+    .eq("user_id",currentUser.id)
+    .maybeSingle();
+
+  if(error){
+    console.error("Admin check:",error.message);
+    return;
+  }
+
+  if(data){
+    button.style.display = "block";
+  }
+}
 function updateAccount(){
 $("account-top").textContent=currentUser?"My Account":"Login";
 $("account-status").textContent=currentUser?"Signed in: "+currentUser.email:"";
 $("logout-button").style.display=currentUser?"block":"none";
+  checkAdminAccess();
 }
 /* MY PROFILE PAGE */
 
