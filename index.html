@@ -977,22 +977,36 @@ $("profile-name").textContent=name;
 $("profile-email").textContent=email;
 
 const avatar=name.trim().charAt(0).toUpperCase()||"👤";
-$("profile-avatar").textContent=avatar;
 
+$("profile-avatar").style.display="none";
+$("profile-avatar-placeholder").style.display="flex";
+$("profile-avatar-placeholder").textContent=avatar;
 /* LOAD PROFILE INFORMATION */
 
 const {data:profile}=await db
 .from("profiles")
-.select("full_name,username")
+.select("full_name,username,avatar_url")
 .eq("id",currentUser.id)
 .maybeSingle();
 
 if(profile){
+
 name=profile.full_name||profile.username||name;
+
 $("profile-name").textContent=name;
-$("profile-avatar").textContent=name.trim().charAt(0).toUpperCase()||"👤";
+
+$("profile-avatar-placeholder").textContent=
+name.trim().charAt(0).toUpperCase()||"👤";
+
+if(profile.avatar_url){
+
+$("profile-avatar").src=profile.avatar_url;
+$("profile-avatar").style.display="block";
+$("profile-avatar-placeholder").style.display="none";
+
 }
 
+}
 /* LOAD LISTING COUNTS */
 
 const {data:listings,error}=await db
@@ -1051,6 +1065,72 @@ $("profile-logout").onclick=()=>{
 hideModal("profile-modal");
 logout();
 };
+ /* PROFILE PHOTO UPLOAD */
+
+$("profile-photo-input").addEventListener("change",async e=>{
+
+const file=e.target.files[0];
+
+if(!file||!currentUser)return;
+
+if(!file.type.startsWith("image/")){
+alert("Please select an image.");
+e.target.value="";
+return;
+}
+
+if(file.size>5*1024*1024){
+alert("Please choose an image smaller than 5 MB.");
+e.target.value="";
+return;
+}
+
+try{
+
+const extension=file.name.split(".").pop().toLowerCase();
+
+const filePath=currentUser.id+"/"+Date.now()+"."+extension;
+
+const {error:uploadError}=await db.storage
+.from("profile-photos")
+.upload(filePath,file,{
+contentType:file.type,
+upsert:false
+});
+
+if(uploadError)throw uploadError;
+
+const {data:urlData}=db.storage
+.from("profile-photos")
+.getPublicUrl(filePath);
+
+const photoUrl=urlData.publicUrl;
+
+const {error:saveError}=await db
+.from("profiles")
+.upsert({
+id:currentUser.id,
+avatar_url:photoUrl
+},{onConflict:"id"});
+
+if(saveError)throw saveError;
+
+$("profile-avatar").src=photoUrl;
+$("profile-avatar").style.display="block";
+$("profile-avatar-placeholder").style.display="none";
+
+alert("Profile picture updated successfully!");
+
+}catch(error){
+
+console.error("Photo upload error:",error);
+alert("Photo upload failed: "+error.message);
+
+}
+
+e.target.value="";
+
+});
  /* EDIT PROFILE */
 
 $("profile-edit").onclick=async()=>{
