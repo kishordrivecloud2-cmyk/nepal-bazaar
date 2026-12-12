@@ -524,6 +524,29 @@ font-size:13px;
     color: #222;
   }
 }
+ /* TRENDING NOW HEADING */
+@media (max-width: 800px) {
+  #products .heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  #products .heading h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #171727;
+  }
+
+  #show-all {
+    background: transparent;
+    color: #e71935;
+    padding: 5px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+}
 </style>
 </head>
 
@@ -597,10 +620,9 @@ font-size:13px;
 
 <section class="container" id="products">
 <div class="heading">
-<h2 id="product-heading">Fresh Recommendations</h2>
-<button class="btn light" id="show-all">See all</button>
+  <h2 id="product-heading">🔥 Trending Now</h2>
+  <button class="btn light" id="show-all">See All →</button>
 </div>
-
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
 
 <select id="province-filter" style="flex:1;min-width:140px;padding:12px;border:1px solid #ddd;border-radius:8px;background:white">
