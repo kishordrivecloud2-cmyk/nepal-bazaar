@@ -418,6 +418,42 @@ font-size:13px;
 </form>
 </div>
 </div>
+ <!-- EDIT PROFILE -->
+<div class="modal" id="edit-profile-modal">
+  <div class="dialog">
+    <h2>Edit Profile</h2>
+
+    <form id="edit-profile-form">
+
+      <div class="field">
+        <label>Full Name</label>
+        <input id="edit-full-name" type="text" placeholder="Your full name">
+      </div>
+
+      <div class="field">
+        <label>Username</label>
+        <input id="edit-username" type="text" placeholder="Your username">
+      </div>
+
+      <div class="field">
+        <label>Location</label>
+        <input id="edit-location" type="text" placeholder="Your city or location">
+      </div>
+
+      <button class="btn primary" type="submit" style="width:100%;">
+        Save Changes
+      </button>
+
+      <p class="message" id="edit-profile-message"></p>
+
+      <button class="btn light" type="button"
+        id="edit-profile-close" style="width:100%;margin-top:10px;">
+        Cancel
+      </button>
+
+    </form>
+  </div>
+</div>
 
 <!-- LOGIN AND SIGNUP -->
  
@@ -998,6 +1034,94 @@ $("profile-logout").onclick=()=>{
 hideModal("profile-modal");
 logout();
 };
+ /* EDIT PROFILE */
+
+$("profile-edit").onclick=async()=>{
+
+if(!currentUser)return;
+
+hideModal("profile-modal");
+
+const {data:profile}=await db
+.from("profiles")
+.select("full_name,username,location")
+.eq("id",currentUser.id)
+.maybeSingle();
+
+$("edit-full-name").value=
+profile?.full_name||currentUser.user_metadata?.full_name||"";
+
+$("edit-username").value=
+profile?.username||"";
+
+$("edit-location").value=
+profile?.location||"";
+
+$("edit-profile-message").textContent="";
+
+showModal("edit-profile-modal");
+};
+
+/* CLOSE EDIT PROFILE */
+
+$("edit-profile-close").onclick=()=>{
+hideModal("edit-profile-modal");
+};
+
+/* SAVE PROFILE */
+
+$("edit-profile-form").addEventListener("submit",async e=>{
+
+e.preventDefault();
+
+if(!currentUser||!db)return;
+
+const fullName=$("edit-full-name").value.trim();
+const username=$("edit-username").value.trim();
+const location=$("edit-location").value.trim();
+
+if(!fullName||!username){
+$("edit-profile-message").textContent=
+"Please enter your name and username.";
+return;
+}
+
+const button=e.submitter;
+button.disabled=true;
+button.textContent="Saving...";
+
+const {error}=await db
+.from("profiles")
+.upsert({
+id:currentUser.id,
+full_name:fullName,
+username:username,
+location:location
+},{onConflict:"id"});
+
+if(error){
+
+$("edit-profile-message").textContent=error.message;
+button.disabled=false;
+button.textContent="Save Changes";
+return;
+
+}
+
+await db.auth.updateUser({
+data:{full_name:fullName}
+});
+
+$("edit-profile-message").textContent="Profile updated successfully!";
+
+button.disabled=false;
+button.textContent="Save Changes";
+
+hideModal("edit-profile-modal");
+
+await openProfile();
+
+});
 async function logout(){
 if(!db)return;
 
