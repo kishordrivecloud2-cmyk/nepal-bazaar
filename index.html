@@ -1323,25 +1323,61 @@ async function checkAdminAccess(){
     return;
   }
 
-  sellers.forEach(seller => {
+  
+sellers.forEach(seller => {
 
-    const item = document.createElement("div");
+  const item = document.createElement("div");
 
-    item.style.cssText =
-      "padding:14px;border:1px solid #eee;border-radius:10px;margin-bottom:10px;";
+  item.style.cssText =
+    "padding:14px;border:1px solid #eee;border-radius:10px;margin-bottom:10px;";
 
-    const name = document.createElement("strong");
-    name.textContent = seller.full_name || seller.username || "Unnamed Seller";
+  const name = document.createElement("strong");
+  name.textContent = seller.full_name || seller.username || "Unnamed Seller";
 
-    const status = document.createElement("p");
-    status.style.cssText = "font-size:13px;margin-top:5px;color:#777;";
-    status.textContent = seller.is_verified ? "✓ Verified Seller" : "Not Verified";
+  const status = document.createElement("p");
+  status.style.cssText = "font-size:13px;margin-top:5px;color:#777;";
+  status.textContent = seller.is_verified ? "✓ Verified Seller" : "Not Verified";
 
-    item.appendChild(name);
-    item.appendChild(status);
-    results.appendChild(item);
+  const button = document.createElement("button");
+
+  button.textContent = seller.is_verified
+    ? "Remove Verification"
+    : "✓ Verify Seller";
+
+  button.style.cssText = seller.is_verified
+    ? "margin-top:10px;padding:9px 14px;background:#fff;border:1px solid #d9534f;color:#d9534f;border-radius:7px;cursor:pointer;"
+    : "margin-top:10px;padding:9px 14px;background:#D4AF37;border:0;color:white;border-radius:7px;font-weight:bold;cursor:pointer;";
+
+  button.addEventListener("click", async () => {
+
+    button.disabled = true;
+    button.textContent = "Please wait...";
+
+    const {error} = await db.rpc("set_seller_verified", {
+      p_seller_id: seller.id,
+      p_verified: !seller.is_verified
+    });
+
+    if(error){
+      alert("Verification failed: " + error.message);
+      button.disabled = false;
+      button.textContent = seller.is_verified
+        ? "Remove Verification"
+        : "✓ Verify Seller";
+      return;
+    }
+
+    await loadAdminSellers();
 
   });
+
+  item.appendChild(name);
+  item.appendChild(status);
+  item.appendChild(button);
+
+  results.appendChild(item);
+
+});
 
 }
 
