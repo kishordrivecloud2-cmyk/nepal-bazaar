@@ -420,6 +420,86 @@ font-size:13px;
 </div>
 
 <!-- LOGIN AND SIGNUP -->
+ 
+<!-- MY PROFILE PAGE -->
+<div class="modal" id="profile-modal">
+  <div class="dialog" style="max-width:600px;padding:0;overflow:hidden;">
+
+    <div style="background:#e64b45;color:white;padding:25px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;">My Profile</h2>
+        <button class="btn light" id="profile-close">✕</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:15px;margin-top:22px;">
+        <div id="profile-avatar"
+          style="width:65px;height:65px;border-radius:50%;background:white;color:#e64b45;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;">
+          👤
+        </div>
+
+        <div>
+          <h2 id="profile-name" style="margin:0 0 5px;">My Account</h2>
+          <p id="profile-email" style="font-size:13px;color:white;"></p>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:20px;">
+
+      <button class="btn primary" id="profile-post"
+        style="width:100%;padding:14px;margin-bottom:20px;">
+        ＋ Post a New Ad
+      </button>
+
+      <h3 style="margin-bottom:12px;">Selling Dashboard</h3>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;">
+        <div style="background:#fff2f0;padding:18px;border-radius:12px;">
+          <h2 id="profile-active-count">0</h2>
+          <p style="font-size:13px;color:#666;">Active Ads</p>
+        </div>
+
+        <div style="background:#f3f3f3;padding:18px;border-radius:12px;">
+          <h2 id="profile-pending-count">0</h2>
+          <p style="font-size:13px;color:#666;">Pending Ads</p>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:12px;">My Account</h3>
+
+      <div style="display:grid;gap:10px;">
+
+        <button class="btn light" id="profile-my-listings"
+          style="text-align:left;padding:15px;">
+          📦 My Listings
+        </button>
+
+        <button class="btn light" id="profile-favorites"
+          style="text-align:left;padding:15px;">
+          ♥ Saved Products
+        </button>
+
+        <button class="btn light" id="profile-messages"
+          style="text-align:left;padding:15px;">
+          💬 Messages
+        </button>
+
+        <button class="btn light" id="profile-edit"
+          style="text-align:left;padding:15px;">
+          ✏️ Edit Profile
+        </button>
+
+      </div>
+
+      <button class="btn light" id="profile-logout"
+        style="width:100%;margin-top:20px;color:#d33;padding:14px;">
+        Logout
+      </button>
+
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="auth-modal">
 <div class="dialog">
 <h2 id="auth-title">Welcome to Nepal Bazaar</h2>
@@ -826,7 +906,98 @@ $("account-top").textContent=currentUser?"My Account":"Login";
 $("account-status").textContent=currentUser?"Signed in: "+currentUser.email:"";
 $("logout-button").style.display=currentUser?"block":"none";
 }
+/* MY PROFILE PAGE */
 
+async function openProfile(){
+
+if(!currentUser){
+openAuth();
+return;
+}
+
+showModal("profile-modal");
+
+const email=currentUser.email||"";
+let name=currentUser.user_metadata?.full_name||email.split("@")[0];
+
+$("profile-name").textContent=name;
+$("profile-email").textContent=email;
+
+const avatar=name.trim().charAt(0).toUpperCase()||"👤";
+$("profile-avatar").textContent=avatar;
+
+/* LOAD PROFILE INFORMATION */
+
+const {data:profile}=await db
+.from("profiles")
+.select("full_name,username")
+.eq("id",currentUser.id)
+.maybeSingle();
+
+if(profile){
+name=profile.full_name||profile.username||name;
+$("profile-name").textContent=name;
+$("profile-avatar").textContent=name.trim().charAt(0).toUpperCase()||"👤";
+}
+
+/* LOAD LISTING COUNTS */
+
+const {data:listings,error}=await db
+.from("listings")
+.select("id,status")
+.eq("user_id",currentUser.id);
+
+if(error){
+console.error("Profile listings error:",error);
+return;
+}
+
+const active=(listings||[]).filter(x=>x.status==="active").length;
+const pending=(listings||[]).filter(x=>x.status==="pending").length;
+
+$("profile-active-count").textContent=active;
+$("profile-pending-count").textContent=pending;
+
+}
+
+/* PROFILE BUTTONS */
+
+$("profile-close").onclick=()=>{
+hideModal("profile-modal");
+};
+
+$("profile-post").onclick=()=>{
+hideModal("profile-modal");
+openSell();
+};
+
+$("profile-my-listings").onclick=()=>{
+hideModal("profile-modal");
+
+$("product-heading").textContent="My Listings";
+$("search").value="";
+
+renderListings(
+allListings.filter(item=>item.user_id===currentUser.id)
+);
+
+$("products").scrollIntoView({behavior:"smooth"});
+};
+
+$("profile-favorites").onclick=()=>{
+hideModal("profile-modal");
+showFavorites();
+};
+
+$("profile-messages").onclick=()=>{
+hideModal("profile-modal");
+openChat();
+};
+
+$("profile-logout").onclick=()=>{
+hideModal("profile-modal");
+logout();
+};
 async function logout(){
 if(!db)return;
 
@@ -844,11 +1015,22 @@ hideModal("auth-modal");
 await loadListings();
 }
 
-$("account-top").onclick=openAuth;
+$("account-top").onclick=()=>{
+if(currentUser){
+openProfile();
+}else{
+openAuth();
+}
+};
 
 $("account-mobile").onclick=e=>{
 e.preventDefault();
+
+if(currentUser){
+openProfile();
+}else{
 openAuth();
+}
 };
 
 $("logout-button").onclick=logout;
