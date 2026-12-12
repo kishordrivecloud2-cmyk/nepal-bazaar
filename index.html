@@ -2065,29 +2065,32 @@ const userIds=[...new Set(allListings.map(item=>item.user_id).filter(Boolean))];
 
 if(userIds.length){
 
-const {data:profiles,error:profileError}=await db
-.from("profiles")
-.select("id,username,full_name,location")
-.in("id",userIds);
+  const {data:profiles,error:profileError}=await db
+    .from("profiles")
+    .select("id,username,full_name,location")
+    .in("id",userIds);
 
-if(profileError){
-console.error("Seller profiles:",profileError.message);
+  if(profileError){
+    console.error("Seller profiles:",profileError.message);
+  }
+
+  const profileMap={};
+
+  (profiles||[]).forEach(profile=>{
+    profileMap[profile.id]=profile;
+  });
+
+  allListings.forEach(item=>{
+    item.seller=profileMap[item.user_id]||null;
+  });
+
 }
 
-const profileMap={};
-
-(profiles||[]).forEach(profile=>{
-profileMap[profile.id]=profile;
-});
-
-allListings.forEach(item=>{
-item.seller=profileMap[item.user_id]||null;
-});
-
- trendingOrder=[];
+trendingOrder=[];
 applyAllFilters();
 
 }catch(error){
+
 
 console.error("Loading error:",error);
 
