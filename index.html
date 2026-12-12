@@ -495,7 +495,43 @@ footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#77
     height:32px !important;
   }
 }
+/* PREMIUM VERIFIED SELLER BADGE */
 
+.verified-badge{
+  display:inline-flex;
+  width:25px;
+  height:25px;
+  align-items:center;
+  justify-content:center;
+  vertical-align:middle;
+  margin-left:5px;
+  background:linear-gradient(145deg,#fff0a6,#d4a017,#9a6b08);
+  color:white;
+  font-size:15px;
+  font-weight:900;
+  clip-path:polygon(
+    50% 0%,61% 10%,76% 5%,82% 20%,
+    97% 25%,91% 40%,100% 50%,
+    91% 62%,97% 77%,81% 82%,
+    76% 97%,61% 91%,50% 100%,
+    39% 91%,24% 97%,19% 82%,
+    3% 77%,9% 62%,0% 50%,
+    9% 40%,3% 25%,19% 20%,
+    24% 5%,39% 10%
+  );
+  filter:drop-shadow(0 2px 3px #b8860b);
+}
+
+.verified-name-frame{
+  display:inline-flex;
+  align-items:center;
+  padding:4px 9px;
+  border:1.5px solid #D4AF37;
+  border-radius:8px;
+  background:linear-gradient(135deg,#fffdf3,#fff5d6);
+  color:#8a6410;
+  font-weight:700;
+}
 </style>
 </head>
 
@@ -2270,11 +2306,37 @@ title.textContent=item.title;
 const price=document.createElement("div");
 price.className="price";
 price.textContent=money(item.price);
+  
 
 const location=document.createElement("div");
 location.className="location";
 location.textContent="📍 "+(item.location||"Nepal")+" · "+(item.condition||"Used");
+  
+const sellerName=document.createElement("div");
+sellerName.style.cssText="font-size:12px;margin-top:6px;color:#666;";
 
+if(item.seller){
+
+  const name=document.createElement("span");
+  name.textContent=item.seller.full_name || item.seller.username || "Seller";
+
+  if(item.seller.is_verified){
+
+    name.className="verified-name-frame";
+
+    const badge=document.createElement("span");
+    badge.className="verified-badge";
+    badge.textContent="✓";
+
+    sellerName.append(name,badge);
+
+  }else{
+    sellerName.appendChild(name);
+  }
+
+}else{
+  sellerName.textContent="Seller";
+}
 const heart=document.createElement("button");
 heart.className="heart";
 heart.textContent=favoriteIds.has(item.id)?"♥":"♡";
@@ -2287,7 +2349,7 @@ await toggleFavorite(item,heart);
 };
 
 
-info.append(title,price,location);
+info.append(title,price,location,sellerName);
 card.append(img,heart,info);
 
 /* EDIT BUTTON FOR MY PRODUCTS */
@@ -2406,7 +2468,7 @@ if(userIds.length){
 
   const {data:profiles,error:profileError}=await db
     .from("profiles")
-    .select("id,username,full_name,location")
+    .select("id,username,full_name,location,is_verified")
     .in("id",userIds);
 
   if(profileError){
