@@ -486,6 +486,44 @@ font-size:13px;
   /* KEEP EXISTING MOBILE NAVIGATION UNCHANGED */
 
 }
+ /* SAFE AND SECURE BANNER */
+@media (max-width: 800px) {
+  .security-banner {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 18px 22px;
+    padding: 15px;
+    border-radius: 17px;
+    background: linear-gradient(110deg, #ffe5eb, #fff0f2);
+  }
+
+  .security-icon {
+    font-size: 35px;
+  }
+
+  .security-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .security-text strong {
+    font-size: 16px;
+    color: #222;
+  }
+
+  .security-text span {
+    font-size: 13px;
+    color: #555;
+  }
+
+  .security-arrow {
+    font-size: 30px;
+    color: #222;
+  }
+}
 </style>
 </head>
 
@@ -546,6 +584,15 @@ font-size:13px;
 <div class="category" data-category="Services"><span>🛠️</span><p>Services</p></div>
 <div class="category" data-category="Other"><span>✨</span><p>Other</p></div>
 </div>
+</section>
+ <!-- SAFE AND SECURE BANNER -->
+<section class="security-banner">
+  <div class="security-icon">🛡️</div>
+  <div class="security-text">
+    <strong>Safe & Secure</strong>
+    <span>Trusted by Nepali People</span>
+  </div>
+  <span class="security-arrow">›</span>
 </section>
 
 <section class="container" id="products">
