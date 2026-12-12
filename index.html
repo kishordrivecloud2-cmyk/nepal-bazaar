@@ -1287,9 +1287,17 @@ async function checkAdminAccess(){
     .maybeSingle();
 
   if(error){
-    console.error("Admin check:",error.message);
-    return;
-  }
+  alert("Admin check error: " + error.message);
+  return;
+}
+
+if(!data){
+  alert("Admin record not found for this login.");
+  return;
+}
+
+button.style.display = "block";
+alert("Admin access confirmed!");
 
   if(data){
     button.style.display = "block";
