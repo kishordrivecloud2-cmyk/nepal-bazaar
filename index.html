@@ -60,40 +60,24 @@ footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#77
 .message{font-size:13px;margin-top:12px;color:#d34b42;line-height:1.5}
 .mobile-nav{display:none}
  /* FIXED LEFT FAVOURITES BUTTON */
-
 .favorites-side{
-position:fixed;
-left:0;
-top:45%;
-z-index:25;
-display:flex;
+position:static !important;
+display:inline-flex;
 align-items:center;
-gap:7px;
-padding:13px 12px;
+justify-content:center;
 background:#fff;
 color:#e64b45;
-border:1px solid #eee;
-border-left:0;
-border-radius:0 12px 12px 0;
-box-shadow:0 3px 12px #0002;
-font-weight:bold;
+border:1px solid #e64b45;
+border-radius:8px;
+padding:8px 10px;
 font-size:13px;
+font-weight:bold;
+cursor:pointer;
+margin-left:10px;
+white-space:nowrap;
+flex-shrink:0;
 }
 
-.favorites-side span{
-font-size:20px;
-}
-
-@media(max-width:800px){
-.favorites-side{
-top:42%;
-width:38px;
-min-height:105px;
-padding:10px 5px;
-flex-direction:column;
-justify-content:center;
-gap:7px;
-}
 .favorites-side .favorites-label{
 writing-mode:horizontal-tb;
 font-size:13px;
