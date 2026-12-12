@@ -2084,9 +2084,7 @@ allListings.forEach(item=>{
 item.seller=profileMap[item.user_id]||null;
 });
 
-
-trendingOrder=[];
-applyAllFilters();
+renderListings(allListings);
 
 }catch(error){
 
