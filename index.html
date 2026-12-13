@@ -3,40 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <title>Nepal Bazaar | Modern Classifieds Marketplace</title>
+  <meta name="theme-color" content="#0166d6">
+  <title>Nepal Bazaar | Buy &amp; Sell Anything in Nepal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     /* ==========================================================================
-       1. NORDIC CLEAN DESIGN TOKENS & PURE WHITE SURFACE RESET
+       1. OPENSOOQ-INSPIRED DESIGN TOKENS & RESET
        ========================================================================== */
     :root {
-      --brand: #e54643;
-      --brand-hover: #cc3633;
-      --brand-soft: #fff5f5;
-      --brand-border: #fecaca;
+      --os-blue: #0166d6;
+      --os-blue-dark: #004ea6;
+      --os-blue-soft: #eaf3ff;
+      --os-blue-border: #bfd9fc;
+      --os-green: #10a352;
+      --os-green-dark: #0c8542;
+      --os-green-soft: #e8f8ef;
+      --os-amber: #f59e0b;
       --surface: #ffffff;
-      --surface-subtle: #f8fafc;
-      --bg: #ffffff;
-      --ink: #0f172a;
-      --ink-secondary: #334155;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --border-light: #f1f5f9;
-      --radius-sm: 10px;
-      --radius-md: 14px;
-      --radius-lg: 18px;
-      --radius-xl: 24px;
+      --surface-subtle: #f7f9fc;
+      --bg: #f2f4f7;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --radius-xs: 6px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
       --radius-full: 9999px;
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.03);
-      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
-      --transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-sm: 0 2px 6px rgba(17, 24, 39, 0.06);
+      --shadow-md: 0 8px 20px rgba(17, 24, 39, 0.09);
+      --shadow-lg: 0 20px 44px rgba(17, 24, 39, 0.16);
+      --transition: 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     *, *::before, *::after {
@@ -47,15 +51,15 @@
 
     html {
       scroll-behavior: smooth;
-      background: #ffffff;
+      background: var(--bg);
       -webkit-text-size-adjust: 100%;
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #ffffff;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--ink);
-      font-size: 15px;
+      font-size: 14.5px;
       line-height: 1.5;
       overflow-x: hidden;
       min-height: 100vh;
@@ -89,14 +93,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       border: 1px solid transparent;
-      border-radius: var(--radius-md);
-      padding: 11px 18px;
-      font-size: 14px;
-      font-weight: 600;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
       line-height: 1.2;
       transition: all var(--transition);
+      white-space: nowrap;
     }
 
     .btn:active {
@@ -110,26 +115,34 @@
     }
 
     .primary {
-      background: var(--brand);
+      background: var(--os-blue);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(229, 70, 67, 0.22);
     }
 
     .primary:hover:not(:disabled) {
-      background: var(--brand-hover);
-      box-shadow: 0 6px 18px rgba(229, 70, 67, 0.3);
+      background: var(--os-blue-dark);
+    }
+
+    .post-ad-btn {
+      background: var(--os-green);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(16, 163, 82, 0.25);
+    }
+
+    .post-ad-btn:hover:not(:disabled) {
+      background: var(--os-green-dark);
+      box-shadow: 0 4px 12px rgba(16, 163, 82, 0.32);
     }
 
     .light {
-      background: #ffffff;
+      background: var(--surface);
       color: var(--ink-secondary);
       border-color: var(--border);
-      box-shadow: var(--shadow-xs);
     }
 
     .light:hover:not(:disabled) {
       background: var(--surface-subtle);
-      border-color: #cbd5e1;
+      border-color: var(--border-strong);
       color: var(--ink);
     }
 
@@ -139,8 +152,8 @@
     #page-loader {
       position: fixed;
       inset: 0;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
       z-index: 999999;
       display: none;
       align-items: center;
@@ -151,28 +164,28 @@
 
     #page-loader.show {
       display: flex;
-      animation: fadeIn 0.18s ease;
+      animation: fadeIn 0.16s ease;
     }
 
     .loader-logo {
       font-size: 22px;
-      font-weight: 900;
-      letter-spacing: -0.6px;
-      color: var(--brand);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--os-blue);
     }
 
     .loader-spinner {
       width: 38px;
       height: 38px;
-      border: 3px solid var(--border-light);
-      border-top-color: var(--brand);
+      border: 3.5px solid var(--os-blue-soft);
+      border-top-color: var(--os-blue);
       border-radius: 50%;
       animation: spin 0.75s linear infinite;
     }
 
     .loader-text {
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--muted);
     }
 
@@ -186,17 +199,66 @@
     }
 
     /* ==========================================================================
-       4. STICKY WHITE GLASS HEADER & INTEGRATED SEARCH
+       4. OPENSOOQ TWO-TIER STICKY HEADER & CATEGORY STRIP
        ========================================================================== */
+    .os-top-utility {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      padding: 6px clamp(16px, 4vw, 40px);
+    }
+
+    .os-utility-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .os-utility-left,
+    .os-utility-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .os-country-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .os-utility-link {
+      color: var(--ink-secondary);
+      font-weight: 600;
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .os-utility-link:hover {
+      color: var(--os-blue);
+    }
+
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-light);
-      padding: 14px clamp(16px, 4vw, 40px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+    }
+
+    .header-main {
+      padding: 12px clamp(16px, 4vw, 40px);
     }
 
     .header-inner {
@@ -205,14 +267,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
       position: relative;
     }
 
     .top {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex: 1;
       min-width: 0;
     }
@@ -220,97 +282,97 @@
     .header-brand-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
     .logo, .header-logo {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: -0.8px;
-      color: var(--brand);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 9px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      color: var(--os-blue);
       white-space: nowrap;
+    }
+
+    .os-logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--os-blue) 0%, #0284c7 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(1, 102, 214, 0.28);
     }
 
     .logo span, .header-logo span {
       color: var(--ink);
     }
 
-    /* Filter Toggle Pill */
-    .nb-filter-toggle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      height: 42px;
-      padding: 0 16px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-full);
-      background: #ffffff;
-      color: var(--ink-secondary);
-      font-size: 13.5px;
-      font-weight: 600;
-      transition: all var(--transition);
-    }
-
-    .nb-filter-toggle:hover {
-      border-color: #cbd5e1;
-      background: var(--surface-subtle);
-      color: var(--ink);
-    }
-
-    .nb-filter-toggle[aria-expanded="true"] {
-      border-color: var(--brand);
-      background: var(--brand-soft);
-      color: var(--brand);
-    }
-
-    .nb-filter-count {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 20px;
-      height: 20px;
-      padding: 0 6px;
-      border-radius: var(--radius-full);
-      background: var(--brand);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    /* Pill Search Bar */
+    /* OpenSooq Unified Search Bar */
     .search-wrap {
       position: relative;
       flex: 1;
       min-width: 0;
-      max-width: 560px;
+      max-width: 680px;
     }
 
     .search {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 4px 4px 18px;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-full);
-      background: var(--surface-subtle);
-      transition: all var(--transition);
+      height: 44px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
     }
 
     .search:focus-within {
-      background: #ffffff;
-      border-color: var(--brand);
-      box-shadow: 0 0 0 4px rgba(229, 70, 67, 0.08);
+      border-color: var(--os-blue);
+      box-shadow: 0 0 0 3px rgba(1, 102, 214, 0.12);
+    }
+
+    .search-cat-select {
+      height: 100%;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: var(--surface-subtle);
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      outline: none;
+      max-width: 155px;
+      cursor: pointer;
+    }
+
+    .search-input-box {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+      padding: 0 10px;
+      gap: 8px;
+    }
+
+    .search-input-box svg {
+      width: 17px;
+      height: 17px;
+      color: var(--muted);
+      flex-shrink: 0;
     }
 
     .search input {
       flex: 1;
       min-width: 0;
-      height: 36px;
+      height: 100%;
       border: none;
       outline: none;
       background: transparent;
@@ -323,32 +385,73 @@
     }
 
     .search-icon {
-      height: 36px;
-      padding: 0 18px;
+      height: 100%;
+      padding: 0 20px;
       border: none;
-      border-radius: var(--radius-full);
-      background: var(--brand);
+      background: var(--os-blue);
       color: #ffffff;
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 700;
-      letter-spacing: 0.3px;
       transition: background var(--transition);
     }
 
     .search-icon:hover {
-      background: var(--brand-hover);
+      background: var(--os-blue-dark);
+    }
+
+    /* Filter Button */
+    .nb-filter-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 44px;
+      padding: 0 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+
+    .nb-filter-toggle:hover {
+      border-color: var(--os-blue);
+      color: var(--os-blue);
+      background: var(--os-blue-soft);
+    }
+
+    .nb-filter-toggle[aria-expanded="true"] {
+      border-color: var(--os-blue);
+      background: var(--os-blue-soft);
+      color: var(--os-blue);
+    }
+
+    .nb-filter-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: var(--radius-full);
+      background: var(--os-blue);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
     }
 
     /* Search Instant Dropdown */
     .search-results {
       display: none;
       position: absolute;
-      top: calc(100% + 10px);
+      top: calc(100% + 6px);
       left: 0;
       right: 0;
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       box-shadow: var(--shadow-lg);
       max-height: 400px;
       overflow-y: auto;
@@ -360,9 +463,9 @@
       align-items: center;
       gap: 12px;
       padding: 10px 14px;
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border);
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background 0.14s;
     }
 
     .search-result-item:last-child {
@@ -370,101 +473,126 @@
     }
 
     .search-result-item:hover {
-      background: var(--surface-subtle);
+      background: var(--os-blue-soft);
     }
 
     .search-result-item img {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       object-fit: cover;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-xs);
       background: var(--surface-subtle);
       flex-shrink: 0;
     }
 
     .search-result-item strong {
       display: block;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       color: var(--ink);
     }
 
     .search-result-item span {
       display: block;
-      color: var(--brand);
+      color: var(--os-blue);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       margin-top: 2px;
     }
 
-    /* Desktop Header Navigation */
+    /* Desktop Header Actions */
     nav {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-shrink: 0;
-    }
-
-    nav a {
-      padding: 9px 14px;
-      border-radius: var(--radius-full);
-      color: var(--ink-secondary);
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.15s;
-    }
-
-    nav a:hover {
-      background: var(--surface-subtle);
-      color: var(--ink);
     }
 
     .chat-button {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      height: 40px;
-      padding: 0 15px;
+      gap: 6px;
+      height: 42px;
+      padding: 0 13px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-full);
-      background: #ffffff;
-      color: var(--ink);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink-secondary);
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 700;
       transition: all var(--transition);
     }
 
     .chat-button:hover {
-      background: var(--surface-subtle);
-      border-color: #cbd5e1;
+      border-color: var(--os-blue);
+      color: var(--os-blue);
+      background: var(--os-blue-soft);
     }
 
     #chat-unread {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 20px;
-      height: 20px;
-      padding: 0 6px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
       border-radius: var(--radius-full);
-      background: var(--brand);
+      background: var(--os-blue);
       color: #ffffff;
       font-size: 11px;
-      font-weight: 700;
-    }
-
-    #sell-top {
-      height: 40px;
-      padding: 0 18px;
-      border-radius: var(--radius-full);
+      font-weight: 800;
     }
 
     #account-top {
-      height: 40px;
-      padding: 0 16px;
-      border-radius: var(--radius-full);
-      background: #ffffff;
-      border: 1px solid var(--border);
+      height: 42px;
+      padding: 0 15px;
+    }
+
+    #sell-top {
+      height: 42px;
+      padding: 0 18px;
+      font-size: 14px;
+    }
+
+    /* OpenSooq Horizontal Category Sub-Navigation Bar */
+    .os-cat-strip {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0 clamp(16px, 4vw, 40px);
+    }
+
+    .os-cat-strip-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 6px 0;
+    }
+
+    .os-cat-strip-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .os-strip-pill {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-xs);
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .os-strip-pill:hover,
+    .os-strip-pill.active {
+      background: var(--os-blue-soft);
+      color: var(--os-blue);
+      font-weight: 700;
     }
 
     /* ==========================================================================
@@ -473,15 +601,15 @@
     .nb-filter-panel {
       position: absolute;
       left: 0;
-      top: calc(100% + 12px);
+      top: calc(100% + 10px);
       z-index: 150;
-      width: min(680px, 92vw);
-      padding: 22px;
-      background: #ffffff;
+      width: min(700px, 94vw);
+      padding: 20px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       box-shadow: var(--shadow-lg);
-      animation: fadeIn 0.16s ease;
+      animation: fadeIn 0.15s ease;
     }
 
     .nb-filter-panel[hidden] {
@@ -494,13 +622,13 @@
       justify-content: space-between;
       margin-bottom: 16px;
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border);
     }
 
     .nb-filter-panel-head strong {
       display: block;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--ink);
     }
 
@@ -512,20 +640,16 @@
     }
 
     .nb-filter-close {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border: 1px solid var(--border);
       border-radius: 50%;
-      background: #ffffff;
+      background: var(--surface-subtle);
       color: var(--ink-secondary);
-      font-size: 20px;
+      font-size: 19px;
       display: grid;
       place-items: center;
       line-height: 1;
-    }
-
-    .nb-filter-close:hover {
-      background: var(--surface-subtle);
     }
 
     .nb-filter-grid {
@@ -537,38 +661,37 @@
     .nb-filter-grid label {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       color: var(--ink-secondary);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .nb-filter-grid select,
     .nb-filter-grid input {
       width: 100%;
       min-width: 0;
-      height: 42px;
-      padding: 0 12px;
-      border: 1px solid var(--border);
+      height: 40px;
+      padding: 0 11px;
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      background: #ffffff;
+      background: var(--surface);
       color: var(--ink);
       font-size: 13.5px;
       outline: none;
-      transition: border-color 0.15s;
     }
 
     .nb-filter-grid select:focus,
     .nb-filter-grid input:focus {
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(229, 70, 67, 0.08);
+      border-color: var(--os-blue);
+      box-shadow: 0 0 0 3px rgba(1, 102, 214, 0.12);
     }
 
     .nb-filter-error {
       margin-top: 8px;
       color: #dc2626;
       font-size: 12.5px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .nb-filter-error:empty {
@@ -581,52 +704,64 @@
       gap: 10px;
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid var(--border-light);
+      border-top: 1px solid var(--border);
     }
 
     .nb-filter-reset,
     .nb-filter-apply {
-      height: 40px;
+      height: 38px;
       padding: 0 18px;
       border-radius: var(--radius-sm);
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .nb-filter-reset {
-      border: 1px solid var(--border);
-      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
       color: var(--ink-secondary);
     }
 
     .nb-filter-apply {
       border: none;
-      background: var(--brand);
+      background: var(--os-blue);
       color: #ffffff;
     }
 
     /* ==========================================================================
-       6. NORDIC CLEAN WHITE HERO BANNER
+       6. OPENSOOQ COMPACT MARKETPLACE PROMO BANNER
        ========================================================================== */
     .hero {
       max-width: 1320px;
       width: calc(100% - 40px);
-      margin: 24px auto 24px;
-      padding: clamp(28px, 5vw, 52px);
-      border-radius: var(--radius-xl);
-      background: #ffffff;
-      border: 1px solid var(--border);
+      margin: 18px auto 20px;
+      padding: 24px clamp(20px, 4vw, 36px);
+      border-radius: var(--radius-md);
+      background: linear-gradient(105deg, #004ea6 0%, #0166d6 55%, #0284c7 100%);
+      color: #ffffff;
       box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 28px;
+      gap: 24px;
       position: relative;
       overflow: hidden;
     }
 
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
     .hero-content {
-      max-width: 610px;
+      max-width: 640px;
       z-index: 1;
     }
 
@@ -634,101 +769,82 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 14px;
-      border-radius: var(--radius-full);
-      background: var(--brand-soft);
-      border: 1px solid var(--brand-border);
-      color: var(--brand);
-      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-xs);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.2px;
-      margin-bottom: 16px;
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
     }
 
     .hero h1 {
-      font-size: clamp(28px, 4.2vw, 44px);
-      font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -1.2px;
-      color: var(--ink);
-      margin-bottom: 14px;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.6px;
+      color: #ffffff;
+      margin-bottom: 8px;
     }
 
     .hero p {
-      font-size: 16px;
-      line-height: 1.65;
-      color: var(--muted);
-      margin-bottom: 24px;
-      max-width: 480px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 16px;
+      max-width: 520px;
     }
 
     .hero-cta-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .hero-cta-row .btn.primary {
-      padding: 13px 24px;
-      border-radius: var(--radius-full);
-      font-size: 15px;
-    }
-
-    .hero-cta-row .btn.light {
-      padding: 13px 22px;
-      border-radius: var(--radius-full);
-      font-size: 15px;
-    }
-
-    .hero-trust-badges {
-      display: flex;
-      flex-wrap: wrap;
       gap: 10px;
     }
 
-    .trust-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 13px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-full);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-secondary);
+    .hero-cta-row .btn.post-ad-btn {
+      padding: 11px 20px;
+      font-size: 14px;
     }
 
-    .hero-visual {
+    .hero-cta-row .btn.hero-browse {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+      padding: 11px 18px;
+    }
+
+    .hero-cta-row .btn.hero-browse:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-stats-box {
       display: flex;
-      align-items: center;
-      justify-content: center;
+      gap: 14px;
+      z-index: 1;
       flex-shrink: 0;
     }
 
-    .hero-art-card {
-      width: clamp(140px, 18vw, 196px);
-      height: clamp(140px, 18vw, 196px);
-      border-radius: 32px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+    .hero-stat-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      min-width: 120px;
     }
 
-    .hero:hover .hero-art-card {
-      transform: translateY(-4px);
-      border-color: var(--brand-border);
+    .hero-stat-pill strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
     }
 
-    .hero-art {
-      font-size: clamp(64px, 8vw, 88px);
-      line-height: 1;
+    .hero-stat-pill span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
     }
 
     /* ==========================================================================
@@ -737,7 +853,7 @@
     .container {
       max-width: 1320px;
       width: calc(100% - 40px);
-      margin: 0 auto 32px;
+      margin: 0 auto 24px;
     }
 
     .heading {
@@ -745,150 +861,219 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .heading h2 {
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.3px;
       color: var(--ink);
     }
 
     /* ==========================================================================
-       8. CATEGORIES GRID / CAROUSEL
+       8. OPENSOOQ CATEGORY DIRECTORY CARDS
        ========================================================================== */
-    #categories {
-      padding: 4px 0;
-    }
-
     .categories {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
 
     .category {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px 10px;
-      text-align: center;
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
       cursor: pointer;
+      box-shadow: var(--shadow-xs);
       transition: all var(--transition);
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      gap: 11px;
+      text-align: left;
     }
 
     .category:hover {
-      border-color: var(--ink);
-      background: #ffffff;
-      transform: translateY(-2px);
+      border-color: var(--os-blue);
       box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
     }
 
     .category.active-cat {
-      border-color: var(--brand);
-      background: var(--brand-soft);
+      border-color: var(--os-blue);
+      background: var(--os-blue-soft);
     }
 
     .category span {
-      width: 48px;
-      height: 48px;
-      margin-bottom: 10px;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 14px;
-      background: var(--surface-subtle);
-      font-size: 25px;
-      transition: background var(--transition), transform var(--transition);
+      border-radius: var(--radius-sm);
+      background: var(--os-blue-soft);
+      font-size: 21px;
+      transition: transform var(--transition);
     }
 
     .category:hover span {
-      background: var(--brand-soft);
-      transform: scale(1.05);
+      transform: scale(1.06);
+    }
+
+    .category-text {
+      min-width: 0;
     }
 
     .category p {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      line-height: 1.3;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .category small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .category:hover p {
-      color: var(--ink);
-    }
-
-    .category.active-cat p {
-      color: var(--brand);
-      font-weight: 700;
+      color: var(--os-blue);
     }
 
     /* ==========================================================================
-       9. PRODUCT FEED, TABS & NORDIC LISTING CARDS
+       9. OPENSOOQ CLASSIFIEDS FEED TOOLBAR, LIST/GRID VIEW & CARDS
        ========================================================================== */
     .nb-browse-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-xs);
     }
 
     .product-tabs {
       display: flex;
-      gap: 24px;
+      align-items: center;
+      gap: 6px;
     }
 
     .product-tab {
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 10px 4px 12px;
-      font-size: 15px;
+      padding: 8px 14px;
+      border-radius: var(--radius-xs);
+      font-size: 13.5px;
       font-weight: 700;
-      border-bottom: 2.5px solid transparent;
-      margin-bottom: -1px;
-      transition: color 0.15s, border-color 0.15s;
+      transition: all 0.15s;
     }
 
     .product-tab:hover {
       color: var(--ink);
+      background: var(--surface-subtle);
     }
 
     .product-tab.active {
-      color: var(--brand);
-      border-bottom-color: var(--brand);
+      background: var(--os-blue-soft);
+      color: var(--os-blue);
     }
 
+    .os-toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .os-results-count {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .os-sort-select {
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      background: var(--surface-subtle);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      outline: none;
+    }
+
+    .os-view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+    }
+
+    .os-view-btn {
+      width: 34px;
+      height: 32px;
+      border: none;
+      background: var(--surface);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+
+    .os-view-btn.active {
+      background: var(--os-blue);
+      color: #ffffff;
+    }
+
+    /* Grid View (Default) */
     .products {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
+      gap: 14px;
       width: 100%;
     }
 
+    /* OpenSooq Signature Horizontal List View */
+    .products.list-view {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
     .product {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       overflow: hidden;
       position: relative;
       display: flex;
       flex-direction: column;
+      box-shadow: var(--shadow-xs);
       transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
       cursor: pointer;
     }
 
     .product:hover {
-      transform: translateY(-4px);
+      border-color: var(--os-blue-border);
       box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
+      transform: translateY(-2px);
+    }
+
+    .products.list-view .product {
+      flex-direction: row;
+      min-height: 156px;
     }
 
     .product-media {
@@ -897,105 +1082,147 @@
       aspect-ratio: 4 / 3;
       overflow: hidden;
       background: var(--surface-subtle);
-      border-bottom: 1px solid var(--border-light);
+      flex-shrink: 0;
+    }
+
+    .products.list-view .product-media {
+      width: 230px;
+      aspect-ratio: auto;
+      height: auto;
     }
 
     .product img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s ease;
+      transition: transform 0.3s ease;
     }
 
     .product:hover img {
-      transform: scale(1.04);
+      transform: scale(1.03);
     }
 
     .condition-pill {
       position: absolute;
-      left: 10px;
-      bottom: 10px;
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(6px);
-      color: var(--ink);
+      left: 8px;
+      top: 8px;
+      padding: 3px 8px;
+      border-radius: var(--radius-xs);
+      background: rgba(17, 24, 39, 0.78);
+      color: #ffffff;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.2px;
       pointer-events: none;
     }
 
     .condition-pill.is-new {
-      background: #ecfdf5;
-      border-color: #a7f3d0;
-      color: #065f46;
+      background: var(--os-green);
+    }
+
+    .photo-count-badge {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 3px 8px;
+      border-radius: var(--radius-xs);
+      background: rgba(17, 24, 39, 0.75);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      pointer-events: none;
     }
 
     .heart, .edit-listing {
       position: absolute;
-      top: 10px;
-      width: 36px;
-      height: 36px;
+      top: 8px;
+      width: 34px;
+      height: 34px;
       border: 1px solid var(--border);
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: var(--shadow-xs);
       z-index: 2;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.14s ease, background 0.14s ease;
     }
 
     .heart {
-      right: 10px;
-      font-size: 19px;
-      color: var(--brand);
+      right: 8px;
+      font-size: 18px;
+      color: #ef4444;
     }
 
     .edit-listing {
-      right: 52px;
+      right: 48px;
       font-size: 14px;
     }
 
     .heart:hover, .edit-listing:hover {
       background: #ffffff;
-      transform: scale(1.08);
+      transform: scale(1.07);
     }
 
     .product-info {
-      padding: 15px 16px 16px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      background: #ffffff;
+      min-width: 0;
+    }
+
+    .os-card-cat {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--os-blue);
+      margin-bottom: 4px;
     }
 
     .product h3 {
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.4;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
       color: var(--ink);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 42px;
+      min-height: 39px;
+    }
+
+    .products.list-view .product h3 {
+      min-height: auto;
+      font-size: 16px;
+    }
+
+    .os-card-desc-snippet {
+      display: none;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .products.list-view .os-card-desc-snippet {
+      display: block;
     }
 
     .price {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
-      color: var(--ink);
-      margin: 8px 0 6px;
-      letter-spacing: -0.4px;
+      color: var(--os-blue);
+      margin: 7px 0 5px;
+      letter-spacing: -0.2px;
     }
 
     .location {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
       display: flex;
       align-items: center;
@@ -1006,27 +1233,37 @@
     }
 
     .seller-row {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-light);
+      margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--ink-secondary);
     }
 
+    .os-chat-pill-mini {
+      padding: 4px 9px;
+      border-radius: var(--radius-xs);
+      background: var(--os-blue-soft);
+      color: var(--os-blue);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
     .empty {
       grid-column: 1 / -1;
-      background: #ffffff;
-      border: 1.5px dashed var(--border);
-      border-radius: var(--radius-lg);
-      padding: 52px 20px;
+      background: var(--surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 46px 20px;
       text-align: center;
       color: var(--muted);
-      font-size: 15px;
-      font-weight: 500;
+      font-size: 14.5px;
+      font-weight: 600;
     }
 
     /* ==========================================================================
@@ -1034,11 +1271,3878 @@
        ========================================================================== */
     .verified-badge {
       display: inline-flex;
-      width: 19px;
-      height: 19px;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
       align-items: center;
       justify-content: center;
       vertical-align: middle;
       margin-left: 4px;
-      background: linear-gradient(145deg, #fde68a, #d9770
+      background: var(--os-blue);
+      color: #ffffff;
+      border-radius: 50%;
+      font-size: 10.5px;
+      font-weight: 900;
+    }
+
+    .verified-name-frame {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border: 1px solid var(--os-blue-border);
+      border-radius: 5px;
+      background: var(--os-blue-soft);
+      color: var(--os-blue-dark);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       11. SELL CALLOUT PANEL & OPENSOOQ MULTI-COLUMN FOOTER
+       ========================================================================== */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--os-green);
+      padding: clamp(20px, 3.5vw, 30px);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .panel h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 36px clamp(16px, 4vw, 40px) 92px;
+      margin-top: 36px;
+      color: var(--muted);
+    }
+
+    .os-footer-grid {
+      max-width: 1320px;
+      margin: 0 auto 24px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 24px;
+      text-align: left;
+    }
+
+    .os-footer-col h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .os-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 13px;
+    }
+
+    .os-footer-links a:hover {
+      color: var(--os-blue);
+      text-decoration: underline;
+    }
+
+    .os-footer-bottom {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    #account-status {
+      font-size: 12.5px;
+      color: var(--os-blue);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       12. MODALS & FORMS
+       ========================================================================== */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal.open {
+      display: flex;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .dialog h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin: 13px 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--os-blue);
+      box-shadow: 0 0 0 3px rgba(1, 102, 214, 0.12);
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .field-hint {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .actions button {
+      flex: 1;
+    }
+
+    .message {
+      font-size: 13px;
+      margin-top: 12px;
+      color: #dc2626;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    /* Photo Picker */
+    .photo-picker-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px;
+      border: 1.5px dashed var(--os-blue-border);
+      border-radius: var(--radius-md);
+      background: var(--os-blue-soft);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .photo-picker-card:hover {
+      border-color: var(--os-blue);
+    }
+
+    .photo-picker-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-sm);
+      background: var(--os-blue);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .photo-picker-card strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .photo-picker-card p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .photo-picker-card input[type=file] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .image-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .image-preview-grid:empty {
+      display: none;
+    }
+
+    .image-preview-item {
+      position: relative;
+      min-width: 0;
+    }
+
+    .image-preview-item img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .image-preview-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(17, 24, 39, 0.82);
+      color: #ffffff;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    /* ==========================================================================
+       13. FULL-SCREEN PROFILE DASHBOARD
+       ========================================================================== */
+    #profile-modal {
+      padding: 0;
+      align-items: stretch;
+    }
+
+    #profile-modal .dialog {
+      width: 100%;
+      max-width: 720px;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      border: none;
+      padding: 0;
+      background: var(--bg);
+    }
+
+    .profile-hero-header {
+      background: linear-gradient(135deg, #004ea6 0%, #0166d6 100%);
+      color: #ffffff;
+      padding: 26px 24px 30px;
+    }
+
+    .profile-body-content {
+      padding: 22px;
+    }
+
+    .profile-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .profile-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .profile-stat-card h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--os-blue);
+      margin-bottom: 4px;
+    }
+
+    .profile-menu-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .profile-menu-btn {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .profile-menu-btn:hover {
+      border-color: var(--os-blue);
+      background: var(--os-blue-soft);
+      color: var(--os-blue);
+    }
+
+    /* ==========================================================================
+       14. REAL-TIME CHAT INTERFACE
+       ========================================================================== */
+    .chat-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(5px);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .chat-modal.open {
+      display: flex;
+    }
+
+    .chat-window {
+      width: 100%;
+      max-width: 820px;
+      height: min(86dvh, 800px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .chat-header {
+      min-height: 64px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .chat-header h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    #chat-close {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    .chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: var(--surface-subtle);
+      scroll-behavior: smooth;
+    }
+
+    .chat-list-item {
+      width: 100%;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      transition: all 0.14s;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .chat-list-item:hover {
+      background: var(--os-blue-soft);
+      border-color: var(--os-blue-border);
+    }
+
+    .chat-message {
+      width: fit-content;
+      max-width: 78%;
+      padding: 10px 15px;
+      border-radius: 16px;
+      margin: 7px 0;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      box-shadow: var(--shadow-xs);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-message.mine {
+      background: var(--os-blue);
+      color: #ffffff;
+      border: none;
+      margin-left: auto;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 4px;
+    }
+
+    #chat-form, .chat-compose {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .chat-attach {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--os-blue);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chat-attach:hover {
+      background: var(--os-blue-soft);
+    }
+
+    #chat-file {
+      display: none;
+    }
+
+    #chat-input {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      padding: 0 15px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-full);
+      background: var(--surface-subtle);
+      font-size: 14px;
+      outline: none;
+    }
+
+    #chat-input:focus {
+      background: var(--surface);
+      border-color: var(--os-blue);
+    }
+
+    #chat-send {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border: none;
+      border-radius: 50%;
+      background: var(--os-blue);
+      color: #ffffff;
+      font-size: 17px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* ==========================================================================
+       15. OPENSOOQ AD DETAIL OVERLAY (TWO-COLUMN LAYOUT + SAFETY CARD)
+       ========================================================================== */
+    .product-detail-overlay {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 99999 !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: stretch !important;
+      padding: 0 !important;
+      background: rgba(17, 24, 39, 0.6) !important;
+      backdrop-filter: blur(5px);
+    }
+
+    .product-detail-panel {
+      width: 100% !important;
+      max-width: 1120px !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow-y: auto !important;
+      padding: 18px clamp(16px, 4vw, 32px) 48px !important;
+      background: var(--bg) !important;
+      color: var(--ink) !important;
+    }
+
+    .detail-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      padding: 8px 0 12px;
+    }
+
+    .detail-breadcrumb {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .detail-layout-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .detail-gallery {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .detail-main-photo {
+      width: 100%;
+      height: clamp(260px, 40vw, 430px);
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      background: #0f172a;
+    }
+
+    .detail-thumbnails {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 10px;
+    }
+
+    .detail-thumbnail {
+      flex: 0 0 66px;
+      width: 66px;
+      height: 66px;
+      padding: 2px;
+      border: 2px solid transparent;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+
+    .detail-thumbnail.active {
+      border-color: var(--os-blue);
+    }
+
+    .detail-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .detail-summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .detail-title {
+      font-size: clamp(20px, 3vw, 25px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.4px;
+      margin: 0 0 8px !important;
+    }
+
+    .detail-price {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--os-blue);
+      margin-bottom: 14px;
+    }
+
+    .detail-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .detail-meta-item {
+      padding: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    .detail-section {
+      padding: 18px 20px;
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .detail-section h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .detail-description {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-description-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    .copy-description {
+      font-size: 12.5px;
+      padding: 7px 13px;
+    }
+
+    .detail-seller-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detail-seller-location {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .detail-message-button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px;
+      font-size: 14.5px;
+      border-radius: var(--radius-sm);
+    }
+
+    .os-safety-box {
+      margin-top: 14px;
+      padding: 16px 18px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      color: #78350f;
+    }
+
+    .os-safety-box strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      color: #92400e;
+    }
+
+    .os-safety-box ul {
+      padding-left: 18px;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       16. MOBILE BOTTOM NAV & FLOATING POST AD BAR
+       ========================================================================== */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      min-height: 64px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 4px max(8px, env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 16px rgba(17, 24, 39, 0.06);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .mobile-nav.nav-hidden {
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .mobile-nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .mobile-nav-item svg {
+      width: 21px;
+      height: 21px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mobile-nav-item.sell-nav {
+      color: var(--os-green);
+      transform: translateY(-7px);
+    }
+
+    .mobile-nav-item.sell-nav .sell-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--os-green);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1;
+      box-shadow: 0 5px 14px rgba(16, 163, 82, 0.38);
+    }
+
+    .post-ad-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.88);
+      z-index: 490;
+      display: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.22s ease;
+    }
+
+    .post-ad-bar.show-post-ad {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .post-ad-bar button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--os-green);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-full);
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 22px rgba(16, 163, 82, 0.38);
+    }
+
+    .post-ad-bar svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2;
+    }
+
+    /* ==========================================================================
+       17. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .categories {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .detail-layout-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-stats-box {
+        display: none;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .os-top-utility {
+        display: none;
+      }
+      .header-main {
+        padding: 10px 14px;
+      }
+      .header-inner {
+        display: block;
+      }
+      .top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+      }
+      .header-brand-row {
+        justify-content: space-between;
+        grid-column: 1 / -1;
+      }
+      .logo, .header-logo {
+        font-size: 18.5px;
+      }
+      .search-wrap {
+        grid-column: 1 / -1;
+        max-width: none;
+      }
+      .search-cat-select {
+        max-width: 112px;
+        padding: 0 8px;
+        font-size: 12px;
+      }
+      nav {
+        display: none;
+      }
+      .nb-filter-panel {
+        position: static;
+        width: 100%;
+        margin-top: 10px;
+        max-height: 72dvh;
+        overflow-y: auto;
+      }
+      .nb-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero {
+        width: calc(100% - 24px);
+        margin: 12px auto 14px;
+        padding: 18px 16px;
+      }
+
+      .container {
+        width: calc(100% - 24px);
+        margin-bottom: 18px;
+      }
+
+      .categories {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+      .categories::-webkit-scrollbar {
+        display: none;
+      }
+      .category {
+        flex: 0 0 138px;
+        scroll-snap-align: start;
+        padding: 10px;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .products.list-view {
+        grid-template-columns: 1fr;
+      }
+      .products.list-view .product-media {
+        width: 130px;
+      }
+      .product-info {
+        padding: 10px 11px;
+      }
+      .product h3 {
+        font-size: 13.5px;
+        min-height: 36px;
+      }
+      .price {
+        font-size: 15.5px;
+      }
+
+      .os-footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-nav {
+        display: flex;
+      }
+      .post-ad-bar {
+        display: flex;
+      }
+      body {
+        padding-bottom: 76px;
+      }
+      footer {
+        padding-bottom: 36px;
+      }
+
+      .chat-modal {
+        padding: 0;
+      }
+      .chat-window {
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+        border: none;
+      }
+      .detail-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .nb-filter-grid {
+        grid-template-columns: 1fr;
+      }
+      .products {
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- LOADING SCREEN -->
+  <div id="page-loader">
+    <div class="loader-logo">NEPAL BAZAAR 🇳🇵</div>
+    <div class="loader-spinner"></div>
+    <div class="loader-text">Loading marketplace...</div>
+  </div>
+
+  <!-- OPENSOOQ TOP UTILITY BAR -->
+  <div class="os-top-utility">
+    <div class="os-utility-inner">
+      <div class="os-utility-left">
+        <span class="os-country-pill">🇳🇵 All Nepal • 7 Provinces</span>
+        <span>Faster • Easier • Free Classifieds</span>
+      </div>
+      <div class="os-utility-right">
+        <button type="button" class="os-utility-link" id="favorites-side">♥ Saved Favorites</button>
+        <button type="button" class="os-utility-link" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Browse Ads</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY OPENSOOQ HEADER -->
+  <header>
+    <div class="header-main">
+      <div class="header-inner">
+        <div class="top">
+          <div class="header-brand-row">
+            <a class="logo header-logo" href="#home" aria-label="Nepal Bazaar home">
+              <span class="os-logo-badge">NB</span>
+              Nepal<span>Bazaar</span>
+            </a>
+            <button type="button" id="filter-toggle" class="nb-filter-toggle header-filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+              <span aria-hidden="true">☷</span> Filters <span id="filter-count" class="nb-filter-count" hidden>0</span>
+            </button>
+          </div>
+
+          <div class="search-wrap">
+            <div class="search">
+              <select id="header-cat-select" class="search-cat-select" aria-label="Quick Category">
+                <option value="">All Categories</option>
+                <option>Mobiles</option>
+                <option>Electronics</option>
+                <option>Fashion</option>
+                <option>Vehicles</option>
+                <option>Furniture</option>
+                <option>Home &amp; Living</option>
+                <option>Sports</option>
+                <option>Books</option>
+                <option>Kids</option>
+                <option>Property</option>
+                <option>Services</option>
+                <option>Other</option>
+              </select>
+              <div class="search-input-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input id="search" placeholder="Search for cars, mobiles, apartments, electronics...">
+              </div>
+              <button type="button" class="search-icon" onclick="applyAllFilters()">Search</button>
+            </div>
+            <div id="search-results" class="search-results"></div>
+          </div>
+        </div>
+
+        <!-- FILTER POPOVER -->
+        <div id="filter-panel" class="nb-filter-panel" hidden>
+          <div class="nb-filter-panel-head">
+            <div>
+              <strong>Refine Search Results</strong>
+              <small>Filter by category, province, district, condition, or price</small>
+            </div>
+            <button type="button" id="filter-close" class="nb-filter-close" aria-label="Close filters">×</button>
+          </div>
+          <div class="nb-filter-grid">
+            <label>Category
+              <select id="category-filter">
+                <option value="">All Categories</option>
+                <option>Mobiles</option>
+                <option>Electronics</option>
+                <option>Fashion</option>
+                <option>Vehicles</option>
+                <option>Furniture</option>
+                <option>Home &amp; Living</option>
+                <option>Sports</option>
+                <option>Books</option>
+                <option>Kids</option>
+                <option>Property</option>
+                <option>Services</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Province
+              <select id="province-filter">
+                <option value="">All Provinces</option>
+              </select>
+            </label>
+            <label>District
+              <select id="district-filter" disabled>
+                <option value="">All Districts</option>
+              </select>
+            </label>
+            <label>City / Area
+              <input id="location-search-filter" type="search" placeholder="e.g. Kathmandu, Pokhara" autocomplete="off">
+            </label>
+            <label>Condition
+              <select id="condition-filter">
+                <option value="">Any condition</option>
+                <option value="New">New</option>
+                <option value="Used">Used</option>
+              </select>
+            </label>
+            <label>Min Price (NPR)
+              <input id="min-price-filter" type="number" min="0" inputmode="numeric" placeholder="0">
+            </label>
+            <label>Max Price (NPR)
+              <input id="max-price-filter" type="number" min="0" inputmode="numeric" placeholder="No limit">
+            </label>
+          </div>
+          <div id="filter-error" class="nb-filter-error" role="status" aria-live="polite"></div>
+          <div class="nb-filter-actions">
+            <button type="button" id="filter-reset" class="nb-filter-reset">Reset All</button>
+            <button type="button" id="filter-apply" class="nb-filter-apply">Show Results</button>
+          </div>
+        </div>
+
+        <!-- DESKTOP NAV -->
+        <nav>
+          <button class="chat-button" id="chat-top">💬 Chats <span id="chat-unread">0</span></button>
+          <button class="btn light" id="account-top">Login / Register</button>
+          <button class="btn post-ad-btn" id="sell-top">＋ Post an Ad</button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- OPENSOOQ HORIZONTAL CATEGORY QUICK STRIP -->
+    <div class="os-cat-strip">
+      <div class="os-cat-strip-inner" id="quick-strip">
+        <button type="button" class="os-strip-pill active" data-strip-cat="">All Ads</button>
+        <button type="button" class="os-strip-pill" data-strip-cat="Mobiles">Mobiles &amp; Tablets</button>
+        <button type="button" class="os-strip-pill" data-strip-cat="Vehicles">Vehicles</button>
+        <button type="button" class="os-strip-pill" data-strip-cat="Property">Property</button>
+        <button type="button" class="os-strip-pill" data-strip-cat="Electronics">Electronics</button>
+        <button type="button" class="os-strip-pill" data-strip-cat="Furniture">Furniture</button>
+        <button type="button" class="os-strip-pill" data-strip-cat="Home & Living">Home &amp; Living</button>
+        <button type="button" class="os-strip-pill" data-strip-cat="Fashion">Fashion</button>
+        <button type="button" class="os-strip-pill" data-strip-cat="Services">Services</button>
+        <button type="button" class="os-strip-pill" data-strip-cat="Sports">Sports</button>
+        <button type="button" class="os-strip-pill" data-strip-cat="Books">Books</button>
+        <button type="button" class="os-strip-pill" data-strip-cat="Kids">Kids</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- OPENSOOQ COMPACT PROMO BANNER -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-eyebrow">🇳🇵 NEPAL'S #1 OPEN CLASSIFIEDS</div>
+      <h1>Buy &amp; Sell Anything in Nepal — Fast &amp; Free</h1>
+      <p>Connect directly with thousands of verified buyers and sellers across Kathmandu, Pokhara, Lalitpur, Chitwan, and all 77 districts.</p>
+      <div class="hero-cta-row">
+        <button class="btn post-ad-btn" onclick="openSell()">＋ Post Free Ad Now</button>
+        <button class="btn hero-browse" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Browse Latest Ads</button>
+      </div>
+    </div>
+    <div class="hero-stats-box">
+      <div class="hero-stat-pill">
+        <strong>12+</strong>
+        <span>Categories</span>
+      </div>
+      <div class="hero-stat-pill">
+        <strong>77</strong>
+        <span>Districts Covered</span>
+      </div>
+      <div class="hero-stat-pill">
+        <strong>100% Free</strong>
+        <span>Direct Chat</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPENSOOQ CATEGORY DIRECTORY -->
+  <section class="container" id="categories">
+    <div class="heading">
+      <h2>Browse by Category</h2>
+    </div>
+    <div class="categories" id="category-list">
+      <div class="category" data-category="Mobiles">
+        <span>📱</span>
+        <div class="category-text"><p>Mobiles</p><small>Phones &amp; Tablets</small></div>
+      </div>
+      <div class="category" data-category="Vehicles">
+        <span>🚗</span>
+        <div class="category-text"><p>Vehicles</p><small>Cars &amp; Bikes</small></div>
+      </div>
+      <div class="category" data-category="Property">
+        <span>🏡</span>
+        <div class="category-text"><p>Property</p><small>Sale &amp; Rent</small></div>
+      </div>
+      <div class="category" data-category="Electronics">
+        <span>💻</span>
+        <div class="category-text"><p>Electronics</p><small>Laptops &amp; TVs</small></div>
+      </div>
+      <div class="category" data-category="Furniture">
+        <span>🛋️</span>
+        <div class="category-text"><p>Furniture</p><small>Home &amp; Office</small></div>
+      </div>
+      <div class="category" data-category="Home & Living">
+        <span>🏠</span>
+        <div class="category-text"><p>Home &amp; Living</p><small>Appliances &amp; Decor</small></div>
+      </div>
+      <div class="category" data-category="Fashion">
+        <span>👕</span>
+        <div class="category-text"><p>Fashion</p><small>Men &amp; Women</small></div>
+      </div>
+      <div class="category" data-category="Services">
+        <span>🛠️</span>
+        <div class="category-text"><p>Services</p><small>Repairs &amp; Pros</small></div>
+      </div>
+      <div class="category" data-category="Sports">
+        <span>⚽</span>
+        <div class="category-text"><p>Sports</p><small>Fitness &amp; Gear</small></div>
+      </div>
+      <div class="category" data-category="Books">
+        <span>📚</span>
+        <div class="category-text"><p>Books</p><small>Study &amp; Novels</small></div>
+      </div>
+      <div class="category" data-category="Kids">
+        <span>🧸</span>
+        <div class="category-text"><p>Kids</p><small>Toys &amp; Baby</small></div>
+      </div>
+      <div class="category" data-category="Other">
+        <span>✨</span>
+        <div class="category-text"><p>Other</p><small>More Listings</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLASSIFIEDS FEED -->
+  <section class="container" id="products">
+    <div class="heading">
+      <h2 id="product-heading">Fresh Recommendations</h2>
+      <button class="btn light" id="show-all">Clear Filters</button>
+    </div>
+
+    <div class="nb-browse-toolbar">
+      <div class="product-tabs">
+        <button type="button" id="trending-tab" class="product-tab active">🔥 Featured &amp; Trending</button>
+        <button type="button" id="latest-tab" class="product-tab">🕒 Latest Ads</button>
+      </div>
+
+      <div class="os-toolbar-controls">
+        <span class="os-results-count" id="results-count-label">0 ads</span>
+        <select id="sort-select" class="os-sort-select" aria-label="Sort listings">
+          <option value="default">Sort: Recommended</option>
+          <option value="newest">Newest First</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+        <div class="os-view-toggle" role="group" aria-label="Layout view">
+          <button type="button" id="view-grid-btn" class="os-view-btn active" title="Grid View">⊞</button>
+          <button type="button" id="view-list-btn" class="os-view-btn" title="List View">☰</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="products" id="product-list">
+      <div class="empty">Connecting to Nepal Bazaar...</div>
+    </div>
+  </section>
+
+  <!-- SELL CALLOUT -->
+  <section class="container">
+    <div class="panel">
+      <div>
+        <h2>Have something to sell? Post your ad for free!</h2>
+        <p>Reach buyers across Nepal in minutes with photos, specifications, and instant chat.</p>
+      </div>
+      <button class="btn post-ad-btn" id="sell-main">＋ Post an Ad</button>
+    </div>
+  </section>
+
+  <!-- OPENSOOQ MULTI-COLUMN FOOTER -->
+  <footer>
+    <div class="os-footer-grid">
+      <div class="os-footer-col">
+        <div class="logo" style="margin-bottom:8px;">
+          <span class="os-logo-badge">NB</span>
+          Nepal<span>Bazaar</span>
+        </div>
+        <p style="font-size:13px;line-height:1.6;">Nepal's open classifieds marketplace connecting local buyers and sellers directly across all 7 provinces.</p>
+      </div>
+      <div class="os-footer-col">
+        <h4>Popular Categories</h4>
+        <div class="os-footer-links">
+          <a href="#products" onclick="quickSelectCategory('Mobiles')">Mobiles</a>
+          <a href="#products" onclick="quickSelectCategory('Vehicles')">Vehicles</a>
+          <a href="#products" onclick="quickSelectCategory('Property')">Property</a>
+          <a href="#products" onclick="quickSelectCategory('Electronics')">Electronics</a>
+          <a href="#products" onclick="quickSelectCategory('Furniture')">Furniture</a>
+          <a href="#products" onclick="quickSelectCategory('Services')">Services</a>
+        </div>
+      </div>
+      <div class="os-footer-col">
+        <h4>Quick Actions</h4>
+        <div class="os-footer-links">
+          <a href="#" onclick="event.preventDefault();openSell()">Post Free Ad</a>
+          <a href="#" onclick="event.preventDefault();openChat()">My Chats</a>
+          <a href="#" onclick="event.preventDefault();showFavorites()">Saved Favorites</a>
+          <a href="#" onclick="event.preventDefault();openAuth()">Login / Register</a>
+        </div>
+      </div>
+    </div>
+    <div class="os-footer-bottom">
+      <span>© 2026 Nepal Bazaar. All rights reserved.</span>
+      <span id="account-status"></span>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <div class="mobile-nav">
+    <a href="#home" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 10.5L12 3l9 7.5V21H3z"/>
+        <path d="M9 17h6"/>
+      </svg>
+      <span>Home</span>
+    </a>
+
+    <a href="#categories" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1"/>
+        <rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/>
+        <rect x="14" y="14" width="7" height="7" rx="1"/>
+      </svg>
+      <span>Categories</span>
+    </a>
+
+    <a href="#" id="sell-mobile" class="mobile-nav-item sell-nav">
+      <span class="sell-icon">＋</span>
+      <span>Post Ad</span>
+    </a>
+
+    <a href="#" id="chat-mobile" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+      <span>Chats</span>
+    </a>
+
+    <a href="#" id="account-mobile" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21a8 8 0 0 1 16 0"/>
+      </svg>
+      <span>Account</span>
+    </a>
+  </div>
+
+  <!-- FLOATING MOBILE POST AD PILL -->
+  <div class="post-ad-bar" id="post-ad-bar">
+    <button type="button" onclick="openSell()">
+      <span>＋ Post Free Ad</span>
+      <svg viewBox="0 0 24 24">
+        <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
+        <circle cx="12" cy="13" r="3"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- REAL-TIME CHAT MODAL -->
+  <div class="chat-modal" id="chat-modal">
+    <div class="chat-window">
+      <div class="chat-header">
+        <h2 id="chat-heading">💬 My Chats</h2>
+        <button class="btn light" id="chat-close">✕</button>
+      </div>
+      <div class="chat-body" id="chat-body">Loading conversations...</div>
+      <form class="chat-compose" id="chat-form" style="display:none">
+        <label for="chat-file" class="chat-attach" title="Attach image or document">+</label>
+        <input type="file" id="chat-file" accept="image/*,.pdf,.doc,.docx,.txt">
+        <input type="text" id="chat-input" placeholder="Write a message..." autocomplete="off">
+        <button type="submit" id="chat-send">➤</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT PROFILE MODAL -->
+  <div class="modal" id="edit-profile-modal">
+    <div class="dialog">
+      <h2>Edit Profile</h2>
+      <form id="edit-profile-form">
+        <div class="field">
+          <label>Full Name</label>
+          <input id="edit-full-name" type="text" placeholder="Your full name">
+        </div>
+        <div class="field">
+          <label>Username</label>
+          <input id="edit-username" type="text" placeholder="Your username">
+        </div>
+        <div class="field">
+          <label>Location</label>
+          <input id="edit-location" type="text" placeholder="Your city or location">
+        </div>
+        <button class="btn primary" type="submit" style="width:100%;">Save Changes</button>
+        <p class="message" id="edit-profile-message"></p>
+        <button class="btn light" type="button" id="edit-profile-close" style="width:100%;margin-top:10px;">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MY PROFILE PAGE -->
+  <div class="modal" id="profile-modal">
+    <div class="dialog">
+      <div class="profile-hero-header">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="margin:0;color:white;">My Account</h2>
+          <button class="btn light" id="profile-close" style="background:rgba(255,255,255,0.2);color:white;border:none;">✕</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:16px;margin-top:20px;">
+          <div style="text-align:center;flex-shrink:0;">
+            <img id="profile-avatar" src="" alt="Profile Picture" style="width:74px;height:74px;border-radius:50%;background:white;border:3px solid white;object-fit:cover;display:none;">
+            <div id="profile-avatar-placeholder" style="width:74px;height:74px;border-radius:50%;background:white;color:var(--os-blue);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;">👤</div>
+            <label for="profile-photo-input" style="display:block;margin-top:6px;font-size:11.5px;color:white;cursor:pointer;text-decoration:underline;">Change Photo</label>
+            <input type="file" id="profile-photo-input" accept="image/*" style="display:none;">
+          </div>
+
+          <div>
+            <h2 id="profile-name" style="margin:0 0 4px;color:white;">My Account</h2>
+            <p id="profile-email" style="font-size:13.5px;color:rgba(255,255,255,0.9);"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-body-content">
+        <button class="btn post-ad-btn" id="profile-post" style="width:100%;padding:13px;margin-bottom:20px;font-size:15px;">＋ Post a New Ad</button>
+
+        <h3 style="margin-bottom:10px;font-size:15px;font-weight:800;">My Ads Overview</h3>
+        <div class="profile-stats-grid">
+          <div class="profile-stat-card">
+            <h2 id="profile-active-count">0</h2>
+            <p style="font-size:13px;color:var(--muted);font-weight:600;">Active Ads</p>
+          </div>
+          <div class="profile-stat-card">
+            <h2 id="profile-pending-count" style="color:var(--ink);">0</h2>
+            <p style="font-size:13px;color:var(--muted);font-weight:600;">Pending Review</p>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:10px;font-size:15px;font-weight:800;">Account &amp; Activity</h3>
+        <div class="profile-menu-list">
+          <button class="btn profile-menu-btn" id="profile-my-listings">📦 My Posted Ads</button>
+          <button class="btn profile-menu-btn" id="profile-favorites">♥ Saved Favorites</button>
+          <button class="btn profile-menu-btn" id="profile-messages">💬 Chats</button>
+          <button class="btn profile-menu-btn" id="profile-edit">✏️ Edit Profile</button>
+          <button class="btn profile-menu-btn" id="admin-panel-button" style="display:none;border-color:#0166d6;color:#0166d6;background:#eaf3ff;">🛡️ Seller Verification Admin</button>
+        </div>
+
+        <button class="btn light" id="profile-logout" style="width:100%;margin-top:20px;color:#dc2626;padding:13px;">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELLER VERIFICATION ADMIN PANEL -->
+  <div class="modal" id="admin-panel-modal">
+    <div class="dialog" style="max-width:600px;">
+      <h2 style="color:var(--os-blue);">🛡️ Seller Verification</h2>
+      <p style="margin:6px 0 14px;color:var(--muted);font-size:13.5px;">Search for a seller to review or toggle their verified badge status.</p>
+      <div class="field">
+        <input id="admin-seller-search" type="text" placeholder="Search seller by name or username...">
+      </div>
+      <div id="admin-seller-results"></div>
+      <button class="btn light" data-close="admin-panel-modal" style="width:100%;margin-top:16px;">Close</button>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal" id="auth-modal">
+    <div class="dialog">
+      <h2 id="auth-title">Login to Nepal Bazaar</h2>
+      <form id="auth-form">
+        <div class="field" id="name-field" style="display:none">
+          <label>Full Name</label>
+          <input id="full-name" placeholder="Enter your full name">
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input id="email" type="email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input id="password" type="password" required minlength="6" placeholder="At least 6 characters">
+        </div>
+        <button class="btn primary" style="width:100%" id="auth-submit" type="submit">Login</button>
+      </form>
+      <p class="message" id="auth-message"></p>
+      <p style="margin-top:14px;font-size:13.5px;color:var(--muted);">
+        <span id="auth-switch-text">Don't have an account?</span>
+        <a href="#" id="auth-switch" style="color:var(--os-blue);font-weight:700;">Register now</a>
+      </p>
+      <div class="actions">
+        <button class="btn light" data-close="auth-modal">Close</button>
+        <button class="btn light" id="logout-button" style="display:none">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREATE LISTING MODAL -->
+  <div class="modal" id="sell-modal">
+    <div class="dialog" style="max-width:540px;">
+      <h2>Post a Free Ad</h2>
+      <form id="listing-form">
+        <div class="field"><label>Ad Title</label><input id="listing-title" required maxlength="100" placeholder="e.g. iPhone 15 Pro Max 256GB"></div>
+        <div class="field"><label>Description</label><textarea id="listing-description" placeholder="Include condition, features, accessories, and reason for selling..."></textarea></div>
+        <div class="field"><label>Price (NPR)</label><input id="listing-price" type="number" min="0" step="1" required placeholder="Enter price in Rs."></div>
+        <div class="field">
+          <label>Category</label>
+          <select id="listing-category" required>
+            <option value="">Choose category</option>
+            <option>Mobiles</option>
+            <option>Electronics</option>
+            <option>Fashion</option>
+            <option>Vehicles</option>
+            <option>Furniture</option>
+            <option>Home &amp; Living</option>
+            <option>Sports</option>
+            <option>Books</option>
+            <option>Kids</option>
+            <option>Property</option>
+            <option>Services</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Condition</label>
+          <select id="listing-condition">
+            <option>Used</option>
+            <option>New</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Province</label>
+          <select id="listing-province" required>
+            <option value="">Choose Province</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>District</label>
+          <select id="listing-district" required disabled>
+            <option value="">Choose District</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Photos <span class="field-hint">(up to 8 photos, max 5 MB each)</span></label>
+          <div class="photo-picker-card">
+            <div class="photo-picker-icon">＋</div>
+            <div>
+              <strong>Upload Ad Photos</strong>
+              <p>Ads with clear photos get up to 5x more views.</p>
+            </div>
+            <input id="listing-image" type="file" accept="image/*" multiple>
+          </div>
+          <div id="listing-image-preview" class="image-preview-grid" aria-live="polite"></div>
+          <p id="listing-photo-count" class="field-hint">No photos selected. First photo will be the cover.</p>
+        </div>
+        <button class="btn post-ad-btn" style="width:100%;padding:12px;" id="publish-button" type="submit">Publish Ad Now</button>
+      </form>
+      <p class="message" id="listing-message"></p>
+      <div class="actions"><button class="btn light" data-close="sell-modal">Close</button></div>
+    </div>
+  </div>
+
+  <!-- EDIT LISTING MODAL -->
+  <div class="modal" id="edit-modal">
+    <div class="dialog" style="max-width:540px;">
+      <h2>Edit Your Ad</h2>
+      <form id="edit-form">
+        <div class="field">
+          <label>Ad Title</label>
+          <input id="edit-title" required maxlength="100">
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea id="edit-description"></textarea>
+        </div>
+        <div class="field">
+          <label>Price (NPR)</label>
+          <input id="edit-price" type="number" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select id="edit-category" required>
+            <option value="">Choose category</option>
+            <option>Mobiles</option>
+            <option>Electronics</option>
+            <option>Fashion</option>
+            <option>Vehicles</option>
+            <option>Furniture</option>
+            <option>Home &amp; Living</option>
+            <option>Sports</option>
+            <option>Books</option>
+            <option>Kids</option>
+            <option>Property</option>
+            <option>Services</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Condition</label>
+          <select id="edit-condition">
+            <option>Used</option>
+            <option>New</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Province</label>
+          <select id="edit-province" required>
+            <option value="">Choose Province</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>District</label>
+          <select id="edit-district" required disabled>
+            <option value="">Choose District</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Add More Photos (optional, up to 8 total)</label>
+          <input id="edit-image" type="file" accept="image/*" multiple>
+          <p class="field-hint">Existing photos will be kept. New photos will be added to the end.</p>
+        </div>
+        <button class="btn primary" id="edit-save" type="submit" style="width:100%">Save Changes</button>
+      </form>
+      <p class="message" id="edit-message"></p>
+      <div class="actions">
+        <button class="btn light" type="button" data-close="edit-modal">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    /* SUPABASE SETTINGS */
+    const SUPABASE_URL = "https://wefnapnaxovixekjocoa.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_r_cVknvX2hmV4Duo3g_J7w__zrPM5sx";
+
+    const $ = id => document.getElementById(id);
+    const money = value => "रु " + Number(value).toLocaleString("en-IN");
+
+    let db = null;
+    let currentUser = null;
+    let editingListing = null;
+    let allListings = [];
+    let favoriteIds = new Set();
+    let signupMode = false;
+    let currentConversationId = null;
+    let chatSubscription = null;
+
+    /* NEPAL PROVINCES AND DISTRICTS */
+    const nepalLocations = {
+      "Koshi Province": [
+        "Bhojpur","Dhankuta","Ilam","Jhapa","Khotang",
+        "Morang","Okhaldhunga","Panchthar","Sankhuwasabha",
+        "Solukhumbu","Sunsari","Taplejung","Terhathum","Udayapur"
+      ],
+      "Madhesh Province": [
+        "Bara","Dhanusha","Mahottari","Parsa","Rautahat",
+        "Saptari","Sarlahi","Siraha"
+      ],
+      "Bagmati Province": [
+        "Bhaktapur","Chitwan","Dhading","Dolakha","Kathmandu",
+        "Kavrepalanchok","Lalitpur","Makwanpur","Nuwakot",
+        "Ramechhap","Rasuwa","Sindhuli","Sindhupalchok"
+      ],
+      "Gandaki Province": [
+        "Baglung","Gorkha","Kaski","Lamjung","Manang",
+        "Mustang","Myagdi","Nawalpur","Parbat","Syangja","Tanahun"
+      ],
+      "Lumbini Province": [
+        "Arghakhanchi","Banke","Bardiya","Dang","Eastern Rukum",
+        "Gulmi","Kapilvastu","Palpa","Parasi","Pyuthan",
+        "Rolpa","Rupandehi"
+      ],
+      "Karnali Province": [
+        "Dailekh","Dolpa","Humla","Jajarkot","Jumla",
+        "Kalikot","Mugu","Salyan","Surkhet","Western Rukum"
+      ],
+      "Sudurpashchim Province": [
+        "Achham","Baitadi","Bajhang","Bajura","Dadeldhura",
+        "Darchula","Doti","Kailali","Kanchanpur"
+      ]
+    };
+
+    /* LOCATION FILTERS */
+    function setupLocationFilters() {
+      const provinceSelect = $("province-filter");
+      const districtSelect = $("district-filter");
+
+      Object.keys(nepalLocations).forEach(province => {
+        const option = document.createElement("option");
+        option.value = province;
+        option.textContent = province;
+        provinceSelect.appendChild(option);
+      });
+
+      provinceSelect.addEventListener("change", () => {
+        const province = provinceSelect.value;
+        districtSelect.innerHTML = '<option value="">All Districts</option>';
+
+        if (province) {
+          nepalLocations[province].forEach(district => {
+            const option = document.createElement("option");
+            option.value = district;
+            option.textContent = district;
+            districtSelect.appendChild(option);
+          });
+          districtSelect.disabled = false;
+        } else {
+          districtSelect.disabled = true;
+        }
+        applyAllFilters();
+        if (typeof updateFilterCount === "function") updateFilterCount();
+      });
+
+      districtSelect.addEventListener("change", () => {
+        applyAllFilters();
+        if (typeof updateFilterCount === "function") updateFilterCount();
+      });
+    }
+
+    setupLocationFilters();
+
+    /* SELLING LOCATION DROPDOWNS */
+    function setupSellingLocations() {
+      const provinceSelect = $("listing-province");
+      const districtSelect = $("listing-district");
+
+      Object.keys(nepalLocations).forEach(province => {
+        const option = document.createElement("option");
+        option.value = province;
+        option.textContent = province;
+        provinceSelect.appendChild(option);
+      });
+
+      provinceSelect.addEventListener("change", () => {
+        const province = provinceSelect.value;
+        districtSelect.innerHTML = '<option value="">Choose District</option>';
+
+        if (province) {
+          nepalLocations[province].forEach(district => {
+            const option = document.createElement("option");
+            option.value = district;
+            option.textContent = district;
+            districtSelect.appendChild(option);
+          });
+          districtSelect.disabled = false;
+        } else {
+          districtSelect.disabled = true;
+        }
+      });
+    }
+
+    setupSellingLocations();
+
+    /* EDIT LOCATION DROPDOWNS */
+    function setupEditLocations() {
+      const provinceSelect = $("edit-province");
+      const districtSelect = $("edit-district");
+
+      Object.keys(nepalLocations).forEach(province => {
+        const option = document.createElement("option");
+        option.value = province;
+        option.textContent = province;
+        provinceSelect.appendChild(option);
+      });
+
+      provinceSelect.addEventListener("change", () => {
+        const province = provinceSelect.value;
+        districtSelect.innerHTML = '<option value="">Choose District</option>';
+
+        if (province) {
+          nepalLocations[province].forEach(district => {
+            const option = document.createElement("option");
+            option.value = district;
+            option.textContent = district;
+            districtSelect.appendChild(option);
+          });
+          districtSelect.disabled = false;
+        } else {
+          districtSelect.disabled = true;
+        }
+      });
+    }
+
+    setupEditLocations();
+
+    /* MODALS */
+    function showModal(id) {
+      $(id).classList.add("open");
+    }
+
+    function hideModal(id) {
+      $(id).classList.remove("open");
+    }
+
+    /* PAGE LOADING EFFECT */
+    function showPageLoader() {
+      $("page-loader").classList.add("show");
+    }
+
+    function hidePageLoader() {
+      $("page-loader").classList.remove("show");
+    }
+
+    document.addEventListener("click", function(e) {
+      const target = e.target.closest(
+        '.product, a[href="#home"], a[href="#products"], ' +
+        '#favorites-side, #sell-top, #sell-mobile, #sell-main, ' +
+        '#chat-top, #chat-mobile, #account-top, #account-mobile, ' +
+        '#profile-post, #profile-my-listings, #profile-favorites, ' +
+        '#profile-messages, #profile-edit'
+      );
+
+      if (!target) return;
+      showPageLoader();
+      setTimeout(hidePageLoader, 380);
+    }, true);
+
+    function setMessage(id, message, isError = true) {
+      $(id).textContent = message;
+      $(id).style.color = isError ? "#dc2626" : "#10a352";
+    }
+
+    document.querySelectorAll("[data-close]").forEach(button => {
+      button.addEventListener("click", () => {
+        hideModal(button.dataset.close);
+      });
+    });
+
+    /* AUTHENTICATION */
+    function openAuth() {
+      $("auth-message").textContent = "";
+      showModal("auth-modal");
+    }
+
+    async function checkAdminAccess() {
+      const button = $("admin-panel-button");
+      if (!button) return;
+
+      button.style.display = "none";
+      if (!currentUser || !db) return;
+
+      const { data, error } = await db
+        .from("site_admins")
+        .select("user_id")
+        .eq("user_id", currentUser.id)
+        .maybeSingle();
+
+      if (error) {
+        console.error("Admin access check:", error.message);
+        return;
+      }
+
+      if (data) {
+        button.style.display = "flex";
+      }
+    }
+
+    async function loadAdminSellers() {
+      const results = $("admin-seller-results");
+      const search = $("admin-seller-search").value.trim().toLowerCase();
+
+      results.textContent = "Loading sellers...";
+
+      const { data, error } = await db
+        .from("profiles")
+        .select("id,full_name,username,is_verified")
+        .order("full_name");
+
+      if (error) {
+        results.textContent = "Could not load sellers: " + error.message;
+        return;
+      }
+
+      results.innerHTML = "";
+
+      const sellers = (data || []).filter(seller => {
+        const name = (seller.full_name || "").toLowerCase();
+        const username = (seller.username || "").toLowerCase();
+        return name.includes(search) || username.includes(search);
+      });
+
+      if (!sellers.length) {
+        results.textContent = "No sellers found.";
+        return;
+      }
+
+      sellers.forEach(seller => {
+        const item = document.createElement("div");
+        item.style.cssText =
+          "padding:14px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:var(--surface-subtle);";
+
+        const name = document.createElement("strong");
+        name.textContent = seller.full_name || seller.username || "Unnamed Seller";
+
+        const status = document.createElement("p");
+        status.style.cssText = "font-size:13px;margin-top:4px;color:var(--muted);";
+        status.textContent = seller.is_verified ? "✓ Verified Seller" : "Not Verified";
+
+        const button = document.createElement("button");
+        button.textContent = seller.is_verified
+          ? "Remove Verification"
+          : "✓ Verify Seller";
+
+        button.style.cssText = seller.is_verified
+          ? "margin-top:10px;padding:8px 14px;background:#fff;border:1px solid #dc2626;color:#dc2626;border-radius:8px;font-weight:700;"
+          : "margin-top:10px;padding:8px 14px;background:#0166d6;border:0;color:white;border-radius:8px;font-weight:700;";
+
+        button.addEventListener("click", async () => {
+          button.disabled = true;
+          button.textContent = "Please wait...";
+
+          const { error } = await db.rpc("set_seller_verified", {
+            p_seller_id: seller.id,
+            p_verified: !seller.is_verified
+          });
+
+          if (error) {
+            alert("Verification failed: " + error.message);
+            button.disabled = false;
+            button.textContent = seller.is_verified
+              ? "Remove Verification"
+              : "✓ Verify Seller";
+            return;
+          }
+
+          await loadAdminSellers();
+        });
+
+        item.appendChild(name);
+        item.appendChild(status);
+        item.appendChild(button);
+        results.appendChild(item);
+      });
+    }
+
+    $("admin-panel-button").addEventListener("click", async () => {
+      showModal("admin-panel-modal");
+      await loadAdminSellers();
+    });
+
+    $("admin-seller-search").addEventListener("input", loadAdminSellers);
+
+    function updateAccount() {
+      $("account-top").textContent = currentUser ? "My Account" : "Login / Register";
+      $("account-status").textContent = currentUser ? "Signed in as " + currentUser.email : "";
+      $("logout-button").style.display = currentUser ? "block" : "none";
+      checkAdminAccess();
+    }
+
+    /* MY PROFILE PAGE */
+    async function openProfile() {
+      if (!currentUser) {
+        openAuth();
+        return;
+      }
+
+      showModal("profile-modal");
+
+      const email = currentUser.email || "";
+      let name = currentUser.user_metadata?.full_name || email.split("@")[0];
+
+      $("profile-name").textContent = name;
+      $("profile-email").textContent = email;
+
+      const avatar = name.trim().charAt(0).toUpperCase() || "👤";
+
+      $("profile-avatar").style.display = "none";
+      $("profile-avatar-placeholder").style.display = "flex";
+      $("profile-avatar-placeholder").textContent = avatar;
+
+      const { data: profile } = await db
+        .from("profiles")
+        .select("full_name,username,avatar_url")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+      if (profile) {
+        name = profile.full_name || profile.username || name;
+        $("profile-name").textContent = name;
+        $("profile-avatar-placeholder").textContent =
+          name.trim().charAt(0).toUpperCase() || "👤";
+
+        if (profile.avatar_url) {
+          $("profile-avatar").src = profile.avatar_url;
+          $("profile-avatar").style.display = "block";
+          $("profile-avatar-placeholder").style.display = "none";
+        }
+      }
+
+      const { data: listings, error } = await db
+        .from("listings")
+        .select("id,status")
+        .eq("user_id", currentUser.id);
+
+      if (error) {
+        console.error("Profile listings error:", error);
+        return;
+      }
+
+      const active = (listings || []).filter(x => x.status === "active").length;
+      const pending = (listings || []).filter(x => x.status === "pending").length;
+
+      $("profile-active-count").textContent = active;
+      $("profile-pending-count").textContent = pending;
+    }
+
+    $("profile-close").onclick = () => hideModal("profile-modal");
+
+    $("profile-post").onclick = () => {
+      hideModal("profile-modal");
+      openSell();
+    };
+
+    $("profile-my-listings").onclick = () => {
+      hideModal("profile-modal");
+      $("product-heading").textContent = "My Posted Ads";
+      $("search").value = "";
+      renderListings(allListings.filter(item => item.user_id === currentUser.id));
+      $("products").scrollIntoView({ behavior: "smooth" });
+    };
+
+    $("profile-favorites").onclick = () => {
+      hideModal("profile-modal");
+      showFavorites();
+    };
+
+    $("profile-messages").onclick = () => {
+      hideModal("profile-modal");
+      openChat();
+    };
+
+    $("profile-logout").onclick = () => {
+      hideModal("profile-modal");
+      logout();
+    };
+
+    /* PROFILE PHOTO UPLOAD */
+    $("profile-photo-input").addEventListener("change", async e => {
+      const file = e.target.files[0];
+      if (!file || !currentUser) return;
+
+      if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        e.target.value = "";
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert("Please choose an image smaller than 5 MB.");
+        e.target.value = "";
+        return;
+      }
+
+      try {
+        const extension = file.name.split(".").pop().toLowerCase();
+        const filePath = currentUser.id + "/" + Date.now() + "." + extension;
+
+        const { error: uploadError } = await db.storage
+          .from("profile-photos")
+          .upload(filePath, file, {
+            contentType: file.type,
+            upsert: false
+          });
+
+        if (uploadError) throw uploadError;
+
+        const { data: urlData } = db.storage
+          .from("profile-photos")
+          .getPublicUrl(filePath);
+
+        const photoUrl = urlData.publicUrl;
+
+        const { error: saveError } = await db
+          .from("profiles")
+          .upsert({
+            id: currentUser.id,
+            avatar_url: photoUrl
+          }, { onConflict: "id" });
+
+        if (saveError) throw saveError;
+
+        $("profile-avatar").src = photoUrl;
+        $("profile-avatar").style.display = "block";
+        $("profile-avatar-placeholder").style.display = "none";
+
+        alert("Profile picture updated successfully!");
+      } catch (error) {
+        console.error("Photo upload error:", error);
+        alert("Photo upload failed: " + error.message);
+      }
+
+      e.target.value = "";
+    });
+
+    /* EDIT PROFILE */
+    $("profile-edit").onclick = async () => {
+      if (!currentUser) return;
+      hideModal("profile-modal");
+
+      const { data: profile } = await db
+        .from("profiles")
+        .select("full_name,username,location")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+      $("edit-full-name").value =
+        profile?.full_name || currentUser.user_metadata?.full_name || "";
+      $("edit-username").value = profile?.username || "";
+      $("edit-location").value = profile?.location || "";
+      $("edit-profile-message").textContent = "";
+
+      showModal("edit-profile-modal");
+    };
+
+    $("edit-profile-close").onclick = () => hideModal("edit-profile-modal");
+
+    $("edit-profile-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!currentUser || !db) return;
+
+      const fullName = $("edit-full-name").value.trim();
+      const username = $("edit-username").value.trim();
+      const location = $("edit-location").value.trim();
+
+      if (!fullName || !username) {
+        $("edit-profile-message").textContent = "Please enter your name and username.";
+        return;
+      }
+
+      const button = e.submitter;
+      button.disabled = true;
+      button.textContent = "Saving...";
+
+      const { error } = await db
+        .from("profiles")
+        .upsert({
+          id: currentUser.id,
+          full_name: fullName,
+          username: username,
+          location: location
+        }, { onConflict: "id" });
+
+      if (error) {
+        $("edit-profile-message").textContent = error.message;
+        button.disabled = false;
+        button.textContent = "Save Changes";
+        return;
+      }
+
+      await db.auth.updateUser({
+        data: { full_name: fullName }
+      });
+
+      $("edit-profile-message").textContent = "Profile updated successfully!";
+      button.disabled = false;
+      button.textContent = "Save Changes";
+
+      hideModal("edit-profile-modal");
+      await openProfile();
+    });
+
+    async function logout() {
+      if (!db) return;
+
+      const { error } = await db.auth.signOut();
+      if (error) {
+        setMessage("auth-message", error.message);
+        return;
+      }
+
+      currentUser = null;
+      favoriteIds.clear();
+      updateAccount();
+      hideModal("auth-modal");
+      await loadListings();
+    }
+
+    $("account-top").onclick = () => {
+      if (currentUser) openProfile();
+      else openAuth();
+    };
+
+    $("account-mobile").onclick = e => {
+      e.preventDefault();
+      if (currentUser) openProfile();
+      else openAuth();
+    };
+
+    $("logout-button").onclick = logout;
+
+    $("auth-switch").onclick = e => {
+      e.preventDefault();
+      signupMode = !signupMode;
+
+      $("name-field").style.display = signupMode ? "block" : "none";
+      $("full-name").required = signupMode;
+      $("auth-title").textContent = signupMode ? "Create Your Free Account" : "Login to Nepal Bazaar";
+      $("auth-submit").textContent = signupMode ? "Register" : "Login";
+      $("auth-switch-text").textContent = signupMode ? "Already have an account?" : "Don't have an account?";
+      $("auth-switch").textContent = signupMode ? "Login" : "Register now";
+      $("auth-message").textContent = "";
+    };
+
+    $("auth-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!db) return;
+
+      const email = $("email").value.trim();
+      const password = $("password").value;
+      const button = $("auth-submit");
+
+      button.disabled = true;
+      button.textContent = "Please wait...";
+
+      try {
+        if (signupMode) {
+          const fullName = $("full-name").value.trim();
+          const { data, error } = await db.auth.signUp({
+            email,
+            password,
+            options: { data: { full_name: fullName } }
+          });
+
+          if (error) throw error;
+
+          if (data.session) {
+            currentUser = data.user;
+            updateAccount();
+            hideModal("auth-modal");
+            await loadFavorites();
+            await loadListings();
+          } else {
+            setMessage("auth-message", "Account created. Please check your email to confirm your account.", false);
+          }
+        } else {
+          const { data, error } = await db.auth.signInWithPassword({
+            email,
+            password
+          });
+
+          if (error) throw error;
+
+          currentUser = data.user;
+          updateAccount();
+          hideModal("auth-modal");
+          await loadFavorites();
+          await loadListings();
+        }
+      } catch (error) {
+        setMessage("auth-message", error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = signupMode ? "Register" : "Login";
+      }
+    });
+
+    /* SELLING */
+    function openSell() {
+      if (!currentUser) {
+        openAuth();
+        setMessage("auth-message", "Please log in to post an ad.");
+        return;
+      }
+
+      $("listing-message").textContent = "";
+      showModal("sell-modal");
+    }
+
+    $("sell-top").onclick = openSell;
+    $("sell-main").onclick = openSell;
+    $("sell-mobile").onclick = e => {
+      e.preventDefault();
+      openSell();
+    };
+
+    /* FAVORITES */
+    async function loadFavorites() {
+      favoriteIds = new Set();
+      if (!currentUser || !db) return;
+
+      const { data, error } = await db
+        .from("favorites")
+        .select("listing_id")
+        .eq("user_id", currentUser.id);
+
+      if (error) {
+        console.error("Favorites loading error:", error);
+        return;
+      }
+
+      (data || []).forEach(item => {
+        favoriteIds.add(item.listing_id);
+      });
+    }
+
+    async function toggleFavorite(item, button) {
+      if (!currentUser) {
+        openAuth();
+        setMessage("auth-message", "Please log in to save favorites.");
+        return;
+      }
+
+      button.disabled = true;
+
+      try {
+        if (favoriteIds.has(item.id)) {
+          const { error } = await db.from("favorites")
+            .delete()
+            .eq("user_id", currentUser.id)
+            .eq("listing_id", item.id);
+
+          if (error) throw error;
+          favoriteIds.delete(item.id);
+          button.textContent = "♡";
+        } else {
+          const { error } = await db.from("favorites")
+            .insert({
+              user_id: currentUser.id,
+              listing_id: item.id
+            });
+
+          if (error) throw error;
+          favoriteIds.add(item.id);
+          button.textContent = "♥";
+        }
+      } catch (error) {
+        alert("Favorite error: " + error.message);
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function showFavorites() {
+      if (!currentUser) {
+        openAuth();
+        setMessage("auth-message", "Please log in to view your favorites.");
+        return;
+      }
+
+      await loadFavorites();
+      $("product-heading").textContent = "My Saved Favorites";
+      $("search").value = "";
+      renderListings(allListings.filter(item => favoriteIds.has(item.id)));
+      $("products").scrollIntoView({ behavior: "smooth" });
+    }
+
+    if ($("favorites-side")) {
+      $("favorites-side").onclick = showFavorites;
+    }
+
+    /* PRODUCT DETAILS WITH SELLER REVIEWS & SAFETY TIPS */
+    async function showProductDetails(item) {
+      const overlay = document.createElement("div");
+      overlay.className = "product-detail-overlay";
+
+      const panel = document.createElement("div");
+      panel.className = "product-detail-panel";
+
+      const topBar = document.createElement("div");
+      topBar.className = "detail-topbar";
+
+      const breadcrumb = document.createElement("div");
+      breadcrumb.className = "detail-breadcrumb";
+      breadcrumb.textContent = "All Nepal  ›  " + (item.category || "Other") + "  ›  " + (item.location || "Nepal");
+
+      const close = document.createElement("button");
+      close.textContent = "✕ Close Ad";
+      close.className = "btn light";
+      close.id = "close-detail";
+      close.onclick = () => overlay.remove();
+      topBar.append(breadcrumb, close);
+
+      overlay.onclick = e => {
+        if (e.target === overlay) overlay.remove();
+      };
+
+      const images = Array.isArray(item.image_urls) && item.image_urls.length
+        ? item.image_urls
+        : ["https://placehold.co/900x650/f2f4f7/6b7280?text=Nepal+Bazaar"];
+
+      const gallery = document.createElement("div");
+      gallery.className = "detail-gallery";
+
+      const photo = document.createElement("img");
+      photo.src = images[0];
+      photo.alt = item.title;
+      photo.className = "detail-main-photo";
+
+      const thumbnails = document.createElement("div");
+      thumbnails.className = "detail-thumbnails";
+
+      images.forEach((url, index) => {
+        const thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.className = "detail-thumbnail" + (index === 0 ? " active" : "");
+        thumb.setAttribute("aria-label", "View photo " + (index + 1));
+        const thumbImage = document.createElement("img");
+        thumbImage.src = url;
+        thumbImage.alt = "";
+        thumb.appendChild(thumbImage);
+        thumb.addEventListener("click", () => {
+          photo.src = url;
+          thumbnails.querySelectorAll(".detail-thumbnail").forEach(el => el.classList.remove("active"));
+          thumb.classList.add("active");
+        });
+        thumbnails.appendChild(thumb);
+      });
+
+      gallery.append(photo);
+      if (images.length > 1) gallery.append(thumbnails);
+
+      /* Right Column: Price, Chat CTA, Seller Card & OpenSooq Safety Tips */
+      const rightCol = document.createElement("div");
+
+      const summaryCard = document.createElement("div");
+      summaryCard.className = "detail-summary-card";
+
+      const heading = document.createElement("h2");
+      heading.className = "detail-title";
+      heading.textContent = item.title;
+
+      const price = document.createElement("div");
+      price.textContent = money(item.price);
+      price.className = "detail-price";
+
+      const category = document.createElement("div");
+      category.textContent = "📁 " + (item.category || "Other");
+      category.className = "detail-meta-item";
+
+      const condition = document.createElement("div");
+      condition.textContent = "✨ " + (item.condition || "Used");
+      condition.className = "detail-meta-item";
+
+      const place = document.createElement("div");
+      place.textContent = "📍 " + (item.location || "Nepal");
+      place.className = "detail-meta-item";
+
+      const metaGrid = document.createElement("div");
+      metaGrid.className = "detail-meta-grid";
+      metaGrid.append(category, condition, place);
+
+      const messageButton = document.createElement("button");
+      messageButton.textContent = "💬 Chat with Seller";
+      messageButton.className = "btn primary detail-message-button";
+      messageButton.onclick = () => {
+        overlay.remove();
+        startConversation(item);
+      };
+
+      summaryCard.append(heading, price, metaGrid, messageButton);
+
+      /* Seller Info Card */
+      const sellerCard = document.createElement("div");
+      sellerCard.className = "detail-section detail-seller-card";
+
+      const sellerHeading = document.createElement("h3");
+      sellerHeading.textContent = "Advertiser Details";
+
+      const sellerName = document.createElement("p");
+      sellerName.className = "detail-seller-name";
+      sellerName.textContent = item.seller?.full_name || item.seller?.username || "Nepal Bazaar Seller";
+      if (item.seller?.is_verified) {
+        const verified = document.createElement("span");
+        verified.className = "verified-badge";
+        verified.textContent = "✓";
+        verified.setAttribute("aria-label", "Verified seller");
+        sellerName.appendChild(verified);
+      }
+
+      const sellerLocation = document.createElement("p");
+      sellerLocation.textContent = "📍 " + (item.seller?.location || item.location || "Nepal");
+      sellerLocation.className = "detail-seller-location";
+
+      sellerCard.append(sellerHeading, sellerName, sellerLocation);
+
+      /* OpenSooq-Style Safety Tips Card */
+      const safetyBox = document.createElement("div");
+      safetyBox.className = "os-safety-box";
+      safetyBox.innerHTML = `
+        <strong>🛡️ Safety Tips for Buyers</strong>
+        <ul>
+          <li>Meet the seller in a safe, public place.</li>
+          <li>Inspect the item thoroughly before paying.</li>
+          <li>Never transfer money in advance before seeing the product.</li>
+        </ul>
+      `;
+
+      rightCol.append(summaryCard, sellerCard, safetyBox);
+
+      /* Left Column: Gallery + Specifications + Description + Reviews */
+      const leftCol = document.createElement("div");
+
+      /* Product Specifications */
+      const specificationsSection = document.createElement("div");
+      specificationsSection.className = "detail-section detail-specifications";
+
+      const specificationsHeading = document.createElement("h3");
+      specificationsHeading.textContent = "Specifications";
+      specificationsSection.appendChild(specificationsHeading);
+
+      const specificationsGrid = document.createElement("div");
+      specificationsGrid.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:8px;";
+
+      const specifications = item.specifications || {};
+      const specificationEntries = Object.entries(specifications)
+        .filter(([key, value]) => key && String(value).trim());
+
+      specificationEntries.forEach(([key, value]) => {
+        const specificationItem = document.createElement("div");
+        specificationItem.style.cssText =
+          "padding:10px 12px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;gap:8px;";
+
+        const label = document.createElement("span");
+        label.textContent = key;
+        label.style.cssText = "font-size:12.5px;color:var(--muted);font-weight:600;";
+
+        const detail = document.createElement("strong");
+        detail.textContent = value;
+        detail.style.cssText = "font-size:13px;color:var(--ink);";
+
+        specificationItem.append(label, detail);
+        specificationsGrid.appendChild(specificationItem);
+      });
+
+      if (specificationEntries.length) {
+        specificationsSection.appendChild(specificationsGrid);
+      } else {
+        specificationsSection.style.display = "none";
+      }
+
+      const descriptionSection = document.createElement("section");
+      descriptionSection.className = "detail-section detail-description-section";
+
+      const descriptionHeading = document.createElement("h3");
+      descriptionHeading.textContent = "Description";
+
+      const description = document.createElement("p");
+      description.textContent = item.description || "No description provided.";
+      description.className = "detail-description";
+
+      const copyDescription = document.createElement("button");
+      copyDescription.type = "button";
+      copyDescription.className = "btn light copy-description";
+      copyDescription.textContent = "Copy Description";
+      copyDescription.onclick = async () => {
+        const textToCopy = item.description || "";
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(textToCopy);
+          } else {
+            const temp = document.createElement("textarea");
+            temp.value = textToCopy;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            temp.remove();
+          }
+          copyDescription.textContent = "Copied!";
+          setTimeout(() => copyDescription.textContent = "Copy Description", 1600);
+        } catch (error) {
+          copyDescription.textContent = "Unable to copy";
+          setTimeout(() => copyDescription.textContent = "Copy Description", 1600);
+        }
+      };
+
+      const descriptionActions = document.createElement("div");
+      descriptionActions.className = "detail-description-actions";
+      descriptionActions.append(copyDescription);
+      descriptionSection.append(descriptionHeading, description, descriptionActions);
+
+      /* Seller Reviews */
+      const reviewSection = document.createElement("div");
+      reviewSection.className = "detail-section detail-reviews";
+
+      const reviewTitle = document.createElement("h3");
+      reviewTitle.textContent = "⭐ Seller Ratings & Reviews (Tap to expand)";
+      reviewTitle.style.cssText = "cursor:pointer;margin-bottom:0;";
+
+      const ratingSummary = document.createElement("p");
+      ratingSummary.textContent = "Loading ratings...";
+      ratingSummary.style.cssText = "font-size:14px;font-weight:700;margin:12px 0;";
+
+      const reviewList = document.createElement("div");
+
+      reviewSection.append(reviewTitle, ratingSummary, reviewList);
+      ratingSummary.style.display = "none";
+      reviewList.style.display = "none";
+
+      reviewTitle.onclick = () => {
+        const isHidden = ratingSummary.style.display === "none";
+        ratingSummary.style.display = isHidden ? "block" : "none";
+        reviewList.style.display = isHidden ? "block" : "none";
+        form.style.display = isHidden ? "block" : "none";
+      };
+
+      leftCol.append(gallery, specificationsSection, descriptionSection, reviewSection);
+
+      const layoutGrid = document.createElement("div");
+      layoutGrid.className = "detail-layout-grid";
+      layoutGrid.append(leftCol, rightCol);
+
+      panel.append(topBar, layoutGrid);
+      overlay.appendChild(panel);
+      document.body.appendChild(overlay);
+
+      /* LOAD REVIEWS */
+      async function loadReviews() {
+        reviewList.replaceChildren();
+        ratingSummary.textContent = "Loading ratings...";
+
+        const { data: reviews, error } = await db
+          .from("seller_reviews")
+          .select("id,reviewer_id,rating,review,created_at")
+          .eq("seller_id", item.user_id)
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          ratingSummary.textContent = "Could not load reviews: " + error.message;
+          return;
+        }
+
+        const reviewData = reviews || [];
+
+        if (reviewData.length) {
+          const average = reviewData.reduce((sum, r) => sum + Number(r.rating), 0) / reviewData.length;
+          ratingSummary.textContent =
+            "⭐ " + average.toFixed(1) + " out of 5 · " + reviewData.length +
+            (reviewData.length === 1 ? " review" : " reviews");
+        } else {
+          ratingSummary.textContent = "No reviews yet. Be the first to review this seller!";
+        }
+
+        const reviewerIds = [...new Set(reviewData.map(r => r.reviewer_id))];
+        let profileMap = {};
+
+        if (reviewerIds.length) {
+          const { data: profiles } = await db
+            .from("profiles")
+            .select("id,full_name,username")
+            .in("id", reviewerIds);
+
+          (profiles || []).forEach(profile => {
+            profileMap[profile.id] = profile;
+          });
+        }
+
+        reviewData.forEach(r => {
+          const card = document.createElement("div");
+          card.style.cssText = "padding:12px 0;border-bottom:1px solid var(--border);";
+
+          const name = document.createElement("strong");
+          const profile = profileMap[r.reviewer_id];
+          name.textContent = profile?.full_name || profile?.username || "Buyer";
+
+          const stars = document.createElement("p");
+          stars.textContent = "⭐".repeat(Number(r.rating));
+          stars.style.margin = "4px 0";
+
+          const comment = document.createElement("p");
+          comment.textContent = r.review || "No written comment.";
+          comment.style.cssText = "font-size:13.5px;line-height:1.5;color:var(--ink-secondary);overflow-wrap:anywhere;";
+
+          const date = document.createElement("small");
+          date.style.color = "var(--muted)";
+          date.textContent = new Date(r.created_at).toLocaleDateString();
+
+          card.append(name, stars, comment, date);
+          reviewList.appendChild(card);
+        });
+      }
+
+      /* REVIEW FORM */
+      const form = document.createElement("form");
+      form.style.cssText = "margin-top:16px;padding:15px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:10px;";
+
+      const formTitle = document.createElement("h4");
+      formTitle.textContent = "Write a Seller Review";
+      formTitle.style.marginBottom = "10px";
+
+      const ratingLabel = document.createElement("label");
+      ratingLabel.textContent = "Your rating";
+      ratingLabel.style.cssText = "display:block;font-weight:700;font-size:13px;margin-bottom:6px;";
+
+      const ratingSelect = document.createElement("select");
+      ratingSelect.style.cssText = "width:100%;padding:9px 11px;border:1px solid var(--border-strong);border-radius:8px;background:white;";
+
+      [
+        ["5", "⭐⭐⭐⭐⭐ Excellent"],
+        ["4", "⭐⭐⭐⭐ Good"],
+        ["3", "⭐⭐⭐ Average"],
+        ["2", "⭐⭐ Poor"],
+        ["1", "⭐ Very poor"]
+      ].forEach(([value, label]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        ratingSelect.appendChild(option);
+      });
+
+      const reviewLabel = document.createElement("label");
+      reviewLabel.textContent = "Your comment";
+      reviewLabel.style.cssText = "display:block;font-weight:700;font-size:13px;margin:12px 0 6px;";
+
+      const reviewInput = document.createElement("textarea");
+      reviewInput.placeholder = "Share your experience with this seller...";
+      reviewInput.maxLength = 1000;
+      reviewInput.style.cssText = "width:100%;min-height:80px;padding:10px;border:1px solid var(--border-strong);border-radius:8px;resize:vertical;";
+
+      const submit = document.createElement("button");
+      submit.type = "submit";
+      submit.className = "btn primary";
+      submit.textContent = "Submit Review";
+      submit.style.cssText = "width:100%;margin-top:12px;";
+
+      const formMessage = document.createElement("p");
+      formMessage.style.cssText = "font-size:13px;margin-top:10px;line-height:1.5;";
+
+      form.append(
+        formTitle,
+        ratingLabel,
+        ratingSelect,
+        reviewLabel,
+        reviewInput,
+        submit,
+        formMessage
+      );
+
+      reviewSection.appendChild(form);
+      form.style.display = "none";
+
+      if (!currentUser) {
+        formMessage.textContent = "Please log in to submit a review.";
+        submit.disabled = true;
+      } else if (currentUser.id === item.user_id) {
+        formMessage.textContent = "You cannot review your own ad.";
+        submit.disabled = true;
+      } else {
+        const { data: existing, error: existingError } = await db
+          .from("seller_reviews")
+          .select("rating,review")
+          .eq("seller_id", item.user_id)
+          .eq("reviewer_id", currentUser.id)
+          .maybeSingle();
+
+        if (existingError) {
+          formMessage.textContent = "Could not check your previous review: " + existingError.message;
+        } else if (existing) {
+          ratingSelect.value = String(existing.rating);
+          reviewInput.value = existing.review || "";
+          formTitle.textContent = "Update Your Seller Review";
+          submit.textContent = "Update Review";
+        }
+      }
+
+      form.onsubmit = async e => {
+        e.preventDefault();
+
+        if (!currentUser) {
+          formMessage.textContent = "Please log in first.";
+          return;
+        }
+
+        if (currentUser.id === item.user_id) {
+          formMessage.textContent = "You cannot review yourself.";
+          return;
+        }
+
+        submit.disabled = true;
+        submit.textContent = "Submitting...";
+        formMessage.textContent = "";
+
+        try {
+          const { error } = await db
+            .from("seller_reviews")
+            .upsert({
+              seller_id: item.user_id,
+              reviewer_id: currentUser.id,
+              rating: Number(ratingSelect.value),
+              review: reviewInput.value.trim()
+            }, { onConflict: "seller_id,reviewer_id" });
+
+          if (error) throw error;
+
+          formMessage.style.color = "#10a352";
+          formMessage.textContent = "Your review was saved successfully!";
+
+          await loadReviews();
+          submit.textContent = "Update Review";
+        } catch (error) {
+          formMessage.style.color = "#dc2626";
+          formMessage.textContent = "Review error: " + error.message;
+        } finally {
+          submit.disabled = false;
+        }
+      };
+
+      await loadReviews();
+    }
+
+    /* RENDER PRODUCTS */
+    function renderListings(items) {
+      const list = $("product-list");
+      const countLabel = $("results-count-label");
+      if (countLabel) {
+        countLabel.textContent = items.length + (items.length === 1 ? " ad" : " ads");
+      }
+
+      list.replaceChildren();
+
+      if (!items.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No ads found matching your search criteria.";
+        list.appendChild(empty);
+        return;
+      }
+
+      items.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "product";
+
+        const media = document.createElement("div");
+        media.className = "product-media";
+
+        const img = document.createElement("img");
+        img.alt = item.title;
+        img.src = item.image_urls?.[0] || "https://placehold.co/500x375/f2f4f7/6b7280?text=Nepal+Bazaar";
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = "https://placehold.co/500x375/f2f4f7/6b7280?text=Nepal+Bazaar";
+        };
+
+        const condText = item.condition || "Used";
+        const condBadge = document.createElement("span");
+        condBadge.className = "condition-pill" + (condText.toLowerCase() === "new" ? " is-new" : "");
+        condBadge.textContent = condText;
+
+        media.append(img, condBadge);
+
+        if (Array.isArray(item.image_urls) && item.image_urls.length > 1) {
+          const photoBadge = document.createElement("span");
+          photoBadge.className = "photo-count-badge";
+          photoBadge.textContent = "📷 " + item.image_urls.length;
+          media.appendChild(photoBadge);
+        }
+
+        const info = document.createElement("div");
+        info.className = "product-info";
+
+        const catTag = document.createElement("div");
+        catTag.className = "os-card-cat";
+        catTag.textContent = item.category || "Other";
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const descSnippet = document.createElement("p");
+        descSnippet.className = "os-card-desc-snippet";
+        descSnippet.textContent = item.description || "Click to view full details and specifications.";
+
+        const price = document.createElement("div");
+        price.className = "price";
+        price.textContent = money(item.price);
+
+        const location = document.createElement("div");
+        location.className = "location";
+        location.textContent = "📍 " + (item.location || "Nepal");
+
+        const sellerRow = document.createElement("div");
+        sellerRow.className = "seller-row";
+
+        const sellerLeft = document.createElement("div");
+        sellerLeft.style.cssText = "display:flex;align-items:center;min-width:0;overflow:hidden;";
+
+        if (item.seller) {
+          const name = document.createElement("span");
+          name.textContent = item.seller.full_name || item.seller.username || "Seller";
+          name.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+
+          if (item.seller.is_verified) {
+            name.className = "verified-name-frame";
+            const badge = document.createElement("span");
+            badge.className = "verified-badge";
+            badge.textContent = "✓";
+            sellerLeft.append(name, badge);
+          } else {
+            sellerLeft.appendChild(name);
+          }
+        } else {
+          sellerLeft.textContent = "Seller";
+        }
+
+        const chatTag = document.createElement("span");
+        chatTag.className = "os-chat-pill-mini";
+        chatTag.textContent = "Chat";
+
+        sellerRow.append(sellerLeft, chatTag);
+
+        const heart = document.createElement("button");
+        heart.className = "heart";
+        heart.textContent = favoriteIds.has(item.id) ? "♥" : "♡";
+        heart.setAttribute("aria-label", "Favorite");
+
+        heart.onclick = async e => {
+          e.preventDefault();
+          e.stopPropagation();
+          await toggleFavorite(item, heart);
+        };
+
+        info.append(catTag, title, descSnippet, price, location, sellerRow);
+        card.append(media, heart, info);
+
+        /* EDIT BUTTON FOR MY PRODUCTS */
+        if (currentUser && item.user_id === currentUser.id) {
+          const editButton = document.createElement("button");
+          editButton.textContent = "✏️";
+          editButton.className = "edit-listing";
+          editButton.setAttribute("aria-label", "Edit product");
+
+          editButton.onclick = e => {
+            e.preventDefault();
+            e.stopPropagation();
+            openEditListing(item);
+          };
+
+          card.appendChild(editButton);
+        }
+
+        card.onclick = () => {
+          showProductDetails(item);
+        };
+
+        list.appendChild(card);
+      });
+    }
+
+    /* GRID / LIST VIEW SWITCHER */
+    $("view-grid-btn").addEventListener("click", () => {
+      $("product-list").classList.remove("list-view");
+      $("view-grid-btn").classList.add("active");
+      $("view-list-btn").classList.remove("active");
+    });
+
+    $("view-list-btn").addEventListener("click", () => {
+      $("product-list").classList.add("list-view");
+      $("view-list-btn").classList.add("active");
+      $("view-grid-btn").classList.remove("active");
+    });
+
+    /* SORT SELECT */
+    $("sort-select").addEventListener("change", applyAllFilters);
+
+    /* OPEN EDIT LISTING */
+    function openEditListing(item) {
+      if (!currentUser || item.user_id !== currentUser.id) {
+        alert("You can only edit your own products.");
+        return;
+      }
+
+      editingListing = item;
+
+      $("edit-title").value = item.title || "";
+      $("edit-description").value = item.description || "";
+      $("edit-price").value = item.price ?? "";
+      $("edit-category").value = item.category || "";
+      renderEditSpecificationInputs(item.specifications || {});
+      $("edit-condition").value = item.condition || "Used";
+      $("edit-image").value = "";
+      $("edit-message").textContent = "";
+
+      const parts = (item.location || "").split(",").map(s => s.trim());
+      const district = parts[0] || "";
+      const province = parts.slice(1).join(", ") || "";
+
+      $("edit-province").value = province;
+      $("edit-district").innerHTML = '<option value="">Choose District</option>';
+
+      if (province && nepalLocations[province]) {
+        nepalLocations[province].forEach(d => {
+          const option = document.createElement("option");
+          option.value = d;
+          option.textContent = d;
+          $("edit-district").appendChild(option);
+        });
+
+        $("edit-district").disabled = false;
+        $("edit-district").value = district;
+      } else {
+        $("edit-district").disabled = true;
+      }
+
+      showModal("edit-modal");
+    }
+
+    /* LOAD LISTINGS AND SELLER PROFILES */
+    async function loadListings() {
+      if (!db) return;
+
+      $("product-list").innerHTML = '<div class="empty">Loading ads...</div>';
+
+      try {
+        const { data, error } = await db.from("listings")
+          .select("id,user_id,title,description,price,category,condition,location,image_urls,created_at,specifications")
+          .eq("status", "active")
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        allListings = data || [];
+
+        const userIds = [...new Set(allListings.map(item => item.user_id).filter(Boolean))];
+
+        if (userIds.length) {
+          const { data: profiles, error: profileError } = await db
+            .from("profiles")
+            .select("id,username,full_name,location,is_verified")
+            .in("id", userIds);
+
+          if (profileError) {
+            console.error("Seller profiles:", profileError.message);
+          }
+
+          const profileMap = {};
+          (profiles || []).forEach(profile => {
+            profileMap[profile.id] = profile;
+          });
+
+          allListings.forEach(item => {
+            item.seller = profileMap[item.user_id] || null;
+          });
+        }
+
+        trendingOrder = [];
+        applyAllFilters();
+      } catch (error) {
+        console.error("Loading error:", error);
+        $("product-list").innerHTML = "";
+        const errorBox = document.createElement("div");
+        errorBox.className = "empty";
+        errorBox.textContent = "Could not load ads: " + error.message;
+        $("product-list").appendChild(errorBox);
+      }
+    }
+
+    /* SEARCH AND LOCATION FILTERS */
+    function renderSearchResults(items) {
+      const box = $("search-results");
+      const query = $("search").value.trim();
+
+      box.replaceChildren();
+
+      if (!query) {
+        box.style.display = "none";
+        return;
+      }
+
+      box.style.display = "block";
+
+      if (!items.length) {
+        box.textContent = "No matching ads found.";
+        box.style.padding = "14px";
+        return;
+      }
+
+      box.style.padding = "0";
+
+      items.slice(0, 10).forEach(item => {
+        const result = document.createElement("div");
+        result.className = "search-result-item";
+
+        const img = document.createElement("img");
+        img.src = item.image_urls?.[0] || "https://placehold.co/100x100?text=Ad";
+
+        const info = document.createElement("div");
+
+        const title = document.createElement("strong");
+        title.textContent = item.title;
+
+        const price = document.createElement("span");
+        price.textContent = money(item.price);
+
+        info.append(title, price);
+        result.append(img, info);
+
+        result.onclick = () => {
+          box.style.display = "none";
+          showProductDetails(item);
+        };
+
+        box.appendChild(result);
+      });
+    }
+
+    $("search").addEventListener("input", applyAllFilters);
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".search-wrap")) {
+        $("search-results").style.display = "none";
+      }
+    });
+
+    /* CATEGORY FILTERS & TABS */
+    let activeProductTab = "trending";
+    let trendingOrder = [];
+
+    function applyProductTab(items) {
+      const sortMode = $("sort-select")?.value || "default";
+      if (sortMode === "newest") {
+        return [...items].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      }
+      if (sortMode === "price-asc") {
+        return [...items].sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+      }
+      if (sortMode === "price-desc") {
+        return [...items].sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+      }
+
+      if (activeProductTab === "latest") {
+        return [...items].sort((a, b) =>
+          new Date(b.created_at) - new Date(a.created_at)
+        );
+      }
+
+      if (!trendingOrder.length || trendingOrder.length !== allListings.length) {
+        trendingOrder = [...allListings];
+        for (let i = trendingOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [trendingOrder[i], trendingOrder[j]] = [trendingOrder[j], trendingOrder[i]];
+        }
+      }
+
+      const ids = new Set(items.map(item => item.id));
+      return trendingOrder.filter(item => ids.has(item.id));
+    }
+
+    function setProductTab(tab) {
+      activeProductTab = tab;
+      $("trending-tab").classList.toggle("active", tab === "trending");
+      $("latest-tab").classList.toggle("active", tab === "latest");
+      applyAllFilters();
+    }
+
+    $("trending-tab").addEventListener("click", () => {
+      trendingOrder = [];
+      setProductTab("trending");
+    });
+
+    $("latest-tab").addEventListener("click", () => {
+      setProductTab("latest");
+    });
+
+    let selectedCategory = "";
+
+    /* TOP FILTER PANEL */
+    const filterPanel = $("filter-panel");
+    const filterToggle = $("filter-toggle");
+
+    function toggleFilterPanel(open) {
+      filterPanel.hidden = !open;
+      filterToggle.setAttribute("aria-expanded", String(open));
+    }
+
+    function updateFilterCount() {
+      const values = [
+        $("category-filter").value,
+        $("province-filter").value,
+        $("district-filter").value,
+        $("location-search-filter").value.trim(),
+        $("condition-filter").value,
+        $("min-price-filter").value,
+        $("max-price-filter").value
+      ];
+      const count = values.filter(Boolean).length;
+      const badge = $("filter-count");
+      badge.textContent = count;
+      badge.hidden = count === 0;
+    }
+
+    filterToggle.addEventListener("click", () => toggleFilterPanel(filterPanel.hidden));
+    $("filter-close").addEventListener("click", () => toggleFilterPanel(false));
+
+    $("filter-apply").addEventListener("click", () => {
+      const min = $("min-price-filter").value.trim();
+      const max = $("max-price-filter").value.trim();
+      if ((min !== "" && Number(min) < 0) || (max !== "" && Number(max) < 0)) {
+        $("filter-error").textContent = "Prices cannot be negative.";
+        return;
+      }
+      if (min !== "" && max !== "" && Number(min) > Number(max)) {
+        $("filter-error").textContent = "Minimum price cannot be higher than maximum price.";
+        return;
+      }
+      selectedCategory = $("category-filter").value;
+      $("header-cat-select").value = selectedCategory;
+      syncCategoryHighlight();
+      applyAllFilters();
+      updateFilterCount();
+      toggleFilterPanel(false);
+    });
+
+    $("filter-reset").addEventListener("click", () => {
+      ["category-filter", "province-filter", "location-search-filter", "condition-filter", "min-price-filter", "max-price-filter"].forEach(id => $(id).value = "");
+      $("header-cat-select").value = "";
+      $("district-filter").innerHTML = '<option value="">All Districts</option>';
+      $("district-filter").disabled = true;
+      selectedCategory = "";
+      syncCategoryHighlight();
+      $("filter-error").textContent = "";
+      updateFilterCount();
+      applyAllFilters();
+    });
+
+    ["category-filter", "location-search-filter", "condition-filter", "min-price-filter", "max-price-filter"].forEach(id => {
+      $(id).addEventListener("change", updateFilterCount);
+      $(id).addEventListener("input", updateFilterCount);
+    });
+
+    function syncCategoryHighlight() {
+      document.querySelectorAll("#category-list .category").forEach(el => {
+        el.classList.toggle("active-cat", selectedCategory && el.dataset.category === selectedCategory);
+      });
+      document.querySelectorAll("#quick-strip .os-strip-pill").forEach(el => {
+        el.classList.toggle("active", el.dataset.stripCat === selectedCategory);
+      });
+    }
+
+    function quickSelectCategory(cat) {
+      selectedCategory = cat;
+      $("category-filter").value = cat;
+      $("header-cat-select").value = cat;
+      syncCategoryHighlight();
+      updateFilterCount();
+      applyAllFilters();
+    }
+
+    $("header-cat-select").addEventListener("change", e => {
+      quickSelectCategory(e.target.value);
+    });
+
+    $("quick-strip").addEventListener("click", e => {
+      const btn = e.target.closest("[data-strip-cat]");
+      if (!btn) return;
+      quickSelectCategory(btn.dataset.stripCat);
+      $("products").scrollIntoView({ behavior: "smooth" });
+    });
+
+    function applyAllFilters() {
+      const query = $("search").value.toLowerCase().trim();
+      const province = $("province-filter").value.toLowerCase();
+      const district = $("district-filter").value.toLowerCase();
+      const locationSearch = $("location-search-filter").value.toLowerCase().trim();
+      const condition = $("condition-filter").value.toLowerCase();
+      const minRaw = $("min-price-filter").value.trim();
+      const maxRaw = $("max-price-filter").value.trim();
+      const minPrice = minRaw === "" ? null : Number(minRaw);
+      const maxPrice = maxRaw === "" ? null : Number(maxRaw);
+      const filterError = $("filter-error");
+      if (filterError) {
+        filterError.textContent = (minPrice !== null && maxPrice !== null && minPrice > maxPrice)
+          ? "Minimum price cannot be higher than maximum price."
+          : "";
+      }
+
+      const filtered = allListings.filter(item => {
+        const location = (item.location || "").toLowerCase();
+
+        const matchesSearch = [
+          item.title,
+          item.description,
+          item.category,
+          item.location
+        ].join(" ").toLowerCase().includes(query);
+
+        const matchesProvince = !province || location.includes(province);
+        const matchesDistrict = !district || location.includes(district);
+        const matchesLocationSearch = !locationSearch || location.includes(locationSearch);
+        const chosenCategory = $("category-filter").value || selectedCategory;
+        const matchesCategory = !chosenCategory || String(item.category || "").toLowerCase() === chosenCategory.toLowerCase();
+        const matchesCondition = !condition || String(item.condition || "").toLowerCase() === condition;
+        const price = Number(item.price) || 0;
+        const matchesMin = minPrice === null || price >= minPrice;
+        const matchesMax = maxPrice === null || price <= maxPrice;
+
+        return matchesSearch && matchesProvince && matchesDistrict && matchesLocationSearch && matchesCategory && matchesCondition && matchesMin && matchesMax;
+      });
+
+      $("product-heading").textContent =
+        selectedCategory ? selectedCategory + " Ads in Nepal" : (query ? "Search Results" : "Fresh Recommendations");
+
+      const displayed = applyProductTab(filtered);
+      renderListings(displayed);
+      renderSearchResults(filtered);
+    }
+
+    $("category-list").addEventListener("click", e => {
+      const category = e.target.closest("[data-category]");
+      if (!category) return;
+
+      const clicked = category.dataset.category;
+      const nextCat = selectedCategory === clicked ? "" : clicked;
+      quickSelectCategory(nextCat);
+
+      $("products").scrollIntoView({ behavior: "smooth" });
+    });
+
+    /* SHOW ALL */
+    $("show-all").onclick = () => {
+      $("search").value = "";
+      $("province-filter").value = "";
+      $("district-filter").innerHTML = '<option value="">All Districts</option>';
+      $("district-filter").disabled = true;
+      ["category-filter", "condition-filter", "min-price-filter", "max-price-filter"].forEach(id => $(id).value = "");
+      $("header-cat-select").value = "";
+      $("sort-select").value = "default";
+      $("filter-error").textContent = "";
+      updateFilterCount();
+
+      selectedCategory = "";
+      syncCategoryHighlight();
+      $("product-heading").textContent = "Fresh Recommendations";
+
+      applyAllFilters();
+      $("search-results").style.display = "none";
+    };
+
+    /* EDIT PRODUCT SPECIFICATIONS */
+    const editSpecificationContainer = document.createElement("div");
+    editSpecificationContainer.style.cssText =
+      "margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-subtle);";
+
+    const editSpecificationHeading = document.createElement("strong");
+    editSpecificationHeading.textContent = "Ad Specifications";
+    editSpecificationHeading.style.fontSize = "13.5px";
+
+    const editSpecificationInputs = document.createElement("div");
+    editSpecificationInputs.style.cssText =
+      "display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;";
+
+    editSpecificationContainer.append(
+      editSpecificationHeading,
+      editSpecificationInputs
+    );
+
+    $("edit-category").insertAdjacentElement(
+      "afterend",
+      editSpecificationContainer
+    );
+
+    function renderEditSpecificationInputs(saved = {}) {
+      editSpecificationInputs.replaceChildren();
+      const fields = getSpecificationFields($("edit-category").value);
+
+      fields.forEach(field => {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.placeholder = field;
+        input.dataset.specKey = field;
+        input.value = saved[field] || "";
+        input.style.cssText =
+          "width:100%;padding:9px 11px;border:1px solid var(--border-strong);border-radius:8px;background:white;font-size:13px;";
+        editSpecificationInputs.appendChild(input);
+      });
+    }
+
+    $("edit-category").addEventListener("change", () => {
+      renderEditSpecificationInputs();
+    });
+
+    /* DYNAMIC PRODUCT SPECIFICATIONS */
+    const specificationFields = {
+      mobile: ["Brand", "Model", "RAM", "Storage", "Color", "Warranty"],
+      electronics: ["Brand", "Model", "Color", "Warranty", "Power / Capacity"],
+      vehicle: ["Brand", "Model", "Year", "Mileage", "Fuel Type", "Transmission"],
+      property: ["Property Type", "Bedrooms", "Bathrooms", "Area", "Furnishing", "Parking"],
+      fashion: ["Brand", "Size", "Color", "Material", "Gender"],
+      furniture: ["Item Type", "Brand", "Material", "Color", "Dimensions"],
+      general: ["Brand", "Model", "Size", "Color", "Material", "Other Details"]
+    };
+
+    function getSpecificationFields(category) {
+      const value = (category || "").toLowerCase();
+      if (/mobile|phone|smartphone/.test(value)) return specificationFields.mobile;
+      if (/electronic|computer|laptop|tablet/.test(value)) return specificationFields.electronics;
+      if (/vehicle|car|bike|motorcycle|scooter/.test(value)) return specificationFields.vehicle;
+      if (/property|real estate|house|land|rent/.test(value)) return specificationFields.property;
+      if (/fashion|clothing|cloth|shoes|wear/.test(value)) return specificationFields.fashion;
+      if (/furniture|home|kitchen/.test(value)) return specificationFields.furniture;
+      return specificationFields.general;
+    }
+
+    const specificationContainer = document.createElement("div");
+    specificationContainer.id = "listing-specifications";
+    specificationContainer.style.cssText =
+      "margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-subtle);";
+
+    const specificationHeading = document.createElement("strong");
+    specificationHeading.textContent = "Ad Specifications";
+    specificationHeading.style.fontSize = "13.5px";
+
+    const specificationNote = document.createElement("p");
+    specificationNote.textContent = "Fill in relevant details to help buyers find your ad faster.";
+    specificationNote.style.cssText = "font-size:12px;color:var(--muted);margin:3px 0 10px;";
+
+    const specificationInputs = document.createElement("div");
+    specificationInputs.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:8px;";
+
+    specificationContainer.append(
+      specificationHeading,
+      specificationNote,
+      specificationInputs
+    );
+
+    const listingCategory = $("listing-category");
+    listingCategory.insertAdjacentElement("afterend", specificationContainer);
+
+    function renderSpecificationInputs() {
+      specificationInputs.replaceChildren();
+      const fields = getSpecificationFields(listingCategory.value);
+
+      fields.forEach(field => {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.placeholder = field;
+        input.dataset.specKey = field;
+        input.style.cssText =
+          "width:100%;padding:9px 11px;border:1px solid var(--border-strong);border-radius:8px;background:white;font-size:13px;";
+        specificationInputs.appendChild(input);
+      });
+    }
+
+    listingCategory.addEventListener("change", renderSpecificationInputs);
+    renderSpecificationInputs();
+
+    let selectedListingFiles = [];
+
+    function syncListingPhotoInput() {
+      const input = $("listing-image");
+      const transfer = new DataTransfer();
+      selectedListingFiles.forEach(file => transfer.items.add(file));
+      input.files = transfer.files;
+    }
+
+    function renderListingPhotoPreview() {
+      const preview = $("listing-image-preview");
+      preview.replaceChildren();
+      selectedListingFiles.forEach((file, index) => {
+        const item = document.createElement("div");
+        item.className = "image-preview-item";
+        const image = document.createElement("img");
+        image.alt = file.name;
+        const objectUrl = URL.createObjectURL(file);
+        image.src = objectUrl;
+        image.onload = () => URL.revokeObjectURL(objectUrl);
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "image-preview-remove";
+        remove.textContent = "×";
+        remove.setAttribute("aria-label", "Remove photo " + (index + 1));
+        remove.addEventListener("click", () => {
+          selectedListingFiles.splice(index, 1);
+          syncListingPhotoInput();
+          renderListingPhotoPreview();
+        });
+        item.append(image, remove);
+        preview.appendChild(item);
+      });
+      const count = $("listing-photo-count");
+      if (count) {
+        count.textContent = selectedListingFiles.length
+          ? selectedListingFiles.length + " of 8 photos selected. First photo will be the cover."
+          : "No photos selected. First photo will be the cover.";
+      }
+    }
+
+    $("listing-image").addEventListener("change", e => {
+      const newlySelected = Array.from(e.target.files || []);
+      const combined = [...selectedListingFiles, ...newlySelected];
+      if (combined.length > 8) {
+        setMessage("listing-message", "You can add up to 8 photos. Remove a photo before adding more.");
+        syncListingPhotoInput();
+        return;
+      }
+      const invalid = newlySelected.find(file => !file.type.startsWith("image/"));
+      const tooLarge = newlySelected.find(file => file.size > 5 * 1024 * 1024);
+      if (invalid || tooLarge) {
+        setMessage("listing-message", invalid ? "Please select image files only." : "Each image must be smaller than 5 MB.");
+        syncListingPhotoInput();
+        return;
+      }
+      selectedListingFiles = combined;
+      syncListingPhotoInput();
+      renderListingPhotoPreview();
+      setMessage("listing-message", selectedListingFiles.length + " photo(s) ready to upload.", false);
+    });
+
+    $("listing-form").addEventListener("submit", async e => {
+      e.preventDefault();
+
+      if (!db || !currentUser) {
+        setMessage("listing-message", "Please log in first.");
+        return;
+      }
+
+      const button = $("publish-button");
+      const files = Array.from($("listing-image").files || []);
+
+      if (!files.length) {
+        setMessage("listing-message", "Please choose at least one photo.");
+        return;
+      }
+      if (files.length > 8) {
+        setMessage("listing-message", "You can upload up to 8 photos.");
+        return;
+      }
+      for (const file of files) {
+        if (!file.type.startsWith("image/")) {
+          setMessage("listing-message", "Please select image files only.");
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          setMessage("listing-message", "Each image must be smaller than 5 MB.");
+          return;
+        }
+      }
+
+      button.disabled = true;
+      button.textContent = "Publishing Ad...";
+      const uploadedPaths = [];
+      try {
+        const imageUrls = [];
+        for (const file of files) {
+          const extension = (file.name.split(".").pop() || "jpg")
+            .toLowerCase().replace(/[^a-z0-9]/g, "");
+          const path = currentUser.id + "/" + crypto.randomUUID() + "." + extension;
+          const { error: uploadError } = await db.storage
+            .from("product-images")
+            .upload(path, file, {
+              contentType: file.type,
+              upsert: false
+            });
+          if (uploadError) throw uploadError;
+          uploadedPaths.push(path);
+          const { data: urlData } = db.storage
+            .from("product-images")
+            .getPublicUrl(path);
+          imageUrls.push(urlData.publicUrl);
+        }
+
+        const emailName = currentUser.email
+          ? currentUser.email.split("@")[0]
+          : "Seller";
+
+        const { error: profileError } = await db.from("profiles").upsert({
+          id: currentUser.id,
+          username: emailName,
+          full_name: currentUser.user_metadata?.full_name || emailName
+        }, { onConflict: "id" });
+        if (profileError) throw profileError;
+
+        const specifications = {};
+        specificationInputs.querySelectorAll("input").forEach(input => {
+          const value = input.value.trim();
+          if (value) specifications[input.dataset.specKey] = value;
+        });
+
+        const listing = {
+          user_id: currentUser.id,
+          title: $("listing-title").value.trim(),
+          description: $("listing-description").value.trim(),
+          price: Number($("listing-price").value),
+          category: $("listing-category").value,
+          condition: $("listing-condition").value,
+          location: $("listing-district").value + ", " + $("listing-province").value,
+          image_urls: imageUrls,
+          specifications,
+          status: "active"
+        };
+
+        const { error: insertError } = await db.from("listings").insert(listing);
+        if (insertError) throw insertError;
+
+        $("listing-form").reset();
+        selectedListingFiles = [];
+        syncListingPhotoInput();
+        renderListingPhotoPreview();
+        hideModal("sell-modal");
+        $("product-heading").textContent = "Fresh Recommendations";
+        $("search").value = "";
+        selectedCategory = "";
+        syncCategoryHighlight();
+        await loadListings();
+        $("products").scrollIntoView({ behavior: "smooth" });
+        alert("Your ad is now live!");
+      } catch (error) {
+        console.error("Publish error:", error);
+        if (uploadedPaths.length) {
+          const { error: cleanupError } = await db.storage.from("product-images").remove(uploadedPaths);
+          if (cleanupError) console.warn("Uploaded image cleanup:", cleanupError.message);
+        }
+        setMessage("listing-message", error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Publish Ad Now";
+      }
+    });
+
+    /* SAVE EDITED LISTING */
+    $("edit-form").addEventListener("submit", async e => {
+      e.preventDefault();
+
+      if (!db || !currentUser || !editingListing ||
+          editingListing.user_id !== currentUser.id) {
+        setMessage("edit-message", "Please log in and select your own ad.");
+        return;
+      }
+
+      const button = $("edit-save");
+      const files = Array.from($("edit-image").files || []);
+
+      button.disabled = true;
+      button.textContent = "Saving...";
+      const uploadedPaths = [];
+
+      try {
+        let imageUrls = Array.isArray(editingListing.image_urls)
+          ? [...editingListing.image_urls]
+          : [];
+        if (imageUrls.length + files.length > 8) {
+          throw new Error("An ad can have up to 8 photos in total.");
+        }
+
+        for (const file of files) {
+          if (!file.type.startsWith("image/")) {
+            throw new Error("Please select image files only.");
+          }
+          if (file.size > 5 * 1024 * 1024) {
+            throw new Error("Each image must be smaller than 5 MB.");
+          }
+
+          const extension = (file.name.split(".").pop() || "jpg")
+            .toLowerCase().replace(/[^a-z0-9]/g, "");
+          const path = currentUser.id + "/" + crypto.randomUUID() + "." + extension;
+          const { error: uploadError } = await db.storage
+            .from("product-images")
+            .upload(path, file, {
+              contentType: file.type,
+              upsert: false
+            });
+          if (uploadError) throw uploadError;
+          uploadedPaths.push(path);
+          const { data: urlData } = db.storage
+            .from("product-images")
+            .getPublicUrl(path);
+          imageUrls.push(urlData.publicUrl);
+        }
+
+        const updatedSpecifications = {};
+        editSpecificationInputs.querySelectorAll("input").forEach(input => {
+          const value = input.value.trim();
+          if (value) {
+            updatedSpecifications[input.dataset.specKey] = value;
+          }
+        });
+
+        const updatedListing = {
+          title: $("edit-title").value.trim(),
+          description: $("edit-description").value.trim(),
+          price: Number($("edit-price").value),
+          category: $("edit-category").value,
+          condition: $("edit-condition").value,
+          location: $("edit-district").value + ", " + $("edit-province").value,
+          image_urls: imageUrls,
+          specifications: updatedSpecifications
+        };
+
+        const { error } = await db
+          .from("listings")
+          .update(updatedListing)
+          .eq("id", editingListing.id)
+          .eq("user_id", currentUser.id);
+
+        if (error) throw error;
+
+        hideModal("edit-modal");
+        editingListing = null;
+        await loadListings();
+        alert("Your ad has been updated!");
+      } catch (error) {
+        console.error("Edit listing error:", error);
+        if (uploadedPaths.length) {
+          const { error: cleanupError } = await db.storage.from("product-images").remove(uploadedPaths);
+          if (cleanupError) console.warn("Edited image cleanup:", cleanupError.message);
+        }
+        setMessage("edit-message", error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Save Changes";
+      }
+    });
+
+    /* MODERN CHAT INBOX */
+    async function openChat() {
+      if (!currentUser) {
+        openAuth();
+        setMessage("auth-message", "Please log in to open Chats.");
+        return;
+      }
+
+      $("chat-modal").classList.add("open");
+      $("chat-heading").textContent = "💬 My Chats";
+      $("chat-body").innerHTML = "";
+      $("chat-form").style.display = "none";
+
+      const body = $("chat-body");
+      body.textContent = "Loading your conversations...";
+
+      const { data: conversations, error } = await db
+        .from("conversations")
+        .select("id,listing_id,buyer_id,seller_id,created_at")
+        .or(`buyer_id.eq.${currentUser.id},seller_id.eq.${currentUser.id}`)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        body.textContent = "Unable to load conversations. Please try again.";
+        console.error(error);
+        return;
+      }
+
+      if (!conversations || !conversations.length) {
+        body.innerHTML = "";
+        const empty = document.createElement("div");
+        empty.style.cssText = "text-align:center;padding:55px 15px;color:var(--muted);";
+        empty.textContent = "💬 No chats yet. Click 'Chat with Seller' on any ad to start messaging.";
+        body.appendChild(empty);
+        return;
+      }
+
+      const listingIds = [
+        ...new Set(conversations.map(c => c.listing_id).filter(Boolean))
+      ];
+
+      const userIds = [
+        ...new Set(conversations.map(c =>
+          c.buyer_id === currentUser.id ? c.seller_id : c.buyer_id
+        ))
+      ];
+
+      const conversationIds = conversations.map(c => c.id);
+
+      const [listingResult, profileResult, messageResult] = await Promise.all([
+        db.from("listings")
+          .select("id,title,image_urls")
+          .in("id", listingIds),
+
+        db.from("profiles")
+          .select("id,username,full_name,avatar_url")
+          .in("id", userIds),
+
+        db.from("messages")
+          .select("conversation_id,content,created_at,sender_id")
+          .in("conversation_id", conversationIds)
+          .order("created_at", { ascending: false })
+      ]);
+
+      if (listingResult.error || profileResult.error || messageResult.error) {
+        console.error(
+          listingResult.error,
+          profileResult.error,
+          messageResult.error
+        );
+        body.textContent = "Could not load all chat details. Please try again.";
+        return;
+      }
+
+      const listingMap = {};
+      (listingResult.data || []).forEach(item => {
+        listingMap[item.id] = item;
+      });
+
+      const profileMap = {};
+      (profileResult.data || []).forEach(profile => {
+        profileMap[profile.id] = profile;
+      });
+
+      const latestMessageMap = {};
+      (messageResult.data || []).forEach(message => {
+        if (!latestMessageMap[message.conversation_id]) {
+          latestMessageMap[message.conversation_id] = message;
+        }
+      });
+
+      body.innerHTML = "";
+
+      const search = document.createElement("input");
+      search.type = "text";
+      search.placeholder = "🔍 Search chats...";
+      search.style.cssText =
+        "width:100%;padding:11px 14px;border:1px solid var(--border-strong);border-radius:10px;margin-bottom:12px;background:white;font-size:14px;outline:none;";
+
+      body.appendChild(search);
+
+      const list = document.createElement("div");
+      body.appendChild(list);
+
+      conversations.forEach(conversation => {
+        const otherUserId =
+          conversation.buyer_id === currentUser.id
+            ? conversation.seller_id
+            : conversation.buyer_id;
+
+        const profile = profileMap[otherUserId] || {};
+        const listing = listingMap[conversation.listing_id] || {};
+        const latest = latestMessageMap[conversation.id];
+
+        const name =
+          profile.full_name ||
+          profile.username ||
+          "Nepal Bazaar User";
+
+        const card = document.createElement("button");
+        card.className = "chat-list-item";
+        card.style.cssText =
+          "display:flex;align-items:center;gap:12px;width:100%;text-align:left;";
+
+        const avatar = document.createElement("div");
+        avatar.style.cssText =
+          "width:46px;height:46px;min-width:46px;border-radius:50%;background:var(--os-blue-soft);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--os-blue);overflow:hidden;";
+
+        if (profile.avatar_url) {
+          const
