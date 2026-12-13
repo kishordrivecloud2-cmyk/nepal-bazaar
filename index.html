@@ -3771,7 +3771,7 @@ async function openExistingConversation(conversationId){
 
 const {data:conversation,error}=await db
 .from("conversations")
-.select("id")
+.select("id,listing_id,buyer_id,seller_id")
 .eq("id",conversationId)
 .single();
 
@@ -3780,14 +3780,59 @@ alert("Could not open conversation: "+error.message);
 return;
 }
 
+/* LOAD CHAT PARTICIPANT AND PRODUCT DETAILS */
+
+const otherUserId =
+  conversation.buyer_id === currentUser.id
+    ? conversation.seller_id
+    : conversation.buyer_id;
+
+const [profileResult, listingResult] = await Promise.all([
+
+  db.from("profiles")
+    .select("full_name,username,avatar_url")
+    .eq("id",otherUserId)
+    .maybeSingle(),
+
+  db.from("listings")
+    .select("title")
+    .eq("id",conversation.listing_id)
+    .maybeSingle()
+
+]);
+
+const otherProfile = profileResult.data || {};
+const chatListing = listingResult.data || {};
+
+const otherName =
+  otherProfile.full_name ||
+  otherProfile.username ||
+  "Nepal Bazaar User";
+
+$("chat-heading").textContent = otherName;
+
+let subtitle = document.getElementById("chat-subtitle");
+
+if(!subtitle){
+  subtitle = document.createElement("div");
+  subtitle.id = "chat-subtitle";
+  subtitle.style.cssText =
+    "font-size:12px;color:#888;margin-top:4px;";
+  $("chat-heading").after(subtitle);
+}
+
+subtitle.textContent =
+  "📦 " + (chatListing.title || "Marketplace conversation");
+
 currentConversationId=conversation.id;
 
 if(chatSubscription){
 await db.removeChannel(chatSubscription);
 chatSubscription=null;
 }
-
-$("chat-heading").textContent="💬 Conversation";
+$("chat-heading").textContent="💬 Chat";
+$("chat-heading").style.fontWeight="800";
+$("chat-heading").style.color="#20232b";
 $("chat-input").value="";
 $("chat-file").value="";
 
