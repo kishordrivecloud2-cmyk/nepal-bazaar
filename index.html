@@ -3767,7 +3767,7 @@ async function openExistingConversation(conversationId){
 
 const {data:conversation,error}=await db
 .from("conversations")
-.select("id")
+.select("id,listing_id,buyer_id,seller_id")
 .eq("id",conversationId)
 .single();
 
