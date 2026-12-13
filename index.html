@@ -2719,7 +2719,7 @@ $("product-list").innerHTML='<div class="empty">Loading products...</div>';
 try{
 
 const {data,error}=await db.from("listings")
-.select("id,user_id,title,description,price,category,condition,location,image_urls,created_at")
+.select("id,user_id,title,description,price,category,condition,location,image_urls,created_at,specifications")
 .eq("status","active")
 .order("created_at",{ascending:false});
 
@@ -3595,11 +3595,7 @@ async function openChat(){
         ? "flex"
         : "none";
     });
-  });
-
-}
-
-
+    });
 }
 
 $("chat-top").onclick=openChat;
