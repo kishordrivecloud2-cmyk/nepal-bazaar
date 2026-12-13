@@ -3777,6 +3777,20 @@ return;
 }
 
 currentConversationId=conversation.id;
+  const otherUserId =
+  conversation.buyer_id === currentUser.id
+    ? conversation.seller_id
+    : conversation.buyer_id;
+
+const {data:chatUser,error:userError}=await db
+  .from("profiles")
+  .select("id,username,full_name,avatar_url")
+  .eq("id",otherUserId)
+  .single();
+
+if(userError){
+  console.error("Chat user profile:",userError);
+}
 
 if(chatSubscription){
 await db.removeChannel(chatSubscription);
