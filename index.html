@@ -3771,7 +3771,7 @@ async function openExistingConversation(conversationId){
 
 const {data:conversation,error}=await db
 .from("conversations")
-.select("id,listing_id,buyer_id,seller_id")
+.select("id")
 .eq("id",conversationId)
 .single();
 
@@ -3779,15 +3779,15 @@ if(error){
 alert("Could not open conversation: "+error.message);
 return;
 }
+
 currentConversationId=conversation.id;
 
 if(chatSubscription){
 await db.removeChannel(chatSubscription);
 chatSubscription=null;
 }
-$("chat-heading").textContent="💬 Chat";
-$("chat-heading").style.fontWeight="800";
-$("chat-heading").style.color="#20232b";
+
+$("chat-heading").textContent="💬 Conversation";
 $("chat-input").value="";
 $("chat-file").value="";
 
