@@ -1009,11 +1009,26 @@ footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#77
 <button class="btn light" id="chat-close">✕</button>
 </div>
 <div class="chat-body" id="chat-body">Loading conversations...</div>
+
 <form class="chat-compose" id="chat-form" style="display:none">
-<input type="file" id="chat-file" accept="image/*,.pdf,.doc,.docx,.txt">
-<input type="text" id="chat-input" placeholder="Write a message...">
-<button type="submit" id="chat-send">Send</button>
+
+  <label for="chat-file" class="chat-attach">
+    +
+  </label>
+
+  <input type="file" id="chat-file"
+    accept="image/*,.pdf,.doc,.docx,.txt">
+
+  <input type="text" id="chat-input"
+    placeholder="Write a message..."
+    autocomplete="off">
+
+  <button type="submit" id="chat-send">
+    ➤
+  </button>
+
 </form>
+
 </div>
 </div>
  <!-- EDIT PROFILE -->
