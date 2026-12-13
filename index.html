@@ -1694,6 +1694,33 @@ footer{margin-top:30px;padding:32px 20px 90px;background:#fff;border-top:1px sol
 @media(max-width:380px){#product-list{gap:8px}.product .info{padding:8px}.product .price{font-size:16px}.search-icon{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* Functional top-right product filters */
+.nb-browse-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.nb-browse-toolbar .product-tabs{flex:1;min-width:0;margin:0}
+.nb-filter-toggle{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 14px;border:1px solid #e2e5ea;border-radius:11px;background:#fff;color:#303642;font-size:14px;font-weight:750;box-shadow:0 2px 7px rgba(28,35,45,.04)}
+.nb-filter-toggle:active{transform:scale(.98)}
+.nb-filter-toggle[aria-expanded="true"]{border-color:#d94a45;color:#c93430;background:#fff8f7}
+.nb-filter-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#d83d38;color:#fff;font-size:11px}
+.nb-filter-panel{margin:0 0 17px;padding:17px;background:#fff;border:1px solid #e8e9ed;border-radius:16px;box-shadow:0 7px 24px rgba(30,35,45,.07)}
+.nb-filter-panel[hidden]{display:none!important}
+.nb-filter-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.nb-filter-panel-head strong{display:block;font-size:16px;color:#252934}
+.nb-filter-panel-head small{display:block;margin-top:3px;color:#858b95;font-size:12px}
+.nb-filter-close{width:32px;height:32px;border:0;border-radius:50%;background:#f3f4f6;color:#555;font-size:23px;line-height:1}
+.nb-filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nb-filter-grid label{display:flex;flex-direction:column;gap:6px;color:#555d69;font-size:13px;font-weight:650}
+.nb-filter-grid select,.nb-filter-grid input{width:100%;min-width:0;min-height:43px;padding:9px 11px;border:1px solid #e1e4e9;border-radius:10px;background:#fff;color:#303642;font:inherit;font-size:14px;outline:none}
+.nb-filter-grid select:focus,.nb-filter-grid input:focus{border-color:#d94a45;box-shadow:0 0 0 3px rgba(217,74,69,.1)}
+.nb-filter-error{min-height:0;margin-top:7px;color:#c83232;font-size:12px}
+.nb-filter-error:empty{display:none}
+.nb-filter-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}
+.nb-filter-reset,.nb-filter-apply{min-height:42px;padding:0 17px;border-radius:10px;font-size:14px;font-weight:750}
+.nb-filter-reset{border:1px solid #e1e4e9;background:#fff;color:#4b535f}
+.nb-filter-apply{border:1px solid #d83d38;background:#d83d38;color:#fff}
+@media(max-width:650px){.nb-browse-toolbar{gap:8px}.nb-browse-toolbar .product-tabs{gap:15px}.nb-filter-toggle{min-height:40px;padding:0 11px}.nb-filter-panel{padding:14px}.nb-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}}
+@media(max-width:360px){.nb-filter-grid{grid-template-columns:1fr}}
+
 </style>
   
 </head>
@@ -1764,24 +1791,27 @@ footer{margin-top:30px;padding:32px 20px 90px;background:#fff;border-top:1px sol
 <button class="btn light" id="show-all">See all</button>
 </div>
  
-<div class="product-tabs">
-  <button type="button" id="trending-tab" class="product-tab active">
-    🔥 Trending
-  </button>
-  <button type="button" id="latest-tab" class="product-tab">
-    Latest
+<div class="nb-browse-toolbar">
+  <div class="product-tabs">
+    <button type="button" id="trending-tab" class="product-tab active">🔥 Trending</button>
+    <button type="button" id="latest-tab" class="product-tab">Latest</button>
+  </div>
+  <button type="button" id="filter-toggle" class="nb-filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+    <span aria-hidden="true">☷</span> Filter <span id="filter-count" class="nb-filter-count" hidden>0</span>
   </button>
 </div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
-
-<select id="province-filter" style="flex:1;min-width:140px;padding:12px;border:1px solid #ddd;border-radius:8px;background:white">
-<option value="">All Provinces</option>
-</select>
-
-<select id="district-filter" style="flex:1;min-width:140px;padding:12px;border:1px solid #ddd;border-radius:8px;background:white" disabled>
-<option value="">All Districts</option>
-</select>
-
+<div id="filter-panel" class="nb-filter-panel" hidden>
+  <div class="nb-filter-panel-head"><div><strong>Filter products</strong><small>Find exactly what you are looking for</small></div><button type="button" id="filter-close" class="nb-filter-close" aria-label="Close filters">×</button></div>
+  <div class="nb-filter-grid">
+    <label>Category<select id="category-filter"><option value="">All Categories</option><option>Mobiles</option><option>Electronics</option><option>Fashion</option><option>Vehicles</option><option>Furniture</option><option>Home &amp; Living</option><option>Sports</option><option>Books</option><option>Kids</option><option>Property</option><option>Services</option><option>Other</option></select></label>
+    <label>Province<select id="province-filter"><option value="">All Provinces</option></select></label>
+    <label>District<select id="district-filter" disabled><option value="">All Districts</option></select></label>
+    <label>Condition<select id="condition-filter"><option value="">Any condition</option><option value="New">New</option><option value="Used">Used</option></select></label>
+    <label>Minimum price (NPR)<input id="min-price-filter" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+    <label>Maximum price (NPR)<input id="max-price-filter" type="number" min="0" inputmode="numeric" placeholder="No limit"></label>
+  </div>
+  <div id="filter-error" class="nb-filter-error" role="status" aria-live="polite"></div>
+  <div class="nb-filter-actions"><button type="button" id="filter-reset" class="nb-filter-reset">Reset</button><button type="button" id="filter-apply" class="nb-filter-apply">Show results</button></div>
 </div>
 
 <div class="products" id="product-list">
@@ -2310,10 +2340,11 @@ function setupLocationFilters(){
       districtSelect.disabled=true;
     }
 applyAllFilters();
+    if(typeof updateFilterCount==="function") updateFilterCount();
     
   });
 
- districtSelect.addEventListener("change",applyAllFilters);
+ districtSelect.addEventListener("change",()=>{applyAllFilters();if(typeof updateFilterCount==="function")updateFilterCount();});
 }
 
 function filterByLocation(){
@@ -3959,11 +3990,56 @@ $("latest-tab").addEventListener("click",()=>{
 });
 let selectedCategory="";
 
+/* TOP-RIGHT FILTER PANEL */
+const filterPanel=$("filter-panel");
+const filterToggle=$("filter-toggle");
+function toggleFilterPanel(open){
+  filterPanel.hidden=!open;
+  filterToggle.setAttribute("aria-expanded",String(open));
+}
+function updateFilterCount(){
+  const values=[$("category-filter").value,$("province-filter").value,$("district-filter").value,$("condition-filter").value,$("min-price-filter").value,$("max-price-filter").value];
+  const count=values.filter(Boolean).length;
+  const badge=$("filter-count");
+  badge.textContent=count;
+  badge.hidden=count===0;
+}
+filterToggle.addEventListener("click",()=>toggleFilterPanel(filterPanel.hidden));
+$("filter-close").addEventListener("click",()=>toggleFilterPanel(false));
+$("filter-apply").addEventListener("click",()=>{
+  const min=$("min-price-filter").value.trim();
+  const max=$("max-price-filter").value.trim();
+  if(min!==""&&Number(min)<0||max!==""&&Number(max)<0){$("filter-error").textContent="Prices cannot be negative.";return;}
+  if(min!==""&&max!==""&&Number(min)>Number(max)){$("filter-error").textContent="Minimum price cannot be higher than maximum price.";return;}
+  selectedCategory=$("category-filter").value;
+  applyAllFilters();
+  updateFilterCount();
+  toggleFilterPanel(false);
+});
+$("filter-reset").addEventListener("click",()=>{
+  ["category-filter","province-filter","condition-filter","min-price-filter","max-price-filter"].forEach(id=>$(id).value="");
+  $("district-filter").innerHTML='<option value="">All Districts</option>';
+  $("district-filter").disabled=true;
+  selectedCategory="";
+  $("filter-error").textContent="";
+  updateFilterCount();
+  applyAllFilters();
+});
+["category-filter","condition-filter","min-price-filter","max-price-filter"].forEach(id=>$(id).addEventListener("change",updateFilterCount));
+["category-filter","condition-filter","min-price-filter","max-price-filter"].forEach(id=>$(id).addEventListener("input",updateFilterCount));
+
 function applyAllFilters(){
 
   const query=$("search").value.toLowerCase().trim();
   const province=$("province-filter").value.toLowerCase();
   const district=$("district-filter").value.toLowerCase();
+  const condition=$("condition-filter").value.toLowerCase();
+  const minRaw=$("min-price-filter").value.trim();
+  const maxRaw=$("max-price-filter").value.trim();
+  const minPrice=minRaw===""?null:Number(minRaw);
+  const maxPrice=maxRaw===""?null:Number(maxRaw);
+  const filterError=$("filter-error");
+  if(filterError) filterError.textContent=(minPrice!==null&&maxPrice!==null&&minPrice>maxPrice)?"Minimum price cannot be higher than maximum price.":"";
 
   const filtered=allListings.filter(item=>{
 
@@ -3978,9 +4054,14 @@ function applyAllFilters(){
 
     const matchesProvince=!province||location.includes(province);
     const matchesDistrict=!district||location.includes(district);
-    const matchesCategory=!selectedCategory||item.category===selectedCategory;
+    const chosenCategory=$("category-filter").value||selectedCategory;
+    const matchesCategory=!chosenCategory||String(item.category||"").toLowerCase()===chosenCategory.toLowerCase();
+    const matchesCondition=!condition||String(item.condition||"").toLowerCase()===condition;
+    const price=Number(item.price)||0;
+    const matchesMin=minPrice===null||price>=minPrice;
+    const matchesMax=maxPrice===null||price<=maxPrice;
 
-    return matchesSearch&&matchesProvince&&matchesDistrict&&matchesCategory;
+    return matchesSearch&&matchesProvince&&matchesDistrict&&matchesCategory&&matchesCondition&&matchesMin&&matchesMax;
 
   });
 
@@ -4000,6 +4081,8 @@ $("category-list").addEventListener("click",e=>{
   if(!category)return;
 
   selectedCategory=category.dataset.category;
+  $("category-filter").value=selectedCategory;
+  updateFilterCount();
   applyAllFilters();
 
   $("products").scrollIntoView({behavior:"smooth"});
@@ -4016,6 +4099,9 @@ $("show-all").onclick=()=>{
   $("province-filter").value="";
   $("district-filter").innerHTML='<option value="">All Districts</option>';
   $("district-filter").disabled=true;
+  ["category-filter","condition-filter","min-price-filter","max-price-filter"].forEach(id=>$(id).value="");
+  $("filter-error").textContent="";
+  updateFilterCount();
 
   selectedCategory="";
 
