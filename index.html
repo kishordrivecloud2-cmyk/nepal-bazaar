@@ -9,7 +9,7 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f7f7f7;color:#252525}
+body{font-family:Arial,sans-serif;background:#fff;color:#252525}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 header{background:white;padding:14px 5%;border-bottom:1px solid #eee;position:sticky;top:0;z-index:10}
@@ -1638,7 +1638,7 @@ footer{margin-top:30px;padding:32px 20px 90px;background:#fff;border-top:1px sol
 .chat-list-item{border:1px solid #eceef2;border-radius:14px;margin-bottom:9px;padding:14px 15px}
 .chat-list-item:hover{background:#fff8f7;border-color:#f0c4c1}.chat-message{font-size:15px;line-height:1.55}
 #chat-form{padding:12px 14px}#chat-input{height:46px;border-radius:24px;background:#f6f7f9}#chat-send{width:46px;height:46px;min-width:46px}
-#profile-modal .dialog{background:#f5f6f8!important}
+#profile-modal .dialog{background:#fff!important}
 #profile-modal .dialog>div:first-child{background:linear-gradient(120deg,#df4642,#f06b60)!important}
 #profile-modal .dialog>div:nth-child(2){padding:22px!important}
 #profile-modal .dialog button{border-radius:12px}
@@ -1649,7 +1649,7 @@ footer{margin-top:30px;padding:32px 20px 90px;background:#fff;border-top:1px sol
 .product-detail-panel{width:100%!important;max-width:980px!important;height:100%!important;max-height:100dvh!important;overflow-y:auto!important;padding:18px clamp(16px,4vw,38px) 40px!important;background:#f5f6f8!important;color:#252934!important;border-radius:0!important;box-shadow:0 0 50px rgba(0,0,0,.15)}
 .product-detail-panel>#close-detail{position:sticky;top:0;z-index:5}
 .detail-gallery{margin:8px 0 20px}
-.detail-main-photo{display:block;width:100%;height:clamp(240px,48vw,470px);object-fit:contain;border-radius:18px;background:#fff;border:1px solid var(--nb-line)}
+.detail-main-photo{display:block;width:100%;max-width:100%;height:clamp(240px,48vw,470px);max-height:470px;object-fit:contain;object-position:center;border-radius:18px;background:#fff;border:1px solid var(--nb-line);transform:none!important;zoom:1!important}
 .detail-thumbnails{display:flex;gap:9px;overflow-x:auto;padding:10px 1px 3px}
 .detail-thumbnail{flex:0 0 68px;width:68px;height:68px;padding:3px;border:2px solid transparent;border-radius:11px;background:#fff;overflow:hidden}
 .detail-thumbnail.active{border-color:var(--nb-red)}.detail-thumbnail img{width:100%;height:100%;object-fit:cover;border-radius:7px}
@@ -1721,6 +1721,34 @@ footer{margin-top:30px;padding:32px 20px 90px;background:#fff;border-top:1px sol
 @media(max-width:650px){.nb-browse-toolbar{gap:8px}.nb-browse-toolbar .product-tabs{gap:15px}.nb-filter-toggle{min-height:40px;padding:0 11px}.nb-filter-panel{padding:14px}.nb-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}}
 @media(max-width:360px){.nb-filter-grid{grid-template-columns:1fr}}
 
+
+/* Header filter control */
+.header-brand-row{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.header-filter-toggle{min-height:40px;border-color:#e5e7eb;box-shadow:0 2px 8px rgba(20,25,35,.06)}
+header .nb-filter-panel{position:absolute;right:5%;top:calc(100% + 8px);z-index:60;width:min(620px,90vw);margin:0;box-shadow:0 16px 40px rgba(20,25,35,.14)}
+header{background:#fff}
+.chat-body{background:#fff!important}
+#profile-modal .dialog{background:#fff!important}
+.product-detail-panel{background:#fff!important}
+@media(max-width:800px){
+ .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ .header-brand-row{min-width:0;gap:8px}
+ .header-logo{font-size:18px;white-space:nowrap}
+ .header-filter-toggle{padding:0 10px;font-size:13px;min-height:38px}
+ .search-wrap{grid-column:1/-1;order:initial;width:100%;min-width:0}
+ header .nb-filter-panel{position:static;width:100%;margin:10px 0 0;max-height:70vh;overflow:auto}
+}
+
+
+.photo-picker-card{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px dashed #d8dce3;border-radius:14px;background:#fff;position:relative;overflow:hidden}
+.photo-picker-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#fff0ee;color:#df4741;font-size:27px;font-weight:700;flex:0 0 auto}
+.photo-picker-card strong{display:block;font-size:14px;color:#242833}
+.photo-picker-card p{font-size:12px;color:#7a818d;margin-top:4px;line-height:1.4}
+.photo-picker-card input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.image-preview-item{position:relative;min-width:0}
+.image-preview-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb}
+.image-preview-remove{position:absolute;top:5px;right:5px;width:25px;height:25px;border:0;border-radius:50%;background:#20242dcc;color:#fff;font-size:17px;line-height:1}
+
 </style>
   
 </head>
@@ -1734,7 +1762,12 @@ footer{margin-top:30px;padding:32px 20px 90px;background:#fff;border-top:1px sol
 <header>
 <div class="top">
 
+<div class="header-brand-row">
 <a class="logo header-logo" href="#home" aria-label="Nepal Bazaar home">NEPAL <span>BAZAAR</span> 🇳🇵</a>
+<button type="button" id="filter-toggle" class="nb-filter-toggle header-filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+  <span aria-hidden="true">☷</span> Filter <span id="filter-count" class="nb-filter-count" hidden>0</span>
+</button>
+</div>
 
 <div class="search-wrap">
   <div class="search">
@@ -1747,6 +1780,19 @@ footer{margin-top:30px;padding:32px 20px 90px;background:#fff;border-top:1px sol
   <div id="search-results" class="search-results"></div>
 </div>
  
+</div>
+<div id="filter-panel" class="nb-filter-panel" hidden>
+  <div class="nb-filter-panel-head"><div><strong>Filter products</strong><small>Find exactly what you are looking for</small></div><button type="button" id="filter-close" class="nb-filter-close" aria-label="Close filters">×</button></div>
+  <div class="nb-filter-grid">
+    <label>Category<select id="category-filter"><option value="">All Categories</option><option>Mobiles</option><option>Electronics</option><option>Fashion</option><option>Vehicles</option><option>Furniture</option><option>Home &amp; Living</option><option>Sports</option><option>Books</option><option>Kids</option><option>Property</option><option>Services</option><option>Other</option></select></label>
+    <label>Province<select id="province-filter"><option value="">All Provinces</option></select></label>
+    <label>District<select id="district-filter" disabled><option value="">All Districts</option></select></label>
+    <label>Condition<select id="condition-filter"><option value="">Any condition</option><option value="New">New</option><option value="Used">Used</option></select></label>
+    <label>Minimum price (NPR)<input id="min-price-filter" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+    <label>Maximum price (NPR)<input id="max-price-filter" type="number" min="0" inputmode="numeric" placeholder="No limit"></label>
+  </div>
+  <div id="filter-error" class="nb-filter-error" role="status" aria-live="polite"></div>
+  <div class="nb-filter-actions"><button type="button" id="filter-reset" class="nb-filter-reset">Reset</button><button type="button" id="filter-apply" class="nb-filter-apply">Show results</button></div>
 </div>
 <nav>
 <a href="#home">Home</a>
@@ -1796,23 +1842,8 @@ footer{margin-top:30px;padding:32px 20px 90px;background:#fff;border-top:1px sol
     <button type="button" id="trending-tab" class="product-tab active">🔥 Trending</button>
     <button type="button" id="latest-tab" class="product-tab">Latest</button>
   </div>
-  <button type="button" id="filter-toggle" class="nb-filter-toggle" aria-expanded="false" aria-controls="filter-panel">
-    <span aria-hidden="true">☷</span> Filter <span id="filter-count" class="nb-filter-count" hidden>0</span>
-  </button>
 </div>
-<div id="filter-panel" class="nb-filter-panel" hidden>
-  <div class="nb-filter-panel-head"><div><strong>Filter products</strong><small>Find exactly what you are looking for</small></div><button type="button" id="filter-close" class="nb-filter-close" aria-label="Close filters">×</button></div>
-  <div class="nb-filter-grid">
-    <label>Category<select id="category-filter"><option value="">All Categories</option><option>Mobiles</option><option>Electronics</option><option>Fashion</option><option>Vehicles</option><option>Furniture</option><option>Home &amp; Living</option><option>Sports</option><option>Books</option><option>Kids</option><option>Property</option><option>Services</option><option>Other</option></select></label>
-    <label>Province<select id="province-filter"><option value="">All Provinces</option></select></label>
-    <label>District<select id="district-filter" disabled><option value="">All Districts</option></select></label>
-    <label>Condition<select id="condition-filter"><option value="">Any condition</option><option value="New">New</option><option value="Used">Used</option></select></label>
-    <label>Minimum price (NPR)<input id="min-price-filter" type="number" min="0" inputmode="numeric" placeholder="0"></label>
-    <label>Maximum price (NPR)<input id="max-price-filter" type="number" min="0" inputmode="numeric" placeholder="No limit"></label>
-  </div>
-  <div id="filter-error" class="nb-filter-error" role="status" aria-live="polite"></div>
-  <div class="nb-filter-actions"><button type="button" id="filter-reset" class="nb-filter-reset">Reset</button><button type="button" id="filter-apply" class="nb-filter-apply">Show results</button></div>
-</div>
+
 
 <div class="products" id="product-list">
 <div class="empty">Connecting to Nepal Bazaar...</div>
@@ -2159,9 +2190,13 @@ footer{margin-top:30px;padding:32px 20px 90px;background:#fff;border-top:1px sol
 
 <div class="field">
   <label>Product photos <span class="field-hint">(up to 8 images, max 5 MB each)</span></label>
-  <input id="listing-image" type="file" accept="image/*" multiple required>
+  <div class="photo-picker-card">
+    <div class="photo-picker-icon">＋</div>
+    <div><strong>Add product photos</strong><p>Choose photos from different angles. You can add them in multiple rounds.</p></div>
+    <input id="listing-image" type="file" accept="image/*" multiple>
+  </div>
   <div id="listing-image-preview" class="image-preview-grid" aria-live="polite"></div>
-  <p class="field-hint">Add several clear photos from different angles. The first photo will be the cover.</p>
+  <p id="listing-photo-count" class="field-hint">No photos selected. First photo will be the cover.</p>
 </div>
 <button class="btn primary" style="width:100%" id="publish-button" type="submit">Publish listing</button>
 </form>
@@ -4297,24 +4332,64 @@ listingCategory.addEventListener(
 renderSpecificationInputs();
 
 
-$("listing-image").addEventListener("change",()=>{
+let selectedListingFiles=[];
+
+function syncListingPhotoInput(){
+  const input=$("listing-image");
+  const transfer=new DataTransfer();
+  selectedListingFiles.forEach(file=>transfer.items.add(file));
+  input.files=transfer.files;
+}
+
+function renderListingPhotoPreview(){
   const preview=$("listing-image-preview");
   preview.replaceChildren();
-  const files=Array.from($("listing-image").files||[]);
-  if(files.length>8){
-    setMessage("listing-message","Please select no more than 8 photos.");
-    $("listing-image").value="";
-    return;
-  }
-  files.forEach(file=>{
-    if(!file.type.startsWith("image/")) return;
+  selectedListingFiles.forEach((file,index)=>{
+    const item=document.createElement("div");
+    item.className="image-preview-item";
     const image=document.createElement("img");
     image.alt=file.name;
-    image.src=URL.createObjectURL(file);
-    image.onload=()=>URL.revokeObjectURL(image.src);
-    preview.appendChild(image);
+    const objectUrl=URL.createObjectURL(file);
+    image.src=objectUrl;
+    image.onload=()=>URL.revokeObjectURL(objectUrl);
+    const remove=document.createElement("button");
+    remove.type="button";
+    remove.className="image-preview-remove";
+    remove.textContent="×";
+    remove.setAttribute("aria-label","Remove photo "+(index+1));
+    remove.addEventListener("click",()=>{
+      selectedListingFiles.splice(index,1);
+      syncListingPhotoInput();
+      renderListingPhotoPreview();
+    });
+    item.append(image,remove);
+    preview.appendChild(item);
   });
-  setMessage("listing-message",files.length+" photo(s) selected.",false);
+  const count=$("listing-photo-count");
+  if(count) count.textContent=selectedListingFiles.length
+    ? selectedListingFiles.length+" of 8 photos selected. First photo will be the cover."
+    : "No photos selected. First photo will be the cover.";
+}
+
+$("listing-image").addEventListener("change",e=>{
+  const newlySelected=Array.from(e.target.files||[]);
+  const combined=[...selectedListingFiles,...newlySelected];
+  if(combined.length>8){
+    setMessage("listing-message","You can add up to 8 photos. Remove a photo before adding more.");
+    syncListingPhotoInput();
+    return;
+  }
+  const invalid=newlySelected.find(file=>!file.type.startsWith("image/"));
+  const tooLarge=newlySelected.find(file=>file.size>5*1024*1024);
+  if(invalid||tooLarge){
+    setMessage("listing-message",invalid?"Please select image files only.":"Each image must be smaller than 5 MB.");
+    syncListingPhotoInput();
+    return;
+  }
+  selectedListingFiles=combined;
+  syncListingPhotoInput();
+  renderListingPhotoPreview();
+  setMessage("listing-message",selectedListingFiles.length+" photo(s) ready to upload.",false);
 });
 
 $("listing-form").addEventListener("submit",async e=>{
@@ -4404,7 +4479,9 @@ $("listing-form").addEventListener("submit",async e=>{
     if(insertError) throw insertError;
 
     $("listing-form").reset();
-    $("listing-image-preview").replaceChildren();
+    selectedListingFiles=[];
+    syncListingPhotoInput();
+    renderListingPhotoPreview();
     hideModal("sell-modal");
     $("product-heading").textContent="Fresh Recommendations";
     $("search").value="";
@@ -5229,6 +5306,25 @@ startApp();
   }, {passive:true});
 
 })();
+
+/* Lazy-load images across every screen, including dynamically rendered content. */
+function enableLazyImages(root=document){
+  root.querySelectorAll("img").forEach(img=>{
+    if(!img.hasAttribute("loading")) img.loading="lazy";
+    if(!img.hasAttribute("decoding")) img.decoding="async";
+  });
+}
+enableLazyImages();
+const lazyImageObserver=new MutationObserver(records=>{
+  records.forEach(record=>record.addedNodes.forEach(node=>{
+    if(node.nodeType!==1) return;
+    if(node.tagName==="IMG"){
+      if(!node.hasAttribute("loading")) node.loading="lazy";
+      if(!node.hasAttribute("decoding")) node.decoding="async";
+    }else enableLazyImages(node);
+  }));
+});
+lazyImageObserver.observe(document.body,{childList:true,subtree:true});
 
 </script>
 
