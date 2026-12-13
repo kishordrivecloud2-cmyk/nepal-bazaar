@@ -3797,7 +3797,34 @@ await db.removeChannel(chatSubscription);
 chatSubscription=null;
 }
 
-$("chat-heading").textContent="💬 Conversation";
+const heading=$("chat-heading");
+heading.replaceChildren();
+
+const backButton=document.createElement("button");
+backButton.textContent="←";
+backButton.className="btn light";
+backButton.style.cssText="font-size:22px;padding:6px 12px;";
+backButton.onclick=()=>openChat();
+
+const avatar=document.createElement("img");
+avatar.src=chatUser?.avatar_url||"https://placehold.co/100x100?text=User";
+avatar.alt="";
+avatar.style.cssText="width:42px;height:42px;border-radius:50%;object-fit:cover;";
+
+const name=document.createElement("strong");
+name.textContent=chatUser?.full_name||chatUser?.username||"Nepal Bazaar User";
+name.style.cssText="flex:1;font-size:15px;";
+
+const detailsButton=document.createElement("button");
+detailsButton.textContent="⋮";
+detailsButton.className="btn light";
+detailsButton.style.cssText="font-size:22px;padding:6px 12px;";
+detailsButton.onclick=()=>{
+  alert("Chat details will be added in the next step.");
+};
+
+heading.append(backButton,avatar,name,detailsButton);
+heading.style.cssText="display:flex;align-items:center;gap:10px;padding:12px;";
 $("chat-input").value="";
 $("chat-file").value="";
 
