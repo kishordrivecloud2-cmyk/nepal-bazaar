@@ -3819,8 +3819,73 @@ const detailsButton=document.createElement("button");
 detailsButton.textContent="⋮";
 detailsButton.className="btn light";
 detailsButton.style.cssText="font-size:22px;padding:6px 12px;";
-detailsButton.onclick=()=>{
-  alert("Chat details will be added in the next step.");
+detailsButton.onclick=async()=>{
+
+  const {data:listing,error}=await db
+    .from("listings")
+    .select("title,price,category,condition,location,image_urls")
+    .eq("id",conversation.listing_id)
+    .maybeSingle();
+
+  if(error){
+    alert("Could not load product details: "+error.message);
+    return;
+  }
+
+  const details=document.createElement("div");
+
+  details.style.cssText=
+    "position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100000;display:flex;justify-content:center;align-items:center;padding:18px;";
+
+  const card=document.createElement("div");
+
+  card.style.cssText=
+    "background:white;width:100%;max-width:380px;padding:20px;border-radius:18px;max-height:85vh;overflow-y:auto;";
+
+  const close=document.createElement("button");
+  close.textContent="✕ Close";
+  close.className="btn light";
+  close.style.cssText="display:block;margin-left:auto;";
+  close.onclick=()=>details.remove();
+
+  const userTitle=document.createElement("h3");
+  userTitle.textContent=name.textContent;
+
+  const userInfo=document.createElement("p");
+  userInfo.textContent="Conversation with this user";
+
+  card.append(close,userTitle,userInfo);
+
+  if(listing){
+
+    const productTitle=document.createElement("h3");
+    productTitle.textContent="Product Details";
+
+    const productName=document.createElement("p");
+    productName.textContent=listing.title;
+
+    const productPrice=document.createElement("strong");
+    productPrice.textContent=money(listing.price);
+
+    const productLocation=document.createElement("p");
+    productLocation.textContent="📍 "+(listing.location||"Nepal");
+
+    card.append(
+      productTitle,
+      productName,
+      productPrice,
+      productLocation
+    );
+
+  }
+
+  details.appendChild(card);
+  details.onclick=e=>{
+    if(e.target===details)details.remove();
+  };
+
+  document.body.appendChild(details);
+
 };
 
 heading.append(backButton,avatar,name,detailsButton);
