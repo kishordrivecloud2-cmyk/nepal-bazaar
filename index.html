@@ -2041,6 +2041,9 @@
               <option value="">All Districts</option>
             </select>
           </label>
+          <label>Search location
+            <input id="location-search-filter" type="search" placeholder="City, area or place" autocomplete="off">
+          </label>
           <label>Condition
             <select id="condition-filter">
               <option value="">Any condition</option>
@@ -3954,6 +3957,7 @@
         $("category-filter").value,
         $("province-filter").value,
         $("district-filter").value,
+        $("location-search-filter").value.trim(),
         $("condition-filter").value,
         $("min-price-filter").value,
         $("max-price-filter").value
@@ -3986,7 +3990,7 @@
     });
 
     $("filter-reset").addEventListener("click", () => {
-      ["category-filter", "province-filter", "condition-filter", "min-price-filter", "max-price-filter"].forEach(id => $(id).value = "");
+      ["category-filter", "province-filter", "location-search-filter", "condition-filter", "min-price-filter", "max-price-filter"].forEach(id => $(id).value = "");
       $("district-filter").innerHTML = '<option value="">All Districts</option>';
       $("district-filter").disabled = true;
       selectedCategory = "";
@@ -3996,7 +4000,7 @@
       applyAllFilters();
     });
 
-    ["category-filter", "condition-filter", "min-price-filter", "max-price-filter"].forEach(id => {
+    ["category-filter", "location-search-filter", "condition-filter", "min-price-filter", "max-price-filter"].forEach(id => {
       $(id).addEventListener("change", updateFilterCount);
       $(id).addEventListener("input", updateFilterCount);
     });
@@ -4011,6 +4015,7 @@
       const query = $("search").value.toLowerCase().trim();
       const province = $("province-filter").value.toLowerCase();
       const district = $("district-filter").value.toLowerCase();
+      const locationSearch = $("location-search-filter").value.toLowerCase().trim();
       const condition = $("condition-filter").value.toLowerCase();
       const minRaw = $("min-price-filter").value.trim();
       const maxRaw = $("max-price-filter").value.trim();
@@ -4035,6 +4040,7 @@
 
         const matchesProvince = !province || location.includes(province);
         const matchesDistrict = !district || location.includes(district);
+        const matchesLocationSearch = !locationSearch || location.includes(locationSearch);
         const chosenCategory = $("category-filter").value || selectedCategory;
         const matchesCategory = !chosenCategory || String(item.category || "").toLowerCase() === chosenCategory.toLowerCase();
         const matchesCondition = !condition || String(item.condition || "").toLowerCase() === condition;
@@ -4042,7 +4048,7 @@
         const matchesMin = minPrice === null || price >= minPrice;
         const matchesMax = maxPrice === null || price <= maxPrice;
 
-        return matchesSearch && matchesProvince && matchesDistrict && matchesCategory && matchesCondition && matchesMin && matchesMax;
+        return matchesSearch && matchesProvince && matchesDistrict && matchesLocationSearch && matchesCategory && matchesCondition && matchesMin && matchesMax;
       });
 
       $("product-heading").textContent =
