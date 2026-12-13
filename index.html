@@ -2403,6 +2403,7 @@ function openEditListing(item){
   $("edit-description").value=item.description||"";
   $("edit-price").value=item.price??"";
   $("edit-category").value=item.category||"";
+  renderEditSpecificationInputs(item.specifications||{});
   $("edit-condition").value=item.condition||"Used";
   $("edit-image").value="";
   $("edit-message").textContent="";
@@ -2710,9 +2711,189 @@ $("search-results").style.display="none";
 };
 
 
+/* EDIT PRODUCT SPECIFICATIONS */
+
+const editSpecificationContainer = document.createElement("div");
+
+editSpecificationContainer.style.cssText =
+  "margin:15px 0;padding:15px;border:1px solid #e5e7eb;border-radius:12px;";
+
+const editSpecificationHeading = document.createElement("strong");
+editSpecificationHeading.textContent = "Product Specifications";
+
+const editSpecificationInputs = document.createElement("div");
+
+editSpecificationInputs.style.cssText =
+  "display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;";
+
+editSpecificationContainer.append(
+  editSpecificationHeading,
+  editSpecificationInputs
+);
+
+$("edit-category").insertAdjacentElement(
+  "afterend",
+  editSpecificationContainer
+);
+
+function renderEditSpecificationInputs(saved = {}) {
+
+  editSpecificationInputs.replaceChildren();
+
+  const fields = getSpecificationFields(
+    $("edit-category").value
+  );
+
+  fields.forEach(field => {
+
+    const input = document.createElement("input");
+
+    input.type = "text";
+    input.placeholder = field;
+    input.dataset.specKey = field;
+    input.value = saved[field] || "";
+
+    input.style.cssText =
+      "width:100%;box-sizing:border-box;padding:11px;border:1px solid #ddd;border-radius:8px;";
+
+    editSpecificationInputs.appendChild(input);
+
+  });
+
+}
+
+$("edit-category").addEventListener("change", () => {
+  renderEditSpecificationInputs();
+});
+
 
 
 /* PUBLISH LISTING */
+  
+/* DYNAMIC PRODUCT SPECIFICATIONS */
+
+const specificationFields = {
+  mobile: [
+    "Brand", "Model", "RAM", "Storage",
+    "Color", "Warranty"
+  ],
+  electronics: [
+    "Brand", "Model", "Color", "Warranty",
+    "Power / Capacity"
+  ],
+  vehicle: [
+    "Brand", "Model", "Year", "Mileage",
+    "Fuel Type", "Transmission"
+  ],
+  property: [
+    "Property Type", "Bedrooms", "Bathrooms",
+    "Area", "Furnishing", "Parking"
+  ],
+  fashion: [
+    "Brand", "Size", "Color", "Material",
+    "Gender"
+  ],
+  furniture: [
+    "Item Type", "Brand", "Material",
+    "Color", "Dimensions"
+  ],
+  general: [
+    "Brand", "Model", "Size", "Color",
+    "Material", "Other Details"
+  ]
+};
+
+function getSpecificationFields(category) {
+
+  const value = (category || "").toLowerCase();
+
+  if (/mobile|phone|smartphone/.test(value))
+    return specificationFields.mobile;
+
+  if (/electronic|computer|laptop|tablet/.test(value))
+    return specificationFields.electronics;
+
+  if (/vehicle|car|bike|motorcycle|scooter/.test(value))
+    return specificationFields.vehicle;
+
+  if (/property|real estate|house|land|rent/.test(value))
+    return specificationFields.property;
+
+  if (/fashion|clothing|cloth|shoes|wear/.test(value))
+    return specificationFields.fashion;
+
+  if (/furniture|home|kitchen/.test(value))
+    return specificationFields.furniture;
+
+  return specificationFields.general;
+}
+
+const specificationContainer = document.createElement("div");
+
+specificationContainer.id = "listing-specifications";
+
+specificationContainer.style.cssText =
+  "margin:15px 0;padding:15px;border:1px solid #e5e7eb;border-radius:12px;";
+
+const specificationHeading = document.createElement("strong");
+specificationHeading.textContent = "Product Specifications";
+
+const specificationNote = document.createElement("p");
+specificationNote.textContent =
+  "Add extra details to help buyers understand your product.";
+specificationNote.style.cssText =
+  "font-size:13px;color:#777;margin:6px 0 12px;";
+
+const specificationInputs = document.createElement("div");
+
+specificationInputs.style.cssText =
+  "display:grid;grid-template-columns:1fr 1fr;gap:10px;";
+
+specificationContainer.append(
+  specificationHeading,
+  specificationNote,
+  specificationInputs
+);
+
+const listingCategory = $("listing-category");
+
+listingCategory.insertAdjacentElement(
+  "afterend",
+  specificationContainer
+);
+
+function renderSpecificationInputs() {
+
+  specificationInputs.replaceChildren();
+
+  const fields = getSpecificationFields(
+    listingCategory.value
+  );
+
+  fields.forEach(field => {
+
+    const input = document.createElement("input");
+
+    input.type = "text";
+    input.placeholder = field;
+    input.dataset.specKey = field;
+
+    input.style.cssText =
+      "width:100%;box-sizing:border-box;padding:11px;border:1px solid #ddd;border-radius:8px;";
+
+    specificationInputs.appendChild(input);
+
+  });
+
+}
+
+listingCategory.addEventListener(
+  "change",
+  renderSpecificationInputs
+);
+
+renderSpecificationInputs();
+
 
 $("listing-form").addEventListener("submit",async e=>{
 
@@ -2780,17 +2961,31 @@ full_name:currentUser.user_metadata?.full_name||emailName
 
 if(profileError)throw profileError;
 
+const specifications = {};
+
+specificationInputs.querySelectorAll("input").forEach(input => {
+
+  const value = input.value.trim();
+
+  if(value){
+    specifications[input.dataset.specKey] = value;
+  }
+
+});
+
 const listing={
-user_id:currentUser.id,
-title:$("listing-title").value.trim(),
-description:$("listing-description").value.trim(),
-price:Number($("listing-price").value),
-category:$("listing-category").value,
-condition:$("listing-condition").value,
-location:$("listing-district").value+", "+$("listing-province").value,
-image_urls:[urlData.publicUrl],
-status:"active"
+  user_id:currentUser.id,
+  title:$("listing-title").value.trim(),
+  description:$("listing-description").value.trim(),
+  price:Number($("listing-price").value),
+  category:$("listing-category").value,
+  condition:$("listing-condition").value,
+  location:$("listing-district").value+", "+$("listing-province").value,
+  image_urls:[urlData.publicUrl],
+  specifications:specifications,
+  status:"active"
 };
+
 
 const {error:insertError}=await db
 .from("listings")
@@ -2876,17 +3071,28 @@ $("edit-form").addEventListener("submit",async e=>{
       imageUrls=[urlData.publicUrl,...imageUrls.slice(1)];
 
     }
+    const updatedSpecifications = {};
 
-    const updatedListing={
-      title:$("edit-title").value.trim(),
-      description:$("edit-description").value.trim(),
-      price:Number($("edit-price").value),
-      category:$("edit-category").value,
-      condition:$("edit-condition").value,
-      location:$("edit-district").value+", "+$("edit-province").value,
-      image_urls:imageUrls
-    };
+editSpecificationInputs.querySelectorAll("input").forEach(input => {
 
+  const value = input.value.trim();
+
+  if(value){
+    updatedSpecifications[input.dataset.specKey] = value;
+  }
+
+});
+const updatedListing={
+  title:$("edit-title").value.trim(),
+  description:$("edit-description").value.trim(),
+  price:Number($("edit-price").value),
+  category:$("edit-category").value,
+  condition:$("edit-condition").value,
+  location:$("edit-district").value+", "+$("edit-province").value,
+  image_urls:imageUrls,
+  specifications:updatedSpecifications
+};
+    
     const {error}=await db
       .from("listings")
       .update(updatedListing)
