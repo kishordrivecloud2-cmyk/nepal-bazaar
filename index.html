@@ -85,7 +85,215 @@ footer{text-align:center;background:white;padding:30px;margin-top:45px;color:#77
 .chat-compose button{border:0;background:#e64b45;color:white;padding:10px 14px;border-radius:8px}
 .chat-list-item{padding:14px;border-bottom:1px solid #eee;cursor:pointer;background:white;border-left:0;border-right:0;border-top:0}
 .chat-list-item:hover{background:#fafafa}
-.chat-attachment{font-size:13px;margin-top:6px}
+
+/* =================================
+   NEPAL BAZAAR - MODERN CHAT DESIGN
+================================= */
+
+.chat-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(15,23,42,.55);
+  backdrop-filter:blur(5px);
+  z-index:1000;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+}
+
+.chat-modal.open{
+  display:flex;
+}
+
+.chat-window{
+  width:100%;
+  max-width:900px;
+  height:88vh;
+  max-height:850px;
+  background:#fff;
+  border-radius:22px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  box-shadow:0 25px 80px rgba(0,0,0,.22);
+}
+
+.chat-header{
+  min-height:68px;
+  padding:15px 20px;
+  border-bottom:1px solid #f0f0f0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#fff;
+}
+
+.chat-header h2{
+  font-size:19px;
+  font-weight:800;
+  color:#20232b;
+  margin:0;
+}
+
+#chat-close{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  font-size:18px;
+  background:#f4f5f7;
+  color:#333;
+  border:0;
+}
+
+.chat-body{
+  flex:1;
+  overflow-y:auto;
+  padding:18px;
+  background:#f8f9fc;
+  scroll-behavior:smooth;
+}
+
+.chat-list-item{
+  width:100%;
+  display:block;
+  text-align:left;
+  padding:16px;
+  margin-bottom:10px;
+  border:1px solid #eee;
+  border-radius:15px;
+  cursor:pointer;
+  background:#fff;
+  color:#222;
+  transition:.2s;
+}
+
+.chat-list-item:hover{
+  background:#fff7f6;
+  border-color:#f2b7b2;
+}
+
+.chat-message{
+  width:fit-content;
+  max-width:82%;
+  padding:12px 15px;
+  border-radius:17px;
+  margin:10px 0;
+  background:#fff;
+  color:#252525;
+  border:1px solid #eee;
+  overflow-wrap:anywhere;
+  line-height:1.5;
+  box-shadow:0 2px 6px rgba(0,0,0,.035);
+}
+
+.chat-message.mine{
+  background:#e84b45;
+  color:#fff;
+  border:0;
+  margin-left:auto;
+  border-bottom-right-radius:5px;
+}
+
+.chat-message:not(.mine){
+  border-bottom-left-radius:5px;
+}
+
+.chat-attachment{
+  font-size:13px;
+  margin-top:7px;
+}
+
+.chat-attachment a{
+  color:inherit;
+  text-decoration:underline;
+}
+
+.chat-compose{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:13px;
+  border-top:1px solid #eee;
+  background:#fff;
+  flex-shrink:0;
+}
+
+.chat-compose input[type=text]{
+  flex:1;
+  min-width:0;
+  padding:13px 16px;
+  border:1px solid #e5e7eb;
+  border-radius:25px;
+  outline:none;
+  font-size:14px;
+  background:#f8f9fc;
+}
+
+.chat-compose input[type=text]:focus{
+  border-color:#e84b45;
+  background:#fff;
+}
+
+.chat-compose input[type=file]{
+  max-width:105px;
+  font-size:11px;
+}
+
+.chat-compose button{
+  border:0;
+  background:#e84b45;
+  color:#fff;
+  padding:12px 19px;
+  border-radius:25px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.chat-compose button:active{
+  transform:scale(.96);
+}
+
+@media(max-width:600px){
+
+  .chat-modal{
+    padding:0;
+  }
+
+  .chat-window{
+    width:100%;
+    height:100%;
+    max-height:none;
+    border-radius:0;
+  }
+
+  .chat-header{
+    min-height:62px;
+    padding:12px 15px;
+  }
+
+  .chat-body{
+    padding:13px;
+  }
+
+  .chat-message{
+    max-width:88%;
+  }
+
+  .chat-compose{
+    padding:10px;
+    gap:6px;
+  }
+
+  .chat-compose input[type=file]{
+    max-width:75px;
+  }
+
+  .chat-compose button{
+    padding:12px 15px;
+  }
+}
+
 @media(max-width:800px){
  nav{display:none}
  .hero{margin:15px;padding:28px 20px}
@@ -3181,66 +3389,216 @@ const updatedListing={
 
 /* CHAT */
 
+
+/* MODERN CHAT INBOX */
+
 async function openChat(){
 
-if(!currentUser){
-openAuth();
-setMessage("auth-message","Please log in to use Chat.");
-return;
+  if(!currentUser){
+    openAuth();
+    setMessage("auth-message","Please log in to use Chat.");
+    return;
+  }
+
+  $("chat-modal").classList.add("open");
+  $("chat-heading").textContent="💬 My Messages";
+  $("chat-body").innerHTML="";
+  $("chat-form").style.display="none";
+
+  const body=$("chat-body");
+
+  body.textContent="Loading your conversations...";
+
+  const {data:conversations,error}=await db
+    .from("conversations")
+    .select("id,listing_id,buyer_id,seller_id,created_at")
+    .or(`buyer_id.eq.${currentUser.id},seller_id.eq.${currentUser.id}`)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    body.textContent="Unable to load conversations. Please try again.";
+    console.error(error);
+    return;
+  }
+
+  if(!conversations || !conversations.length){
+    body.innerHTML="";
+    
+    const empty=document.createElement("div");
+    empty.style.cssText=
+      "text-align:center;padding:55px 15px;color:#888;";
+
+    empty.textContent="💬 No conversations yet. Message a seller to start chatting.";
+
+    body.appendChild(empty);
+    return;
+  }
+
+  const listingIds=[
+    ...new Set(conversations.map(c=>c.listing_id).filter(Boolean))
+  ];
+
+  const userIds=[
+    ...new Set(conversations.map(c=>
+      c.buyer_id===currentUser.id ? c.seller_id : c.buyer_id
+    ))
+  ];
+
+  const conversationIds=conversations.map(c=>c.id);
+
+  const [listingResult,profileResult,messageResult]=await Promise.all([
+
+    db.from("listings")
+      .select("id,title,image_urls")
+      .in("id",listingIds),
+
+    db.from("profiles")
+      .select("id,username,full_name,avatar_url")
+      .in("id",userIds),
+
+    db.from("messages")
+      .select("conversation_id,content,created_at,sender_id")
+      .in("conversation_id",conversationIds)
+      .order("created_at",{ascending:false})
+
+  ]);
+
+  if(listingResult.error || profileResult.error || messageResult.error){
+    console.error(
+      listingResult.error,
+      profileResult.error,
+      messageResult.error
+    );
+
+    body.textContent="Could not load all inbox details. Please try again.";
+    return;
+  }
+
+  const listingMap={};
+  (listingResult.data||[]).forEach(item=>{
+    listingMap[item.id]=item;
+  });
+
+  const profileMap={};
+  (profileResult.data||[]).forEach(profile=>{
+    profileMap[profile.id]=profile;
+  });
+
+  const latestMessageMap={};
+  (messageResult.data||[]).forEach(message=>{
+    if(!latestMessageMap[message.conversation_id]){
+      latestMessageMap[message.conversation_id]=message;
+    }
+  });
+
+  body.innerHTML="";
+
+  const search=document.createElement("input");
+  search.type="text";
+  search.placeholder="🔍 Search conversations...";
+  search.style.cssText=
+    "width:100%;padding:14px 16px;border:1px solid #eee;border-radius:14px;margin-bottom:15px;box-sizing:border-box;font-size:14px;";
+
+  body.appendChild(search);
+
+  const list=document.createElement("div");
+  body.appendChild(list);
+
+  conversations.forEach(conversation=>{
+
+    const otherUserId=
+      conversation.buyer_id===currentUser.id
+      ? conversation.seller_id
+      : conversation.buyer_id;
+
+    const profile=profileMap[otherUserId]||{};
+    const listing=listingMap[conversation.listing_id]||{};
+    const latest=latestMessageMap[conversation.id];
+
+    const name=
+      profile.full_name ||
+      profile.username ||
+      "Nepal Bazaar User";
+
+    const card=document.createElement("button");
+    card.className="chat-list-item";
+
+    card.style.cssText=
+      "display:flex;align-items:center;gap:13px;width:100%;text-align:left;";
+
+    const avatar=document.createElement("div");
+
+    avatar.style.cssText=
+      "width:49px;height:49px;min-width:49px;border-radius:50%;background:#ffe8e5;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#df4943;overflow:hidden;";
+
+    if(profile.avatar_url){
+      const image=document.createElement("img");
+      image.src=profile.avatar_url;
+      image.alt="";
+      image.style.cssText="width:100%;height:100%;object-fit:cover;";
+      avatar.appendChild(image);
+    }else{
+      avatar.textContent=name.charAt(0).toUpperCase();
+    }
+
+    const info=document.createElement("div");
+    info.style.cssText="flex:1;min-width:0;";
+
+    const top=document.createElement("div");
+    top.style.cssText=
+      "display:flex;justify-content:space-between;gap:8px;align-items:center;";
+
+    const userName=document.createElement("strong");
+    userName.textContent=name;
+    userName.style.cssText=
+      "font-size:15px;color:#222;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+
+    const time=document.createElement("small");
+    time.style.cssText="color:#999;font-size:11px;white-space:nowrap;";
+
+    if(latest){
+      time.textContent=new Date(latest.created_at)
+        .toLocaleDateString();
+    }
+
+    top.append(userName,time);
+
+    const product=document.createElement("div");
+    product.textContent="📦 "+(listing.title||"Marketplace conversation");
+    product.style.cssText=
+      "font-size:12px;color:#df514b;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+
+    const preview=document.createElement("div");
+    preview.textContent=latest
+      ? (latest.sender_id===currentUser.id?"You: ":"")+latest.content
+      : "Start a conversation";
+
+    preview.style.cssText=
+      "font-size:13px;color:#888;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+
+    info.append(top,product,preview);
+    card.append(avatar,info);
+
+    card.addEventListener("click",()=>{
+      openExistingConversation(conversation.id);
+    });
+
+    list.appendChild(card);
+  });
+
+  search.addEventListener("input",()=>{
+    const query=search.value.toLowerCase().trim();
+
+    Array.from(list.children).forEach(card=>{
+      card.style.display=
+        card.textContent.toLowerCase().includes(query)
+        ? "flex"
+        : "none";
+    });
+  });
+
 }
 
-$("chat-modal").classList.add("open");
-$("chat-heading").textContent="💬 My Messages";
-$("chat-body").textContent="Loading conversations...";
-$("chat-form").style.display="none";
-
-const {data,error}=await db
-.from("conversations")
-.select("id,listing_id,buyer_id,seller_id,created_at")
-.or(`buyer_id.eq.${currentUser.id},seller_id.eq.${currentUser.id}`)
-.order("created_at",{ascending:false});
-
-if(error){
-$("chat-body").textContent="Could not load conversations: "+error.message;
-console.error(error);
-return;
-}
-
-$("chat-body").textContent="";
-
-if(!data||data.length===0){
-$("chat-body").textContent="No conversations yet.";
-return;
-}
-
-const listingIds=[...new Set(data.map(c=>c.listing_id).filter(Boolean))];
-
-const {data:listings,error:listError}=await db
-.from("listings")
-.select("id,title")
-.in("id",listingIds);
-
-if(listError){
-$("chat-body").textContent="Could not load listings.";
-console.error(listError);
-return;
-}
-
-data.forEach(conversation=>{
-
-const listing=(listings||[]).find(item=>item.id===conversation.listing_id);
-
-const button=document.createElement("button");
-button.className="chat-list-item";
-button.style.width="100%";
-button.style.textAlign="left";
-button.textContent="💬 "+(listing?.title||"Marketplace conversation");
-
-button.onclick=()=>openExistingConversation(conversation.id);
-
-$("chat-body").appendChild(button);
-
-});
 
 }
 
