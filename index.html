@@ -3123,28 +3123,51 @@
     }
 
     /* ==========================================================================
-       15. PRODUCT DETAIL OVERLAY
+       15. FULL-PAGE SPA PRODUCT ROUTE WITH NATIVE-APP-STYLE TRANSITION
        ========================================================================== */
-    .product-detail-overlay {
-      position: fixed !important;
-      inset: 0 !important;
-      z-index: 99999 !important;
-      display: flex !important;
-      justify-content: center !important;
-      align-items: stretch !important;
-      padding: 0 !important;
-      background: rgba(15, 23, 42, 0.58) !important;
-      backdrop-filter: blur(4px);
+    #spa-route-host {
+      display: none;
+      width: 100%;
+      min-height: 60vh;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    body.product-route #spa-route-host { display: block; }
+    body.product-route > .hero,
+    body.product-route > #categories,
+    body.product-route > #products,
+    body.product-route > #sell-section,
+    body.product-route > footer { display: none !important; }
+
+    .spa-product-page {
+      width: 100%;
+      min-height: calc(100dvh - 150px);
+      padding: 16px clamp(14px, 3vw, 28px) 44px;
+      background: var(--bg);
+      color: var(--ink);
+      transform: translateX(0);
+      opacity: 1;
+      animation: nbPageEnter 280ms cubic-bezier(.2,.75,.25,1) both;
+      will-change: transform, opacity;
+    }
+
+    @keyframes nbPageEnter {
+      from { transform: translateX(28px); opacity: .72; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spa-product-page { animation: none; }
     }
 
     .product-detail-panel {
       width: 100% !important;
-      max-width: 1120px !important;
-      height: 100dvh !important;
-      max-height: 100dvh !important;
-      overflow-y: auto !important;
-      padding: 16px clamp(14px, 3vw, 28px) 44px !important;
-      background: var(--bg) !important;
+      max-width: none !important;
+      min-height: 100%;
+      overflow: visible !important;
+      padding: 0 !important;
+      background: transparent !important;
       color: var(--ink) !important;
     }
 
@@ -3855,6 +3878,9 @@
       </div>
     </div>
   </header>
+
+  <!-- SPA ROUTE HOST: product pages render here while the shared header and bottom navigation remain mounted. -->
+  <main id="spa-route-host" aria-live="polite"></main>
 
   <!-- HERO BANNER -->
   <section class="hero" id="home">
@@ -5510,10 +5536,42 @@
       $("products").scrollIntoView({ behavior: "smooth" });
     }
 
-    /* PRODUCT DETAILS WITH SAFETY BOX & SELLER REVIEWS */
-    async function showProductDetails(item) {
+    /* PRODUCT DETAILS: full-page SPA route with browser history */
+    function closeProductRoute(options = {}) {
+      const host = $("spa-route-host");
+      host.replaceChildren();
+      document.body.classList.remove("product-route");
+      const restoreScrollY = Number(window.__nbHomeScrollY || 0);
+      requestAnimationFrame(() => window.scrollTo({ top: restoreScrollY, behavior: "instant" }));
+      if (options.replaceUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("listing");
+        history.replaceState({}, "", url.pathname + url.search + url.hash);
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      const listingId = new URLSearchParams(window.location.search).get("listing");
+      if (!listingId) closeProductRoute();
+    });
+
+    async function showProductDetails(item, options = {}) {
+      if (!item) return;
+      const host = $("spa-route-host");
+      host.replaceChildren();
+      if (!document.body.classList.contains("product-route")) {
+        window.__nbHomeScrollY = window.scrollY;
+      }
+      document.body.classList.add("product-route");
+
+      if (!options.skipHistory) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("listing", item.id);
+        history.pushState({ nbProductRoute: true, listingId: item.id }, "", url.pathname + url.search + url.hash);
+      }
+
       const overlay = document.createElement("div");
-      overlay.className = "product-detail-overlay";
+      overlay.className = "spa-product-page";
 
       const panel = document.createElement("div");
       panel.className = "product-detail-panel";
@@ -5528,20 +5586,16 @@
       const close = document.createElement("button");
       close.textContent = "✕ Close";
       close.className = "btn light";
-      document.body.classList.remove("home-page");
-      const closeDetailOverlay = () => {
-        overlay.remove();
-        if (!$("chat-modal").classList.contains("open")) {
-          document.body.classList.add("home-page");
+      const closeDetailPage = () => {
+        if (history.state?.nbProductRoute) {
+          history.back();
+        } else {
+          closeProductRoute({ replaceUrl: true });
         }
       };
 
-      close.onclick = closeDetailOverlay;
+      close.onclick = closeDetailPage;
       topBar.append(crumb, close);
-
-      overlay.onclick = e => {
-        if (e.target === overlay) closeDetailOverlay();
-      };
 
       const images = Array.isArray(item.image_urls) && item.image_urls.length
         ? item.image_urls
@@ -5611,7 +5665,7 @@
       messageButton.textContent = "💬 Chat with Advertiser";
       messageButton.className = "btn detail-message-button";
       messageButton.onclick = () => {
-        closeDetailOverlay();
+        closeProductRoute({ replaceUrl: true });
         startConversation(item);
       };
 
@@ -5634,7 +5688,7 @@
         sellerName.textContent = sellerDisplayName + " ›";
       }
       sellerName.onclick = () => {
-        closeDetailOverlay();
+        closeProductRoute({ replaceUrl: true });
         openPublicUserProfile(item.user_id, item.seller);
       };
 
@@ -5761,7 +5815,7 @@
 
       panel.append(topBar, layoutGrid);
       overlay.appendChild(panel);
-      document.body.appendChild(overlay);
+      host.appendChild(overlay);
 
       async function loadReviews() {
         reviewList.replaceChildren();
@@ -6198,6 +6252,14 @@
 
         trendingOrder = [];
         applyAllFilters();
+
+        // Restore a product route when a user opens or refreshes a direct listing URL.
+        const initialListingId = new URLSearchParams(window.location.search).get("listing");
+        if (initialListingId && !window.__nbInitialListingRouteHandled) {
+          window.__nbInitialListingRouteHandled = true;
+          const initialListing = allListings.find(listing => String(listing.id) === String(initialListingId));
+          if (initialListing) showProductDetails(initialListing, { skipHistory: true });
+        }
       } catch (error) {
         $("product-list").innerHTML = "";
         const errorBox = document.createElement("div");
