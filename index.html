@@ -1604,14 +1604,14 @@
     }
 
     /* ==========================================================================
-       14. REAL-TIME CHAT INTERFACE
+       14. GEMINI-INSPIRED REAL-TIME CHAT INTERFACE + AI OFFER & SMART REPLY
        ========================================================================== */
     .chat-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
       z-index: 10000;
       align-items: center;
       justify-content: center;
@@ -1620,116 +1620,666 @@
 
     .chat-modal.open {
       display: flex;
+      animation: fadeIn 0.18s ease;
     }
 
-    .chat-window {
+    .gem-chat-shell {
       width: 100%;
-      max-width: 800px;
-      height: min(85dvh, 780px);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      max-width: 1060px;
+      height: min(88dvh, 830px);
+      background: #ffffff;
+      border-radius: 24px;
+      display: flex;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+      border: 1px solid #e3e8ef;
+      position: relative;
+    }
+
+    /* Left Sidebar (Conversation History) */
+    .gem-sidebar {
+      width: 300px;
+      background: #f0f4f9;
+      border-right: 1px solid #e3e8ef;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .chat-header {
-      min-height: 62px;
-      padding: 12px 18px;
-      background: var(--os-blue);
-      color: #ffffff;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-shrink: 0;
+      transition: transform 0.25s ease, width 0.25s ease;
     }
 
-    .chat-header h2 {
-      font-size: 17px;
-      font-weight: 800;
-      color: #ffffff;
-      margin: 0;
+    .gem-sidebar-top {
+      padding: 16px 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    #chat-close {
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      border: none;
-    }
-
-    .chat-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-      background: var(--bg);
-    }
-
-    .chat-list-item {
-      width: 100%;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      transition: all 0.15s;
-    }
-
-    .chat-list-item:hover {
-      background: var(--os-blue-soft);
-      border-color: var(--os-blue);
-    }
-
-    .chat-message {
-      width: fit-content;
-      max-width: 78%;
-      padding: 10px 14px;
-      border-radius: 14px;
-      margin: 7px 0;
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      font-size: 14px;
-      line-height: 1.45;
-      overflow-wrap: anywhere;
-    }
-
-    .chat-message.mine {
-      background: var(--os-blue);
-      color: #ffffff;
-      border: none;
-      margin-left: auto;
-    }
-
-    #chat-form, .chat-compose {
+    .gem-brand {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 14px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      flex-shrink: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1f1f1f;
+      letter-spacing: -0.2px;
     }
 
-    .chat-attach {
+    .gem-sparkle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #4285f4, #9b72cb, #d96570);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .gem-search-box {
+      padding: 0 14px 12px;
+    }
+
+    .gem-search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      background: #e3e8ef;
+      color: #1f1f1f;
+      font-size: 13px;
+      outline: none;
+      transition: all 0.18s ease;
+    }
+
+    .gem-search-input:focus {
+      background: #ffffff;
+      border-color: #a8c7fa;
+      box-shadow: 0 1px 4px rgba(11, 87, 208, 0.12);
+    }
+
+    .gem-thread-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .gem-thread-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 16px;
+      background: transparent;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .gem-thread-item:hover {
+      background: #e4e9f0;
+    }
+
+    .gem-thread-item.active {
+      background: #d3e3fd;
+      color: #041e49;
+    }
+
+    .gem-thread-avatar {
       width: 40px;
       height: 40px;
       min-width: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0b57d0, #4285f4);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+    }
+
+    .gem-thread-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gem-thread-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .gem-thread-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gem-thread-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1f1f1f;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gem-thread-time {
+      font-size: 11px;
+      color: #5f6368;
+      flex-shrink: 0;
+    }
+
+    .gem-thread-listing {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #0b57d0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .gem-thread-preview {
+      font-size: 12px;
+      color: #5f6368;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    /* Main Conversation Canvas */
+    .gem-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .gem-header {
+      height: 64px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #f0f4f9;
+      flex-shrink: 0;
+    }
+
+    .gem-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .gem-icon-btn {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: var(--os-blue-soft);
-      border: 1px solid var(--os-blue-border);
-      color: var(--os-blue);
-      font-size: 20px;
+      border: none;
+      background: transparent;
+      color: #444746;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background 0.15s ease;
+    }
+
+    .gem-icon-btn:hover {
+      background: #f0f4f9;
+    }
+
+    .gem-active-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .gem-active-user img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .gem-active-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1f1f1f;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gem-active-sub {
+      font-size: 12px;
+      color: #0b57d0;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Messages Stream */
+    .gem-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px clamp(16px, 5vw, 48px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-behavior: smooth;
+    }
+
+    .gem-welcome {
+      margin: auto;
+      text-align: center;
+      max-width: 440px;
+      padding: 24px 16px;
+    }
+
+    .gem-welcome-title {
+      font-size: 28px;
       font-weight: 700;
+      background: linear-gradient(90deg, #4285f4 0%, #9b72cb 50%, #d96570 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .gem-welcome-sub {
+      font-size: 14.5px;
+      color: #5f6368;
+      line-height: 1.5;
+    }
+
+    /* Gemini Message Rows */
+    .gem-msg-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      max-width: 82%;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .gem-msg-row.mine {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .gem-msg-avatar {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 50%;
+      background: #f0f4f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      margin-top: 2px;
+      overflow: hidden;
+    }
+
+    .gem-msg-row.mine .gem-msg-avatar {
+      display: none;
+    }
+
+    .gem-msg-bubble {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #1f1f1f;
+      overflow-wrap: anywhere;
+    }
+
+    .gem-msg-row:not(.mine) .gem-msg-bubble {
+      background: #f8fafd;
+      border: 1px solid #e9eef6;
+      padding: 12px 16px;
+      border-radius: 4px 20px 20px 20px;
+    }
+
+    .gem-msg-row.mine .gem-msg-bubble {
+      background: #e9eef6;
+      color: #1f1f1f;
+      padding: 12px 18px;
+      border-radius: 20px 20px 4px 20px;
+    }
+
+    /* Structured Price Offer Card inside Message Stream */
+    .gem-offer-card {
+      background: linear-gradient(135deg, #f0f6ff 0%, #f5f0ff 100%);
+      border: 1.5px solid #c2d7fa;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 6px;
+      min-width: 220px;
+    }
+
+    .gem-offer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #0b57d0;
+      background: #ffffff;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      margin-bottom: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .gem-offer-amount {
+      font-size: 20px;
+      font-weight: 800;
+      color: #137333;
+      letter-spacing: -0.3px;
+    }
+
+    .gem-offer-sub {
+      font-size: 12px;
+      color: #444746;
+      margin-top: 2px;
+    }
+
+    .gem-msg-time {
+      display: block;
+      font-size: 10.5px;
+      color: #747775;
+      margin-top: 5px;
+      text-align: right;
+    }
+
+    /* Quick Prompt Chips */
+    .gem-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 clamp(16px, 5vw, 48px) 10px;
+      scrollbar-width: none;
+    }
+
+    .gem-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gem-chip {
+      padding: 7px 14px;
+      border-radius: 9999px;
+      border: 1px solid #dde3ea;
+      background: #f8fafd;
+      color: #1f1f1f;
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .gem-chip:hover {
+      background: #e9eef6;
+      border-color: #c2d7fa;
+    }
+
+    /* AI-Assisted Smart Reply & Price Offer Builder Drawer */
+    .gem-ai-drawer {
+      margin: 0 clamp(16px, 5vw, 48px) 10px;
+      background: #f8fafd;
+      border: 1px solid #d3e3fd;
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 28px rgba(11, 87, 208, 0.1);
+      animation: fadeIn 0.16s ease;
+    }
+
+    .gem-ai-drawer[hidden] {
+      display: none !important;
+    }
+
+    .gem-ai-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e3e8ef;
+    }
+
+    .gem-ai-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .gem-ai-tab {
+      padding: 6px 13px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #444746;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .gem-ai-tab.active {
+      background: #d3e3fd;
+      color: #041e49;
+    }
+
+    .gem-offer-presets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .gem-preset-btn {
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid #dde3ea;
+      background: #ffffff;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .gem-preset-btn:hover,
+    .gem-preset-btn.selected {
+      border-color: #0b57d0;
+      background: #eef5ff;
+    }
+
+    .gem-preset-btn strong {
+      display: block;
+      font-size: 13.5px;
+      color: #0b57d0;
+    }
+
+    .gem-preset-btn span {
+      display: block;
+      font-size: 11px;
+      color: #5f6368;
+      margin-top: 2px;
+    }
+
+    .gem-offer-custom-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .gem-offer-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #cbd5e0;
+      border-radius: 12px;
+      padding: 0 12px;
+      height: 38px;
+    }
+
+    .gem-offer-input-wrap span {
+      font-weight: 700;
+      color: #5f6368;
+      margin-right: 6px;
+      font-size: 13px;
+    }
+
+    .gem-offer-input-wrap input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f1f1f;
+    }
+
+    .gem-offer-preview-note {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid #dde3ea;
+      background: #ffffff;
+      font-size: 12.5px;
+      color: #1f1f1f;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .gem-ai-reply-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .gem-ai-reply-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid #dde3ea;
+      background: #ffffff;
+      text-align: left;
+      font-size: 13px;
+      color: #1f1f1f;
+      transition: all 0.15s ease;
+    }
+
+    .gem-ai-reply-card:hover {
+      border-color: #0b57d0;
+      background: #eef5ff;
+    }
+
+    .gem-ai-reply-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #0b57d0;
+      background: #e9eef6;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Floating Gemini Capsule Composer */
+    .gem-composer-wrap {
+      padding: 6px clamp(16px, 5vw, 48px) 18px;
+      background: #ffffff;
+    }
+
+    .gem-file-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      background: #f0f4f9;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0b57d0;
+    }
+
+    .gem-composer {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0f4f9;
+      border: 1px solid transparent;
+      border-radius: 28px;
+      padding: 6px 8px 6px 8px;
+      transition: all 0.18s ease;
+    }
+
+    .gem-composer:focus-within {
+      background: #ffffff;
+      border-color: #c2d7fa;
+      box-shadow: 0 4px 16px rgba(11, 87, 208, 0.1);
+    }
+
+    .gem-attach-btn {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #444746;
+      font-size: 21px;
       cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .gem-attach-btn:hover {
+      background: #e3e8ef;
+      color: #1f1f1f;
+    }
+
+    .gem-ai-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9999px;
+      border: 1px solid #c2d7fa;
+      background: linear-gradient(135deg, #eef5ff 0%, #f4eeff 100%);
+      color: #0b57d0;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .gem-ai-trigger:hover,
+    .gem-ai-trigger.active {
+      background: #0b57d0;
+      color: #ffffff;
+      border-color: #0b57d0;
     }
 
     #chat-file {
@@ -1739,31 +2289,39 @@
     #chat-input {
       flex: 1;
       min-width: 0;
-      height: 42px;
-      padding: 0 14px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-full);
-      background: var(--surface-alt);
-      font-size: 14px;
+      border: none;
+      background: transparent;
+      font-size: 14.5px;
+      color: #1f1f1f;
+      padding: 8px 6px;
       outline: none;
     }
 
-    #chat-input:focus {
-      background: var(--surface);
-      border-color: var(--os-blue);
+    #chat-input::placeholder {
+      color: #5f6368;
     }
 
     #chat-send {
-      width: 42px;
-      height: 42px;
-      min-width: 42px;
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
       border: none;
       border-radius: 50%;
-      background: var(--os-green);
+      background: #0b57d0;
       color: #ffffff;
-      font-size: 17px;
-      display: grid;
-      place-items: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    #chat-send:hover:not(:disabled) {
+      background: #0842a0;
+    }
+
+    #chat-send:disabled {
+      background: #d3e3fd;
+      color: #747775;
     }
 
     /* ==========================================================================
@@ -2225,10 +2783,26 @@
       .chat-modal {
         padding: 0;
       }
-      .chat-window {
+      .gem-chat-shell {
         height: 100dvh;
         max-height: none;
         border-radius: 0;
+        border: none;
+      }
+      .gem-sidebar {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        z-index: 20;
+      }
+      .gem-sidebar.hidden-mobile {
+        display: none;
+      }
+      .gem-msg-row {
+        max-width: 90%;
+      }
+      .gem-offer-presets {
+        grid-template-columns: 1fr;
       }
       .detail-meta-grid {
         grid-template-columns: 1fr;
@@ -2576,7 +3150,7 @@
     </div>
   </footer>
 
-  <!-- MOBILE BOTTOM NAVIGATION (SCREENSHOT ICONS + ORIGINAL SCROLL-HIDE & HANDLERS) -->
+  <!-- MOBILE BOTTOM NAVIGATION -->
   <div class="mobile-nav">
     <a href="#home" id="nav-home-mobile" class="mobile-nav-item active">
       <span class="mobile-nav-icon">
@@ -2644,20 +3218,108 @@
     </button>
   </div>
 
-  <!-- REAL-TIME CHAT MODAL -->
+  <!-- GEMINI-INSPIRED REAL-TIME CHAT MODAL -->
   <div class="chat-modal" id="chat-modal">
-    <div class="chat-window">
-      <div class="chat-header">
-        <h2 id="chat-heading">💬 My Chats</h2>
-        <button class="btn light" id="chat-close">✕</button>
-      </div>
-      <div class="chat-body" id="chat-body">Loading conversations...</div>
-      <form class="chat-compose" id="chat-form" style="display:none">
-        <label for="chat-file" class="chat-attach" title="Attach image or document">+</label>
-        <input type="file" id="chat-file" accept="image/*,.pdf,.doc,.docx,.txt">
-        <input type="text" id="chat-input" placeholder="Write a message..." autocomplete="off">
-        <button type="submit" id="chat-send">➤</button>
-      </form>
+    <div class="gem-chat-shell">
+      <!-- Left Thread Sidebar -->
+      <aside class="gem-sidebar" id="gem-sidebar">
+        <div class="gem-sidebar-top">
+          <div class="gem-brand">
+            <span class="gem-sparkle">✦</span>
+            <span>Bazaar Chats</span>
+          </div>
+          <button type="button" class="gem-icon-btn" id="chat-close-sidebar" title="Close">✕</button>
+        </div>
+        <div class="gem-search-box">
+          <input type="text" id="gem-thread-search" class="gem-search-input" placeholder="Search conversations...">
+        </div>
+        <div class="gem-thread-list" id="gem-thread-list">
+          <div style="padding:20px;text-align:center;color:#5f6368;font-size:13px;">Loading chats...</div>
+        </div>
+      </aside>
+
+      <!-- Main Chat Workspace -->
+      <section class="gem-main">
+        <header class="gem-header">
+          <div class="gem-header-left">
+            <button type="button" class="gem-icon-btn" id="gem-back-btn" title="All Chats">←</button>
+            <div class="gem-active-user" id="chat-heading">
+              <div>
+                <div class="gem-active-title">Messages</div>
+                <div class="gem-active-sub">Select a conversation to start chatting</div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="gem-icon-btn" id="chat-close" title="Close Chat">✕</button>
+        </header>
+
+        <div class="gem-messages" id="chat-body">
+          <div class="gem-welcome">
+            <div class="gem-welcome-title">✦ Welcome to Bazaar Chat</div>
+            <p class="gem-welcome-sub">Select a conversation from the left or tap <strong>Chat</strong> on any listing to ask questions, build price offers, and share photos.</p>
+          </div>
+        </div>
+
+        <!-- Quick Reply Suggestion Chips -->
+        <div class="gem-chips" id="gem-chips" style="display:none;">
+          <button type="button" class="gem-chip" data-prompt="Hi! Is this item still available?">Is this still available?</button>
+          <button type="button" class="gem-chip" data-prompt="What is your final best price for this?">What's your best price?</button>
+          <button type="button" class="gem-chip" data-prompt="Can you share more photos or details?">Share more photos?</button>
+          <button type="button" class="gem-chip" data-prompt="Where and when can we meet to inspect it?">Where can we meet?</button>
+        </div>
+
+        <!-- AI-Assisted Smart Reply & Price Offer Builder Drawer -->
+        <div class="gem-ai-drawer" id="gem-ai-drawer" hidden>
+          <div class="gem-ai-header">
+            <div class="gem-ai-tabs">
+              <button type="button" class="gem-ai-tab active" id="gem-tab-offer">💰 Price Offer Builder</button>
+              <button type="button" class="gem-ai-tab" id="gem-tab-replies">✦ AI Smart Replies</button>
+            </div>
+            <button type="button" class="gem-icon-btn" id="gem-ai-close" style="width:28px;height:28px;font-size:15px;">✕</button>
+          </div>
+
+          <!-- Price Offer Panel -->
+          <div id="gem-panel-offer">
+            <div class="gem-offer-presets" id="gem-offer-presets"></div>
+            <div class="gem-offer-custom-row">
+              <div class="gem-offer-input-wrap">
+                <span>रु</span>
+                <input type="number" id="gem-offer-amount" min="1" placeholder="Enter custom offer">
+              </div>
+              <span id="gem-offer-savings" style="font-size:12px;font-weight:700;color:#137333;white-space:nowrap;"></span>
+            </div>
+            <input type="text" id="gem-offer-note" class="gem-offer-preview-note" placeholder="Add polite note with offer...">
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="button" class="btn light" id="gem-insert-offer-btn" style="padding:7px 13px;font-size:12.5px;">Insert in Text</button>
+              <button type="button" class="btn btn-blue" id="gem-send-offer-btn" style="padding:7px 15px;font-size:12.5px;">✦ Send Offer Now</button>
+            </div>
+          </div>
+
+          <!-- AI Smart Replies Panel -->
+          <div id="gem-panel-replies" style="display:none;">
+            <div class="gem-ai-reply-list" id="gem-ai-reply-list"></div>
+          </div>
+        </div>
+
+        <!-- Floating Capsule Input -->
+        <div class="gem-composer-wrap" id="gem-composer-wrap" style="display:none;">
+          <div id="gem-file-preview"></div>
+          <form class="gem-composer" id="chat-form">
+            <label for="chat-file" class="gem-attach-btn" title="Add image or file">+</label>
+            <input type="file" id="chat-file" accept="image/*,.pdf,.doc,.docx,.txt">
+            <button type="button" class="gem-ai-trigger" id="gem-ai-toggle" title="AI Smart Reply & Price Offer Builder">
+              <span>✦</span>
+              <span>Offer / AI</span>
+            </button>
+            <input type="text" id="chat-input" placeholder="Ask the seller or write a message..." autocomplete="off">
+            <button type="submit" id="chat-send" title="Send message">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -2932,6 +3594,8 @@
     let favoriteIds = new Set();
     let signupMode = false;
     let currentConversationId = null;
+    let activeChatListing = null;
+    let lastIncomingMessageText = "";
     let chatSubscription = null;
     let globalMessagesSubscription = null;
     let userConversationIds = new Set();
@@ -5084,24 +5748,221 @@
       }
     });
 
-    /* MODERN CHAT INBOX */
-    async function openChat() {
-      if (!currentUser) {
-        openAuth();
-        setMessage("auth-message", "Please log in to use Chat.");
+    /* ==========================================================================
+       GEMINI-STYLE CHAT INBOX & AI SMART REPLY / PRICE OFFER BUILDER
+       ========================================================================== */
+    function closeChatModal() {
+      currentConversationId = null;
+      activeChatListing = null;
+      $("gem-ai-drawer").hidden = true;
+      $("gem-ai-toggle").classList.remove("active");
+      markChatsAsSeen();
+      $("chat-modal").classList.remove("open");
+    }
+
+    $("chat-close").onclick = closeChatModal;
+    $("chat-close-sidebar").onclick = closeChatModal;
+
+    $("gem-back-btn").onclick = () => {
+      $("gem-sidebar").classList.remove("hidden-mobile");
+    };
+
+    // Quick reply chips
+    $("gem-chips").addEventListener("click", e => {
+      const chip = e.target.closest("[data-prompt]");
+      if (!chip) return;
+      const input = $("chat-input");
+      input.value = chip.dataset.prompt;
+      input.focus();
+    });
+
+    // Attachment preview pill
+    $("chat-file").addEventListener("change", () => {
+      const preview = $("gem-file-preview");
+      preview.innerHTML = "";
+      const file = $("chat-file").files[0];
+      if (!file) return;
+
+      const pill = document.createElement("div");
+      pill.className = "gem-file-pill";
+      pill.innerHTML = `<span>📎 ${file.name}</span>`;
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.textContent = "✕";
+      removeBtn.style.cssText = "border:none;background:none;color:#0b57d0;font-weight:700;cursor:pointer;";
+      removeBtn.onclick = () => {
+        $("chat-file").value = "";
+        preview.innerHTML = "";
+      };
+
+      pill.appendChild(removeBtn);
+      preview.appendChild(pill);
+    });
+
+    /* AI DRAWER CONTROLS */
+    function toggleAiDrawer(forceOpen) {
+      const drawer = $("gem-ai-drawer");
+      const btn = $("gem-ai-toggle");
+      const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : drawer.hidden;
+      drawer.hidden = !shouldOpen;
+      btn.classList.toggle("active", shouldOpen);
+      if (shouldOpen) {
+        populateOfferBuilder();
+        populateAiSmartReplies();
+      }
+    }
+
+    $("gem-ai-toggle").addEventListener("click", () => toggleAiDrawer());
+    $("gem-ai-close").addEventListener("click", () => toggleAiDrawer(false));
+
+    $("gem-tab-offer").addEventListener("click", () => {
+      $("gem-tab-offer").classList.add("active");
+      $("gem-tab-replies").classList.remove("active");
+      $("gem-panel-offer").style.display = "block";
+      $("gem-panel-replies").style.display = "none";
+    });
+
+    $("gem-tab-replies").addEventListener("click", () => {
+      $("gem-tab-replies").classList.add("active");
+      $("gem-tab-offer").classList.remove("active");
+      $("gem-panel-replies").style.display = "block";
+      $("gem-panel-offer").style.display = "none";
+      populateAiSmartReplies();
+    });
+
+    function updateOfferSavingsNote(offerVal) {
+      const basePrice = Number(activeChatListing?.price) || 0;
+      const savingsEl = $("gem-offer-savings");
+      const noteEl = $("gem-offer-note");
+      const num = Number(offerVal) || 0;
+
+      if (basePrice > 0 && num > 0 && num < basePrice) {
+        const diff = basePrice - num;
+        const pct = Math.round((diff / basePrice) * 100);
+        savingsEl.textContent = `Save ${money(diff)} (${pct}% off)`;
+        noteEl.value = `Hi! Would you accept ${money(num)} (${pct}% off) for ${activeChatListing.title}? Ready to pick up soon.`;
+      } else if (num > 0) {
+        savingsEl.textContent = basePrice > 0 ? "Full asking price" : "";
+        noteEl.value = `Hi! I'd like to offer ${money(num)} for ${activeChatListing?.title || "this item"}.`;
+      } else {
+        savingsEl.textContent = "";
+      }
+    }
+
+    function populateOfferBuilder() {
+      const presetsWrap = $("gem-offer-presets");
+      presetsWrap.innerHTML = "";
+      const basePrice = Number(activeChatListing?.price) || 10000;
+
+      const tiers = [
+        { label: "Quick Deal (-15%)", pct: 0.85 },
+        { label: "Fair Offer (-10%)", pct: 0.90 },
+        { label: "Serious Buyer (-5%)", pct: 0.95 }
+      ];
+
+      tiers.forEach((tier, idx) => {
+        const amount = Math.round((basePrice * tier.pct) / 50) * 50;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gem-preset-btn" + (idx === 1 ? " selected" : "");
+        btn.innerHTML = `<strong>${money(amount)}</strong><span>${tier.label}</span>`;
+        btn.onclick = () => {
+          presetsWrap.querySelectorAll(".gem-preset-btn").forEach(el => el.classList.remove("selected"));
+          btn.classList.add("selected");
+          $("gem-offer-amount").value = amount;
+          updateOfferSavingsNote(amount);
+        };
+        presetsWrap.appendChild(btn);
+
+        if (idx === 1) {
+          $("gem-offer-amount").value = amount;
+          updateOfferSavingsNote(amount);
+        }
+      });
+    }
+
+    $("gem-offer-amount").addEventListener("input", e => {
+      $("gem-offer-presets").querySelectorAll(".gem-preset-btn").forEach(el => el.classList.remove("selected"));
+      updateOfferSavingsNote(e.target.value);
+    });
+
+    $("gem-insert-offer-btn").addEventListener("click", () => {
+      const note = $("gem-offer-note").value.trim();
+      if (!note) return;
+      $("chat-input").value = note;
+      toggleAiDrawer(false);
+      $("chat-input").focus();
+    });
+
+    $("gem-send-offer-btn").addEventListener("click", async () => {
+      if (!currentConversationId) return;
+      const amount = Number($("gem-offer-amount").value);
+      if (!amount || amount <= 0) {
+        alert("Please enter a valid offer amount.");
         return;
       }
+      const note = $("gem-offer-note").value.trim() || `Offer: ${money(amount)}`;
+      const basePrice = Number(activeChatListing?.price) || 0;
+      const pct = basePrice > 0 && amount < basePrice ? Math.round(((basePrice - amount) / basePrice) * 100) : 0;
+      const structuredPayload = `[OFFER:${amount}:${pct}] ${note}`;
 
-      currentConversationId = null;
-      markChatsAsSeen();
+      $("chat-input").value = structuredPayload;
+      toggleAiDrawer(false);
+      await sendChatMessage(currentConversationId);
+    });
 
-      $("chat-modal").classList.add("open");
-      $("chat-heading").textContent = "💬 My Chats";
-      $("chat-body").innerHTML = "";
-      $("chat-form").style.display = "none";
+    function populateAiSmartReplies() {
+      const list = $("gem-ai-reply-list");
+      list.innerHTML = "";
+      const lastMsg = (lastIncomingMessageText || "").toLowerCase();
+      const title = activeChatListing?.title || "this item";
 
-      const body = $("chat-body");
-      body.textContent = "Loading conversations...";
+      let suggestions = [];
+
+      if (/price|offer|discount|final|last|rate|kati/.test(lastMsg)) {
+        suggestions = [
+          { tag: "Counter Offer", text: `Thanks for the quick reply! Can we settle somewhere in the middle if I pick it up today?` },
+          { tag: "Cash Ready", text: `I can pay cash or eSewa/Fonepay immediately if you can do a slightly better rate.` },
+          { tag: "Accept & Meet", text: `That works for me! Where and what time is convenient for you to meet?` }
+        ];
+      } else if (/meet|location|place|kathmandu|pokhara|lalitpur|bhaktapur|time|come/.test(lastMsg)) {
+        suggestions = [
+          { tag: "Confirm Meetup", text: `That location works great for me. Does today around 4:00 PM suit you?` },
+          { tag: "Inspect First", text: `Sounds good! I'll check the condition of ${title} in person and settle payment right away.` },
+          { tag: "Share Contact", text: `Let's finalize the exact landmark here before heading out.` }
+        ];
+      } else if (/available|yes|still|condition|bill|warranty|box/.test(lastMsg)) {
+        suggestions = [
+          { tag: "Ask Details", text: `Great! Are the original bill, box, and accessories included with ${title}?` },
+          { tag: "Negotiate", text: `Glad it's available! Is the listed price negotiable for an immediate buyer?` },
+          { tag: "Schedule Visit", text: `I'd love to inspect ${title} in person. When are you free today or tomorrow?` }
+        ];
+      } else {
+        suggestions = [
+          { tag: "Availability", text: `Hi! Is ${title} still available? I'm very interested and ready to buy.` },
+          { tag: "Condition Check", text: `Could you share if there are any scratches, repairs, or issues with ${title}?` },
+          { tag: "Best Price", text: `What is your final best price for ${title} if I pick it up today?` }
+        ];
+      }
+
+      suggestions.forEach(item => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "gem-ai-reply-card";
+        card.innerHTML = `<span>${item.text}</span><span class="gem-ai-reply-tag">${item.tag}</span>`;
+        card.onclick = () => {
+          $("chat-input").value = item.text;
+          toggleAiDrawer(false);
+          $("chat-input").focus();
+        };
+        list.appendChild(card);
+      });
+    }
+
+    async function renderSidebarThreads(activeId = null) {
+      const threadList = $("gem-thread-list");
+      threadList.innerHTML = `<div style="padding:20px;text-align:center;color:#5f6368;font-size:13px;">Loading conversations...</div>`;
 
       const { data: conversations, error } = await db
         .from("conversations")
@@ -5110,17 +5971,13 @@
         .order("created_at", { ascending: false });
 
       if (error) {
-        body.textContent = "Unable to load conversations.";
-        return;
+        threadList.textContent = "Unable to load conversations.";
+        return [];
       }
 
       if (!conversations || !conversations.length) {
-        body.innerHTML = "";
-        const empty = document.createElement("div");
-        empty.style.cssText = "text-align:center;padding:50px 15px;color:var(--muted);";
-        empty.textContent = "💬 No conversations yet. Click 'Chat' on any ad to message the seller.";
-        body.appendChild(empty);
-        return;
+        threadList.innerHTML = `<div style="padding:28px 14px;text-align:center;color:#5f6368;font-size:13px;">No conversations yet.<br>Tap <b>Chat</b> on any ad to start.</div>`;
+        return [];
       }
 
       userConversationIds = new Set(conversations.map(c => c.id));
@@ -5130,7 +5987,7 @@
       const conversationIds = conversations.map(c => c.id);
 
       const [listingResult, profileResult, messageResult] = await Promise.all([
-        db.from("listings").select("id,title,image_urls").in("id", listingIds),
+        db.from("listings").select("id,title,price,image_urls").in("id", listingIds),
         db.from("profiles").select("id,username,full_name,avatar_url").in("id", userIds),
         db.from("messages").select("conversation_id,content,created_at,sender_id").in("conversation_id", conversationIds).order("created_at", { ascending: false })
       ]);
@@ -5148,18 +6005,7 @@
         }
       });
 
-      body.innerHTML = "";
-
-      const search = document.createElement("input");
-      search.type = "text";
-      search.placeholder = "🔍 Search chats...";
-      search.style.cssText =
-        "width:100%;padding:10px 14px;border:1px solid var(--border-strong);border-radius:8px;margin-bottom:12px;background:white;font-size:13.5px;outline:none;";
-
-      body.appendChild(search);
-
-      const list = document.createElement("div");
-      body.appendChild(list);
+      threadList.innerHTML = "";
 
       conversations.forEach(conversation => {
         const otherUserId = conversation.buyer_id === currentUser.id ? conversation.seller_id : conversation.buyer_id;
@@ -5168,70 +6014,104 @@
         const latest = latestMessageMap[conversation.id];
         const name = profile.full_name || profile.username || "Nepal Bazaar User";
 
-        const card = document.createElement("button");
-        card.className = "chat-list-item";
-        card.style.cssText = "display:flex;align-items:center;gap:12px;width:100%;text-align:left;";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gem-thread-item" + (conversation.id === activeId ? " active" : "");
 
         const avatar = document.createElement("div");
-        avatar.style.cssText =
-          "width:44px;height:44px;min-width:44px;border-radius:50%;background:var(--os-blue-soft);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--os-blue);overflow:hidden;";
-
+        avatar.className = "gem-thread-avatar";
         if (profile.avatar_url) {
-          const image = document.createElement("img");
-          image.src = profile.avatar_url;
-          image.alt = "";
-          image.style.cssText = "width:100%;height:100%;object-fit:cover;";
-          avatar.appendChild(image);
+          const img = document.createElement("img");
+          img.src = profile.avatar_url;
+          img.alt = "";
+          avatar.appendChild(img);
         } else {
           avatar.textContent = name.charAt(0).toUpperCase();
         }
 
-        const info = document.createElement("div");
-        info.style.cssText = "flex:1;min-width:0;";
+        const meta = document.createElement("div");
+        meta.className = "gem-thread-meta";
 
         const top = document.createElement("div");
-        top.style.cssText = "display:flex;justify-content:space-between;gap:8px;align-items:center;";
+        top.className = "gem-thread-top";
 
-        const userName = document.createElement("strong");
-        userName.textContent = name;
-        userName.style.cssText = "font-size:14.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+        const nameEl = document.createElement("span");
+        nameEl.className = "gem-thread-name";
+        nameEl.textContent = name;
 
-        const time = document.createElement("small");
-        time.style.cssText = "color:var(--muted);font-size:11px;white-space:nowrap;";
+        const timeEl = document.createElement("span");
+        timeEl.className = "gem-thread-time";
         if (latest) {
-          time.textContent = new Date(latest.created_at).toLocaleDateString();
+          timeEl.textContent = new Date(latest.created_at).toLocaleDateString([], { month: "short", day: "numeric" });
         }
 
-        top.append(userName, time);
+        top.append(nameEl, timeEl);
 
-        const product = document.createElement("div");
-        product.textContent = "📦 " + (listing.title || "Ad conversation");
-        product.style.cssText =
-          "font-size:12px;font-weight:700;color:var(--os-blue);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+        const listingEl = document.createElement("div");
+        listingEl.className = "gem-thread-listing";
+        listingEl.textContent = listing.title || "Marketplace Item";
 
-        const preview = document.createElement("div");
-        preview.textContent = latest
-          ? (latest.sender_id === currentUser.id ? "You: " : "") + latest.content
-          : "Start chatting";
-        preview.style.cssText =
-          "font-size:12.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+        const previewEl = document.createElement("div");
+        previewEl.className = "gem-thread-preview";
+        const rawPreview = latest?.content ? latest.content.replace(/^\[OFFER:[^\]]+\]\s*/, "💰 Offer: ") : "Attachment";
+        previewEl.textContent = latest
+          ? (latest.sender_id === currentUser.id ? "You: " : "") + rawPreview
+          : "Tap to start chatting";
 
-        info.append(top, product, preview);
-        card.append(avatar, info);
+        meta.append(top, listingEl, previewEl);
+        btn.append(avatar, meta);
 
-        card.addEventListener("click", () => {
+        btn.addEventListener("click", () => {
           openExistingConversation(conversation.id);
         });
 
-        list.appendChild(card);
+        threadList.appendChild(btn);
       });
 
-      search.addEventListener("input", () => {
-        const query = search.value.toLowerCase().trim();
-        Array.from(list.children).forEach(card => {
-          card.style.display = card.textContent.toLowerCase().includes(query) ? "flex" : "none";
+      const searchInput = $("gem-thread-search");
+      searchInput.oninput = () => {
+        const q = searchInput.value.toLowerCase().trim();
+        Array.from(threadList.children).forEach(el => {
+          el.style.display = el.textContent.toLowerCase().includes(q) ? "flex" : "none";
         });
-      });
+      };
+
+      return conversations;
+    }
+
+    async function openChat() {
+      if (!currentUser) {
+        openAuth();
+        setMessage("auth-message", "Please log in to use Chat.");
+        return;
+      }
+
+      currentConversationId = null;
+      activeChatListing = null;
+      $("gem-ai-drawer").hidden = true;
+      $("gem-ai-toggle").classList.remove("active");
+      markChatsAsSeen();
+
+      $("chat-modal").classList.add("open");
+      $("gem-sidebar").classList.remove("hidden-mobile");
+      $("gem-chips").style.display = "none";
+      $("gem-composer-wrap").style.display = "none";
+
+      $("chat-heading").innerHTML = `
+        <div>
+          <div class="gem-active-title">Bazaar Chats</div>
+          <div class="gem-active-sub">Direct buyer &amp; seller messaging</div>
+        </div>
+      `;
+
+      $("chat-body").innerHTML = `
+        <div class="gem-welcome">
+          <div class="gem-welcome-title">✦ Welcome to Bazaar Chat</div>
+          <p class="gem-welcome-sub">Choose a conversation on the left to continue chatting or negotiate directly with buyers and sellers.</p>
+        </div>
+      `;
+
+      await renderSidebarThreads();
     }
 
     $("chat-top").onclick = openChat;
@@ -5239,16 +6119,11 @@
       e.preventDefault();
       openChat();
     };
-    $("chat-close").onclick = () => {
-      currentConversationId = null;
-      markChatsAsSeen();
-      $("chat-modal").classList.remove("open");
-    };
 
-    /* LOAD CHAT MESSAGES */
-    async function loadChatMessages(conversationId) {
+    /* LOAD CHAT MESSAGES IN GEMINI CONVERSATIONAL STREAM */
+    async function loadChatMessages(conversationId, otherUserAvatar = null) {
       const body = $("chat-body");
-      body.textContent = "Loading messages...";
+      body.innerHTML = `<div style="text-align:center;color:#5f6368;padding:24px;">Loading messages...</div>`;
 
       const { data, error } = await db
         .from("messages")
@@ -5261,24 +6136,69 @@
         return;
       }
 
-      body.textContent = "";
+      body.innerHTML = "";
+      lastIncomingMessageText = "";
 
       if (!data || data.length === 0) {
-        body.textContent = "No messages yet. Say hello!";
+        body.innerHTML = `
+          <div class="gem-welcome">
+            <div class="gem-welcome-title">✦ Start the conversation</div>
+            <p class="gem-welcome-sub">Use <strong>✦ Offer / AI</strong> or the quick prompts below to ask questions and send structured price offers.</p>
+          </div>
+        `;
       }
 
       for (const message of (data || [])) {
-        const bubble = document.createElement("div");
-        bubble.className = "chat-message";
-
-        if (message.sender_id === currentUser.id) {
-          bubble.classList.add("mine");
+        const isMine = message.sender_id === currentUser.id;
+        if (!isMine && message.content) {
+          lastIncomingMessageText = message.content;
         }
 
+        const row = document.createElement("div");
+        row.className = "gem-msg-row" + (isMine ? " mine" : "");
+
+        const avatar = document.createElement("div");
+        avatar.className = "gem-msg-avatar";
+        if (!isMine) {
+          if (otherUserAvatar) {
+            const avImg = document.createElement("img");
+            avImg.src = otherUserAvatar;
+            avImg.style.cssText = "width:100%;height:100%;object-fit:cover;";
+            avatar.appendChild(avImg);
+          } else {
+            avatar.innerHTML = `<span class="gem-sparkle" style="font-size:15px;">✦</span>`;
+          }
+        }
+
+        const bubble = document.createElement("div");
+        bubble.className = "gem-msg-bubble";
+
         if (message.content) {
-          const text = document.createElement("div");
-          text.textContent = message.content;
-          bubble.appendChild(text);
+          const offerMatch = message.content.match(/^\[OFFER:(\d+):(\d+)\]\s*(.*)$/);
+          if (offerMatch) {
+            const offerAmt = Number(offerMatch[1]);
+            const discountPct = Number(offerMatch[2]);
+            const noteText = offerMatch[3];
+
+            const offerCard = document.createElement("div");
+            offerCard.className = "gem-offer-card";
+            offerCard.innerHTML = `
+              <div class="gem-offer-badge">✦ Official Price Offer</div>
+              <div class="gem-offer-amount">${money(offerAmt)}</div>
+              <div class="gem-offer-sub">${discountPct > 0 ? discountPct + "% below asking price" : "Direct Buyer Offer"}</div>
+            `;
+            bubble.appendChild(offerCard);
+
+            if (noteText) {
+              const text = document.createElement("div");
+              text.textContent = noteText;
+              bubble.appendChild(text);
+            }
+          } else {
+            const text = document.createElement("div");
+            text.textContent = message.content;
+            bubble.appendChild(text);
+          }
         }
 
         if (message.attachment_path) {
@@ -5292,25 +6212,32 @@
               img.src = fileData.signedUrl;
               img.loading = "lazy";
               img.alt = message.attachment_name || "Chat image";
-              img.style.cssText = "max-width:100%;max-height:280px;border-radius:8px;display:block;margin-top:5px;";
+              img.style.cssText = "max-width:100%;max-height:280px;border-radius:14px;display:block;margin-top:8px;";
               bubble.appendChild(img);
             } else {
               const link = document.createElement("a");
               link.href = fileData.signedUrl;
               link.target = "_blank";
               link.rel = "noopener";
-              link.style.textDecoration = "underline";
+              link.style.cssText = "display:inline-block;margin-top:6px;color:#0b57d0;font-weight:600;text-decoration:underline;";
               link.textContent = "📎 " + (message.attachment_name || "Download attachment");
               bubble.appendChild(link);
             }
           }
         }
 
-        body.appendChild(bubble);
+        const time = document.createElement("span");
+        time.className = "gem-msg-time";
+        time.textContent = new Date(message.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        bubble.appendChild(time);
+
+        row.append(avatar, bubble);
+        body.appendChild(row);
       }
 
       body.scrollTop = body.scrollHeight;
-      $("chat-form").style.display = "flex";
+      $("gem-chips").style.display = "flex";
+      $("gem-composer-wrap").style.display = "block";
     }
 
     /* SEND CHAT MESSAGE */
@@ -5325,7 +6252,6 @@
 
       const sendButton = $("chat-send");
       sendButton.disabled = true;
-      sendButton.textContent = "…";
 
       try {
         let attachment = {};
@@ -5364,13 +6290,14 @@
 
         input.value = "";
         fileInput.value = "";
+        $("gem-file-preview").innerHTML = "";
 
         await loadChatMessages(conversationId);
+        await renderSidebarThreads(conversationId);
       } catch (error) {
         alert("Message failed: " + error.message);
       } finally {
         sendButton.disabled = false;
-        sendButton.textContent = "➤";
       }
     }
 
@@ -5388,14 +6315,19 @@
       }
 
       currentConversationId = conversation.id;
+      $("gem-ai-drawer").hidden = true;
+      $("gem-ai-toggle").classList.remove("active");
       markChatsAsSeen();
+      $("gem-sidebar").classList.add("hidden-mobile");
+
       const otherUserId = conversation.buyer_id === currentUser.id ? conversation.seller_id : conversation.buyer_id;
 
-      const { data: chatUser } = await db
-        .from("profiles")
-        .select("id,username,full_name,avatar_url")
-        .eq("id", otherUserId)
-        .single();
+      const [{ data: chatUser }, { data: listingInfo }] = await Promise.all([
+        db.from("profiles").select("id,username,full_name,avatar_url").eq("id", otherUserId).maybeSingle(),
+        db.from("listings").select("id,title,price").eq("id", conversation.listing_id).maybeSingle()
+      ]);
+
+      activeChatListing = listingInfo || { title: "Marketplace Item", price: 0 };
 
       if (chatSubscription) {
         await db.removeChannel(chatSubscription);
@@ -5403,30 +6335,36 @@
       }
 
       const heading = $("chat-heading");
-      heading.replaceChildren();
-
-      const backButton = document.createElement("button");
-      backButton.textContent = "←";
-      backButton.className = "btn light";
-      backButton.style.cssText = "font-size:16px;padding:4px 10px;";
-      backButton.onclick = () => openChat();
+      heading.innerHTML = "";
 
       const avatar = document.createElement("img");
-      avatar.src = chatUser?.avatar_url || "https://placehold.co/100x100?text=User";
+      avatar.src = chatUser?.avatar_url || "https://placehold.co/100x100/e9eef6/0b57d0?text=" + (chatUser?.full_name || "U").charAt(0).toUpperCase();
       avatar.alt = "";
-      avatar.style.cssText = "width:34px;height:34px;border-radius:50%;object-fit:cover;";
 
-      const name = document.createElement("strong");
+      const infoWrap = document.createElement("div");
+      infoWrap.style.minWidth = "0";
+
+      const name = document.createElement("div");
+      name.className = "gem-active-title";
       name.textContent = chatUser?.full_name || chatUser?.username || "Nepal Bazaar User";
-      name.style.cssText = "flex:1;font-size:14.5px;color:#fff;";
 
-      heading.append(backButton, avatar, name);
-      heading.style.cssText = "display:flex;align-items:center;gap:10px;flex:1;";
+      const sub = document.createElement("div");
+      sub.className = "gem-active-sub";
+      sub.textContent = listingInfo
+        ? `${listingInfo.title} • ${money(listingInfo.price)}`
+        : "Direct Conversation";
+
+      infoWrap.append(name, sub);
+      heading.append(avatar, infoWrap);
+
       $("chat-input").value = "";
       $("chat-file").value = "";
-      $("chat-form").style.display = "flex";
+      $("gem-file-preview").innerHTML = "";
+      $("gem-chips").style.display = "flex";
+      $("gem-composer-wrap").style.display = "block";
 
-      await loadChatMessages(conversation.id);
+      await renderSidebarThreads(conversation.id);
+      await loadChatMessages(conversation.id, chatUser?.avatar_url || null);
 
       chatSubscription = db
         .channel("chat-" + conversation.id)
@@ -5437,7 +6375,8 @@
           filter: "conversation_id=eq." + conversation.id
         }, async () => {
           markChatsAsSeen();
-          await loadChatMessages(conversation.id);
+          await loadChatMessages(conversation.id, chatUser?.avatar_url || null);
+          await renderSidebarThreads(conversation.id);
         })
         .subscribe();
 
@@ -5461,8 +6400,8 @@
       }
 
       $("chat-modal").classList.add("open");
-      $("chat-heading").textContent = "💬 Chats";
-      $("chat-body").textContent = "Opening chat...";
+      $("gem-sidebar").classList.add("hidden-mobile");
+      $("chat-body").innerHTML = `<div style="text-align:center;color:#5f6368;padding:40px;">Opening conversation...</div>`;
 
       let { data: conversation, error } = await db
         .from("conversations")
