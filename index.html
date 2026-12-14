@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0165e1">
   <title>Nepal Bazaar | Buy & Sell Anything in Nepal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,16 +64,6 @@
       line-height: 1.45;
       overflow-x: hidden;
       min-height: 100vh;
-    }
-
-    /* Lock background page when any modal/detail view is active */
-    body.view-locked {
-      overflow: hidden !important;
-    }
-
-    body.view-locked .mobile-nav,
-    body.view-locked .post-ad-bar {
-      display: none !important;
     }
 
     button, input, textarea, select {
@@ -216,7 +206,7 @@
     }
 
     /* ==========================================================================
-       4. OPENSOOQ-STYLE MULTI-TIER STICKY HEADER
+       4. MULTI-TIER STICKY HEADER & PNG CATEGORY CAROUSEL STRIP
        ========================================================================== */
     .os-topbar {
       background: #0047a3;
@@ -428,7 +418,7 @@
       margin-top: 2px;
     }
 
-    nav {
+    nav.desktop-nav {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -495,6 +485,7 @@
       background: var(--os-orange-hover);
     }
 
+    /* TOP HORIZONTAL CATEGORY CAROUSEL WITH PNG ICONS */
     .os-cat-strip {
       background: #ffffff;
       border-bottom: 1px solid var(--border);
@@ -504,11 +495,13 @@
     .os-cat-strip-inner {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 0 clamp(14px, 3vw, 32px);
+      padding: 8px clamp(14px, 3vw, 32px) 6px;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 8px;
       overflow-x: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
 
@@ -517,20 +510,66 @@
     }
 
     .os-strip-item {
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 600;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 76px;
+      padding: 7px 10px 8px;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--ink-secondary);
       white-space: nowrap;
+      border-radius: var(--radius-sm);
       border-bottom: 2.5px solid transparent;
       transition: all var(--transition);
       cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
     }
 
-    .os-strip-item:hover,
+    .os-strip-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .os-strip-icon-box img.cat-png-icon {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .os-strip-item:hover {
+      color: var(--os-blue);
+      background: var(--os-blue-soft);
+    }
+
+    .os-strip-item:hover .os-strip-icon-box {
+      transform: translateY(-2px);
+      border-color: var(--os-blue-border);
+      background: #ffffff;
+    }
+
     .os-strip-item.active {
       color: var(--os-blue);
+      background: var(--os-blue-soft);
       border-bottom-color: var(--os-blue);
+    }
+
+    .os-strip-item.active .os-strip-icon-box {
+      background: #ffffff;
+      border-color: var(--os-blue);
+      box-shadow: 0 2px 6px rgba(1, 101, 225, 0.16);
     }
 
     /* ==========================================================================
@@ -666,7 +705,7 @@
     }
 
     /* ==========================================================================
-       6. OPENSOOQ COMPACT PROMO BANNER
+       6. COMPACT PROMO BANNER
        ========================================================================== */
     .hero {
       max-width: 1280px;
@@ -785,7 +824,7 @@
     }
 
     /* ==========================================================================
-       8. OPENSOOQ CATEGORY TILE GRID WITH TOP PNG ICONS
+       8. CATEGORY TILE GRID
        ========================================================================== */
     .categories {
       display: grid;
@@ -819,7 +858,7 @@
       background: var(--os-blue-soft);
     }
 
-    .cat-icon-wrap {
+    .category span {
       width: 48px;
       height: 48px;
       margin-bottom: 8px;
@@ -828,19 +867,18 @@
       justify-content: center;
       border-radius: 50%;
       background: var(--os-blue-soft);
+      font-size: 24px;
       transition: transform var(--transition);
-      overflow: hidden;
     }
 
-    .category:hover .cat-icon-wrap {
-      transform: scale(1.08);
-    }
-
-    .cat-png-icon {
+    .category span img {
       width: 28px;
       height: 28px;
       object-fit: contain;
-      display: block;
+    }
+
+    .category:hover span {
+      transform: scale(1.08);
     }
 
     .category p {
@@ -856,7 +894,7 @@
     }
 
     /* ==========================================================================
-       9. OPENSOOQ LISTINGS FEED, VIEW SWITCHER & CARDS
+       9. LISTINGS FEED, VIEW SWITCHER & CARDS
        ========================================================================== */
     .nb-browse-toolbar {
       display: flex;
@@ -1227,7 +1265,7 @@
     }
 
     /* ==========================================================================
-       11. OPENSOOQ SELL CALLOUT & MULTI-COLUMN FOOTER
+       11. SELL CALLOUT & MULTI-COLUMN FOOTER
        ========================================================================== */
     .panel {
       background: var(--surface);
@@ -1258,7 +1296,7 @@
     footer {
       background: #1b2432;
       color: #cbd5e0;
-      padding: 36px 20px 90px;
+      padding: 36px 20px 125px;
       margin-top: 36px;
     }
 
@@ -1317,7 +1355,7 @@
       inset: 0;
       background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(4px);
-      z-index: 1000;
+      z-index: 1100;
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -1605,7 +1643,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
       flex-shrink: 0;
     }
 
@@ -1624,7 +1661,6 @@
       background: rgba(255, 255, 255, 0.2);
       color: #ffffff;
       border: none;
-      flex-shrink: 0;
     }
 
     .chat-body {
@@ -1731,7 +1767,7 @@
     }
 
     /* ==========================================================================
-       15. OPENSOOQ-STYLE PRODUCT DETAIL OVERLAY
+       15. PRODUCT DETAIL OVERLAY
        ========================================================================== */
     .product-detail-overlay {
       position: fixed !important;
@@ -1946,109 +1982,165 @@
     }
 
     /* ==========================================================================
-       16. MOBILE BOTTOM NAV & FLOATING POST AD PILL
+       16. MODERN 5-ITEM MOBILE BOTTOM NAVIGATION BAR
        ========================================================================== */
-    .mobile-nav {
+    .bottom-navigation {
       display: none;
       position: fixed;
-      bottom: 0;
       left: 0;
-      right: 0;
-      z-index: 500;
-      min-height: 62px;
+      bottom: 0;
+      width: 100%;
+      height: calc(74px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
       background: #ffffff;
       border-top: 1px solid var(--border);
-      justify-content: space-around;
-      align-items: center;
-      padding: 5px 4px max(7px, env(safe-area-inset-bottom));
-      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
-      transition: transform 0.25s ease, opacity 0.25s ease;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.07);
+      grid-template-columns: repeat(5, 1fr);
+      align-items: start;
+      z-index: 1000;
     }
 
-    .mobile-nav.nav-hidden {
-      transform: translateY(100%);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .mobile-nav-item {
-      flex: 1;
+    .nav-item {
+      height: 100%;
+      border: none;
+      background: transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
+      justify-content: flex-start;
+      padding-top: 10px;
+      gap: 4px;
+      cursor: pointer;
+      color: #111111;
+      position: relative;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 0.15s ease;
     }
 
-    .mobile-nav-item svg {
-      width: 21px;
-      height: 21px;
-      fill: none;
+    .nav-icon {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-icon svg {
+      width: 100%;
+      height: 100%;
       stroke: currentColor;
-      stroke-width: 2;
+      fill: none;
+      stroke-width: 2.2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    .mobile-nav-item.sell-nav {
-      color: var(--os-orange);
-      transform: translateY(-7px);
+    .nav-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #111111;
+      line-height: 1.1;
     }
 
-    .mobile-nav-item.sell-nav .sell-icon {
-      width: 44px;
-      height: 44px;
+    .nav-item.active {
+      color: #1769d2;
+    }
+
+    .nav-item.active .nav-label {
+      color: #1769d2;
+    }
+
+    /* Home solid icon */
+    .home-icon svg {
+      fill: currentColor;
+      stroke: currentColor;
+    }
+
+    /* Chat notification badge */
+    .notification-badge {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 24px);
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      background: #f0444d;
+      border: 2px solid #ffffff;
       border-radius: 50%;
-      background: var(--os-orange);
       color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
-      box-shadow: 0 4px 12px rgba(255, 106, 0, 0.35);
+      z-index: 3;
     }
 
-    .post-ad-bar {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%) scale(0.85);
-      z-index: 490;
-      display: none;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.22s ease;
+    /* Center Elevated Orange Add Listing Button */
+    .add-item {
+      padding-top: 0;
+      gap: 0;
     }
 
-    .post-ad-bar.show-post-ad {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(-50%) scale(1);
-    }
-
-    .post-ad-bar button {
+    .add-button {
+      width: 60px;
+      height: 60px;
+      background: #f5a000;
+      border-radius: 50%;
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: var(--os-orange);
+      justify-content: center;
       color: #ffffff;
-      border: none;
-      border-radius: var(--radius-full);
-      padding: 12px 22px;
-      font-size: 14px;
-      font-weight: 800;
-      box-shadow: 0 8px 20px rgba(255, 106, 0, 0.38);
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 5px #ffffff, 0 4px 14px rgba(245, 160, 0, 0.36);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .post-ad-bar svg {
-      width: 19px;
-      height: 19px;
-      fill: none;
+    .add-item:active .add-button {
+      transform: translateX(-50%) scale(0.94);
+    }
+
+    .add-button svg {
+      width: 34px;
+      height: 34px;
+      fill: #ffffff;
       stroke: #ffffff;
-      stroke-width: 2;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .add-label {
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #111111;
+      line-height: 1.1;
+    }
+
+    @media (max-width: 350px) {
+      .nav-label,
+      .add-label {
+        font-size: 10px;
+      }
+      .add-button {
+        width: 54px;
+        height: 54px;
+        top: -22px;
+      }
+      .add-button svg {
+        width: 30px;
+        height: 30px;
+      }
     }
 
     /* ==========================================================================
@@ -2085,7 +2177,7 @@
       .search-wrap {
         max-width: none;
       }
-      nav {
+      nav.desktop-nav {
         display: none;
       }
       .nb-filter-panel {
@@ -2120,13 +2212,10 @@
       .category {
         padding: 10px 6px;
       }
-      .cat-icon-wrap {
+      .category span {
         width: 40px;
         height: 40px;
-      }
-      .cat-png-icon {
-        width: 24px;
-        height: 24px;
+        font-size: 20px;
       }
       .category p {
         font-size: 12px;
@@ -2143,15 +2232,15 @@
         width: 135px;
       }
 
-      .mobile-nav {
-        display: flex;
+      /* Show Modern Mobile Bottom Navigation Bar */
+      .bottom-navigation {
+        display: grid;
       }
-      .post-ad-bar {
-        display: flex;
-      }
+
       body {
-        padding-bottom: 72px;
+        padding-bottom: calc(92px + env(safe-area-inset-bottom));
       }
+
       .os-footer-grid {
         grid-template-columns: 1fr;
       }
@@ -2187,7 +2276,7 @@
     <div class="loader-text">Loading classifieds...</div>
   </div>
 
-  <!-- OPENSOOQ UTILITY TOP BAR -->
+  <!-- UTILITY TOP BAR -->
   <div class="os-topbar">
     <div class="os-topbar-inner">
       <div>🇳🇵 Nepal's #1 Free Classifieds Marketplace — Faster. Easier. Free.</div>
@@ -2199,7 +2288,7 @@
     </div>
   </div>
 
-  <!-- OPENSOOQ SIGNATURE BLUE STICKY HEADER -->
+  <!-- STICKY HEADER -->
   <header>
     <div class="header-main">
       <a class="logo header-logo" href="#home" aria-label="Nepal Bazaar home">
@@ -2280,253 +2369,318 @@
       </div>
 
       <!-- DESKTOP NAV -->
-      <nav>
+      <nav class="desktop-nav">
         <button class="chat-button" id="chat-top">💬 Chats <span id="chat-unread">0</span></button>
         <button class="btn light" id="account-top">Login / Register</button>
         <button class="btn primary" id="sell-top">📷 Post Ad Free</button>
       </nav>
     </div>
 
-    <!-- QUICK CATEGORY STRIP -->
+    <!-- TOP QUICK CATEGORY CAROUSEL WITH PNG ICONS -->
     <div class="os-cat-strip">
-      <div class="os-cat-strip-inner" id="os-top-strip">
-        <span class="os-strip-item active" data-strip-cat="">All Ads</span>
-        <span class="os-strip-item" data-strip-cat="Mobiles">Mobiles</span>
-        <span class="os-strip-item" data-strip-cat="Vehicles">Vehicles</span>
-        <span class="os-strip-item" data-strip-cat="Property">Property</span>
-        <span class="os-strip-item" data-strip-cat="Electronics">Electronics</span>
-        <span class="os-strip-item" data-strip-cat="Furniture">Furniture</span>
-        <span class="os-strip-item" data-strip-cat="Fashion">Fashion</span>
-        <span class="os-strip-item" data-strip-cat="Home & Living">Home &amp; Living</span>
-        <span class="os-strip-item" data-strip-cat="Services">Services</span>
-        <span class="os-strip-item" data-strip-cat="Sports">Sports</span>
-        <span class="os-strip-item" data-strip-cat="Books">Books</span>
-        <span class="os-strip-item" data-strip-cat="Kids">Kids</span>
+      <div class="os-cat-strip-inner" id="os-top-strip" role="region" aria-label="Categories Carousel">
+        <div class="os-strip-item active" data-strip-cat="">
+          <div class="os-strip-icon-box">
+            <img class="cat-png-icon" src="https://img.icons8.com/3d-fluency/94/grid.png" alt="All Ads">
+          </div>
+          <span>All Ads</span>
+        </div>
+
+        <div class="os-strip-item" data-strip-cat="Mobiles">
+          <div class="os-strip-icon-box">
+            <img class="cat-png-icon" src="https://img.icons8.com/3d-fluency/94/iphone.png" alt="Mobiles">
+          </div>
+          <span>Mobiles</span>
+        </div>
+
+        <div class="os-strip-item" data-strip-cat="Vehicles">
+          <div class="os-strip-icon-box">
+            <img class="cat-png-icon" src="https://img.icons8.com/3d-fluency/94/car.png" alt="Vehicles">
+          </div>
+          <span>Vehicles</span>
+        </div>
+
+        <div class="os-strip-item" data-strip-cat="Property">
+          <div class="os-strip-icon-box">
+            <img class="cat-png-icon" src="https://img.icons8.com/3d-fluency/94/home.png" alt="Property">
+          </div>
+          <span>Property</span>
+        </div>
+
+        <div class="os-strip-item" data-strip-cat="Electronics">
+          <div class="os-strip-icon-box">
+            <img class="cat-png-icon" src="https://img.icons8.com/3d-fluency/94/laptop.png" alt="Electronics">
+          </div>
+          <span>Electronics</span>
+        </div>
+
+        <div class="os-strip-item" data-strip-cat="Furniture">
+          <div class="os-strip-icon-box">
+            <img class="cat-png-icon" src="https://img.icons8.com/3d-fluency/94/sofa.png" alt="Furniture">
+          </div>
+          <span>Furniture</span>
+        </div>
+
+        <div class="os-strip-item" data-strip-cat="Fashion">
+          <div class="os-strip-icon-box">
+            <img class="cat-png-icon" src="https://img.icons8.com/3d-fluency/94/t-shirt.png" alt="Fashion">
+          </div>
+          <span>Fashion</span>
+        </div>
+
+        <div class="os-strip-item" data-strip-cat="Home & Living">
+          <div class="os-strip-icon-box">
+            <img class="cat-png-icon" src="https://img.icons8.com/3d-fluency/94/living-room.png" alt="Home & Living">
+          </div>
+          <span>Home &amp; Living</span>
+        </div>
+
+        <div class="os-strip-item" data-strip-cat="Services">
+          <div class="os-strip-icon-box">
+            <img class="cat-png-icon" src="https://img.icons8.com/3d-fluency/94/maintenance.png" alt="Services">
+          </div>
+          <span>Services</span>
+        </div>
+
+        <div class="os-strip-item" data-strip-cat="Sports">
+          <div class="os-strip-icon-box">
+            <img class="cat-png-icon" src="https://img.icons8.com/3d-fluency/94/football2.png" alt="Sports">
+          </div>
+          <span>Sports</span>
+        </div>
+
+        <div class="os-strip-item" data-strip-cat="Books">
+          <div class="os-strip-icon-box">
+            <img class="cat-png-icon" src="https://img.icons8.com/3d-fluency/94/books.png" alt="Books">
+          </div>
+          <span>Books</span>
+        </div>
+
+        <div class="os-strip-item" data-strip-cat="Kids">
+          <div class="os-strip-icon-box">
+            <img class="cat-png-icon" src="https://img.icons8.com/3d-fluency/94/teddy-bear.png" alt="Kids">
+          </div>
+          <span>Kids</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- HOME MAIN CONTENT WRAPPER -->
-  <div id="home-main-view">
-    <!-- OPENSOOQ COMPACT HERO BANNER -->
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="hero-eyebrow">⚡ Buy &amp; Sell Directly — Zero Commission</div>
-        <h1>Buy &amp; Sell Anything in Nepal</h1>
-        <p>Browse thousands of local ads across all 7 provinces &amp; 77 districts, or post your free ad in 60 seconds.</p>
-        <div class="hero-cta-row">
-          <button class="btn primary" onclick="openSell()">📷 Post Free Ad Now</button>
-          <button class="btn light" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Browse All Ads</button>
-        </div>
-        <div class="hero-trust-badges">
-          <span>✓ Verified Users</span>
-          <span>💬 Instant Direct Chat</span>
-          <span>📍 77 Districts Covered</span>
-        </div>
+  <!-- HERO BANNER -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-eyebrow">⚡ Buy &amp; Sell Directly — Zero Commission</div>
+      <h1>Buy &amp; Sell Anything in Nepal</h1>
+      <p>Browse thousands of local ads across all 7 provinces &amp; 77 districts, or post your free ad in 60 seconds.</p>
+      <div class="hero-cta-row">
+        <button class="btn primary" onclick="openSell()">📷 Post Free Ad Now</button>
+        <button class="btn light" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Browse All Ads</button>
       </div>
-      <div class="hero-visual">
-        <div class="hero-stat-box">
-          <strong>100%</strong>
-          <span>Free Listings</span>
-        </div>
-        <div class="hero-stat-box">
-          <strong>77</strong>
-          <span>Districts</span>
-        </div>
+      <div class="hero-trust-badges">
+        <span>✓ Verified Users</span>
+        <span>💬 Instant Direct Chat</span>
+        <span>📍 77 Districts Covered</span>
       </div>
-    </section>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-stat-box">
+        <strong>100%</strong>
+        <span>Free Listings</span>
+      </div>
+      <div class="hero-stat-box">
+        <strong>77</strong>
+        <span>Districts</span>
+      </div>
+    </div>
+  </section>
 
-    <!-- CATEGORIES GRID WITH SMALL PNG ICONS ON TOP -->
-    <section class="container" id="categories">
-      <div class="heading">
-        <h2>Browse by Category</h2>
-      </div>
-      <div class="categories" id="category-list">
-        <div class="category" data-category="Mobiles">
-          <div class="cat-icon-wrap"><img class="cat-png-icon" data-cat-key="Mobiles" alt="Mobiles icon"></div>
-          <p>Mobiles</p>
-        </div>
-        <div class="category" data-category="Electronics">
-          <div class="cat-icon-wrap"><img class="cat-png-icon" data-cat-key="Electronics" alt="Electronics icon"></div>
-          <p>Electronics</p>
-        </div>
-        <div class="category" data-category="Fashion">
-          <div class="cat-icon-wrap"><img class="cat-png-icon" data-cat-key="Fashion" alt="Fashion icon"></div>
-          <p>Fashion</p>
-        </div>
-        <div class="category" data-category="Vehicles">
-          <div class="cat-icon-wrap"><img class="cat-png-icon" data-cat-key="Vehicles" alt="Vehicles icon"></div>
-          <p>Vehicles</p>
-        </div>
-        <div class="category" data-category="Furniture">
-          <div class="cat-icon-wrap"><img class="cat-png-icon" data-cat-key="Furniture" alt="Furniture icon"></div>
-          <p>Furniture</p>
-        </div>
-        <div class="category" data-category="Home & Living">
-          <div class="cat-icon-wrap"><img class="cat-png-icon" data-cat-key="Home & Living" alt="Home & Living icon"></div>
-          <p>Home &amp; Living</p>
-        </div>
-        <div class="category" data-category="Sports">
-          <div class="cat-icon-wrap"><img class="cat-png-icon" data-cat-key="Sports" alt="Sports icon"></div>
-          <p>Sports</p>
-        </div>
-        <div class="category" data-category="Books">
-          <div class="cat-icon-wrap"><img class="cat-png-icon" data-cat-key="Books" alt="Books icon"></div>
-          <p>Books</p>
-        </div>
-        <div class="category" data-category="Kids">
-          <div class="cat-icon-wrap"><img class="cat-png-icon" data-cat-key="Kids" alt="Kids icon"></div>
-          <p>Kids</p>
-        </div>
-        <div class="category" data-category="Property">
-          <div class="cat-icon-wrap"><img class="cat-png-icon" data-cat-key="Property" alt="Property icon"></div>
-          <p>Property</p>
-        </div>
-        <div class="category" data-category="Services">
-          <div class="cat-icon-wrap"><img class="cat-png-icon" data-cat-key="Services" alt="Services icon"></div>
-          <p>Services</p>
-        </div>
-        <div class="category" data-category="Other">
-          <div class="cat-icon-wrap"><img class="cat-png-icon" data-cat-key="Other" alt="Other icon"></div>
-          <p>Other</p>
-        </div>
-      </div>
-    </section>
+  <!-- CATEGORIES GRID -->
+  <section class="container" id="categories">
+    <div class="heading">
+      <h2>Browse by Category</h2>
+    </div>
+    <div class="categories" id="category-list">
+      <div class="category" data-category="Mobiles"><span><img src="https://img.icons8.com/3d-fluency/94/iphone.png" alt=""></span><p>Mobiles</p></div>
+      <div class="category" data-category="Electronics"><span><img src="https://img.icons8.com/3d-fluency/94/laptop.png" alt=""></span><p>Electronics</p></div>
+      <div class="category" data-category="Fashion"><span><img src="https://img.icons8.com/3d-fluency/94/t-shirt.png" alt=""></span><p>Fashion</p></div>
+      <div class="category" data-category="Vehicles"><span><img src="https://img.icons8.com/3d-fluency/94/car.png" alt=""></span><p>Vehicles</p></div>
+      <div class="category" data-category="Furniture"><span><img src="https://img.icons8.com/3d-fluency/94/sofa.png" alt=""></span><p>Furniture</p></div>
+      <div class="category" data-category="Home & Living"><span><img src="https://img.icons8.com/3d-fluency/94/living-room.png" alt=""></span><p>Home &amp; Living</p></div>
+      <div class="category" data-category="Sports"><span><img src="https://img.icons8.com/3d-fluency/94/football2.png" alt=""></span><p>Sports</p></div>
+      <div class="category" data-category="Books"><span><img src="https://img.icons8.com/3d-fluency/94/books.png" alt=""></span><p>Books</p></div>
+      <div class="category" data-category="Kids"><span><img src="https://img.icons8.com/3d-fluency/94/teddy-bear.png" alt=""></span><p>Kids</p></div>
+      <div class="category" data-category="Property"><span><img src="https://img.icons8.com/3d-fluency/94/home.png" alt=""></span><p>Property</p></div>
+      <div class="category" data-category="Services"><span><img src="https://img.icons8.com/3d-fluency/94/maintenance.png" alt=""></span><p>Services</p></div>
+      <div class="category" data-category="Other"><span><img src="https://img.icons8.com/3d-fluency/94/sparkles.png" alt=""></span><p>Other</p></div>
+    </div>
+  </section>
 
-    <!-- CLASSIFIEDS FEED -->
-    <section class="container" id="products">
-      <div class="heading">
-        <h2 id="product-heading">Featured &amp; Fresh Ads</h2>
-        <button class="btn light" id="show-all">Clear Filters</button>
+  <!-- CLASSIFIEDS FEED -->
+  <section class="container" id="products">
+    <div class="heading">
+      <h2 id="product-heading">Featured &amp; Fresh Ads</h2>
+      <button class="btn light" id="show-all">Clear Filters</button>
+    </div>
+
+    <div class="nb-browse-toolbar">
+      <div class="product-tabs">
+        <button type="button" id="trending-tab" class="product-tab active">🔥 Featured</button>
+        <button type="button" id="latest-tab" class="product-tab">🕒 Latest Ads</button>
       </div>
 
-      <div class="nb-browse-toolbar">
-        <div class="product-tabs">
-          <button type="button" id="trending-tab" class="product-tab active">🔥 Featured</button>
-          <button type="button" id="latest-tab" class="product-tab">🕒 Latest Ads</button>
-        </div>
-
-        <div class="os-view-controls">
-          <span class="os-count-label" id="results-count-label">0 ads</span>
-          <button type="button" class="os-view-btn active" id="view-grid-btn" title="Grid View" aria-label="Grid View">⊞</button>
-          <button type="button" class="os-view-btn" id="view-list-btn" title="List View" aria-label="List View">☰</button>
-        </div>
+      <div class="os-view-controls">
+        <span class="os-count-label" id="results-count-label">0 ads</span>
+        <button type="button" class="os-view-btn active" id="view-grid-btn" title="Grid View" aria-label="Grid View">⊞</button>
+        <button type="button" class="os-view-btn" id="view-list-btn" title="List View" aria-label="List View">☰</button>
       </div>
+    </div>
 
-      <div class="products" id="product-list">
-        <div class="empty">Connecting to Nepal Bazaar...</div>
+    <div class="products" id="product-list">
+      <div class="empty">Connecting to Nepal Bazaar...</div>
+    </div>
+
+    <!-- LAZY LOAD SENTINEL & LOAD MORE FALLBACK -->
+    <div class="lazy-load-footer" id="lazy-load-footer" hidden>
+      <div id="lazy-sentinel" class="lazy-sentinel"></div>
+      <button type="button" class="btn light" id="load-more-btn">Load More Ads</button>
+    </div>
+  </section>
+
+  <!-- SELL CALLOUT -->
+  <section class="container" id="sell-section">
+    <div class="panel">
+      <div>
+        <h2>Want to sell something fast?</h2>
+        <p>Reach thousands of active buyers across Nepal. Post your ad for free in less than a minute.</p>
       </div>
+      <button class="btn btn-green" id="sell-main">＋ Post Your Ad Free</button>
+    </div>
+  </section>
 
-      <div class="lazy-load-footer" id="lazy-load-footer" hidden>
-        <div id="lazy-sentinel" class="lazy-sentinel"></div>
-        <button type="button" class="btn light" id="load-more-btn">Load More Ads</button>
+  <!-- MULTI-COLUMN FOOTER -->
+  <footer>
+    <div class="os-footer-grid">
+      <div class="os-footer-col">
+        <h4>NepalBazaar 🇳🇵</h4>
+        <p style="font-size:13px;line-height:1.6;">Nepal's trusted local classifieds marketplace. Buy and sell vehicles, mobiles, property, electronics, and services directly.</p>
       </div>
-    </section>
-
-    <!-- SELL CALLOUT -->
-    <section class="container" id="sell-section">
-      <div class="panel">
-        <div>
-          <h2>Want to sell something fast?</h2>
-          <p>Reach thousands of active buyers across Nepal. Post your ad for free in less than a minute.</p>
-        </div>
-        <button class="btn btn-green" id="sell-main">＋ Post Your Ad Free</button>
+      <div class="os-footer-col">
+        <h4>Popular Categories</h4>
+        <ul>
+          <li><a href="#products" onclick="quickSelectCategory('Mobiles')">Mobiles &amp; Tablets</a></li>
+          <li><a href="#products" onclick="quickSelectCategory('Vehicles')">Vehicles &amp; Bikes</a></li>
+          <li><a href="#products" onclick="quickSelectCategory('Property')">Property for Sale &amp; Rent</a></li>
+          <li><a href="#products" onclick="quickSelectCategory('Electronics')">Electronics &amp; Laptops</a></li>
+        </ul>
       </div>
-    </section>
-
-    <!-- OPENSOOQ-STYLE MULTI-COLUMN FOOTER -->
-    <footer>
-      <div class="os-footer-grid">
-        <div class="os-footer-col">
-          <h4>NepalBazaar 🇳🇵</h4>
-          <p style="font-size:13px;line-height:1.6;">Nepal's trusted local classifieds marketplace. Buy and sell vehicles, mobiles, property, electronics, and services directly.</p>
-        </div>
-        <div class="os-footer-col">
-          <h4>Popular Categories</h4>
-          <ul>
-            <li><a href="#products" onclick="quickSelectCategory('Mobiles')">Mobiles &amp; Tablets</a></li>
-            <li><a href="#products" onclick="quickSelectCategory('Vehicles')">Vehicles &amp; Bikes</a></li>
-            <li><a href="#products" onclick="quickSelectCategory('Property')">Property for Sale &amp; Rent</a></li>
-            <li><a href="#products" onclick="quickSelectCategory('Electronics')">Electronics &amp; Laptops</a></li>
-          </ul>
-        </div>
-        <div class="os-footer-col">
-          <h4>Top Provinces</h4>
-          <ul>
-            <li><a href="#products" onclick="quickSelectProvince('Bagmati Province')">Bagmati Province (Kathmandu)</a></li>
-            <li><a href="#products" onclick="quickSelectProvince('Gandaki Province')">Gandaki Province (Pokhara)</a></li>
-            <li><a href="#products" onclick="quickSelectProvince('Koshi Province')">Koshi Province (Biratnagar)</a></li>
-            <li><a href="#products" onclick="quickSelectProvince('Lumbini Province')">Lumbini Province (Butwal)</a></li>
-          </ul>
-        </div>
-        <div class="os-footer-col">
-          <h4>Buyer &amp; Seller Safety</h4>
-          <ul>
-            <li>Meet in public places</li>
-            <li>Inspect item before payment</li>
-            <li>Never transfer money in advance</li>
-            <li>Use in-app chat for records</li>
-          </ul>
-        </div>
+      <div class="os-footer-col">
+        <h4>Top Provinces</h4>
+        <ul>
+          <li><a href="#products" onclick="quickSelectProvince('Bagmati Province')">Bagmati Province (Kathmandu)</a></li>
+          <li><a href="#products" onclick="quickSelectProvince('Gandaki Province')">Gandaki Province (Pokhara)</a></li>
+          <li><a href="#products" onclick="quickSelectProvince('Koshi Province')">Koshi Province (Biratnagar)</a></li>
+          <li><a href="#products" onclick="quickSelectProvince('Lumbini Province')">Lumbini Province (Butwal)</a></li>
+        </ul>
       </div>
-      <div class="os-footer-bottom">
-        <span>© 2026 Nepal Bazaar Classifieds. All rights reserved.</span>
-        <span id="account-status"></span>
+      <div class="os-footer-col">
+        <h4>Buyer &amp; Seller Safety</h4>
+        <ul>
+          <li>Meet in public places</li>
+          <li>Inspect item before payment</li>
+          <li>Never transfer money in advance</li>
+          <li>Use in-app chat for records</li>
+        </ul>
       </div>
-    </footer>
-  </div>
+    </div>
+    <div class="os-footer-bottom">
+      <span>© 2026 Nepal Bazaar Classifieds. All rights reserved.</span>
+      <span id="account-status"></span>
+    </div>
+  </footer>
 
-  <!-- MOBILE BOTTOM NAVIGATION -->
-  <div class="mobile-nav">
-    <a href="#home" class="mobile-nav-item">
-      <svg viewBox="0 0 24 24">
-        <path d="M3 10.5L12 3l9 7.5V21H3z"/>
-        <path d="M9 17h6"/>
-      </svg>
-      <span>Home</span>
-    </a>
-
-    <a href="#categories" class="mobile-nav-item">
-      <svg viewBox="0 0 24 24">
-        <rect x="3" y="3" width="7" height="7" rx="1"/>
-        <rect x="14" y="3" width="7" height="7" rx="1"/>
-        <rect x="3" y="14" width="7" height="7" rx="1"/>
-        <rect x="14" y="14" width="7" height="7" rx="1"/>
-      </svg>
-      <span>Categories</span>
-    </a>
-
-    <a href="#" id="sell-mobile" class="mobile-nav-item sell-nav">
-      <span class="sell-icon">＋</span>
-      <span>Post Ad</span>
-    </a>
-
-    <a href="#" id="chat-mobile" class="mobile-nav-item">
-      <svg viewBox="0 0 24 24">
-        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
-      </svg>
-      <span>Chats</span>
-    </a>
-
-    <a href="#" id="account-mobile" class="mobile-nav-item">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="8" r="4"/>
-        <path d="M4 21a8 8 0 0 1 16 0"/>
-      </svg>
-      <span>Account</span>
-    </a>
-  </div>
-
-  <!-- FLOATING MOBILE POST AD PILL -->
-  <div class="post-ad-bar" id="post-ad-bar">
-    <button type="button" onclick="openSell()">
-      <span>Post Free Ad</span>
-      <svg viewBox="0 0 24 24">
-        <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
-        <circle cx="12" cy="13" r="3"/>
-      </svg>
+  <!-- MODERN 5-ITEM MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="bottom-navigation" aria-label="Main mobile navigation">
+    <!-- 1. Home -->
+    <button type="button"
+            class="nav-item active"
+            data-page="Home"
+            aria-label="Home"
+            aria-current="page">
+      <span class="nav-icon home-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 10.5L12 3l9 7.5v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>
+        </svg>
+      </span>
+      <span class="nav-label">Home</span>
     </button>
-  </div>
+
+    <!-- 2. Chats -->
+    <button type="button"
+            class="nav-item"
+            data-page="Chats"
+            id="chat-mobile"
+            aria-label="Chats, 0 unread messages">
+      <span class="nav-icon">
+        <svg viewBox="0 0 48 48">
+          <path d="M5 8h29a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H17l-9 8v-8H5a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z"
+                transform="translate(3 0)"/>
+          <path d="M14 24h25a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H25l-8 4v-9"
+                transform="translate(-2 -5)"/>
+        </svg>
+      </span>
+      <span class="notification-badge" id="chat-count" style="display:none;">0</span>
+      <span class="nav-label">Chats</span>
+    </button>
+
+    <!-- 3. Add Listing (Elevated Center Orange Floating Action Button) -->
+    <button type="button"
+            class="nav-item add-item"
+            id="sell-mobile"
+            aria-label="Add Listing">
+      <span class="add-button">
+        <svg viewBox="0 0 64 64">
+          <path d="M10 16h10l5-7h15l5 7h9a5 5 0 0 1 5 5v31a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V21a5 5 0 0 1 5-5z"
+                stroke="white" stroke-width="3"/>
+          <circle cx="32" cy="36" r="14" fill="#f5a000"/>
+          <path d="M32 28v16M24 36h16"
+                stroke="#ffffff"
+                stroke-width="4"/>
+        </svg>
+      </span>
+      <span class="add-label">Add Listing</span>
+    </button>
+
+    <!-- 4. Listings -->
+    <button type="button"
+            class="nav-item"
+            data-page="Listings"
+            aria-label="Listings">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24">
+          <rect x="5" y="2" width="14" height="20" rx="2"/>
+          <path d="M8 5h8M8 8h8"/>
+          <rect x="8" y="11" width="8" height="8" rx="0.5"/>
+        </svg>
+      </span>
+      <span class="nav-label">Listings</span>
+    </button>
+
+    <!-- 5. Account -->
+    <button type="button"
+            class="nav-item"
+            data-page="Account"
+            id="account-mobile"
+            aria-label="Account">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="7" r="4" fill="currentColor"/>
+          <path d="M3 21c0-5 3.5-8 9-8s9 3 9 8"
+                fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="nav-label">Account</span>
+    </button>
+  </nav>
 
   <!-- REAL-TIME CHAT MODAL -->
   <div class="chat-modal" id="chat-modal">
@@ -2817,62 +2971,13 @@
     let signupMode = false;
     let currentConversationId = null;
     let chatSubscription = null;
-    let activeDetailOverlay = null;
-    let isBooting = true;
-
-    /* GENERATE SMALL CATEGORY PNG ICONS ON TOP OF CATEGORY CARDS */
-    function initCategoryPngIcons() {
-      const icons = {
-        "Mobiles": { bg: "#0165e1", glyph: "📱" },
-        "Electronics": { bg: "#0284c7", glyph: "💻" },
-        "Fashion": { bg: "#db2777", glyph: "👕" },
-        "Vehicles": { bg: "#ea580c", glyph: "🚗" },
-        "Furniture": { bg: "#92400e", glyph: "🛋️" },
-        "Home & Living": { bg: "#16a34a", glyph: "🏠" },
-        "Sports": { bg: "#0d9488", glyph: "⚽" },
-        "Books": { bg: "#4f46e5", glyph: "📚" },
-        "Kids": { bg: "#f59e0b", glyph: "🧸" },
-        "Property": { bg: "#059669", glyph: "🏡" },
-        "Services": { bg: "#475569", glyph: "🛠️" },
-        "Other": { bg: "#7c3aed", glyph: "✨" }
-      };
-
-      const canvas = document.createElement("canvas");
-      canvas.width = 64;
-      canvas.height = 64;
-      const ctx = canvas.getContext("2d");
-
-      document.querySelectorAll(".cat-png-icon").forEach(img => {
-        const key = img.dataset.catKey;
-        const spec = icons[key] || { bg: "#0165e1", glyph: "★" };
-        ctx.clearRect(0, 0, 64, 64);
-        ctx.fillStyle = spec.bg;
-        ctx.beginPath();
-        ctx.roundRect(4, 4, 56, 56, 16);
-        ctx.fill();
-
-        ctx.font = "30px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(spec.glyph, 32, 34);
-
-        img.src = canvas.toDataURL("image/png");
-      });
-    }
-
-    initCategoryPngIcons();
-
-    /* UNIFIED VIEW / SCROLL LOCK MANAGER */
-    function syncViewLockState() {
-      const anyModalOpen = Boolean(document.querySelector(".modal.open, .chat-modal.open, .product-detail-overlay"));
-      document.body.classList.toggle("view-locked", anyModalOpen);
-    }
 
     /* LAZY LOADING STATE */
     const LAZY_BATCH_SIZE = 12;
     let filteredListingsCache = [];
     let renderedCount = 0;
 
+    /* INTERSECTION OBSERVER FOR TRUE IMAGE LAZY LOADING */
     const imageLazyObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -2889,6 +2994,7 @@
       threshold: 0.01
     });
 
+    /* INTERSECTION OBSERVER FOR INFINITE SCROLL LAZY FEED */
     const feedLazyObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting && renderedCount < filteredListingsCache.length) {
@@ -2899,7 +3005,7 @@
       rootMargin: "300px 0px"
     });
 
-    /* VIEW SWITCHER (GRID VS OPENSOOQ LIST) */
+    /* VIEW SWITCHER (GRID VS LIST) */
     $("view-grid-btn").addEventListener("click", () => {
       $("product-list").classList.remove("list-view");
       $("view-grid-btn").classList.add("active");
@@ -2947,6 +3053,7 @@
       ]
     };
 
+    /* LOCATION FILTERS */
     function setupLocationFilters() {
       const provinceSelect = $("province-filter");
       const districtSelect = $("district-filter");
@@ -2985,6 +3092,7 @@
 
     setupLocationFilters();
 
+    /* SELLING LOCATION DROPDOWNS */
     function setupSellingLocations() {
       const provinceSelect = $("listing-province");
       const districtSelect = $("listing-district");
@@ -3016,6 +3124,7 @@
 
     setupSellingLocations();
 
+    /* EDIT LOCATION DROPDOWNS */
     function setupEditLocations() {
       const provinceSelect = $("edit-province");
       const districtSelect = $("edit-district");
@@ -3047,50 +3156,21 @@
 
     setupEditLocations();
 
-    /* MODALS & VIEW TRANSITIONS */
+    /* MODALS */
     function showModal(id) {
       $(id).classList.add("open");
-      syncViewLockState();
     }
 
     function hideModal(id) {
       $(id).classList.remove("open");
-      syncViewLockState();
     }
 
-    document.querySelectorAll(".modal").forEach(modal => {
-      modal.addEventListener("click", e => {
-        if (e.target === modal && modal.id !== "profile-modal") {
-          hideModal(modal.id);
-        }
-      });
-    });
-
-    document.addEventListener("keydown", e => {
-      if (e.key !== "Escape") return;
-      if (activeDetailOverlay) {
-        closeProductDetail();
-        return;
-      }
-      if ($("chat-modal").classList.contains("open")) {
-        closeChatModal();
-        return;
-      }
-      const openModal = document.querySelector(".modal.open");
-      if (openModal) {
-        hideModal(openModal.id);
-      }
-    });
-
-    let loaderTimer = null;
+    /* PAGE LOADING EFFECT */
     function showPageLoader() {
-      clearTimeout(loaderTimer);
       $("page-loader").classList.add("show");
-      loaderTimer = setTimeout(hidePageLoader, 300);
     }
 
     function hidePageLoader() {
-      clearTimeout(loaderTimer);
       $("page-loader").classList.remove("show");
     }
 
@@ -3105,6 +3185,7 @@
 
       if (!target) return;
       showPageLoader();
+      setTimeout(hidePageLoader, 350);
     }, true);
 
     function setMessage(id, message, isError = true) {
@@ -3116,6 +3197,67 @@
       button.addEventListener("click", () => {
         hideModal(button.dataset.close);
       });
+    });
+
+    /* ==========================================================================
+       MOBILE BOTTOM NAVIGATION INTERACTIONS & DYNAMIC CHAT BADGE
+       ========================================================================== */
+    const bottomNavItems = document.querySelectorAll(".bottom-navigation .nav-item[data-page]");
+
+    function setActiveBottomNav(pageName) {
+      bottomNavItems.forEach(nav => {
+        const isMatch = nav.dataset.page === pageName;
+        nav.classList.toggle("active", isMatch);
+        if (isMatch) {
+          nav.setAttribute("aria-current", "page");
+        } else {
+          nav.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    function updateChatCount(count) {
+      const numericCount = Math.max(0, Number(count) || 0);
+      const desktopBadge = $("chat-unread");
+      const mobileBadge = $("chat-count");
+      const chatNavBtn = document.querySelector('.bottom-navigation [data-page="Chats"]');
+
+      if (desktopBadge) {
+        desktopBadge.textContent = numericCount;
+      }
+      if (mobileBadge) {
+        mobileBadge.textContent = numericCount > 99 ? "99+" : numericCount;
+        mobileBadge.style.display = numericCount > 0 ? "flex" : "none";
+      }
+      if (chatNavBtn) {
+        chatNavBtn.setAttribute("aria-label", `Chats, ${numericCount} unread messages`);
+      }
+    }
+
+    bottomNavItems.forEach(item => {
+      item.addEventListener("click", () => {
+        const page = item.dataset.page;
+        setActiveBottomNav(page);
+
+        if (page === "Home") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (page === "Chats") {
+          openChat();
+        } else if (page === "Listings") {
+          const productsSection = $("products");
+          if (productsSection) {
+            productsSection.scrollIntoView({ behavior: "smooth" });
+          }
+        } else if (page === "Account") {
+          if (currentUser) openProfile();
+          else openAuth();
+        }
+      });
+    });
+
+    $("sell-mobile").addEventListener("click", e => {
+      e.preventDefault();
+      openSell();
     });
 
     /* AUTHENTICATION */
@@ -3206,7 +3348,9 @@
           await loadAdminSellers();
         });
 
-        item.append(name, status, button);
+        item.appendChild(name);
+        item.appendChild(status);
+        item.appendChild(button);
         results.appendChild(item);
       });
     }
@@ -3278,7 +3422,10 @@
       }
     }
 
-    $("profile-close").onclick = () => hideModal("profile-modal");
+    $("profile-close").onclick = () => {
+      hideModal("profile-modal");
+      setActiveBottomNav("Home");
+    };
 
     $("profile-post").onclick = () => {
       hideModal("profile-modal");
@@ -3287,6 +3434,7 @@
 
     $("profile-my-listings").onclick = () => {
       hideModal("profile-modal");
+      setActiveBottomNav("Listings");
       $("product-heading").textContent = "My Published Ads";
       $("search").value = "";
       renderListings(allListings.filter(item => item.user_id === currentUser.id));
@@ -3295,16 +3443,19 @@
 
     $("profile-favorites").onclick = () => {
       hideModal("profile-modal");
+      setActiveBottomNav("Listings");
       showFavorites();
     };
 
     $("profile-messages").onclick = () => {
       hideModal("profile-modal");
+      setActiveBottomNav("Chats");
       openChat();
     };
 
     $("profile-logout").onclick = () => {
       hideModal("profile-modal");
+      setActiveBottomNav("Home");
       logout();
     };
 
@@ -3434,12 +3585,6 @@
     async function logout() {
       if (!db) return;
 
-      if (chatSubscription) {
-        await db.removeChannel(chatSubscription);
-        chatSubscription = null;
-      }
-      currentConversationId = null;
-
       const { error } = await db.auth.signOut();
       if (error) {
         setMessage("auth-message", error.message);
@@ -3448,18 +3593,13 @@
 
       currentUser = null;
       favoriteIds.clear();
+      updateChatCount(0);
       updateAccount();
       hideModal("auth-modal");
       await loadListings();
     }
 
     $("account-top").onclick = () => {
-      if (currentUser) openProfile();
-      else openAuth();
-    };
-
-    $("account-mobile").onclick = e => {
-      e.preventDefault();
       if (currentUser) openProfile();
       else openAuth();
     };
@@ -3546,10 +3686,6 @@
 
     $("sell-top").onclick = openSell;
     $("sell-main").onclick = openSell;
-    $("sell-mobile").onclick = e => {
-      e.preventDefault();
-      openSell();
-    };
 
     /* FAVORITES */
     async function loadFavorites() {
@@ -3619,22 +3755,10 @@
       $("products").scrollIntoView({ behavior: "smooth" });
     }
 
-    function closeProductDetail() {
-      if (activeDetailOverlay) {
-        activeDetailOverlay.remove();
-        activeDetailOverlay = null;
-      }
-      syncViewLockState();
-    }
-
-    /* PRODUCT DETAILS WITH OPENSOOQ SAFETY BOX & SELLER REVIEWS */
+    /* PRODUCT DETAILS WITH SAFETY BOX & SELLER REVIEWS */
     async function showProductDetails(item) {
-      closeProductDetail();
-
       const overlay = document.createElement("div");
       overlay.className = "product-detail-overlay";
-      activeDetailOverlay = overlay;
-      syncViewLockState();
 
       const panel = document.createElement("div");
       panel.className = "product-detail-panel";
@@ -3649,11 +3773,11 @@
       const close = document.createElement("button");
       close.textContent = "✕ Close";
       close.className = "btn light";
-      close.onclick = closeProductDetail;
+      close.onclick = () => overlay.remove();
       topBar.append(crumb, close);
 
       overlay.onclick = e => {
-        if (e.target === overlay) closeProductDetail();
+        if (e.target === overlay) overlay.remove();
       };
 
       const images = Array.isArray(item.image_urls) && item.image_urls.length
@@ -3724,7 +3848,8 @@
       messageButton.textContent = "💬 Chat with Advertiser";
       messageButton.className = "btn detail-message-button";
       messageButton.onclick = () => {
-        closeProductDetail();
+        overlay.remove();
+        setActiveBottomNav("Chats");
         startConversation(item);
       };
 
@@ -3854,9 +3979,6 @@
       ratingSummary.style.display = "none";
       reviewList.style.display = "none";
 
-      const form = document.createElement("form");
-      form.style.cssText = "margin-top:14px;padding:14px;background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;display:none;";
-
       reviewTitle.onclick = () => {
         const isHidden = ratingSummary.style.display === "none";
         ratingSummary.style.display = isHidden ? "block" : "none";
@@ -3939,6 +4061,9 @@
         });
       }
 
+      const form = document.createElement("form");
+      form.style.cssText = "margin-top:14px;padding:14px;background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;";
+
       const formTitle = document.createElement("h4");
       formTitle.textContent = "Rate this Advertiser";
       formTitle.style.marginBottom = "10px";
@@ -3975,6 +4100,7 @@
 
       form.append(formTitle, ratingSelect, reviewInput, submit, formMessage);
       reviewSection.appendChild(form);
+      form.style.display = "none";
 
       if (!currentUser) {
         formMessage.textContent = "Please log in to submit a review.";
@@ -4143,6 +4269,7 @@
       chatBtn.onclick = e => {
         e.preventDefault();
         e.stopPropagation();
+        setActiveBottomNav("Chats");
         startConversation(item);
       };
 
@@ -4184,6 +4311,7 @@
       return card;
     }
 
+    /* RENDER LISTINGS IN LAZY BATCHES */
     function appendNextListingBatch() {
       const list = $("product-list");
       const footer = $("lazy-load-footer");
@@ -4375,7 +4503,7 @@
       }
     });
 
-    /* CATEGORY FILTERS, TOP STRIP & TABS */
+    /* CATEGORY FILTERS, TOP STRIP CAROUSEL & TABS */
     let activeProductTab = "trending";
     let trendingOrder = [];
 
@@ -4416,6 +4544,7 @@
 
     let selectedCategory = "";
 
+    /* FILTER PANEL */
     const filterPanel = $("filter-panel");
     const filterToggle = $("filter-toggle");
 
@@ -4482,7 +4611,11 @@
         el.classList.toggle("active-cat", selectedCategory && el.dataset.category === selectedCategory);
       });
       document.querySelectorAll("#os-top-strip .os-strip-item").forEach(el => {
-        el.classList.toggle("active", el.dataset.stripCat === selectedCategory);
+        const isActive = el.dataset.stripCat === selectedCategory;
+        el.classList.toggle("active", isActive);
+        if (isActive) {
+          el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
       });
     }
 
@@ -4545,11 +4678,7 @@
 
       const displayed = applyProductTab(filtered);
       renderListings(displayed);
-      if (query) {
-        renderSearchResults(filtered);
-      } else {
-        $("search-results").style.display = "none";
-      }
+      renderSearchResults(filtered);
     }
 
     $("category-list").addEventListener("click", e => {
@@ -4561,6 +4690,7 @@
       $("products").scrollIntoView({ behavior: "smooth" });
     });
 
+    /* SHOW ALL */
     $("show-all").onclick = () => {
       $("search").value = "";
       $("province-filter").value = "";
@@ -4824,6 +4954,7 @@
         syncListingPhotoInput();
         renderListingPhotoPreview();
         hideModal("sell-modal");
+        setActiveBottomNav("Listings");
         $("product-heading").textContent = "Featured & Fresh Ads";
         $("search").value = "";
         selectedCategory = "";
@@ -4935,20 +5066,6 @@
     });
 
     /* MODERN CHAT INBOX */
-    async function cleanupChatSubscription() {
-      currentConversationId = null;
-      if (chatSubscription && db) {
-        await db.removeChannel(chatSubscription);
-        chatSubscription = null;
-      }
-    }
-
-    async function closeChatModal() {
-      $("chat-modal").classList.remove("open");
-      syncViewLockState();
-      await cleanupChatSubscription();
-    }
-
     async function openChat() {
       if (!currentUser) {
         openAuth();
@@ -4956,15 +5073,13 @@
         return;
       }
 
-      await cleanupChatSubscription();
-
       $("chat-modal").classList.add("open");
-      syncViewLockState();
-      const heading = $("chat-heading");
-      heading.removeAttribute("style");
-      heading.textContent = "💬 My Chats";
+      $("chat-heading").textContent = "💬 My Chats";
       $("chat-body").innerHTML = "";
       $("chat-form").style.display = "none";
+
+      // Clear unread badge when opening inbox
+      updateChatCount(0);
 
       const body = $("chat-body");
       body.textContent = "Loading conversations...";
@@ -5099,13 +5214,12 @@
     }
 
     $("chat-top").onclick = openChat;
-    $("chat-mobile").onclick = e => {
-      e.preventDefault();
-      openChat();
+    $("chat-close").onclick = () => {
+      $("chat-modal").classList.remove("open");
+      setActiveBottomNav("Home");
     };
-    $("chat-close").onclick = closeChatModal;
 
-    /* LOAD CHAT MESSAGES IN PARALLEL FOR ATTACHMENTS */
+    /* LOAD CHAT MESSAGES */
     async function loadChatMessages(conversationId) {
       const body = $("chat-body");
       body.textContent = "Loading messages...";
@@ -5121,28 +5235,13 @@
         return;
       }
 
-      const messages = data || [];
-      const signedUrlMap = {};
-      const attachmentMessages = messages.filter(m => m.attachment_path);
-
-      if (attachmentMessages.length) {
-        await Promise.all(attachmentMessages.map(async m => {
-          const { data: fileData, error: fileError } = await db.storage
-            .from("chat-files")
-            .createSignedUrl(m.attachment_path, 3600);
-          if (!fileError && fileData) {
-            signedUrlMap[m.id] = fileData.signedUrl;
-          }
-        }));
-      }
-
       body.textContent = "";
 
-      if (!messages.length) {
+      if (!data || data.length === 0) {
         body.textContent = "No messages yet. Say hello!";
       }
 
-      for (const message of messages) {
+      for (const message of (data || [])) {
         const bubble = document.createElement("div");
         bubble.className = "chat-message";
 
@@ -5156,23 +5255,28 @@
           bubble.appendChild(text);
         }
 
-        const signedUrl = signedUrlMap[message.id];
-        if (signedUrl) {
-          if (message.attachment_mime?.startsWith("image/")) {
-            const img = document.createElement("img");
-            img.src = signedUrl;
-            img.loading = "lazy";
-            img.alt = message.attachment_name || "Chat image";
-            img.style.cssText = "max-width:100%;max-height:280px;border-radius:8px;display:block;margin-top:5px;";
-            bubble.appendChild(img);
-          } else {
-            const link = document.createElement("a");
-            link.href = signedUrl;
-            link.target = "_blank";
-            link.rel = "noopener";
-            link.style.textDecoration = "underline";
-            link.textContent = "📎 " + (message.attachment_name || "Download attachment");
-            bubble.appendChild(link);
+        if (message.attachment_path) {
+          const { data: fileData, error: fileError } = await db.storage
+            .from("chat-files")
+            .createSignedUrl(message.attachment_path, 3600);
+
+          if (!fileError && fileData) {
+            if (message.attachment_mime?.startsWith("image/")) {
+              const img = document.createElement("img");
+              img.src = fileData.signedUrl;
+              img.loading = "lazy";
+              img.alt = message.attachment_name || "Chat image";
+              img.style.cssText = "max-width:100%;max-height:280px;border-radius:8px;display:block;margin-top:5px;";
+              bubble.appendChild(img);
+            } else {
+              const link = document.createElement("a");
+              link.href = fileData.signedUrl;
+              link.target = "_blank";
+              link.rel = "noopener";
+              link.style.textDecoration = "underline";
+              link.textContent = "📎 " + (message.attachment_name || "Download attachment");
+              bubble.appendChild(link);
+            }
           }
         }
 
@@ -5183,6 +5287,7 @@
       $("chat-form").style.display = "flex";
     }
 
+    /* SEND CHAT MESSAGE */
     async function sendChatMessage(conversationId) {
       const input = $("chat-input");
       const fileInput = $("chat-file");
@@ -5243,6 +5348,7 @@
       }
     }
 
+    /* OPEN EXISTING CONVERSATION */
     async function openExistingConversation(conversationId) {
       const { data: conversation, error } = await db
         .from("conversations")
@@ -5255,7 +5361,6 @@
         return;
       }
 
-      await cleanupChatSubscription();
       currentConversationId = conversation.id;
       const otherUserId = conversation.buyer_id === currentUser.id ? conversation.seller_id : conversation.buyer_id;
 
@@ -5264,6 +5369,11 @@
         .select("id,username,full_name,avatar_url")
         .eq("id", otherUserId)
         .single();
+
+      if (chatSubscription) {
+        await db.removeChannel(chatSubscription);
+        chatSubscription = null;
+      }
 
       const heading = $("chat-heading");
       heading.replaceChildren();
@@ -5299,10 +5409,9 @@
           table: "messages",
           filter: "conversation_id=eq." + conversation.id
         }, async payload => {
-          if (currentConversationId !== conversation.id) return;
           if (payload.new.sender_id !== currentUser.id) {
-            const badge = $("chat-unread");
-            badge.textContent = Number(badge.textContent || 0) + 1;
+            const currentUnread = Number($("chat-unread")?.textContent || 0);
+            updateChatCount(currentUnread + 1);
           }
           await loadChatMessages(conversation.id);
         })
@@ -5314,6 +5423,7 @@
       };
     }
 
+    /* START NEW CONVERSATION */
     async function startConversation(item) {
       if (!currentUser) {
         openAuth();
@@ -5326,12 +5436,8 @@
         return;
       }
 
-      await cleanupChatSubscription();
       $("chat-modal").classList.add("open");
-      syncViewLockState();
-      const heading = $("chat-heading");
-      heading.removeAttribute("style");
-      heading.textContent = "💬 Chats";
+      $("chat-heading").textContent = "💬 Chats";
       $("chat-body").textContent = "Opening chat...";
 
       let { data: conversation, error } = await db
@@ -5368,7 +5474,7 @@
       await openExistingConversation(conversation.id);
     }
 
-    /* START APPLICATION WITHOUT DUPLICATE RELOADS */
+    /* START APPLICATION */
     async function startApp() {
       try {
         if (!window.supabase) {
@@ -5378,6 +5484,7 @@
         db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
         const sessionRequest = db.auth.getSession();
+
         const timeoutRequest = new Promise((_, reject) => {
           setTimeout(() => {
             reject(new Error("Supabase connection timed out. Please check your connection."));
@@ -5393,68 +5500,29 @@
         currentUser = data.session?.user || null;
         updateAccount();
 
-        await Promise.all([loadFavorites(), loadListings()]);
-
-        db.auth.onAuthStateChange(async (_event, session) => {
-          if (isBooting) return;
-          const nextUser = session?.user || null;
-          const changed = nextUser?.id !== currentUser?.id;
-          currentUser = nextUser;
+        db.auth.onAuthStateChange((_event, session) => {
+          currentUser = session?.user || null;
           updateAccount();
 
-          if (changed) {
-            await Promise.all([loadFavorites(), loadListings()]);
-          }
+          setTimeout(async () => {
+            await loadFavorites();
+            await loadListings();
+          }, 0);
         });
+
+        await loadFavorites();
+        await loadListings();
       } catch (error) {
         $("product-list").innerHTML = "";
         const errorBox = document.createElement("div");
         errorBox.className = "empty";
         errorBox.textContent = "Connection error: " + error.message;
         $("product-list").appendChild(errorBox);
-      } finally {
-        isBooting = false;
-        hidePageLoader();
       }
     }
 
+    /* RUN */
     startApp();
-
-    /* MOBILE NAVIGATION SCROLL EFFECT */
-    (function() {
-      const nav = document.querySelector(".mobile-nav");
-      const postAd = document.getElementById("post-ad-bar");
-
-      if (!nav || !postAd) return;
-
-      let lastScroll = window.scrollY;
-      let ticking = false;
-
-      window.addEventListener("scroll", function() {
-        if (document.body.classList.contains("view-locked")) return;
-        if (ticking) return;
-        ticking = true;
-
-        requestAnimationFrame(function() {
-          const currentScroll = window.scrollY;
-          const difference = currentScroll - lastScroll;
-
-          if (currentScroll < 50) {
-            nav.classList.remove("nav-hidden");
-            postAd.classList.remove("show-post-ad");
-          } else if (difference > 5) {
-            nav.classList.add("nav-hidden");
-            postAd.classList.add("show-post-ad");
-          } else if (difference < -5) {
-            nav.classList.remove("nav-hidden");
-            postAd.classList.remove("show-post-ad");
-          }
-
-          lastScroll = currentScroll;
-          ticking = false;
-        });
-      }, { passive: true });
-    })();
   </script>
 </body>
 </html>
