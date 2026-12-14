@@ -3148,17 +3148,28 @@
       color: var(--ink);
       transform: translateX(0);
       opacity: 1;
-      animation: nbPageEnter 280ms cubic-bezier(.2,.75,.25,1) both;
+      animation: nbPageEnter 220ms cubic-bezier(.22,.8,.36,1) both;
       will-change: transform, opacity;
     }
 
+    .spa-product-page.is-leaving {
+      animation: nbPageLeave 180ms cubic-bezier(.4,0,.8,1) both;
+      pointer-events: none;
+    }
+
     @keyframes nbPageEnter {
-      from { transform: translateX(28px); opacity: .72; }
+      from { transform: translateX(22px); opacity: 0.4; }
       to { transform: translateX(0); opacity: 1; }
     }
 
+    @keyframes nbPageLeave {
+      from { transform: translateX(0); opacity: 1; }
+      to { transform: translateX(18px); opacity: 0; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .spa-product-page { animation: none; }
+      .spa-product-page,
+      .spa-product-page.is-leaving { animation: none; }
     }
 
     .product-detail-panel {
@@ -5537,32 +5548,113 @@
     }
 
     /* PRODUCT DETAILS: full-page SPA route with browser history */
+    let activeProductRouteId = null;
+    let routeCloseTimer = null;
+
+    function getListingIdFromUrl() {
+      return new URLSearchParams(window.location.search).get("listing");
+    }
+
+    function syncMobileNavRouteState(isProductPage) {
+      const homeNav = $("nav-home-mobile");
+      const listingsNav = $("listings-mobile");
+      if (homeNav && listingsNav) {
+        if (isProductPage) {
+          homeNav.classList.remove("active");
+          listingsNav.classList.add("active");
+        } else {
+          homeNav.classList.add("active");
+          listingsNav.classList.remove("active");
+        }
+      }
+    }
+
     function closeProductRoute(options = {}) {
       const host = $("spa-route-host");
-      host.replaceChildren();
-      document.body.classList.remove("product-route");
+      if (routeCloseTimer) {
+        clearTimeout(routeCloseTimer);
+        routeCloseTimer = null;
+      }
+
+      const currentPage = host.querySelector(".spa-product-page");
       const restoreScrollY = Number(window.__nbHomeScrollY || 0);
-      requestAnimationFrame(() => window.scrollTo({ top: restoreScrollY, behavior: "instant" }));
+      activeProductRouteId = null;
+
       if (options.replaceUrl) {
         const url = new URL(window.location.href);
         url.searchParams.delete("listing");
-        history.replaceState({}, "", url.pathname + url.search + url.hash);
+        history.replaceState({ nbProductRoute: false }, "", url.pathname + url.search + url.hash);
+      }
+
+      const finishUnmount = () => {
+        host.replaceChildren();
+        document.body.classList.remove("product-route");
+        syncMobileNavRouteState(false);
+        requestAnimationFrame(() => window.scrollTo({ top: restoreScrollY, behavior: "instant" }));
+      };
+
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (currentPage && !options.immediate && !prefersReduced) {
+        currentPage.classList.add("is-leaving");
+        routeCloseTimer = setTimeout(() => {
+          routeCloseTimer = null;
+          finishUnmount();
+        }, 170);
+      } else {
+        finishUnmount();
       }
     }
 
     window.addEventListener("popstate", () => {
-      const listingId = new URLSearchParams(window.location.search).get("listing");
-      if (!listingId) closeProductRoute();
+      const listingId = getListingIdFromUrl();
+      if (!listingId) {
+        closeProductRoute({ immediate: false });
+        return;
+      }
+      if (String(activeProductRouteId) === String(listingId) && document.body.classList.contains("product-route")) {
+        return;
+      }
+      const matched = allListings.find(listing => String(listing.id) === String(listingId));
+      if (matched) {
+        showProductDetails(matched, { skipHistory: true });
+      } else {
+        closeProductRoute({ immediate: true });
+      }
+    });
+
+    // Seamless SPA navigation when clicking Home or Listings links from an active product route
+    document.addEventListener("click", e => {
+      const homeLink = e.target.closest('a[href="#home"], .logo, .header-logo');
+      const listingsLink = e.target.closest('a[href="#products"]');
+      if (homeLink && document.body.classList.contains("product-route")) {
+        e.preventDefault();
+        window.__nbHomeScrollY = 0;
+        closeProductRoute({ replaceUrl: true });
+      } else if (listingsLink && document.body.classList.contains("product-route")) {
+        e.preventDefault();
+        closeProductRoute({ replaceUrl: true });
+        setTimeout(() => {
+          const el = $("products");
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        }, 190);
+      }
     });
 
     async function showProductDetails(item, options = {}) {
       if (!item) return;
+      if (routeCloseTimer) {
+        clearTimeout(routeCloseTimer);
+        routeCloseTimer = null;
+      }
       const host = $("spa-route-host");
       host.replaceChildren();
       if (!document.body.classList.contains("product-route")) {
         window.__nbHomeScrollY = window.scrollY;
       }
+      activeProductRouteId = item.id;
       document.body.classList.add("product-route");
+      syncMobileNavRouteState(true);
+      window.scrollTo({ top: 0, behavior: "instant" });
 
       if (!options.skipHistory) {
         const url = new URL(window.location.href);
@@ -6254,11 +6346,30 @@
         applyAllFilters();
 
         // Restore a product route when a user opens or refreshes a direct listing URL.
-        const initialListingId = new URLSearchParams(window.location.search).get("listing");
+        const initialListingId = getListingIdFromUrl();
         if (initialListingId && !window.__nbInitialListingRouteHandled) {
           window.__nbInitialListingRouteHandled = true;
           const initialListing = allListings.find(listing => String(listing.id) === String(initialListingId));
-          if (initialListing) showProductDetails(initialListing, { skipHistory: true });
+          if (initialListing) {
+            showProductDetails(initialListing, { skipHistory: true });
+          } else {
+            const { data: directListing } = await db
+              .from("listings")
+              .select("id,user_id,title,description,price,category,condition,location,image_urls,created_at,specifications")
+              .eq("id", initialListingId)
+              .maybeSingle();
+            if (directListing) {
+              if (directListing.user_id) {
+                const { data: prof } = await db
+                  .from("profiles")
+                  .select("id,username,full_name,location,is_verified")
+                  .eq("id", directListing.user_id)
+                  .maybeSingle();
+                directListing.seller = prof || null;
+              }
+              showProductDetails(directListing, { skipHistory: true });
+            }
+          }
         }
       } catch (error) {
         $("product-list").innerHTML = "";
