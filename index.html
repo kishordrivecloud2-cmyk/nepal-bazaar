@@ -2383,6 +2383,124 @@
       margin-top: 2px;
     }
 
+    /* Product Reference Banner & Inline Product Card in Chat */
+    .gem-product-context-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px clamp(16px, 5vw, 48px);
+      background: var(--os-blue-soft);
+      border-bottom: 1px solid var(--os-blue-border);
+      flex-shrink: 0;
+    }
+
+    .gem-product-context-bar[hidden] {
+      display: none !important;
+    }
+
+    .gem-product-context-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .gem-product-context-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .gem-product-context-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gem-product-context-price {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--os-green);
+      margin-top: 1px;
+    }
+
+    .gem-product-context-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      background: var(--surface);
+      color: var(--os-blue);
+      border: 1px solid var(--os-blue-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .gem-inline-product-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--os-blue-border);
+      box-shadow: var(--shadow-xs);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .gem-inline-product-card:hover {
+      border-color: var(--os-blue);
+      transform: translateY(-1px);
+    }
+
+    .gem-inline-product-card img {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface-alt);
+    }
+
+    .gem-inline-product-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: var(--os-blue);
+      margin-bottom: 2px;
+    }
+
+    .gem-inline-product-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .gem-inline-product-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--os-green);
+      margin-top: 2px;
+    }
+
     .gem-msg-time {
       display: block;
       font-size: 10.5px;
@@ -3635,6 +3753,18 @@
           <button type="button" class="gem-icon-btn" id="chat-close" title="Close Chat">✕</button>
         </header>
 
+        <!-- Pinned Product Reference Bar -->
+        <div class="gem-product-context-bar" id="gem-product-context-bar" hidden>
+          <div class="gem-product-context-info">
+            <img id="gem-product-context-img" class="gem-product-context-thumb" src="" alt="">
+            <div style="min-width:0;">
+              <div class="gem-product-context-title" id="gem-product-context-title">Product Title</div>
+              <div class="gem-product-context-price" id="gem-product-context-price">रु 0</div>
+            </div>
+          </div>
+          <span class="gem-product-context-tag" id="gem-product-context-badge">📦 Listing Inquiry</span>
+        </div>
+
         <div class="gem-messages" id="chat-body">
           <div class="gem-welcome">
             <div class="gem-welcome-title">✦ Welcome to Bazaar Chat</div>
@@ -4069,6 +4199,7 @@
     let signupMode = false;
     let currentConversationId = null;
     let activeChatListing = null;
+    let attachProductCardOnNextSend = false;
     let lastIncomingMessageText = "";
     let chatSubscription = null;
     let globalMessagesSubscription = null;
@@ -6281,9 +6412,30 @@
     /* ==========================================================================
        GEMINI-STYLE CHAT INBOX & AI SMART REPLY / PRICE OFFER BUILDER
        ========================================================================== */
+    function updateChatProductContextBar(listing, isNewInquiry = false) {
+      const bar = $("gem-product-context-bar");
+      if (!bar) return;
+      if (!listing || !listing.title || listing.title === "Marketplace Item") {
+        bar.hidden = true;
+        return;
+      }
+      const imgEl = $("gem-product-context-img");
+      const titleEl = $("gem-product-context-title");
+      const priceEl = $("gem-product-context-price");
+      const badgeEl = $("gem-product-context-badge");
+
+      imgEl.src = listing.image_urls?.[0] || "https://placehold.co/120x120/e9eef5/718096?text=Ad";
+      titleEl.textContent = listing.title;
+      priceEl.textContent = money(listing.price || 0);
+      badgeEl.textContent = isNewInquiry ? "📦 Will attach to message" : "📦 About this Ad";
+      bar.hidden = false;
+    }
+
     function closeChatModal() {
       currentConversationId = null;
       activeChatListing = null;
+      attachProductCardOnNextSend = false;
+      updateChatProductContextBar(null);
       $("gem-ai-drawer").hidden = true;
       $("gem-ai-toggle").classList.remove("active");
       markChatsAsSeen();
@@ -6583,7 +6735,11 @@
 
         const previewEl = document.createElement("div");
         previewEl.className = "gem-thread-preview";
-        const rawPreview = latest?.content ? latest.content.replace(/^\[OFFER:[^\]]+\]\s*/, "💰 Offer: ") : "Attachment";
+        const rawPreview = latest?.content
+          ? latest.content
+              .replace(/^\[PRODUCT:[^\]]+\]\s*/, "📦 ")
+              .replace(/^\[OFFER:[^\]]+\]\s*/, "💰 Offer: ")
+          : "Attachment";
         previewEl.textContent = latest
           ? (latest.sender_id === currentUser.id ? "You: " : "") + rawPreview
           : "Tap to start chatting";
@@ -6618,6 +6774,8 @@
 
       currentConversationId = null;
       activeChatListing = null;
+      attachProductCardOnNextSend = false;
+      updateChatProductContextBar(null);
       $("gem-ai-drawer").hidden = true;
       $("gem-ai-toggle").classList.remove("active");
       markChatsAsSeen();
@@ -6704,7 +6862,54 @@
         bubble.className = "gem-msg-bubble";
 
         if (message.content) {
-          const offerMatch = message.content.match(/^\[OFFER:(\d+):(\d+)\]\s*(.*)$/);
+          let remainingText = message.content;
+          const productMatch = remainingText.match(/^\[PRODUCT:([^|\]]+)\|([^|\]]+)\|([^|\]]*)\|([^\]]*)\]\s*(.*)$/s);
+
+          if (productMatch) {
+            const refListingId = productMatch[1];
+            const refTitle = productMatch[2];
+            const refPrice = Number(productMatch[3]) || 0;
+            const refImg = productMatch[4] || "https://placehold.co/120x120/e9eef5/718096?text=Ad";
+            remainingText = productMatch[5] || "";
+
+            const prodCard = document.createElement("div");
+            prodCard.className = "gem-inline-product-card";
+            prodCard.title = "View listing details";
+
+            const pImg = document.createElement("img");
+            pImg.src = refImg;
+            pImg.alt = refTitle;
+
+            const pInfo = document.createElement("div");
+            pInfo.style.minWidth = "0";
+
+            const pBadge = document.createElement("div");
+            pBadge.className = "gem-inline-product-badge";
+            pBadge.textContent = "📦 Product Inquiry";
+
+            const pTitle = document.createElement("div");
+            pTitle.className = "gem-inline-product-title";
+            pTitle.textContent = refTitle;
+
+            const pPrice = document.createElement("div");
+            pPrice.className = "gem-inline-product-price";
+            pPrice.textContent = money(refPrice);
+
+            pInfo.append(pBadge, pTitle, pPrice);
+            prodCard.append(pImg, pInfo);
+
+            prodCard.onclick = () => {
+              const matched = allListings.find(x => String(x.id) === String(refListingId));
+              if (matched) {
+                closeChatModal();
+                showProductDetails(matched);
+              }
+            };
+
+            bubble.appendChild(prodCard);
+          }
+
+          const offerMatch = remainingText.match(/^\[OFFER:(\d+):(\d+)\]\s*(.*)$/s);
           if (offerMatch) {
             const offerAmt = Number(offerMatch[1]);
             const discountPct = Number(offerMatch[2]);
@@ -6724,9 +6929,9 @@
               text.textContent = noteText;
               bubble.appendChild(text);
             }
-          } else {
+          } else if (remainingText) {
             const text = document.createElement("div");
-            text.textContent = message.content;
+            text.textContent = remainingText;
             bubble.appendChild(text);
           }
         }
@@ -6775,10 +6980,19 @@
       const input = $("chat-input");
       const fileInput = $("chat-file");
 
-      const content = input.value.trim();
+      let content = input.value.trim();
       const file = fileInput.files[0];
 
       if (!content && !file) return;
+
+      if (attachProductCardOnNextSend && activeChatListing && activeChatListing.id) {
+        const safeTitle = String(activeChatListing.title || "Product").replace(/[|\]]/g, " ").trim();
+        const safePrice = Number(activeChatListing.price) || 0;
+        const safeImg = (activeChatListing.image_urls?.[0] || "").replace(/[|\]]/g, "");
+        content = `[PRODUCT:${activeChatListing.id}|${safeTitle}|${safePrice}|${safeImg}] ${content}`;
+        attachProductCardOnNextSend = false;
+        updateChatProductContextBar(activeChatListing, false);
+      }
 
       const sendButton = $("chat-send");
       sendButton.disabled = true;
@@ -6854,10 +7068,11 @@
 
       const [{ data: chatUser }, { data: listingInfo }] = await Promise.all([
         db.from("profiles").select("id,username,full_name,avatar_url").eq("id", otherUserId).maybeSingle(),
-        db.from("listings").select("id,title,price").eq("id", conversation.listing_id).maybeSingle()
+        db.from("listings").select("id,title,price,image_urls").eq("id", conversation.listing_id).maybeSingle()
       ]);
 
-      activeChatListing = listingInfo || { title: "Marketplace Item", price: 0 };
+      activeChatListing = listingInfo || { title: "Marketplace Item", price: 0, image_urls: [] };
+      updateChatProductContextBar(activeChatListing, attachProductCardOnNextSend);
 
       if (chatSubscription) {
         await db.removeChannel(chatSubscription);
@@ -6965,7 +7180,12 @@
         userConversationIds.add(conversation.id);
       }
 
+      attachProductCardOnNextSend = true;
       await openExistingConversation(conversation.id);
+      if (item && item.title) {
+        $("chat-input").value = `Hi, I'm interested in "${item.title}". Is it still available?`;
+        $("chat-input").focus();
+      }
     }
 
     /* START APPLICATION */
