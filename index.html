@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0166d6">
-  <title>Nepal Bazaar | Buy &amp; Sell Anything in Nepal</title>
+  <meta name="theme-color" content="#0165e1">
+  <title>Nepal Bazaar | Buy & Sell Anything in Nepal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
@@ -15,32 +15,33 @@
        1. OPENSOOQ-INSPIRED DESIGN TOKENS & RESET
        ========================================================================== */
     :root {
-      --os-blue: #0166d6;
-      --os-blue-dark: #004ea6;
-      --os-blue-soft: #eaf3ff;
-      --os-blue-border: #bfd9fc;
-      --os-green: #10a352;
-      --os-green-dark: #0c8542;
-      --os-green-soft: #e8f8ef;
-      --os-amber: #f59e0b;
+      --os-blue: #0165e1;
+      --os-blue-hover: #0051b8;
+      --os-blue-soft: #eef5ff;
+      --os-blue-border: #c6dfff;
+      --os-green: #22a947;
+      --os-green-hover: #1b8e3a;
+      --os-orange: #ff6a00;
+      --os-orange-hover: #e55e00;
+      --os-yellow: #ffb800;
       --surface: #ffffff;
-      --surface-subtle: #f7f9fc;
+      --surface-alt: #f8fafc;
       --bg: #f2f4f7;
-      --ink: #111827;
-      --ink-secondary: #374151;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --border-strong: #d1d5db;
-      --radius-xs: 6px;
+      --ink: #1a202c;
+      --ink-secondary: #4a5568;
+      --muted: #718096;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e0;
+      --radius-xs: 4px;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
       --radius-full: 9999px;
-      --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
-      --shadow-sm: 0 2px 6px rgba(17, 24, 39, 0.06);
-      --shadow-md: 0 8px 20px rgba(17, 24, 39, 0.09);
-      --shadow-lg: 0 20px 44px rgba(17, 24, 39, 0.16);
-      --transition: 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.07);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.09);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.16);
+      --transition: 0.18s ease;
     }
 
     *, *::before, *::after {
@@ -56,11 +57,11 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      font-size: 14.5px;
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.45;
       overflow-x: hidden;
       min-height: 100vh;
     }
@@ -96,12 +97,11 @@
       gap: 7px;
       border: 1px solid transparent;
       border-radius: var(--radius-sm);
-      padding: 10px 16px;
+      padding: 9px 16px;
       font-size: 13.5px;
       font-weight: 700;
       line-height: 1.2;
       transition: all var(--transition);
-      white-space: nowrap;
     }
 
     .btn:active {
@@ -114,36 +114,45 @@
       transform: none;
     }
 
+    /* Primary CTA in OpenSooq Signature Orange/Green */
     .primary {
+      background: var(--os-orange);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(255, 106, 0, 0.25);
+    }
+
+    .primary:hover:not(:disabled) {
+      background: var(--os-orange-hover);
+    }
+
+    .btn-blue {
       background: var(--os-blue);
       color: #ffffff;
     }
 
-    .primary:hover:not(:disabled) {
-      background: var(--os-blue-dark);
+    .btn-blue:hover:not(:disabled) {
+      background: var(--os-blue-hover);
     }
 
-    .post-ad-btn {
+    .btn-green {
       background: var(--os-green);
       color: #ffffff;
-      box-shadow: 0 2px 8px rgba(16, 163, 82, 0.25);
     }
 
-    .post-ad-btn:hover:not(:disabled) {
-      background: var(--os-green-dark);
-      box-shadow: 0 4px 12px rgba(16, 163, 82, 0.32);
+    .btn-green:hover:not(:disabled) {
+      background: var(--os-green-hover);
     }
 
     .light {
       background: var(--surface);
-      color: var(--ink-secondary);
-      border-color: var(--border);
+      color: var(--ink);
+      border-color: var(--border-strong);
     }
 
     .light:hover:not(:disabled) {
-      background: var(--surface-subtle);
-      border-color: var(--border-strong);
-      color: var(--ink);
+      background: var(--surface-alt);
+      border-color: var(--os-blue);
+      color: var(--os-blue);
     }
 
     /* ==========================================================================
@@ -159,28 +168,27 @@
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     #page-loader.show {
       display: flex;
-      animation: fadeIn 0.16s ease;
+      animation: fadeIn 0.15s ease;
     }
 
     .loader-logo {
       font-size: 22px;
       font-weight: 800;
-      letter-spacing: -0.5px;
       color: var(--os-blue);
     }
 
     .loader-spinner {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border: 3.5px solid var(--os-blue-soft);
       border-top-color: var(--os-blue);
       border-radius: 50%;
-      animation: spin 0.75s linear infinite;
+      animation: spin 0.7s linear infinite;
     }
 
     .loader-text {
@@ -199,18 +207,17 @@
     }
 
     /* ==========================================================================
-       4. OPENSOOQ TWO-TIER STICKY HEADER & CATEGORY STRIP
+       4. OPENSOOQ-STYLE MULTI-TIER STICKY HEADER
        ========================================================================== */
-    .os-top-utility {
-      background: #f8fafc;
-      border-bottom: 1px solid var(--border);
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      padding: 6px clamp(16px, 4vw, 40px);
+    .os-topbar {
+      background: #0047a3;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 12px;
+      padding: 6px clamp(14px, 3vw, 32px);
     }
 
-    .os-utility-inner {
-      max-width: 1320px;
+    .os-topbar-inner {
+      max-width: 1280px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -218,52 +225,30 @@
       gap: 12px;
     }
 
-    .os-utility-left,
-    .os-utility-right {
+    .os-topbar-links {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .os-country-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .os-utility-link {
-      color: var(--ink-secondary);
-      font-weight: 600;
-      background: none;
-      border: none;
-      padding: 2px 4px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .os-utility-link:hover {
-      color: var(--os-blue);
+    .os-topbar-links a:hover {
+      text-decoration: underline;
+      color: #ffffff;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+      background: var(--os-blue);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
     }
 
     .header-main {
-      padding: 12px clamp(16px, 4vw, 40px);
-    }
-
-    .header-inner {
-      max-width: 1320px;
+      max-width: 1280px;
       margin: 0 auto;
+      padding: 12px clamp(14px, 3vw, 32px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -271,159 +256,63 @@
       position: relative;
     }
 
-    .top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .header-brand-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
     .logo, .header-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 21px;
+      font-size: 23px;
       font-weight: 800;
-      letter-spacing: -0.6px;
-      color: var(--os-blue);
-      white-space: nowrap;
-    }
-
-    .os-logo-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--os-blue) 0%, #0284c7 100%);
+      letter-spacing: -0.5px;
       color: #ffffff;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 16px;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .logo-badge {
+      background: var(--os-green);
+      color: #ffffff;
+      font-size: 11px;
       font-weight: 800;
-      box-shadow: 0 2px 6px rgba(1, 102, 214, 0.28);
+      padding: 2px 7px;
+      border-radius: var(--radius-xs);
+      letter-spacing: 0.4px;
     }
 
-    .logo span, .header-logo span {
-      color: var(--ink);
-    }
-
-    /* OpenSooq Unified Search Bar */
+    /* OpenSooq Unified Search + Location + Filter Bar */
     .search-wrap {
       position: relative;
       flex: 1;
-      min-width: 0;
       max-width: 680px;
+      min-width: 0;
     }
 
     .search {
       display: flex;
-      align-items: center;
-      height: 44px;
-      border: 1.5px solid var(--border-strong);
+      align-items: stretch;
+      background: #ffffff;
       border-radius: var(--radius-sm);
-      background: var(--surface);
       overflow: hidden;
-      transition: border-color var(--transition), box-shadow var(--transition);
+      height: 42px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
     }
 
-    .search:focus-within {
-      border-color: var(--os-blue);
-      box-shadow: 0 0 0 3px rgba(1, 102, 214, 0.12);
-    }
-
-    .search-cat-select {
-      height: 100%;
-      border: none;
-      border-right: 1px solid var(--border);
-      background: var(--surface-subtle);
-      padding: 0 12px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      outline: none;
-      max-width: 155px;
-      cursor: pointer;
-    }
-
-    .search-input-box {
-      display: flex;
-      align-items: center;
-      flex: 1;
-      min-width: 0;
-      padding: 0 10px;
-      gap: 8px;
-    }
-
-    .search-input-box svg {
-      width: 17px;
-      height: 17px;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .search input {
-      flex: 1;
-      min-width: 0;
-      height: 100%;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-size: 14px;
-      color: var(--ink);
-    }
-
-    .search input::placeholder {
-      color: var(--muted);
-    }
-
-    .search-icon {
-      height: 100%;
-      padding: 0 20px;
-      border: none;
-      background: var(--os-blue);
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 700;
-      transition: background var(--transition);
-    }
-
-    .search-icon:hover {
-      background: var(--os-blue-dark);
-    }
-
-    /* Filter Button */
     .nb-filter-toggle {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      height: 44px;
       padding: 0 14px;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      color: var(--ink-secondary);
-      font-size: 13.5px;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 13px;
       font-weight: 700;
-      transition: all var(--transition);
+      white-space: nowrap;
+      transition: background var(--transition);
     }
 
-    .nb-filter-toggle:hover {
-      border-color: var(--os-blue);
-      color: var(--os-blue);
-      background: var(--os-blue-soft);
-    }
-
+    .nb-filter-toggle:hover,
     .nb-filter-toggle[aria-expanded="true"] {
-      border-color: var(--os-blue);
       background: var(--os-blue-soft);
       color: var(--os-blue);
     }
@@ -432,14 +321,46 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 19px;
-      height: 19px;
+      min-width: 18px;
+      height: 18px;
       padding: 0 5px;
       border-radius: var(--radius-full);
-      background: var(--os-blue);
+      background: var(--os-orange);
       color: #ffffff;
       font-size: 11px;
       font-weight: 800;
+    }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      padding: 0 14px;
+      font-size: 14px;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .search input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-icon {
+      padding: 0 20px;
+      border: none;
+      background: var(--os-green);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--transition);
+    }
+
+    .search-icon:hover {
+      background: var(--os-green-hover);
     }
 
     /* Search Instant Dropdown */
@@ -450,12 +371,13 @@
       left: 0;
       right: 0;
       background: var(--surface);
+      color: var(--ink);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-lg);
       max-height: 400px;
       overflow-y: auto;
-      z-index: 200;
+      z-index: 250;
     }
 
     .search-result-item {
@@ -465,7 +387,6 @@
       padding: 10px 14px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
-      transition: background 0.14s;
     }
 
     .search-result-item:last-child {
@@ -481,7 +402,7 @@
       height: 46px;
       object-fit: cover;
       border-radius: var(--radius-xs);
-      background: var(--surface-subtle);
+      background: var(--surface-alt);
       flex-shrink: 0;
     }
 
@@ -494,13 +415,13 @@
 
     .search-result-item span {
       display: block;
-      color: var(--os-blue);
+      color: var(--os-green);
       font-size: 13px;
       font-weight: 800;
       margin-top: 2px;
     }
 
-    /* Desktop Header Actions */
+    /* Header Action Buttons */
     nav {
       display: flex;
       align-items: center;
@@ -512,21 +433,19 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 42px;
+      height: 40px;
       padding: 0 13px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: var(--radius-sm);
-      background: var(--surface);
-      color: var(--ink-secondary);
-      font-size: 13.5px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 13px;
       font-weight: 700;
-      transition: all var(--transition);
+      transition: background var(--transition);
     }
 
     .chat-button:hover {
-      border-color: var(--os-blue);
-      color: var(--os-blue);
-      background: var(--os-blue-soft);
+      background: rgba(255, 255, 255, 0.22);
     }
 
     #chat-unread {
@@ -537,62 +456,76 @@
       height: 19px;
       padding: 0 5px;
       border-radius: var(--radius-full);
-      background: var(--os-blue);
+      background: var(--os-orange);
       color: #ffffff;
       font-size: 11px;
       font-weight: 800;
     }
 
     #account-top {
-      height: 42px;
-      padding: 0 15px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    #account-top:hover {
+      background: rgba(255, 255, 255, 0.22);
     }
 
     #sell-top {
-      height: 42px;
+      height: 40px;
       padding: 0 18px;
-      font-size: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--os-orange);
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
 
-    /* OpenSooq Horizontal Category Sub-Navigation Bar */
+    #sell-top:hover {
+      background: var(--os-orange-hover);
+    }
+
+    /* OpenSooq Horizontal Quick Category Strip */
     .os-cat-strip {
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 0 clamp(16px, 4vw, 40px);
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
     }
 
     .os-cat-strip-inner {
-      max-width: 1320px;
+      max-width: 1280px;
       margin: 0 auto;
+      padding: 0 clamp(14px, 3vw, 32px);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
-      padding: 6px 0;
     }
 
     .os-cat-strip-inner::-webkit-scrollbar {
       display: none;
     }
 
-    .os-strip-pill {
-      border: none;
-      background: transparent;
-      color: var(--ink-secondary);
+    .os-strip-item {
+      padding: 10px 12px;
       font-size: 13px;
       font-weight: 600;
-      padding: 6px 12px;
-      border-radius: var(--radius-xs);
+      color: var(--ink-secondary);
       white-space: nowrap;
-      transition: all 0.15s;
+      border-bottom: 2.5px solid transparent;
+      transition: all var(--transition);
+      cursor: pointer;
     }
 
-    .os-strip-pill:hover,
-    .os-strip-pill.active {
-      background: var(--os-blue-soft);
+    .os-strip-item:hover,
+    .os-strip-item.active {
       color: var(--os-blue);
-      font-weight: 700;
+      border-bottom-color: var(--os-blue);
     }
 
     /* ==========================================================================
@@ -600,12 +533,13 @@
        ========================================================================== */
     .nb-filter-panel {
       position: absolute;
-      left: 0;
-      top: calc(100% + 10px);
-      z-index: 150;
-      width: min(700px, 94vw);
+      left: clamp(14px, 3vw, 32px);
+      top: calc(100% + 6px);
+      z-index: 200;
+      width: min(700px, calc(100% - 28px));
       padding: 20px;
       background: var(--surface);
+      color: var(--ink);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-lg);
@@ -620,14 +554,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
 
     .nb-filter-panel-head strong {
       display: block;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--ink);
     }
@@ -636,7 +570,7 @@
       display: block;
       margin-top: 2px;
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     .nb-filter-close {
@@ -644,12 +578,11 @@
       height: 32px;
       border: 1px solid var(--border);
       border-radius: 50%;
-      background: var(--surface-subtle);
+      background: var(--surface-alt);
       color: var(--ink-secondary);
-      font-size: 19px;
+      font-size: 18px;
       display: grid;
       place-items: center;
-      line-height: 1;
     }
 
     .nb-filter-grid {
@@ -663,28 +596,27 @@
       flex-direction: column;
       gap: 5px;
       color: var(--ink-secondary);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
     }
 
     .nb-filter-grid select,
     .nb-filter-grid input {
       width: 100%;
-      min-width: 0;
       height: 40px;
       padding: 0 11px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background: var(--surface);
       color: var(--ink);
-      font-size: 13.5px;
+      font-size: 13px;
       outline: none;
     }
 
     .nb-filter-grid select:focus,
     .nb-filter-grid input:focus {
       border-color: var(--os-blue);
-      box-shadow: 0 0 0 3px rgba(1, 102, 214, 0.12);
+      box-shadow: 0 0 0 3px rgba(1, 101, 225, 0.12);
     }
 
     .nb-filter-error {
@@ -703,7 +635,7 @@
       justify-content: flex-end;
       gap: 10px;
       margin-top: 16px;
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
     }
 
@@ -712,7 +644,7 @@
       height: 38px;
       padding: 0 18px;
       border-radius: var(--radius-sm);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
     }
 
@@ -729,40 +661,25 @@
     }
 
     /* ==========================================================================
-       6. OPENSOOQ COMPACT MARKETPLACE PROMO BANNER
+       6. OPENSOOQ COMPACT PROMO BANNER
        ========================================================================== */
     .hero {
-      max-width: 1320px;
-      width: calc(100% - 40px);
-      margin: 18px auto 20px;
-      padding: 24px clamp(20px, 4vw, 36px);
+      max-width: 1280px;
+      width: calc(100% - 32px);
+      margin: 16px auto 18px;
+      padding: 22px 28px;
       border-radius: var(--radius-md);
-      background: linear-gradient(105deg, #004ea6 0%, #0166d6 55%, #0284c7 100%);
+      background: linear-gradient(100deg, #0165e1 0%, #0047a3 62%, #00357a 100%);
       color: #ffffff;
-      box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -40px;
-      top: -60px;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      pointer-events: none;
+      box-shadow: var(--shadow-sm);
     }
 
     .hero-content {
       max-width: 640px;
-      z-index: 1;
     }
 
     .hero-eyebrow {
@@ -775,25 +692,20 @@
       color: #ffffff;
       font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.3px;
       margin-bottom: 10px;
     }
 
     .hero h1 {
-      font-size: clamp(22px, 3vw, 32px);
+      font-size: clamp(22px, 3vw, 30px);
       font-weight: 800;
       line-height: 1.2;
-      letter-spacing: -0.6px;
-      color: #ffffff;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .hero p {
-      font-size: 14.5px;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.9);
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
       margin-bottom: 16px;
-      max-width: 520px;
     }
 
     .hero-cta-row {
@@ -803,56 +715,50 @@
       gap: 10px;
     }
 
-    .hero-cta-row .btn.post-ad-btn {
-      padding: 11px 20px;
-      font-size: 14px;
-    }
-
-    .hero-cta-row .btn.hero-browse {
-      background: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.35);
-      padding: 11px 18px;
-    }
-
-    .hero-cta-row .btn.hero-browse:hover {
-      background: rgba(255, 255, 255, 0.25);
-    }
-
-    .hero-stats-box {
+    .hero-trust-badges {
       display: flex;
+      flex-wrap: wrap;
       gap: 14px;
-      z-index: 1;
+      margin-top: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-visual {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       flex-shrink: 0;
     }
 
-    .hero-stat-pill {
+    .hero-stat-box {
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: var(--radius-md);
       padding: 14px 18px;
-      min-width: 120px;
+      text-align: center;
+      min-width: 110px;
     }
 
-    .hero-stat-pill strong {
+    .hero-stat-box strong {
       display: block;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 800;
       color: #ffffff;
     }
 
-    .hero-stat-pill span {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.85);
+    .hero-stat-box span {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.82);
     }
 
     /* ==========================================================================
        7. CONTAINERS & SECTION HEADINGS
        ========================================================================== */
     .container {
-      max-width: 1320px;
-      width: calc(100% - 40px);
+      max-width: 1280px;
+      width: calc(100% - 32px);
       margin: 0 auto 24px;
     }
 
@@ -865,14 +771,16 @@
     }
 
     .heading h2 {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
-      letter-spacing: -0.3px;
       color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     /* ==========================================================================
-       8. OPENSOOQ CATEGORY DIRECTORY CARDS
+       8. OPENSOOQ CATEGORY TILE GRID
        ========================================================================== */
     .categories {
       display: grid;
@@ -884,14 +792,15 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 12px;
+      padding: 14px 10px;
+      text-align: center;
       cursor: pointer;
       box-shadow: var(--shadow-xs);
       transition: all var(--transition);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 11px;
-      text-align: left;
+      justify-content: center;
     }
 
     .category:hover {
@@ -906,136 +815,107 @@
     }
 
     .category span {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: var(--radius-sm);
+      border-radius: 50%;
       background: var(--os-blue-soft);
-      font-size: 21px;
+      font-size: 24px;
       transition: transform var(--transition);
     }
 
     .category:hover span {
-      transform: scale(1.06);
-    }
-
-    .category-text {
-      min-width: 0;
+      transform: scale(1.08);
     }
 
     .category p {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .category small {
-      display: block;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .category:hover p {
+    .category:hover p,
+    .category.active-cat p {
       color: var(--os-blue);
     }
 
     /* ==========================================================================
-       9. OPENSOOQ CLASSIFIEDS FEED TOOLBAR, LIST/GRID VIEW & CARDS
+       9. OPENSOOQ LISTINGS FEED, VIEW SWITCHER & CARDS
        ========================================================================== */
     .nb-browse-toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow-xs);
     }
 
     .product-tabs {
       display: flex;
-      align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .product-tab {
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
-      color: var(--muted);
-      padding: 8px 14px;
-      border-radius: var(--radius-xs);
+      color: var(--ink-secondary);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
       font-size: 13.5px;
       font-weight: 700;
-      transition: all 0.15s;
+      transition: all var(--transition);
     }
 
     .product-tab:hover {
-      color: var(--ink);
-      background: var(--surface-subtle);
-    }
-
-    .product-tab.active {
-      background: var(--os-blue-soft);
+      background: var(--surface-alt);
       color: var(--os-blue);
     }
 
-    .os-toolbar-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .product-tab.active {
+      background: var(--os-blue);
+      color: #ffffff;
     }
 
-    .os-results-count {
+    .os-view-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .os-count-label {
       font-size: 12.5px;
       font-weight: 600;
       color: var(--muted);
-    }
-
-    .os-sort-select {
-      height: 34px;
-      padding: 0 10px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xs);
-      background: var(--surface-subtle);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      outline: none;
-    }
-
-    .os-view-toggle {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xs);
-      overflow: hidden;
+      margin-right: 4px;
     }
 
     .os-view-btn {
       width: 34px;
-      height: 32px;
-      border: none;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
       background: var(--surface);
-      color: var(--muted);
-      display: grid;
-      place-items: center;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       font-size: 15px;
     }
 
     .os-view-btn.active {
-      background: var(--os-blue);
-      color: #ffffff;
+      background: var(--os-blue-soft);
+      border-color: var(--os-blue);
+      color: var(--os-blue);
     }
 
     /* Grid View (Default) */
@@ -1046,7 +926,7 @@
       width: 100%;
     }
 
-    /* OpenSooq Signature Horizontal List View */
+    /* OpenSooq Horizontal Row List View */
     .products.list-view {
       grid-template-columns: 1fr;
       gap: 12px;
@@ -1066,14 +946,14 @@
     }
 
     .product:hover {
-      border-color: var(--os-blue-border);
+      border-color: var(--os-blue);
       box-shadow: var(--shadow-md);
       transform: translateY(-2px);
     }
 
     .products.list-view .product {
       flex-direction: row;
-      min-height: 156px;
+      min-height: 165px;
     }
 
     .product-media {
@@ -1081,25 +961,59 @@
       width: 100%;
       aspect-ratio: 4 / 3;
       overflow: hidden;
-      background: var(--surface-subtle);
+      background: #e9eef5;
       flex-shrink: 0;
     }
 
     .products.list-view .product-media {
-      width: 230px;
+      width: 240px;
       aspect-ratio: auto;
       height: auto;
     }
 
-    .product img {
+    /* Skeleton Shimmer for Lazy-Loaded Images */
+    .product-media.is-loading::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #e9eef5 25%, #f6f8fb 50%, #e9eef5 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite linear;
+      z-index: 1;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .product img.lazy-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    .product:hover img {
+    .product img.lazy-img.loaded {
+      opacity: 1;
+    }
+
+    .product:hover img.lazy-img.loaded {
       transform: scale(1.03);
+    }
+
+    .os-photo-count {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 2px 7px;
+      border-radius: var(--radius-xs);
+      background: rgba(0, 0, 0, 0.65);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      z-index: 2;
     }
 
     .condition-pill {
@@ -1108,38 +1022,22 @@
       top: 8px;
       padding: 3px 8px;
       border-radius: var(--radius-xs);
-      background: rgba(17, 24, 39, 0.78);
+      background: rgba(1, 101, 225, 0.9);
       color: #ffffff;
       font-size: 11px;
       font-weight: 700;
-      pointer-events: none;
+      z-index: 2;
     }
 
     .condition-pill.is-new {
       background: var(--os-green);
     }
 
-    .photo-count-badge {
-      position: absolute;
-      left: 8px;
-      bottom: 8px;
-      padding: 3px 8px;
-      border-radius: var(--radius-xs);
-      background: rgba(17, 24, 39, 0.75);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      pointer-events: none;
-    }
-
     .heart, .edit-listing {
       position: absolute;
       top: 8px;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border: 1px solid var(--border);
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.94);
@@ -1147,24 +1045,24 @@
       align-items: center;
       justify-content: center;
       box-shadow: var(--shadow-xs);
-      z-index: 2;
-      transition: transform 0.14s ease, background 0.14s ease;
+      z-index: 3;
+      transition: transform 0.15s ease;
     }
 
     .heart {
       right: 8px;
-      font-size: 18px;
-      color: #ef4444;
+      font-size: 17px;
+      color: #e53e3e;
     }
 
     .edit-listing {
-      right: 48px;
+      right: 46px;
       font-size: 14px;
     }
 
     .heart:hover, .edit-listing:hover {
+      transform: scale(1.08);
       background: #ffffff;
-      transform: scale(1.07);
     }
 
     .product-info {
@@ -1175,15 +1073,16 @@
       min-width: 0;
     }
 
-    .os-card-cat {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--os-blue);
+    .price {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--os-green);
       margin-bottom: 4px;
+      letter-spacing: -0.2px;
     }
 
     .product h3 {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       line-height: 1.35;
       color: var(--ink);
@@ -1191,34 +1090,38 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 39px;
+      margin-bottom: 6px;
     }
 
-    .products.list-view .product h3 {
-      min-height: auto;
-      font-size: 16px;
-    }
-
-    .os-card-desc-snippet {
+    .os-card-desc {
       display: none;
       font-size: 13px;
-      color: var(--muted);
-      margin-top: 6px;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
-    .products.list-view .os-card-desc-snippet {
-      display: block;
+    .products.list-view .os-card-desc {
+      display: -webkit-box;
     }
 
-    .price {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--os-blue);
-      margin: 7px 0 5px;
-      letter-spacing: -0.2px;
+    .os-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .os-tag {
+      padding: 2px 7px;
+      border-radius: var(--radius-xs);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
     }
 
     .location {
@@ -1230,11 +1133,12 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-top: auto;
     }
 
     .seller-row {
-      margin-top: auto;
-      padding-top: 9px;
+      margin-top: 9px;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -1245,21 +1149,39 @@
       color: var(--ink-secondary);
     }
 
-    .os-chat-pill-mini {
+    .os-quick-chat {
       padding: 4px 9px;
       border-radius: var(--radius-xs);
       background: var(--os-blue-soft);
       color: var(--os-blue);
+      border: 1px solid var(--os-blue-border);
       font-size: 11.5px;
       font-weight: 700;
+    }
+
+    .os-quick-chat:hover {
+      background: var(--os-blue);
+      color: #ffffff;
+    }
+
+    /* Lazy Load Infinite Scroll Sentinel & Load More */
+    .lazy-load-footer {
+      margin-top: 20px;
+      text-align: center;
+      padding: 14px;
+    }
+
+    .lazy-sentinel {
+      height: 10px;
+      width: 100%;
     }
 
     .empty {
       grid-column: 1 / -1;
       background: var(--surface);
-      border: 1.5px dashed var(--border-strong);
+      border: 1px dashed var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 46px 20px;
+      padding: 44px 20px;
       text-align: center;
       color: var(--muted);
       font-size: 14.5px;
@@ -1271,39 +1193,39 @@
        ========================================================================== */
     .verified-badge {
       display: inline-flex;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       flex-shrink: 0;
       align-items: center;
       justify-content: center;
       vertical-align: middle;
       margin-left: 4px;
+      border-radius: 50%;
       background: var(--os-blue);
       color: #ffffff;
-      border-radius: 50%;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 900;
     }
 
     .verified-name-frame {
       display: inline-flex;
       align-items: center;
-      padding: 2px 7px;
+      padding: 1px 6px;
       border: 1px solid var(--os-blue-border);
-      border-radius: 5px;
+      border-radius: var(--radius-xs);
       background: var(--os-blue-soft);
-      color: var(--os-blue-dark);
+      color: var(--os-blue);
       font-weight: 700;
     }
 
     /* ==========================================================================
-       11. SELL CALLOUT PANEL & OPENSOOQ MULTI-COLUMN FOOTER
+       11. OPENSOOQ SELL CALLOUT & MULTI-COLUMN FOOTER
        ========================================================================== */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 5px solid var(--os-green);
-      padding: clamp(20px, 3.5vw, 30px);
+      padding: 22px 26px;
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-xs);
       display: flex;
@@ -1314,70 +1236,68 @@
     }
 
     .panel h2 {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--ink);
       margin-bottom: 4px;
     }
 
     .panel p {
-      color: var(--muted);
-      font-size: 14px;
+      color: var(--ink-secondary);
+      font-size: 13.5px;
     }
 
     footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 36px clamp(16px, 4vw, 40px) 92px;
+      background: #1b2432;
+      color: #cbd5e0;
+      padding: 36px 20px 90px;
       margin-top: 36px;
-      color: var(--muted);
     }
 
     .os-footer-grid {
-      max-width: 1320px;
+      max-width: 1280px;
       margin: 0 auto 24px;
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 24px;
       text-align: left;
     }
 
     .os-footer-col h4 {
+      color: #ffffff;
       font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 10px;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
 
-    .os-footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 14px;
+    .os-footer-col ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
       font-size: 13px;
     }
 
-    .os-footer-links a:hover {
-      color: var(--os-blue);
+    .os-footer-col a:hover {
+      color: #ffffff;
       text-decoration: underline;
     }
 
     .os-footer-bottom {
-      max-width: 1320px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       font-size: 12.5px;
     }
 
     #account-status {
-      font-size: 12.5px;
-      color: var(--os-blue);
-      font-weight: 600;
+      font-size: 12px;
+      color: #90cdf4;
     }
 
     /* ==========================================================================
@@ -1387,8 +1307,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(17, 24, 39, 0.55);
-      backdrop-filter: blur(5px);
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
       z-index: 1000;
       align-items: center;
       justify-content: center;
@@ -1397,13 +1317,13 @@
 
     .modal.open {
       display: flex;
-      animation: fadeIn 0.16s ease;
+      animation: fadeIn 0.15s ease;
     }
 
     .dialog {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       padding: 24px;
       width: 100%;
       max-width: 480px;
@@ -1413,14 +1333,14 @@
     }
 
     .dialog h2 {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--ink);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .field {
-      margin: 13px 0;
+      margin: 12px 0;
     }
 
     .field label {
@@ -1428,7 +1348,7 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--ink-secondary);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .field input,
@@ -1436,24 +1356,23 @@
     .field select {
       width: 100%;
       min-height: 42px;
-      padding: 9px 13px;
+      padding: 9px 12px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background: var(--surface);
-      font-size: 14.5px;
+      font-size: 14px;
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .field input:focus,
     .field textarea:focus,
     .field select:focus {
       border-color: var(--os-blue);
-      box-shadow: 0 0 0 3px rgba(1, 102, 214, 0.12);
+      box-shadow: 0 0 0 3px rgba(1, 101, 225, 0.12);
     }
 
     .field textarea {
-      min-height: 92px;
+      min-height: 90px;
       resize: vertical;
     }
 
@@ -1462,13 +1381,13 @@
       margin-top: 5px;
       font-size: 12px;
       color: var(--muted);
-      font-weight: 500;
+      font-weight: 400;
     }
 
     .actions {
       display: flex;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .actions button {
@@ -1477,28 +1396,22 @@
 
     .message {
       font-size: 13px;
-      margin-top: 12px;
+      margin-top: 10px;
       color: #dc2626;
-      line-height: 1.5;
-      font-weight: 600;
+      line-height: 1.45;
     }
 
     /* Photo Picker */
     .photo-picker-card {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 15px;
+      gap: 12px;
+      padding: 14px;
       border: 1.5px dashed var(--os-blue-border);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-sm);
       background: var(--os-blue-soft);
       position: relative;
       overflow: hidden;
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .photo-picker-card:hover {
-      border-color: var(--os-blue);
     }
 
     .photo-picker-icon {
@@ -1522,7 +1435,7 @@
 
     .photo-picker-card p {
       font-size: 12px;
-      color: var(--muted);
+      color: var(--ink-secondary);
       margin-top: 2px;
     }
 
@@ -1538,8 +1451,8 @@
     .image-preview-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .image-preview-grid:empty {
@@ -1548,14 +1461,13 @@
 
     .image-preview-item {
       position: relative;
-      min-width: 0;
     }
 
     .image-preview-item img {
       width: 100%;
       aspect-ratio: 1;
       object-fit: cover;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-xs);
       border: 1px solid var(--border);
     }
 
@@ -1567,16 +1479,15 @@
       height: 22px;
       border: none;
       border-radius: 50%;
-      background: rgba(17, 24, 39, 0.82);
+      background: rgba(0, 0, 0, 0.78);
       color: #ffffff;
       font-size: 15px;
       display: grid;
       place-items: center;
-      line-height: 1;
     }
 
     /* ==========================================================================
-       13. FULL-SCREEN PROFILE DASHBOARD
+       13. PROFILE DASHBOARD
        ========================================================================== */
     #profile-modal {
       padding: 0;
@@ -1595,40 +1506,39 @@
     }
 
     .profile-hero-header {
-      background: linear-gradient(135deg, #004ea6 0%, #0166d6 100%);
+      background: linear-gradient(135deg, #0165e1 0%, #0047a3 100%);
       color: #ffffff;
-      padding: 26px 24px 30px;
+      padding: 24px 22px 28px;
     }
 
     .profile-body-content {
-      padding: 22px;
+      padding: 20px;
     }
 
     .profile-stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 22px;
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
     .profile-stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 16px 18px;
+      padding: 16px;
       border-radius: var(--radius-md);
-      box-shadow: var(--shadow-xs);
     }
 
     .profile-stat-card h2 {
       font-size: 26px;
       font-weight: 800;
       color: var(--os-blue);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .profile-menu-list {
       display: grid;
-      gap: 10px;
+      gap: 8px;
     }
 
     .profile-menu-btn {
@@ -1637,17 +1547,15 @@
       padding: 14px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      font-size: 14.5px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
       font-weight: 700;
       color: var(--ink);
-      box-shadow: var(--shadow-xs);
     }
 
     .profile-menu-btn:hover {
       border-color: var(--os-blue);
       background: var(--os-blue-soft);
-      color: var(--os-blue);
     }
 
     /* ==========================================================================
@@ -1657,8 +1565,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(17, 24, 39, 0.55);
-      backdrop-filter: blur(5px);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
       z-index: 10000;
       align-items: center;
       justify-content: center;
@@ -1671,11 +1579,11 @@
 
     .chat-window {
       width: 100%;
-      max-width: 820px;
-      height: min(86dvh, 800px);
+      max-width: 800px;
+      height: min(85dvh, 780px);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -1683,20 +1591,20 @@
     }
 
     .chat-header {
-      min-height: 64px;
+      min-height: 62px;
       padding: 12px 18px;
-      border-bottom: 1px solid var(--border);
+      background: var(--os-blue);
+      color: #ffffff;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--surface);
       flex-shrink: 0;
     }
 
     .chat-header h2 {
       font-size: 17px;
       font-weight: 800;
-      color: var(--ink);
+      color: #ffffff;
       margin: 0;
     }
 
@@ -1705,46 +1613,45 @@
       height: 34px;
       padding: 0;
       border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: none;
     }
 
     .chat-body {
       flex: 1;
       overflow-y: auto;
       padding: 16px;
-      background: var(--surface-subtle);
-      scroll-behavior: smooth;
+      background: var(--bg);
     }
 
     .chat-list-item {
       width: 100%;
-      padding: 13px 15px;
-      margin-bottom: 10px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       background: var(--surface);
-      transition: all 0.14s;
-      box-shadow: var(--shadow-xs);
+      transition: all 0.15s;
     }
 
     .chat-list-item:hover {
       background: var(--os-blue-soft);
-      border-color: var(--os-blue-border);
+      border-color: var(--os-blue);
     }
 
     .chat-message {
       width: fit-content;
       max-width: 78%;
-      padding: 10px 15px;
-      border-radius: 16px;
+      padding: 10px 14px;
+      border-radius: 14px;
       margin: 7px 0;
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--border);
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.45;
       overflow-wrap: anywhere;
-      box-shadow: var(--shadow-xs);
-      border-bottom-left-radius: 4px;
     }
 
     .chat-message.mine {
@@ -1752,15 +1659,13 @@
       color: #ffffff;
       border: none;
       margin-left: auto;
-      border-bottom-left-radius: 16px;
-      border-bottom-right-radius: 4px;
     }
 
     #chat-form, .chat-compose {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
+      gap: 8px;
+      padding: 10px 14px;
       border-top: 1px solid var(--border);
       background: var(--surface);
       flex-shrink: 0;
@@ -1774,16 +1679,12 @@
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      background: var(--os-blue-soft);
+      border: 1px solid var(--os-blue-border);
       color: var(--os-blue);
       font-size: 20px;
       font-weight: 700;
       cursor: pointer;
-    }
-
-    .chat-attach:hover {
-      background: var(--os-blue-soft);
     }
 
     #chat-file {
@@ -1794,10 +1695,10 @@
       flex: 1;
       min-width: 0;
       height: 42px;
-      padding: 0 15px;
+      padding: 0 14px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-full);
-      background: var(--surface-subtle);
+      background: var(--surface-alt);
       font-size: 14px;
       outline: none;
     }
@@ -1813,7 +1714,7 @@
       min-width: 42px;
       border: none;
       border-radius: 50%;
-      background: var(--os-blue);
+      background: var(--os-green);
       color: #ffffff;
       font-size: 17px;
       display: grid;
@@ -1821,7 +1722,7 @@
     }
 
     /* ==========================================================================
-       15. OPENSOOQ AD DETAIL OVERLAY (TWO-COLUMN LAYOUT + SAFETY CARD)
+       15. OPENSOOQ-STYLE PRODUCT DETAIL OVERLAY
        ========================================================================== */
     .product-detail-overlay {
       position: fixed !important;
@@ -1831,8 +1732,8 @@
       justify-content: center !important;
       align-items: stretch !important;
       padding: 0 !important;
-      background: rgba(17, 24, 39, 0.6) !important;
-      backdrop-filter: blur(5px);
+      background: rgba(15, 23, 42, 0.58) !important;
+      backdrop-filter: blur(4px);
     }
 
     .product-detail-panel {
@@ -1841,7 +1742,7 @@
       height: 100dvh !important;
       max-height: 100dvh !important;
       overflow-y: auto !important;
-      padding: 18px clamp(16px, 4vw, 32px) 48px !important;
+      padding: 16px clamp(14px, 3vw, 28px) 44px !important;
       background: var(--bg) !important;
       color: var(--ink) !important;
     }
@@ -1851,10 +1752,14 @@
       top: 0;
       z-index: 10;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      background: var(--bg);
-      padding: 8px 0 12px;
+      justify-content: space-between;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-xs);
     }
 
     .detail-breadcrumb {
@@ -1866,7 +1771,7 @@
     .detail-layout-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 20px;
+      gap: 18px;
       align-items: start;
     }
 
@@ -1875,7 +1780,6 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 12px;
-      box-shadow: var(--shadow-xs);
     }
 
     .detail-main-photo {
@@ -1883,7 +1787,7 @@
       height: clamp(260px, 40vw, 430px);
       object-fit: contain;
       border-radius: var(--radius-sm);
-      background: #0f172a;
+      background: #111827;
     }
 
     .detail-thumbnails {
@@ -1894,13 +1798,13 @@
     }
 
     .detail-thumbnail {
-      flex: 0 0 66px;
-      width: 66px;
-      height: 66px;
+      flex: 0 0 64px;
+      width: 64px;
+      height: 64px;
       padding: 2px;
       border: 2px solid transparent;
-      border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
+      border-radius: var(--radius-xs);
+      background: var(--surface-alt);
       overflow: hidden;
     }
 
@@ -1912,7 +1816,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 6px;
+      border-radius: 3px;
     }
 
     .detail-summary-card {
@@ -1920,22 +1824,20 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 20px;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .detail-title {
-      font-size: clamp(20px, 3vw, 25px);
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -0.4px;
-      margin: 0 0 8px !important;
     }
 
     .detail-price {
       font-size: 26px;
       font-weight: 800;
-      color: var(--os-blue);
-      margin-bottom: 14px;
+      color: var(--os-green);
+      margin-bottom: 8px;
+    }
+
+    .detail-title {
+      font-size: clamp(19px, 2.8vw, 24px);
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 0 0 14px !important;
     }
 
     .detail-meta-grid {
@@ -1946,34 +1848,70 @@
     }
 
     .detail-meta-item {
-      padding: 10px;
-      background: var(--surface-subtle);
+      padding: 9px 10px;
+      background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-xs);
       font-size: 12.5px;
       font-weight: 700;
       color: var(--ink-secondary);
-      overflow-wrap: anywhere;
+    }
+
+    .detail-message-button {
+      width: 100%;
+      padding: 13px;
+      font-size: 15px;
+      background: var(--os-blue);
+      color: #ffffff;
+    }
+
+    .detail-message-button:hover {
+      background: var(--os-blue-hover);
+    }
+
+    /* OpenSooq Safety Tips Box */
+    .os-safety-box {
+      margin-top: 14px;
+      padding: 16px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      color: #78350f;
+    }
+
+    .os-safety-box strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      color: #92400e;
+    }
+
+    .os-safety-box ul {
+      padding-left: 16px;
+      display: grid;
+      gap: 4px;
     }
 
     .detail-section {
-      padding: 18px 20px;
+      padding: 18px;
       margin-top: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      box-shadow: var(--shadow-xs);
     }
 
     .detail-section h3 {
       font-size: 16px;
       font-weight: 800;
       margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
     }
 
     .detail-description {
-      font-size: 14.5px;
-      line-height: 1.65;
+      font-size: 14px;
+      line-height: 1.6;
       color: var(--ink-secondary);
       white-space: pre-wrap;
       overflow-wrap: anywhere;
@@ -1982,12 +1920,7 @@
     .detail-description-actions {
       display: flex;
       justify-content: flex-end;
-      margin-top: 12px;
-    }
-
-    .copy-description {
-      font-size: 12.5px;
-      padding: 7px 13px;
+      margin-top: 10px;
     }
 
     .detail-seller-name {
@@ -2004,38 +1937,8 @@
       margin-top: 4px;
     }
 
-    .detail-message-button {
-      width: 100%;
-      margin-top: 14px;
-      padding: 13px;
-      font-size: 14.5px;
-      border-radius: var(--radius-sm);
-    }
-
-    .os-safety-box {
-      margin-top: 14px;
-      padding: 16px 18px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: var(--radius-md);
-      font-size: 12.5px;
-      color: #78350f;
-    }
-
-    .os-safety-box strong {
-      display: block;
-      font-size: 13.5px;
-      margin-bottom: 6px;
-      color: #92400e;
-    }
-
-    .os-safety-box ul {
-      padding-left: 18px;
-      line-height: 1.6;
-    }
-
     /* ==========================================================================
-       16. MOBILE BOTTOM NAV & FLOATING POST AD BAR
+       16. MOBILE BOTTOM NAV & FLOATING POST AD PILL
        ========================================================================== */
     .mobile-nav {
       display: none;
@@ -2044,14 +1947,14 @@
       left: 0;
       right: 0;
       z-index: 500;
-      min-height: 64px;
-      background: var(--surface);
+      min-height: 62px;
+      background: #ffffff;
       border-top: 1px solid var(--border);
       justify-content: space-around;
       align-items: center;
-      padding: 6px 4px max(8px, env(safe-area-inset-bottom));
-      box-shadow: 0 -4px 16px rgba(17, 24, 39, 0.06);
-      transition: transform 0.3s ease, opacity 0.3s ease;
+      padding: 5px 4px max(7px, env(safe-area-inset-bottom));
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
     .mobile-nav.nav-hidden {
@@ -2083,7 +1986,7 @@
     }
 
     .mobile-nav-item.sell-nav {
-      color: var(--os-green);
+      color: var(--os-orange);
       transform: translateY(-7px);
     }
 
@@ -2091,22 +1994,20 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: var(--os-green);
+      background: var(--os-orange);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 26px;
-      font-weight: 500;
-      line-height: 1;
-      box-shadow: 0 5px 14px rgba(16, 163, 82, 0.38);
+      box-shadow: 0 4px 12px rgba(255, 106, 0, 0.35);
     }
 
     .post-ad-bar {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
-      transform: translateX(-50%) scale(0.88);
+      transform: translateX(-50%) scale(0.85);
       z-index: 490;
       display: none;
       opacity: 0;
@@ -2124,14 +2025,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--os-green);
+      background: var(--os-orange);
       color: #ffffff;
       border: none;
       border-radius: var(--radius-full);
       padding: 12px 22px;
       font-size: 14px;
       font-weight: 800;
-      box-shadow: 0 8px 22px rgba(16, 163, 82, 0.38);
+      box-shadow: 0 8px 20px rgba(255, 106, 0, 0.38);
     }
 
     .post-ad-bar svg {
@@ -2155,41 +2056,26 @@
       .detail-layout-grid {
         grid-template-columns: 1fr;
       }
-      .hero-stats-box {
-        display: none;
+      .os-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 800px) {
-      .os-top-utility {
+      .os-topbar {
         display: none;
       }
       .header-main {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
         padding: 10px 14px;
       }
-      .header-inner {
-        display: block;
-      }
-      .top {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 10px;
-      }
-      .header-brand-row {
-        justify-content: space-between;
-        grid-column: 1 / -1;
-      }
       .logo, .header-logo {
-        font-size: 18.5px;
+        font-size: 20px;
       }
       .search-wrap {
-        grid-column: 1 / -1;
         max-width: none;
-      }
-      .search-cat-select {
-        max-width: 112px;
-        padding: 0 8px;
-        font-size: 12px;
       }
       nav {
         display: none;
@@ -2197,8 +2083,8 @@
       .nb-filter-panel {
         position: static;
         width: 100%;
-        margin-top: 10px;
-        max-height: 72dvh;
+        margin-top: 8px;
+        max-height: 70dvh;
         overflow-y: auto;
       }
       .nb-filter-grid {
@@ -2210,6 +2096,9 @@
         margin: 12px auto 14px;
         padding: 18px 16px;
       }
+      .hero-visual {
+        display: none;
+      }
 
       .container {
         width: calc(100% - 24px);
@@ -2217,22 +2106,19 @@
       }
 
       .categories {
-        display: flex;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        padding-bottom: 6px;
-        scrollbar-width: none;
-      }
-      .categories::-webkit-scrollbar {
-        display: none;
       }
       .category {
-        flex: 0 0 138px;
-        scroll-snap-align: start;
-        padding: 10px;
-        flex-direction: column;
-        text-align: center;
+        padding: 10px 6px;
+      }
+      .category span {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+      }
+      .category p {
+        font-size: 12px;
       }
 
       .products {
@@ -2243,21 +2129,7 @@
         grid-template-columns: 1fr;
       }
       .products.list-view .product-media {
-        width: 130px;
-      }
-      .product-info {
-        padding: 10px 11px;
-      }
-      .product h3 {
-        font-size: 13.5px;
-        min-height: 36px;
-      }
-      .price {
-        font-size: 15.5px;
-      }
-
-      .os-footer-grid {
-        grid-template-columns: 1fr;
+        width: 135px;
       }
 
       .mobile-nav {
@@ -2267,12 +2139,11 @@
         display: flex;
       }
       body {
-        padding-bottom: 76px;
+        padding-bottom: 72px;
       }
-      footer {
-        padding-bottom: 36px;
+      .os-footer-grid {
+        grid-template-columns: 1fr;
       }
-
       .chat-modal {
         padding: 0;
       }
@@ -2280,7 +2151,6 @@
         height: 100dvh;
         max-height: none;
         border-radius: 0;
-        border: none;
       }
       .detail-meta-grid {
         grid-template-columns: 1fr;
@@ -2301,320 +2171,258 @@
 <body>
   <!-- LOADING SCREEN -->
   <div id="page-loader">
-    <div class="loader-logo">NEPAL BAZAAR 🇳🇵</div>
+    <div class="loader-logo">Nepal Bazaar 🇳🇵</div>
     <div class="loader-spinner"></div>
-    <div class="loader-text">Loading marketplace...</div>
+    <div class="loader-text">Loading classifieds...</div>
   </div>
 
-  <!-- OPENSOOQ TOP UTILITY BAR -->
-  <div class="os-top-utility">
-    <div class="os-utility-inner">
-      <div class="os-utility-left">
-        <span class="os-country-pill">🇳🇵 All Nepal • 7 Provinces</span>
-        <span>Faster • Easier • Free Classifieds</span>
-      </div>
-      <div class="os-utility-right">
-        <button type="button" class="os-utility-link" id="favorites-side">♥ Saved Favorites</button>
-        <button type="button" class="os-utility-link" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Browse Ads</button>
+  <!-- OPENSOOQ UTILITY TOP BAR -->
+  <div class="os-topbar">
+    <div class="os-topbar-inner">
+      <div>🇳🇵 Nepal's #1 Free Classifieds Marketplace — Faster. Easier. Free.</div>
+      <div class="os-topbar-links">
+        <a href="#categories">All Categories</a>
+        <a href="#products">Latest Ads</a>
+        <a href="#sell-section">Safety Tips</a>
       </div>
     </div>
   </div>
 
-  <!-- STICKY OPENSOOQ HEADER -->
+  <!-- OPENSOOQ SIGNATURE BLUE STICKY HEADER -->
   <header>
     <div class="header-main">
-      <div class="header-inner">
-        <div class="top">
-          <div class="header-brand-row">
-            <a class="logo header-logo" href="#home" aria-label="Nepal Bazaar home">
-              <span class="os-logo-badge">NB</span>
-              Nepal<span>Bazaar</span>
-            </a>
-            <button type="button" id="filter-toggle" class="nb-filter-toggle header-filter-toggle" aria-expanded="false" aria-controls="filter-panel">
-              <span aria-hidden="true">☷</span> Filters <span id="filter-count" class="nb-filter-count" hidden>0</span>
-            </button>
-          </div>
+      <a class="logo header-logo" href="#home" aria-label="Nepal Bazaar home">
+        NepalBazaar <span class="logo-badge">FREE</span>
+      </a>
 
-          <div class="search-wrap">
-            <div class="search">
-              <select id="header-cat-select" class="search-cat-select" aria-label="Quick Category">
-                <option value="">All Categories</option>
-                <option>Mobiles</option>
-                <option>Electronics</option>
-                <option>Fashion</option>
-                <option>Vehicles</option>
-                <option>Furniture</option>
-                <option>Home &amp; Living</option>
-                <option>Sports</option>
-                <option>Books</option>
-                <option>Kids</option>
-                <option>Property</option>
-                <option>Services</option>
-                <option>Other</option>
-              </select>
-              <div class="search-input-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <circle cx="11" cy="11" r="7"/>
-                  <path d="M21 21l-4.35-4.35"/>
-                </svg>
-                <input id="search" placeholder="Search for cars, mobiles, apartments, electronics...">
-              </div>
-              <button type="button" class="search-icon" onclick="applyAllFilters()">Search</button>
-            </div>
-            <div id="search-results" class="search-results"></div>
-          </div>
+      <div class="search-wrap">
+        <div class="search">
+          <button type="button" id="filter-toggle" class="nb-filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+            <span>☷ Filters</span>
+            <span id="filter-count" class="nb-filter-count" hidden>0</span>
+          </button>
+          <input id="search" placeholder="Search for cars, mobiles, electronics, property...">
+          <button type="button" class="search-icon" onclick="applyAllFilters()">🔍 Search</button>
         </div>
-
-        <!-- FILTER POPOVER -->
-        <div id="filter-panel" class="nb-filter-panel" hidden>
-          <div class="nb-filter-panel-head">
-            <div>
-              <strong>Refine Search Results</strong>
-              <small>Filter by category, province, district, condition, or price</small>
-            </div>
-            <button type="button" id="filter-close" class="nb-filter-close" aria-label="Close filters">×</button>
-          </div>
-          <div class="nb-filter-grid">
-            <label>Category
-              <select id="category-filter">
-                <option value="">All Categories</option>
-                <option>Mobiles</option>
-                <option>Electronics</option>
-                <option>Fashion</option>
-                <option>Vehicles</option>
-                <option>Furniture</option>
-                <option>Home &amp; Living</option>
-                <option>Sports</option>
-                <option>Books</option>
-                <option>Kids</option>
-                <option>Property</option>
-                <option>Services</option>
-                <option>Other</option>
-              </select>
-            </label>
-            <label>Province
-              <select id="province-filter">
-                <option value="">All Provinces</option>
-              </select>
-            </label>
-            <label>District
-              <select id="district-filter" disabled>
-                <option value="">All Districts</option>
-              </select>
-            </label>
-            <label>City / Area
-              <input id="location-search-filter" type="search" placeholder="e.g. Kathmandu, Pokhara" autocomplete="off">
-            </label>
-            <label>Condition
-              <select id="condition-filter">
-                <option value="">Any condition</option>
-                <option value="New">New</option>
-                <option value="Used">Used</option>
-              </select>
-            </label>
-            <label>Min Price (NPR)
-              <input id="min-price-filter" type="number" min="0" inputmode="numeric" placeholder="0">
-            </label>
-            <label>Max Price (NPR)
-              <input id="max-price-filter" type="number" min="0" inputmode="numeric" placeholder="No limit">
-            </label>
-          </div>
-          <div id="filter-error" class="nb-filter-error" role="status" aria-live="polite"></div>
-          <div class="nb-filter-actions">
-            <button type="button" id="filter-reset" class="nb-filter-reset">Reset All</button>
-            <button type="button" id="filter-apply" class="nb-filter-apply">Show Results</button>
-          </div>
-        </div>
-
-        <!-- DESKTOP NAV -->
-        <nav>
-          <button class="chat-button" id="chat-top">💬 Chats <span id="chat-unread">0</span></button>
-          <button class="btn light" id="account-top">Login / Register</button>
-          <button class="btn post-ad-btn" id="sell-top">＋ Post an Ad</button>
-        </nav>
+        <div id="search-results" class="search-results"></div>
       </div>
+
+      <!-- FILTER POPOVER -->
+      <div id="filter-panel" class="nb-filter-panel" hidden>
+        <div class="nb-filter-panel-head">
+          <div>
+            <strong>Refine Classifieds</strong>
+            <small>Filter by category, province, district, condition, or price</small>
+          </div>
+          <button type="button" id="filter-close" class="nb-filter-close" aria-label="Close filters">×</button>
+        </div>
+        <div class="nb-filter-grid">
+          <label>Category
+            <select id="category-filter">
+              <option value="">All Categories</option>
+              <option>Mobiles</option>
+              <option>Electronics</option>
+              <option>Fashion</option>
+              <option>Vehicles</option>
+              <option>Furniture</option>
+              <option>Home &amp; Living</option>
+              <option>Sports</option>
+              <option>Books</option>
+              <option>Kids</option>
+              <option>Property</option>
+              <option>Services</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Province
+            <select id="province-filter">
+              <option value="">All Provinces</option>
+            </select>
+          </label>
+          <label>District
+            <select id="district-filter" disabled>
+              <option value="">All Districts</option>
+            </select>
+          </label>
+          <label>Area / City
+            <input id="location-search-filter" type="search" placeholder="e.g. Kathmandu, Pokhara" autocomplete="off">
+          </label>
+          <label>Condition
+            <select id="condition-filter">
+              <option value="">Any condition</option>
+              <option value="New">New</option>
+              <option value="Used">Used</option>
+            </select>
+          </label>
+          <label>Min Price (NPR)
+            <input id="min-price-filter" type="number" min="0" inputmode="numeric" placeholder="0">
+          </label>
+          <label>Max Price (NPR)
+            <input id="max-price-filter" type="number" min="0" inputmode="numeric" placeholder="No limit">
+          </label>
+        </div>
+        <div id="filter-error" class="nb-filter-error" role="status" aria-live="polite"></div>
+        <div class="nb-filter-actions">
+          <button type="button" id="filter-reset" class="nb-filter-reset">Reset All</button>
+          <button type="button" id="filter-apply" class="nb-filter-apply">Show Results</button>
+        </div>
+      </div>
+
+      <!-- DESKTOP NAV -->
+      <nav>
+        <button class="chat-button" id="chat-top">💬 Chats <span id="chat-unread">0</span></button>
+        <button class="btn light" id="account-top">Login / Register</button>
+        <button class="btn primary" id="sell-top">📷 Post Ad Free</button>
+      </nav>
     </div>
 
-    <!-- OPENSOOQ HORIZONTAL CATEGORY QUICK STRIP -->
+    <!-- QUICK CATEGORY STRIP -->
     <div class="os-cat-strip">
-      <div class="os-cat-strip-inner" id="quick-strip">
-        <button type="button" class="os-strip-pill active" data-strip-cat="">All Ads</button>
-        <button type="button" class="os-strip-pill" data-strip-cat="Mobiles">Mobiles &amp; Tablets</button>
-        <button type="button" class="os-strip-pill" data-strip-cat="Vehicles">Vehicles</button>
-        <button type="button" class="os-strip-pill" data-strip-cat="Property">Property</button>
-        <button type="button" class="os-strip-pill" data-strip-cat="Electronics">Electronics</button>
-        <button type="button" class="os-strip-pill" data-strip-cat="Furniture">Furniture</button>
-        <button type="button" class="os-strip-pill" data-strip-cat="Home & Living">Home &amp; Living</button>
-        <button type="button" class="os-strip-pill" data-strip-cat="Fashion">Fashion</button>
-        <button type="button" class="os-strip-pill" data-strip-cat="Services">Services</button>
-        <button type="button" class="os-strip-pill" data-strip-cat="Sports">Sports</button>
-        <button type="button" class="os-strip-pill" data-strip-cat="Books">Books</button>
-        <button type="button" class="os-strip-pill" data-strip-cat="Kids">Kids</button>
+      <div class="os-cat-strip-inner" id="os-top-strip">
+        <span class="os-strip-item active" data-strip-cat="">All Ads</span>
+        <span class="os-strip-item" data-strip-cat="Mobiles">Mobiles</span>
+        <span class="os-strip-item" data-strip-cat="Vehicles">Vehicles</span>
+        <span class="os-strip-item" data-strip-cat="Property">Property</span>
+        <span class="os-strip-item" data-strip-cat="Electronics">Electronics</span>
+        <span class="os-strip-item" data-strip-cat="Furniture">Furniture</span>
+        <span class="os-strip-item" data-strip-cat="Fashion">Fashion</span>
+        <span class="os-strip-item" data-strip-cat="Home & Living">Home &amp; Living</span>
+        <span class="os-strip-item" data-strip-cat="Services">Services</span>
+        <span class="os-strip-item" data-strip-cat="Sports">Sports</span>
+        <span class="os-strip-item" data-strip-cat="Books">Books</span>
+        <span class="os-strip-item" data-strip-cat="Kids">Kids</span>
       </div>
     </div>
   </header>
 
-  <!-- OPENSOOQ COMPACT PROMO BANNER -->
+  <!-- OPENSOOQ COMPACT HERO BANNER -->
   <section class="hero" id="home">
     <div class="hero-content">
-      <div class="hero-eyebrow">🇳🇵 NEPAL'S #1 OPEN CLASSIFIEDS</div>
-      <h1>Buy &amp; Sell Anything in Nepal — Fast &amp; Free</h1>
-      <p>Connect directly with thousands of verified buyers and sellers across Kathmandu, Pokhara, Lalitpur, Chitwan, and all 77 districts.</p>
+      <div class="hero-eyebrow">⚡ Buy &amp; Sell Directly — Zero Commission</div>
+      <h1>Buy &amp; Sell Anything in Nepal</h1>
+      <p>Browse thousands of local ads across all 7 provinces &amp; 77 districts, or post your free ad in 60 seconds.</p>
       <div class="hero-cta-row">
-        <button class="btn post-ad-btn" onclick="openSell()">＋ Post Free Ad Now</button>
-        <button class="btn hero-browse" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Browse Latest Ads</button>
+        <button class="btn primary" onclick="openSell()">📷 Post Free Ad Now</button>
+        <button class="btn light" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Browse All Ads</button>
+      </div>
+      <div class="hero-trust-badges">
+        <span>✓ Verified Users</span>
+        <span>💬 Instant Direct Chat</span>
+        <span>📍 77 Districts Covered</span>
       </div>
     </div>
-    <div class="hero-stats-box">
-      <div class="hero-stat-pill">
-        <strong>12+</strong>
-        <span>Categories</span>
+    <div class="hero-visual">
+      <div class="hero-stat-box">
+        <strong>100%</strong>
+        <span>Free Listings</span>
       </div>
-      <div class="hero-stat-pill">
+      <div class="hero-stat-box">
         <strong>77</strong>
-        <span>Districts Covered</span>
-      </div>
-      <div class="hero-stat-pill">
-        <strong>100% Free</strong>
-        <span>Direct Chat</span>
+        <span>Districts</span>
       </div>
     </div>
   </section>
 
-  <!-- OPENSOOQ CATEGORY DIRECTORY -->
+  <!-- CATEGORIES GRID -->
   <section class="container" id="categories">
     <div class="heading">
       <h2>Browse by Category</h2>
     </div>
     <div class="categories" id="category-list">
-      <div class="category" data-category="Mobiles">
-        <span>📱</span>
-        <div class="category-text"><p>Mobiles</p><small>Phones &amp; Tablets</small></div>
-      </div>
-      <div class="category" data-category="Vehicles">
-        <span>🚗</span>
-        <div class="category-text"><p>Vehicles</p><small>Cars &amp; Bikes</small></div>
-      </div>
-      <div class="category" data-category="Property">
-        <span>🏡</span>
-        <div class="category-text"><p>Property</p><small>Sale &amp; Rent</small></div>
-      </div>
-      <div class="category" data-category="Electronics">
-        <span>💻</span>
-        <div class="category-text"><p>Electronics</p><small>Laptops &amp; TVs</small></div>
-      </div>
-      <div class="category" data-category="Furniture">
-        <span>🛋️</span>
-        <div class="category-text"><p>Furniture</p><small>Home &amp; Office</small></div>
-      </div>
-      <div class="category" data-category="Home & Living">
-        <span>🏠</span>
-        <div class="category-text"><p>Home &amp; Living</p><small>Appliances &amp; Decor</small></div>
-      </div>
-      <div class="category" data-category="Fashion">
-        <span>👕</span>
-        <div class="category-text"><p>Fashion</p><small>Men &amp; Women</small></div>
-      </div>
-      <div class="category" data-category="Services">
-        <span>🛠️</span>
-        <div class="category-text"><p>Services</p><small>Repairs &amp; Pros</small></div>
-      </div>
-      <div class="category" data-category="Sports">
-        <span>⚽</span>
-        <div class="category-text"><p>Sports</p><small>Fitness &amp; Gear</small></div>
-      </div>
-      <div class="category" data-category="Books">
-        <span>📚</span>
-        <div class="category-text"><p>Books</p><small>Study &amp; Novels</small></div>
-      </div>
-      <div class="category" data-category="Kids">
-        <span>🧸</span>
-        <div class="category-text"><p>Kids</p><small>Toys &amp; Baby</small></div>
-      </div>
-      <div class="category" data-category="Other">
-        <span>✨</span>
-        <div class="category-text"><p>Other</p><small>More Listings</small></div>
-      </div>
+      <div class="category" data-category="Mobiles"><span>📱</span><p>Mobiles</p></div>
+      <div class="category" data-category="Electronics"><span>💻</span><p>Electronics</p></div>
+      <div class="category" data-category="Fashion"><span>👕</span><p>Fashion</p></div>
+      <div class="category" data-category="Vehicles"><span>🚗</span><p>Vehicles</p></div>
+      <div class="category" data-category="Furniture"><span>🛋️</span><p>Furniture</p></div>
+      <div class="category" data-category="Home & Living"><span>🏠</span><p>Home &amp; Living</p></div>
+      <div class="category" data-category="Sports"><span>⚽</span><p>Sports</p></div>
+      <div class="category" data-category="Books"><span>📚</span><p>Books</p></div>
+      <div class="category" data-category="Kids"><span>🧸</span><p>Kids</p></div>
+      <div class="category" data-category="Property"><span>🏡</span><p>Property</p></div>
+      <div class="category" data-category="Services"><span>🛠️</span><p>Services</p></div>
+      <div class="category" data-category="Other"><span>✨</span><p>Other</p></div>
     </div>
   </section>
 
   <!-- CLASSIFIEDS FEED -->
   <section class="container" id="products">
     <div class="heading">
-      <h2 id="product-heading">Fresh Recommendations</h2>
+      <h2 id="product-heading">Featured &amp; Fresh Ads</h2>
       <button class="btn light" id="show-all">Clear Filters</button>
     </div>
 
     <div class="nb-browse-toolbar">
       <div class="product-tabs">
-        <button type="button" id="trending-tab" class="product-tab active">🔥 Featured &amp; Trending</button>
+        <button type="button" id="trending-tab" class="product-tab active">🔥 Featured</button>
         <button type="button" id="latest-tab" class="product-tab">🕒 Latest Ads</button>
       </div>
 
-      <div class="os-toolbar-controls">
-        <span class="os-results-count" id="results-count-label">0 ads</span>
-        <select id="sort-select" class="os-sort-select" aria-label="Sort listings">
-          <option value="default">Sort: Recommended</option>
-          <option value="newest">Newest First</option>
-          <option value="price-asc">Price: Low to High</option>
-          <option value="price-desc">Price: High to Low</option>
-        </select>
-        <div class="os-view-toggle" role="group" aria-label="Layout view">
-          <button type="button" id="view-grid-btn" class="os-view-btn active" title="Grid View">⊞</button>
-          <button type="button" id="view-list-btn" class="os-view-btn" title="List View">☰</button>
-        </div>
+      <div class="os-view-controls">
+        <span class="os-count-label" id="results-count-label">0 ads</span>
+        <button type="button" class="os-view-btn active" id="view-grid-btn" title="Grid View" aria-label="Grid View">⊞</button>
+        <button type="button" class="os-view-btn" id="view-list-btn" title="List View" aria-label="List View">☰</button>
       </div>
     </div>
 
     <div class="products" id="product-list">
       <div class="empty">Connecting to Nepal Bazaar...</div>
     </div>
+
+    <!-- LAZY LOAD SENTINEL & LOAD MORE FALLBACK -->
+    <div class="lazy-load-footer" id="lazy-load-footer" hidden>
+      <div id="lazy-sentinel" class="lazy-sentinel"></div>
+      <button type="button" class="btn light" id="load-more-btn">Load More Ads</button>
+    </div>
   </section>
 
   <!-- SELL CALLOUT -->
-  <section class="container">
+  <section class="container" id="sell-section">
     <div class="panel">
       <div>
-        <h2>Have something to sell? Post your ad for free!</h2>
-        <p>Reach buyers across Nepal in minutes with photos, specifications, and instant chat.</p>
+        <h2>Want to sell something fast?</h2>
+        <p>Reach thousands of active buyers across Nepal. Post your ad for free in less than a minute.</p>
       </div>
-      <button class="btn post-ad-btn" id="sell-main">＋ Post an Ad</button>
+      <button class="btn btn-green" id="sell-main">＋ Post Your Ad Free</button>
     </div>
   </section>
 
-  <!-- OPENSOOQ MULTI-COLUMN FOOTER -->
+  <!-- OPENSOOQ-STYLE MULTI-COLUMN FOOTER -->
   <footer>
     <div class="os-footer-grid">
       <div class="os-footer-col">
-        <div class="logo" style="margin-bottom:8px;">
-          <span class="os-logo-badge">NB</span>
-          Nepal<span>Bazaar</span>
-        </div>
-        <p style="font-size:13px;line-height:1.6;">Nepal's open classifieds marketplace connecting local buyers and sellers directly across all 7 provinces.</p>
+        <h4>NepalBazaar 🇳🇵</h4>
+        <p style="font-size:13px;line-height:1.6;">Nepal's trusted local classifieds marketplace. Buy and sell vehicles, mobiles, property, electronics, and services directly.</p>
       </div>
       <div class="os-footer-col">
         <h4>Popular Categories</h4>
-        <div class="os-footer-links">
-          <a href="#products" onclick="quickSelectCategory('Mobiles')">Mobiles</a>
-          <a href="#products" onclick="quickSelectCategory('Vehicles')">Vehicles</a>
-          <a href="#products" onclick="quickSelectCategory('Property')">Property</a>
-          <a href="#products" onclick="quickSelectCategory('Electronics')">Electronics</a>
-          <a href="#products" onclick="quickSelectCategory('Furniture')">Furniture</a>
-          <a href="#products" onclick="quickSelectCategory('Services')">Services</a>
-        </div>
+        <ul>
+          <li><a href="#products" onclick="quickSelectCategory('Mobiles')">Mobiles &amp; Tablets</a></li>
+          <li><a href="#products" onclick="quickSelectCategory('Vehicles')">Vehicles &amp; Bikes</a></li>
+          <li><a href="#products" onclick="quickSelectCategory('Property')">Property for Sale &amp; Rent</a></li>
+          <li><a href="#products" onclick="quickSelectCategory('Electronics')">Electronics &amp; Laptops</a></li>
+        </ul>
       </div>
       <div class="os-footer-col">
-        <h4>Quick Actions</h4>
-        <div class="os-footer-links">
-          <a href="#" onclick="event.preventDefault();openSell()">Post Free Ad</a>
-          <a href="#" onclick="event.preventDefault();openChat()">My Chats</a>
-          <a href="#" onclick="event.preventDefault();showFavorites()">Saved Favorites</a>
-          <a href="#" onclick="event.preventDefault();openAuth()">Login / Register</a>
-        </div>
+        <h4>Top Provinces</h4>
+        <ul>
+          <li><a href="#products" onclick="quickSelectProvince('Bagmati Province')">Bagmati Province (Kathmandu)</a></li>
+          <li><a href="#products" onclick="quickSelectProvince('Gandaki Province')">Gandaki Province (Pokhara)</a></li>
+          <li><a href="#products" onclick="quickSelectProvince('Koshi Province')">Koshi Province (Biratnagar)</a></li>
+          <li><a href="#products" onclick="quickSelectProvince('Lumbini Province')">Lumbini Province (Butwal)</a></li>
+        </ul>
+      </div>
+      <div class="os-footer-col">
+        <h4>Buyer &amp; Seller Safety</h4>
+        <ul>
+          <li>Meet in public places</li>
+          <li>Inspect item before payment</li>
+          <li>Never transfer money in advance</li>
+          <li>Use in-app chat for records</li>
+        </ul>
       </div>
     </div>
     <div class="os-footer-bottom">
-      <span>© 2026 Nepal Bazaar. All rights reserved.</span>
+      <span>© 2026 Nepal Bazaar Classifieds. All rights reserved.</span>
       <span id="account-status"></span>
     </div>
   </footer>
@@ -2663,7 +2471,7 @@
   <!-- FLOATING MOBILE POST AD PILL -->
   <div class="post-ad-bar" id="post-ad-bar">
     <button type="button" onclick="openSell()">
-      <span>＋ Post Free Ad</span>
+      <span>Post Free Ad</span>
       <svg viewBox="0 0 24 24">
         <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
         <circle cx="12" cy="13" r="3"/>
@@ -2705,9 +2513,9 @@
           <label>Location</label>
           <input id="edit-location" type="text" placeholder="Your city or location">
         </div>
-        <button class="btn primary" type="submit" style="width:100%;">Save Changes</button>
+        <button class="btn btn-blue" type="submit" style="width:100%;">Save Changes</button>
         <p class="message" id="edit-profile-message"></p>
-        <button class="btn light" type="button" id="edit-profile-close" style="width:100%;margin-top:10px;">Cancel</button>
+        <button class="btn light" type="button" id="edit-profile-close" style="width:100%;margin-top:8px;">Cancel</button>
       </form>
     </div>
   </div>
@@ -2721,43 +2529,43 @@
           <button class="btn light" id="profile-close" style="background:rgba(255,255,255,0.2);color:white;border:none;">✕</button>
         </div>
 
-        <div style="display:flex;align-items:center;gap:16px;margin-top:20px;">
+        <div style="display:flex;align-items:center;gap:14px;margin-top:20px;">
           <div style="text-align:center;flex-shrink:0;">
-            <img id="profile-avatar" src="" alt="Profile Picture" style="width:74px;height:74px;border-radius:50%;background:white;border:3px solid white;object-fit:cover;display:none;">
-            <div id="profile-avatar-placeholder" style="width:74px;height:74px;border-radius:50%;background:white;color:var(--os-blue);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;">👤</div>
-            <label for="profile-photo-input" style="display:block;margin-top:6px;font-size:11.5px;color:white;cursor:pointer;text-decoration:underline;">Change Photo</label>
+            <img id="profile-avatar" src="" alt="Profile Picture" style="width:72px;height:72px;border-radius:50%;background:white;border:3px solid white;object-fit:cover;display:none;">
+            <div id="profile-avatar-placeholder" style="width:72px;height:72px;border-radius:50%;background:white;color:var(--os-blue);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;">👤</div>
+            <label for="profile-photo-input" style="display:block;margin-top:6px;font-size:11px;color:white;cursor:pointer;text-decoration:underline;">Change Photo</label>
             <input type="file" id="profile-photo-input" accept="image/*" style="display:none;">
           </div>
 
           <div>
-            <h2 id="profile-name" style="margin:0 0 4px;color:white;">My Account</h2>
-            <p id="profile-email" style="font-size:13.5px;color:rgba(255,255,255,0.9);"></p>
+            <h2 id="profile-name" style="margin:0 0 3px;color:white;">My Account</h2>
+            <p id="profile-email" style="font-size:13px;color:rgba(255,255,255,0.9);"></p>
           </div>
         </div>
       </div>
 
       <div class="profile-body-content">
-        <button class="btn post-ad-btn" id="profile-post" style="width:100%;padding:13px;margin-bottom:20px;font-size:15px;">＋ Post a New Ad</button>
+        <button class="btn primary" id="profile-post" style="width:100%;padding:13px;margin-bottom:20px;font-size:14.5px;">📷 Post a New Ad</button>
 
         <h3 style="margin-bottom:10px;font-size:15px;font-weight:800;">My Ads Overview</h3>
         <div class="profile-stats-grid">
           <div class="profile-stat-card">
             <h2 id="profile-active-count">0</h2>
-            <p style="font-size:13px;color:var(--muted);font-weight:600;">Active Ads</p>
+            <p style="font-size:12.5px;color:var(--muted);font-weight:700;">Active Ads</p>
           </div>
           <div class="profile-stat-card">
-            <h2 id="profile-pending-count" style="color:var(--ink);">0</h2>
-            <p style="font-size:13px;color:var(--muted);font-weight:600;">Pending Review</p>
+            <h2 id="profile-pending-count" style="color:var(--os-orange);">0</h2>
+            <p style="font-size:12.5px;color:var(--muted);font-weight:700;">Pending Ads</p>
           </div>
         </div>
 
-        <h3 style="margin-bottom:10px;font-size:15px;font-weight:800;">Account &amp; Activity</h3>
+        <h3 style="margin-bottom:10px;font-size:15px;font-weight:800;">Account Menu</h3>
         <div class="profile-menu-list">
-          <button class="btn profile-menu-btn" id="profile-my-listings">📦 My Posted Ads</button>
-          <button class="btn profile-menu-btn" id="profile-favorites">♥ Saved Favorites</button>
-          <button class="btn profile-menu-btn" id="profile-messages">💬 Chats</button>
+          <button class="btn profile-menu-btn" id="profile-my-listings">📦 My Published Ads</button>
+          <button class="btn profile-menu-btn" id="profile-favorites">♥ Favorite Ads</button>
+          <button class="btn profile-menu-btn" id="profile-messages">💬 Messages</button>
           <button class="btn profile-menu-btn" id="profile-edit">✏️ Edit Profile</button>
-          <button class="btn profile-menu-btn" id="admin-panel-button" style="display:none;border-color:#0166d6;color:#0166d6;background:#eaf3ff;">🛡️ Seller Verification Admin</button>
+          <button class="btn profile-menu-btn" id="admin-panel-button" style="display:none;border-color:var(--os-blue);color:var(--os-blue);background:var(--os-blue-soft);">🛡️ Seller Verification Admin</button>
         </div>
 
         <button class="btn light" id="profile-logout" style="width:100%;margin-top:20px;color:#dc2626;padding:13px;">Logout</button>
@@ -2769,7 +2577,7 @@
   <div class="modal" id="admin-panel-modal">
     <div class="dialog" style="max-width:600px;">
       <h2 style="color:var(--os-blue);">🛡️ Seller Verification</h2>
-      <p style="margin:6px 0 14px;color:var(--muted);font-size:13.5px;">Search for a seller to review or toggle their verified badge status.</p>
+      <p style="margin:6px 0 12px;color:var(--muted);font-size:13.5px;">Search for a seller to review or toggle their verified badge status.</p>
       <div class="field">
         <input id="admin-seller-search" type="text" placeholder="Search seller by name or username...">
       </div>
@@ -2784,23 +2592,23 @@
       <h2 id="auth-title">Login to Nepal Bazaar</h2>
       <form id="auth-form">
         <div class="field" id="name-field" style="display:none">
-          <label>Full Name</label>
-          <input id="full-name" placeholder="Enter your full name">
+          <label>Your name</label>
+          <input id="full-name" placeholder="Full name">
         </div>
         <div class="field">
-          <label>Email Address</label>
+          <label>Email address</label>
           <input id="email" type="email" required placeholder="you@example.com">
         </div>
         <div class="field">
           <label>Password</label>
           <input id="password" type="password" required minlength="6" placeholder="At least 6 characters">
         </div>
-        <button class="btn primary" style="width:100%" id="auth-submit" type="submit">Login</button>
+        <button class="btn btn-blue" style="width:100%" id="auth-submit" type="submit">Login</button>
       </form>
       <p class="message" id="auth-message"></p>
       <p style="margin-top:14px;font-size:13.5px;color:var(--muted);">
-        <span id="auth-switch-text">Don't have an account?</span>
-        <a href="#" id="auth-switch" style="color:var(--os-blue);font-weight:700;">Register now</a>
+        <span id="auth-switch-text">New to Nepal Bazaar?</span>
+        <a href="#" id="auth-switch" style="color:var(--os-blue);font-weight:700;">Register Free</a>
       </p>
       <div class="actions">
         <button class="btn light" data-close="auth-modal">Close</button>
@@ -2815,7 +2623,7 @@
       <h2>Post a Free Ad</h2>
       <form id="listing-form">
         <div class="field"><label>Ad Title</label><input id="listing-title" required maxlength="100" placeholder="e.g. iPhone 15 Pro Max 256GB"></div>
-        <div class="field"><label>Description</label><textarea id="listing-description" placeholder="Include condition, features, accessories, and reason for selling..."></textarea></div>
+        <div class="field"><label>Description</label><textarea id="listing-description" placeholder="Include condition, features, accessories, reason for selling..."></textarea></div>
         <div class="field"><label>Price (NPR)</label><input id="listing-price" type="number" min="0" step="1" required placeholder="Enter price in Rs."></div>
         <div class="field">
           <label>Category</label>
@@ -2855,19 +2663,19 @@
           </select>
         </div>
         <div class="field">
-          <label>Photos <span class="field-hint">(up to 8 photos, max 5 MB each)</span></label>
+          <label>Photos <span class="field-hint">(up to 8 images, max 5 MB each)</span></label>
           <div class="photo-picker-card">
-            <div class="photo-picker-icon">＋</div>
+            <div class="photo-picker-icon">📷</div>
             <div>
               <strong>Upload Ad Photos</strong>
-              <p>Ads with clear photos get up to 5x more views.</p>
+              <p>Clear photos get up to 5x more buyer replies.</p>
             </div>
             <input id="listing-image" type="file" accept="image/*" multiple>
           </div>
           <div id="listing-image-preview" class="image-preview-grid" aria-live="polite"></div>
           <p id="listing-photo-count" class="field-hint">No photos selected. First photo will be the cover.</p>
         </div>
-        <button class="btn post-ad-btn" style="width:100%;padding:12px;" id="publish-button" type="submit">Publish Ad Now</button>
+        <button class="btn primary" style="width:100%" id="publish-button" type="submit">Publish Free Ad</button>
       </form>
       <p class="message" id="listing-message"></p>
       <div class="actions"><button class="btn light" data-close="sell-modal">Close</button></div>
@@ -2933,7 +2741,7 @@
           <input id="edit-image" type="file" accept="image/*" multiple>
           <p class="field-hint">Existing photos will be kept. New photos will be added to the end.</p>
         </div>
-        <button class="btn primary" id="edit-save" type="submit" style="width:100%">Save Changes</button>
+        <button class="btn btn-blue" id="edit-save" type="submit" style="width:100%">Save Changes</button>
       </form>
       <p class="message" id="edit-message"></p>
       <div class="actions">
@@ -2960,6 +2768,52 @@
     let signupMode = false;
     let currentConversationId = null;
     let chatSubscription = null;
+
+    /* LAZY LOADING STATE */
+    const LAZY_BATCH_SIZE = 12;
+    let filteredListingsCache = [];
+    let renderedCount = 0;
+
+    /* INTERSECTION OBSERVER FOR TRUE IMAGE LAZY LOADING */
+    const imageLazyObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const img = entry.target;
+        const src = img.dataset.src;
+        if (src) {
+          img.src = src;
+          img.removeAttribute("data-src");
+        }
+        observer.unobserve(img);
+      });
+    }, {
+      rootMargin: "220px 0px",
+      threshold: 0.01
+    });
+
+    /* INTERSECTION OBSERVER FOR INFINITE SCROLL LAZY FEED */
+    const feedLazyObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && renderedCount < filteredListingsCache.length) {
+          appendNextListingBatch();
+        }
+      });
+    }, {
+      rootMargin: "300px 0px"
+    });
+
+    /* VIEW SWITCHER (GRID VS OPENSOOQ LIST) */
+    $("view-grid-btn").addEventListener("click", () => {
+      $("product-list").classList.remove("list-view");
+      $("view-grid-btn").classList.add("active");
+      $("view-list-btn").classList.remove("active");
+    });
+
+    $("view-list-btn").addEventListener("click", () => {
+      $("product-list").classList.add("list-view");
+      $("view-list-btn").classList.add("active");
+      $("view-grid-btn").classList.remove("active");
+    });
 
     /* NEPAL PROVINCES AND DISTRICTS */
     const nepalLocations = {
@@ -3024,12 +2878,12 @@
           districtSelect.disabled = true;
         }
         applyAllFilters();
-        if (typeof updateFilterCount === "function") updateFilterCount();
+        updateFilterCount();
       });
 
       districtSelect.addEventListener("change", () => {
         applyAllFilters();
-        if (typeof updateFilterCount === "function") updateFilterCount();
+        updateFilterCount();
       });
     }
 
@@ -3120,7 +2974,7 @@
     document.addEventListener("click", function(e) {
       const target = e.target.closest(
         '.product, a[href="#home"], a[href="#products"], ' +
-        '#favorites-side, #sell-top, #sell-mobile, #sell-main, ' +
+        '#sell-top, #sell-mobile, #sell-main, ' +
         '#chat-top, #chat-mobile, #account-top, #account-mobile, ' +
         '#profile-post, #profile-my-listings, #profile-favorites, ' +
         '#profile-messages, #profile-edit'
@@ -3128,12 +2982,12 @@
 
       if (!target) return;
       showPageLoader();
-      setTimeout(hidePageLoader, 380);
+      setTimeout(hidePageLoader, 350);
     }, true);
 
     function setMessage(id, message, isError = true) {
       $(id).textContent = message;
-      $(id).style.color = isError ? "#dc2626" : "#10a352";
+      $(id).style.color = isError ? "#dc2626" : "#22a947";
     }
 
     document.querySelectorAll("[data-close]").forEach(button => {
@@ -3161,12 +3015,7 @@
         .eq("user_id", currentUser.id)
         .maybeSingle();
 
-      if (error) {
-        console.error("Admin access check:", error.message);
-        return;
-      }
-
-      if (data) {
+      if (!error && data) {
         button.style.display = "flex";
       }
     }
@@ -3203,23 +3052,19 @@
       sellers.forEach(seller => {
         const item = document.createElement("div");
         item.style.cssText =
-          "padding:14px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:var(--surface-subtle);";
+          "padding:12px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;background:var(--surface-alt);";
 
         const name = document.createElement("strong");
         name.textContent = seller.full_name || seller.username || "Unnamed Seller";
 
         const status = document.createElement("p");
-        status.style.cssText = "font-size:13px;margin-top:4px;color:var(--muted);";
-        status.textContent = seller.is_verified ? "✓ Verified Seller" : "Not Verified";
+        status.style.cssText = "font-size:12.5px;margin-top:3px;color:var(--muted);";
+        status.textContent = seller.is_verified ? "✓ Verified User" : "Not Verified";
 
         const button = document.createElement("button");
-        button.textContent = seller.is_verified
-          ? "Remove Verification"
-          : "✓ Verify Seller";
-
-        button.style.cssText = seller.is_verified
-          ? "margin-top:10px;padding:8px 14px;background:#fff;border:1px solid #dc2626;color:#dc2626;border-radius:8px;font-weight:700;"
-          : "margin-top:10px;padding:8px 14px;background:#0166d6;border:0;color:white;border-radius:8px;font-weight:700;";
+        button.textContent = seller.is_verified ? "Remove Verification" : "✓ Verify User";
+        button.className = seller.is_verified ? "btn light" : "btn btn-blue";
+        button.style.marginTop = "8px";
 
         button.addEventListener("click", async () => {
           button.disabled = true;
@@ -3233,9 +3078,6 @@
           if (error) {
             alert("Verification failed: " + error.message);
             button.disabled = false;
-            button.textContent = seller.is_verified
-              ? "Remove Verification"
-              : "✓ Verify Seller";
             return;
           }
 
@@ -3258,7 +3100,7 @@
 
     function updateAccount() {
       $("account-top").textContent = currentUser ? "My Account" : "Login / Register";
-      $("account-status").textContent = currentUser ? "Signed in as " + currentUser.email : "";
+      $("account-status").textContent = currentUser ? "Signed in: " + currentUser.email : "";
       $("logout-button").style.display = currentUser ? "block" : "none";
       checkAdminAccess();
     }
@@ -3308,16 +3150,12 @@
         .select("id,status")
         .eq("user_id", currentUser.id);
 
-      if (error) {
-        console.error("Profile listings error:", error);
-        return;
+      if (!error) {
+        const active = (listings || []).filter(x => x.status === "active").length;
+        const pending = (listings || []).filter(x => x.status === "pending").length;
+        $("profile-active-count").textContent = active;
+        $("profile-pending-count").textContent = pending;
       }
-
-      const active = (listings || []).filter(x => x.status === "active").length;
-      const pending = (listings || []).filter(x => x.status === "pending").length;
-
-      $("profile-active-count").textContent = active;
-      $("profile-pending-count").textContent = pending;
     }
 
     $("profile-close").onclick = () => hideModal("profile-modal");
@@ -3329,7 +3167,7 @@
 
     $("profile-my-listings").onclick = () => {
       hideModal("profile-modal");
-      $("product-heading").textContent = "My Posted Ads";
+      $("product-heading").textContent = "My Published Ads";
       $("search").value = "";
       renderListings(allListings.filter(item => item.user_id === currentUser.id));
       $("products").scrollIntoView({ behavior: "smooth" });
@@ -3401,7 +3239,6 @@
 
         alert("Profile picture updated successfully!");
       } catch (error) {
-        console.error("Photo upload error:", error);
         alert("Photo upload failed: " + error.message);
       }
 
@@ -3467,7 +3304,6 @@
         data: { full_name: fullName }
       });
 
-      $("edit-profile-message").textContent = "Profile updated successfully!";
       button.disabled = false;
       button.textContent = "Save Changes";
 
@@ -3510,10 +3346,10 @@
 
       $("name-field").style.display = signupMode ? "block" : "none";
       $("full-name").required = signupMode;
-      $("auth-title").textContent = signupMode ? "Create Your Free Account" : "Login to Nepal Bazaar";
-      $("auth-submit").textContent = signupMode ? "Register" : "Login";
-      $("auth-switch-text").textContent = signupMode ? "Already have an account?" : "Don't have an account?";
-      $("auth-switch").textContent = signupMode ? "Login" : "Register now";
+      $("auth-title").textContent = signupMode ? "Create Free Account" : "Login to Nepal Bazaar";
+      $("auth-submit").textContent = signupMode ? "Register Free" : "Login";
+      $("auth-switch-text").textContent = signupMode ? "Already registered?" : "New to Nepal Bazaar?";
+      $("auth-switch").textContent = signupMode ? "Login" : "Register Free";
       $("auth-message").textContent = "";
     };
 
@@ -3546,7 +3382,7 @@
             await loadFavorites();
             await loadListings();
           } else {
-            setMessage("auth-message", "Account created. Please check your email to confirm your account.", false);
+            setMessage("auth-message", "Account created. Please check your email to confirm.", false);
           }
         } else {
           const { data, error } = await db.auth.signInWithPassword({
@@ -3566,7 +3402,7 @@
         setMessage("auth-message", error.message);
       } finally {
         button.disabled = false;
-        button.textContent = signupMode ? "Register" : "Login";
+        button.textContent = signupMode ? "Register Free" : "Login";
       }
     });
 
@@ -3574,7 +3410,7 @@
     function openSell() {
       if (!currentUser) {
         openAuth();
-        setMessage("auth-message", "Please log in to post an ad.");
+        setMessage("auth-message", "Please log in to post a free ad.");
         return;
       }
 
@@ -3599,20 +3435,17 @@
         .select("listing_id")
         .eq("user_id", currentUser.id);
 
-      if (error) {
-        console.error("Favorites loading error:", error);
-        return;
+      if (!error) {
+        (data || []).forEach(item => {
+          favoriteIds.add(item.listing_id);
+        });
       }
-
-      (data || []).forEach(item => {
-        favoriteIds.add(item.listing_id);
-      });
     }
 
     async function toggleFavorite(item, button) {
       if (!currentUser) {
         openAuth();
-        setMessage("auth-message", "Please log in to save favorites.");
+        setMessage("auth-message", "Please log in to save favorite ads.");
         return;
       }
 
@@ -3649,22 +3482,18 @@
     async function showFavorites() {
       if (!currentUser) {
         openAuth();
-        setMessage("auth-message", "Please log in to view your favorites.");
+        setMessage("auth-message", "Please log in to view favorite ads.");
         return;
       }
 
       await loadFavorites();
-      $("product-heading").textContent = "My Saved Favorites";
+      $("product-heading").textContent = "My Favorite Ads";
       $("search").value = "";
       renderListings(allListings.filter(item => favoriteIds.has(item.id)));
       $("products").scrollIntoView({ behavior: "smooth" });
     }
 
-    if ($("favorites-side")) {
-      $("favorites-side").onclick = showFavorites;
-    }
-
-    /* PRODUCT DETAILS WITH SELLER REVIEWS & SAFETY TIPS */
+    /* PRODUCT DETAILS WITH OPENSOOQ SAFETY BOX & SELLER REVIEWS */
     async function showProductDetails(item) {
       const overlay = document.createElement("div");
       overlay.className = "product-detail-overlay";
@@ -3675,16 +3504,15 @@
       const topBar = document.createElement("div");
       topBar.className = "detail-topbar";
 
-      const breadcrumb = document.createElement("div");
-      breadcrumb.className = "detail-breadcrumb";
-      breadcrumb.textContent = "All Nepal  ›  " + (item.category || "Other") + "  ›  " + (item.location || "Nepal");
+      const crumb = document.createElement("span");
+      crumb.className = "detail-breadcrumb";
+      crumb.textContent = "NepalBazaar  ›  " + (item.category || "Classifieds") + "  ›  " + (item.location || "Nepal");
 
       const close = document.createElement("button");
-      close.textContent = "✕ Close Ad";
+      close.textContent = "✕ Close";
       close.className = "btn light";
-      close.id = "close-detail";
       close.onclick = () => overlay.remove();
-      topBar.append(breadcrumb, close);
+      topBar.append(crumb, close);
 
       overlay.onclick = e => {
         if (e.target === overlay) overlay.remove();
@@ -3692,7 +3520,7 @@
 
       const images = Array.isArray(item.image_urls) && item.image_urls.length
         ? item.image_urls
-        : ["https://placehold.co/900x650/f2f4f7/6b7280?text=Nepal+Bazaar"];
+        : ["https://placehold.co/900x650?text=Nepal+Bazaar"];
 
       const gallery = document.createElement("div");
       gallery.className = "detail-gallery";
@@ -3709,9 +3537,9 @@
         const thumb = document.createElement("button");
         thumb.type = "button";
         thumb.className = "detail-thumbnail" + (index === 0 ? " active" : "");
-        thumb.setAttribute("aria-label", "View photo " + (index + 1));
         const thumbImage = document.createElement("img");
         thumbImage.src = url;
+        thumbImage.loading = "lazy";
         thumbImage.alt = "";
         thumb.appendChild(thumbImage);
         thumb.addEventListener("click", () => {
@@ -3725,19 +3553,19 @@
       gallery.append(photo);
       if (images.length > 1) gallery.append(thumbnails);
 
-      /* Right Column: Price, Chat CTA, Seller Card & OpenSooq Safety Tips */
+      /* Right Column Summary, Seller & Safety Card */
       const rightCol = document.createElement("div");
 
       const summaryCard = document.createElement("div");
       summaryCard.className = "detail-summary-card";
 
-      const heading = document.createElement("h2");
-      heading.className = "detail-title";
-      heading.textContent = item.title;
-
       const price = document.createElement("div");
       price.textContent = money(item.price);
       price.className = "detail-price";
+
+      const heading = document.createElement("h2");
+      heading.className = "detail-title";
+      heading.textContent = item.title;
 
       const category = document.createElement("div");
       category.textContent = "📁 " + (item.category || "Other");
@@ -3756,14 +3584,14 @@
       metaGrid.append(category, condition, place);
 
       const messageButton = document.createElement("button");
-      messageButton.textContent = "💬 Chat with Seller";
-      messageButton.className = "btn primary detail-message-button";
+      messageButton.textContent = "💬 Chat with Advertiser";
+      messageButton.className = "btn detail-message-button";
       messageButton.onclick = () => {
         overlay.remove();
         startConversation(item);
       };
 
-      summaryCard.append(heading, price, metaGrid, messageButton);
+      summaryCard.append(price, heading, metaGrid, messageButton);
 
       /* Seller Info Card */
       const sellerCard = document.createElement("div");
@@ -3774,12 +3602,11 @@
 
       const sellerName = document.createElement("p");
       sellerName.className = "detail-seller-name";
-      sellerName.textContent = item.seller?.full_name || item.seller?.username || "Nepal Bazaar Seller";
+      sellerName.textContent = item.seller?.full_name || item.seller?.username || "Nepal Bazaar User";
       if (item.seller?.is_verified) {
         const verified = document.createElement("span");
         verified.className = "verified-badge";
         verified.textContent = "✓";
-        verified.setAttribute("aria-label", "Verified seller");
         sellerName.appendChild(verified);
       }
 
@@ -3789,21 +3616,21 @@
 
       sellerCard.append(sellerHeading, sellerName, sellerLocation);
 
-      /* OpenSooq-Style Safety Tips Card */
+      /* OpenSooq Safety Tips Box */
       const safetyBox = document.createElement("div");
       safetyBox.className = "os-safety-box";
       safetyBox.innerHTML = `
-        <strong>🛡️ Safety Tips for Buyers</strong>
+        <strong>🛡️ General Safety Tips</strong>
         <ul>
-          <li>Meet the seller in a safe, public place.</li>
-          <li>Inspect the item thoroughly before paying.</li>
-          <li>Never transfer money in advance before seeing the product.</li>
+          <li>Meet the advertiser in a public place and bring a companion.</li>
+          <li>Carefully inspect the item and compare it with the ad description.</li>
+          <li>Do not transfer money in advance before confirming the product.</li>
         </ul>
       `;
 
       rightCol.append(summaryCard, sellerCard, safetyBox);
 
-      /* Left Column: Gallery + Specifications + Description + Reviews */
+      /* Left Column Gallery + Specifications + Description + Reviews */
       const leftCol = document.createElement("div");
 
       /* Product Specifications */
@@ -3824,15 +3651,15 @@
       specificationEntries.forEach(([key, value]) => {
         const specificationItem = document.createElement("div");
         specificationItem.style.cssText =
-          "padding:10px 12px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;display:flex;justify-content:space-between;gap:8px;";
+          "padding:9px 11px;background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;";
 
-        const label = document.createElement("span");
+        const label = document.createElement("div");
         label.textContent = key;
-        label.style.cssText = "font-size:12.5px;color:var(--muted);font-weight:600;";
+        label.style.cssText = "font-size:11.5px;color:var(--muted);margin-bottom:2px;";
 
         const detail = document.createElement("strong");
         detail.textContent = value;
-        detail.style.cssText = "font-size:13px;color:var(--ink);";
+        detail.style.cssText = "font-size:13.5px;color:var(--ink);";
 
         specificationItem.append(label, detail);
         specificationsGrid.appendChild(specificationItem);
@@ -3856,28 +3683,19 @@
 
       const copyDescription = document.createElement("button");
       copyDescription.type = "button";
-      copyDescription.className = "btn light copy-description";
-      copyDescription.textContent = "Copy Description";
+      copyDescription.className = "btn light";
+      copyDescription.style.fontSize = "12px";
+      copyDescription.textContent = "Copy description";
       copyDescription.onclick = async () => {
         const textToCopy = item.description || "";
         try {
           if (navigator.clipboard && window.isSecureContext) {
             await navigator.clipboard.writeText(textToCopy);
-          } else {
-            const temp = document.createElement("textarea");
-            temp.value = textToCopy;
-            temp.style.position = "fixed";
-            temp.style.opacity = "0";
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand("copy");
-            temp.remove();
           }
           copyDescription.textContent = "Copied!";
-          setTimeout(() => copyDescription.textContent = "Copy Description", 1600);
+          setTimeout(() => copyDescription.textContent = "Copy description", 1500);
         } catch (error) {
           copyDescription.textContent = "Unable to copy";
-          setTimeout(() => copyDescription.textContent = "Copy Description", 1600);
         }
       };
 
@@ -3891,8 +3709,8 @@
       reviewSection.className = "detail-section detail-reviews";
 
       const reviewTitle = document.createElement("h3");
-      reviewTitle.textContent = "⭐ Seller Ratings & Reviews (Tap to expand)";
-      reviewTitle.style.cssText = "cursor:pointer;margin-bottom:0;";
+      reviewTitle.textContent = "⭐ Advertiser Ratings & Reviews (Tap to expand)";
+      reviewTitle.style.cssText = "cursor:pointer;margin-bottom:0;border:none;padding:0;";
 
       const ratingSummary = document.createElement("p");
       ratingSummary.textContent = "Loading ratings...";
@@ -3942,10 +3760,10 @@
         if (reviewData.length) {
           const average = reviewData.reduce((sum, r) => sum + Number(r.rating), 0) / reviewData.length;
           ratingSummary.textContent =
-            "⭐ " + average.toFixed(1) + " out of 5 · " + reviewData.length +
-            (reviewData.length === 1 ? " review" : " reviews");
+            "⭐ " + average.toFixed(1) + " / 5 (" + reviewData.length +
+            (reviewData.length === 1 ? " review)" : " reviews)");
         } else {
-          ratingSummary.textContent = "No reviews yet. Be the first to review this seller!";
+          ratingSummary.textContent = "No reviews yet. Be the first to review this advertiser!";
         }
 
         const reviewerIds = [...new Set(reviewData.map(r => r.reviewer_id))];
@@ -3964,7 +3782,7 @@
 
         reviewData.forEach(r => {
           const card = document.createElement("div");
-          card.style.cssText = "padding:12px 0;border-bottom:1px solid var(--border);";
+          card.style.cssText = "padding:10px 0;border-bottom:1px solid var(--border);";
 
           const name = document.createElement("strong");
           const profile = profileMap[r.reviewer_id];
@@ -3972,11 +3790,11 @@
 
           const stars = document.createElement("p");
           stars.textContent = "⭐".repeat(Number(r.rating));
-          stars.style.margin = "4px 0";
+          stars.style.margin = "3px 0";
 
           const comment = document.createElement("p");
           comment.textContent = r.review || "No written comment.";
-          comment.style.cssText = "font-size:13.5px;line-height:1.5;color:var(--ink-secondary);overflow-wrap:anywhere;";
+          comment.style.cssText = "font-size:13.5px;color:var(--ink-secondary);";
 
           const date = document.createElement("small");
           date.style.color = "var(--muted)";
@@ -3989,18 +3807,14 @@
 
       /* REVIEW FORM */
       const form = document.createElement("form");
-      form.style.cssText = "margin-top:16px;padding:15px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:10px;";
+      form.style.cssText = "margin-top:14px;padding:14px;background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;";
 
       const formTitle = document.createElement("h4");
-      formTitle.textContent = "Write a Seller Review";
+      formTitle.textContent = "Rate this Advertiser";
       formTitle.style.marginBottom = "10px";
 
-      const ratingLabel = document.createElement("label");
-      ratingLabel.textContent = "Your rating";
-      ratingLabel.style.cssText = "display:block;font-weight:700;font-size:13px;margin-bottom:6px;";
-
       const ratingSelect = document.createElement("select");
-      ratingSelect.style.cssText = "width:100%;padding:9px 11px;border:1px solid var(--border-strong);border-radius:8px;background:white;";
+      ratingSelect.style.cssText = "width:100%;padding:9px 11px;border:1px solid var(--border-strong);border-radius:6px;background:white;";
 
       [
         ["5", "⭐⭐⭐⭐⭐ Excellent"],
@@ -4015,34 +3829,21 @@
         ratingSelect.appendChild(option);
       });
 
-      const reviewLabel = document.createElement("label");
-      reviewLabel.textContent = "Your comment";
-      reviewLabel.style.cssText = "display:block;font-weight:700;font-size:13px;margin:12px 0 6px;";
-
       const reviewInput = document.createElement("textarea");
-      reviewInput.placeholder = "Share your experience with this seller...";
+      reviewInput.placeholder = "Write your feedback...";
       reviewInput.maxLength = 1000;
-      reviewInput.style.cssText = "width:100%;min-height:80px;padding:10px;border:1px solid var(--border-strong);border-radius:8px;resize:vertical;";
+      reviewInput.style.cssText = "width:100%;min-height:78px;padding:10px;margin-top:10px;border:1px solid var(--border-strong);border-radius:6px;resize:vertical;";
 
       const submit = document.createElement("button");
       submit.type = "submit";
-      submit.className = "btn primary";
+      submit.className = "btn btn-blue";
       submit.textContent = "Submit Review";
-      submit.style.cssText = "width:100%;margin-top:12px;";
+      submit.style.cssText = "width:100%;margin-top:10px;";
 
       const formMessage = document.createElement("p");
-      formMessage.style.cssText = "font-size:13px;margin-top:10px;line-height:1.5;";
+      formMessage.style.cssText = "font-size:12.5px;margin-top:8px;";
 
-      form.append(
-        formTitle,
-        ratingLabel,
-        ratingSelect,
-        reviewLabel,
-        reviewInput,
-        submit,
-        formMessage
-      );
-
+      form.append(formTitle, ratingSelect, reviewInput, submit, formMessage);
       reviewSection.appendChild(form);
       form.style.display = "none";
 
@@ -4053,39 +3854,27 @@
         formMessage.textContent = "You cannot review your own ad.";
         submit.disabled = true;
       } else {
-        const { data: existing, error: existingError } = await db
+        const { data: existing } = await db
           .from("seller_reviews")
           .select("rating,review")
           .eq("seller_id", item.user_id)
           .eq("reviewer_id", currentUser.id)
           .maybeSingle();
 
-        if (existingError) {
-          formMessage.textContent = "Could not check your previous review: " + existingError.message;
-        } else if (existing) {
+        if (existing) {
           ratingSelect.value = String(existing.rating);
           reviewInput.value = existing.review || "";
-          formTitle.textContent = "Update Your Seller Review";
+          formTitle.textContent = "Update Your Review";
           submit.textContent = "Update Review";
         }
       }
 
       form.onsubmit = async e => {
         e.preventDefault();
-
-        if (!currentUser) {
-          formMessage.textContent = "Please log in first.";
-          return;
-        }
-
-        if (currentUser.id === item.user_id) {
-          formMessage.textContent = "You cannot review yourself.";
-          return;
-        }
+        if (!currentUser || currentUser.id === item.user_id) return;
 
         submit.disabled = true;
         submit.textContent = "Submitting...";
-        formMessage.textContent = "";
 
         try {
           const { error } = await db
@@ -4099,9 +3888,8 @@
 
           if (error) throw error;
 
-          formMessage.style.color = "#10a352";
-          formMessage.textContent = "Your review was saved successfully!";
-
+          formMessage.style.color = "#22a947";
+          formMessage.textContent = "Review saved!";
           await loadReviews();
           submit.textContent = "Update Review";
         } catch (error) {
@@ -4115,163 +3903,209 @@
       await loadReviews();
     }
 
-    /* RENDER PRODUCTS */
+    /* BUILD SINGLE LISTING CARD WITH LAZY IMAGE LOADING */
+    function createListingCard(item) {
+      const card = document.createElement("article");
+      card.className = "product";
+
+      const media = document.createElement("div");
+      media.className = "product-media is-loading";
+
+      const placeholderUrl = "https://placehold.co/500x375/e9eef5/718096?text=Nepal+Bazaar";
+      const targetSrc = item.image_urls?.[0] || placeholderUrl;
+
+      const img = document.createElement("img");
+      img.className = "lazy-img";
+      img.alt = item.title;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.dataset.src = targetSrc;
+
+      img.onload = () => {
+        img.classList.add("loaded");
+        media.classList.remove("is-loading");
+      };
+
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = placeholderUrl;
+        img.classList.add("loaded");
+        media.classList.remove("is-loading");
+      };
+
+      imageLazyObserver.observe(img);
+
+      const condText = item.condition || "Used";
+      const condBadge = document.createElement("span");
+      condBadge.className = "condition-pill" + (condText.toLowerCase() === "new" ? " is-new" : "");
+      condBadge.textContent = condText;
+
+      media.append(img, condBadge);
+
+      if (Array.isArray(item.image_urls) && item.image_urls.length > 1) {
+        const photoCount = document.createElement("span");
+        photoCount.className = "os-photo-count";
+        photoCount.textContent = "📷 " + item.image_urls.length;
+        media.appendChild(photoCount);
+      }
+
+      const info = document.createElement("div");
+      info.className = "product-info";
+
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent = money(item.price);
+
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+
+      const desc = document.createElement("p");
+      desc.className = "os-card-desc";
+      desc.textContent = item.description || "Contact advertiser for full details.";
+
+      const tags = document.createElement("div");
+      tags.className = "os-card-tags";
+      const catTag = document.createElement("span");
+      catTag.className = "os-tag";
+      catTag.textContent = item.category || "Other";
+      tags.appendChild(catTag);
+
+      if (item.specifications && typeof item.specifications === "object") {
+        Object.values(item.specifications).filter(Boolean).slice(0, 2).forEach(val => {
+          const t = document.createElement("span");
+          t.className = "os-tag";
+          t.textContent = val;
+          tags.appendChild(t);
+        });
+      }
+
+      const location = document.createElement("div");
+      location.className = "location";
+      location.textContent = "📍 " + (item.location || "Nepal");
+
+      const sellerRow = document.createElement("div");
+      sellerRow.className = "seller-row";
+
+      const sellerWrap = document.createElement("div");
+      sellerWrap.style.cssText = "display:flex;align-items:center;min-width:0;overflow:hidden;";
+
+      if (item.seller) {
+        const name = document.createElement("span");
+        name.textContent = item.seller.full_name || item.seller.username || "User";
+        name.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+
+        if (item.seller.is_verified) {
+          name.className = "verified-name-frame";
+          const badge = document.createElement("span");
+          badge.className = "verified-badge";
+          badge.textContent = "✓";
+          sellerWrap.append(name, badge);
+        } else {
+          sellerWrap.appendChild(name);
+        }
+      } else {
+        sellerWrap.textContent = "Advertiser";
+      }
+
+      const chatBtn = document.createElement("button");
+      chatBtn.type = "button";
+      chatBtn.className = "os-quick-chat";
+      chatBtn.textContent = "💬 Chat";
+      chatBtn.onclick = e => {
+        e.preventDefault();
+        e.stopPropagation();
+        startConversation(item);
+      };
+
+      sellerRow.append(sellerWrap, chatBtn);
+
+      const heart = document.createElement("button");
+      heart.className = "heart";
+      heart.textContent = favoriteIds.has(item.id) ? "♥" : "♡";
+      heart.setAttribute("aria-label", "Favorite");
+
+      heart.onclick = async e => {
+        e.preventDefault();
+        e.stopPropagation();
+        await toggleFavorite(item, heart);
+      };
+
+      info.append(price, title, desc, tags, location, sellerRow);
+      card.append(media, heart, info);
+
+      if (currentUser && item.user_id === currentUser.id) {
+        const editButton = document.createElement("button");
+        editButton.textContent = "✏️";
+        editButton.className = "edit-listing";
+        editButton.setAttribute("aria-label", "Edit product");
+
+        editButton.onclick = e => {
+          e.preventDefault();
+          e.stopPropagation();
+          openEditListing(item);
+        };
+
+        card.appendChild(editButton);
+      }
+
+      card.onclick = () => {
+        showProductDetails(item);
+      };
+
+      return card;
+    }
+
+    /* RENDER LISTINGS IN LAZY BATCHES */
+    function appendNextListingBatch() {
+      const list = $("product-list");
+      const footer = $("lazy-load-footer");
+      const nextSlice = filteredListingsCache.slice(renderedCount, renderedCount + LAZY_BATCH_SIZE);
+
+      nextSlice.forEach(item => {
+        list.appendChild(createListingCard(item));
+      });
+
+      renderedCount += nextSlice.length;
+
+      if (renderedCount < filteredListingsCache.length) {
+        footer.hidden = false;
+      } else {
+        footer.hidden = true;
+      }
+    }
+
     function renderListings(items) {
       const list = $("product-list");
+      const footer = $("lazy-load-footer");
+      list.replaceChildren();
+
+      filteredListingsCache = items;
+      renderedCount = 0;
+
       const countLabel = $("results-count-label");
       if (countLabel) {
         countLabel.textContent = items.length + (items.length === 1 ? " ad" : " ads");
       }
 
-      list.replaceChildren();
-
       if (!items.length) {
+        footer.hidden = true;
         const empty = document.createElement("div");
         empty.className = "empty";
-        empty.textContent = "No ads found matching your search criteria.";
+        empty.textContent = "No classified ads found matching your search or filters.";
         list.appendChild(empty);
         return;
       }
 
-      items.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "product";
-
-        const media = document.createElement("div");
-        media.className = "product-media";
-
-        const img = document.createElement("img");
-        img.alt = item.title;
-        img.src = item.image_urls?.[0] || "https://placehold.co/500x375/f2f4f7/6b7280?text=Nepal+Bazaar";
-        img.onerror = () => {
-          img.onerror = null;
-          img.src = "https://placehold.co/500x375/f2f4f7/6b7280?text=Nepal+Bazaar";
-        };
-
-        const condText = item.condition || "Used";
-        const condBadge = document.createElement("span");
-        condBadge.className = "condition-pill" + (condText.toLowerCase() === "new" ? " is-new" : "");
-        condBadge.textContent = condText;
-
-        media.append(img, condBadge);
-
-        if (Array.isArray(item.image_urls) && item.image_urls.length > 1) {
-          const photoBadge = document.createElement("span");
-          photoBadge.className = "photo-count-badge";
-          photoBadge.textContent = "📷 " + item.image_urls.length;
-          media.appendChild(photoBadge);
-        }
-
-        const info = document.createElement("div");
-        info.className = "product-info";
-
-        const catTag = document.createElement("div");
-        catTag.className = "os-card-cat";
-        catTag.textContent = item.category || "Other";
-
-        const title = document.createElement("h3");
-        title.textContent = item.title;
-
-        const descSnippet = document.createElement("p");
-        descSnippet.className = "os-card-desc-snippet";
-        descSnippet.textContent = item.description || "Click to view full details and specifications.";
-
-        const price = document.createElement("div");
-        price.className = "price";
-        price.textContent = money(item.price);
-
-        const location = document.createElement("div");
-        location.className = "location";
-        location.textContent = "📍 " + (item.location || "Nepal");
-
-        const sellerRow = document.createElement("div");
-        sellerRow.className = "seller-row";
-
-        const sellerLeft = document.createElement("div");
-        sellerLeft.style.cssText = "display:flex;align-items:center;min-width:0;overflow:hidden;";
-
-        if (item.seller) {
-          const name = document.createElement("span");
-          name.textContent = item.seller.full_name || item.seller.username || "Seller";
-          name.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
-
-          if (item.seller.is_verified) {
-            name.className = "verified-name-frame";
-            const badge = document.createElement("span");
-            badge.className = "verified-badge";
-            badge.textContent = "✓";
-            sellerLeft.append(name, badge);
-          } else {
-            sellerLeft.appendChild(name);
-          }
-        } else {
-          sellerLeft.textContent = "Seller";
-        }
-
-        const chatTag = document.createElement("span");
-        chatTag.className = "os-chat-pill-mini";
-        chatTag.textContent = "Chat";
-
-        sellerRow.append(sellerLeft, chatTag);
-
-        const heart = document.createElement("button");
-        heart.className = "heart";
-        heart.textContent = favoriteIds.has(item.id) ? "♥" : "♡";
-        heart.setAttribute("aria-label", "Favorite");
-
-        heart.onclick = async e => {
-          e.preventDefault();
-          e.stopPropagation();
-          await toggleFavorite(item, heart);
-        };
-
-        info.append(catTag, title, descSnippet, price, location, sellerRow);
-        card.append(media, heart, info);
-
-        /* EDIT BUTTON FOR MY PRODUCTS */
-        if (currentUser && item.user_id === currentUser.id) {
-          const editButton = document.createElement("button");
-          editButton.textContent = "✏️";
-          editButton.className = "edit-listing";
-          editButton.setAttribute("aria-label", "Edit product");
-
-          editButton.onclick = e => {
-            e.preventDefault();
-            e.stopPropagation();
-            openEditListing(item);
-          };
-
-          card.appendChild(editButton);
-        }
-
-        card.onclick = () => {
-          showProductDetails(item);
-        };
-
-        list.appendChild(card);
-      });
+      appendNextListingBatch();
     }
 
-    /* GRID / LIST VIEW SWITCHER */
-    $("view-grid-btn").addEventListener("click", () => {
-      $("product-list").classList.remove("list-view");
-      $("view-grid-btn").classList.add("active");
-      $("view-list-btn").classList.remove("active");
-    });
-
-    $("view-list-btn").addEventListener("click", () => {
-      $("product-list").classList.add("list-view");
-      $("view-list-btn").classList.add("active");
-      $("view-grid-btn").classList.remove("active");
-    });
-
-    /* SORT SELECT */
-    $("sort-select").addEventListener("change", applyAllFilters);
+    $("load-more-btn").addEventListener("click", appendNextListingBatch);
+    feedLazyObserver.observe($("lazy-sentinel"));
 
     /* OPEN EDIT LISTING */
     function openEditListing(item) {
       if (!currentUser || item.user_id !== currentUser.id) {
-        alert("You can only edit your own products.");
+        alert("You can only edit your own ads.");
         return;
       }
 
@@ -4329,14 +4163,10 @@
         const userIds = [...new Set(allListings.map(item => item.user_id).filter(Boolean))];
 
         if (userIds.length) {
-          const { data: profiles, error: profileError } = await db
+          const { data: profiles } = await db
             .from("profiles")
             .select("id,username,full_name,location,is_verified")
             .in("id", userIds);
-
-          if (profileError) {
-            console.error("Seller profiles:", profileError.message);
-          }
 
           const profileMap = {};
           (profiles || []).forEach(profile => {
@@ -4351,7 +4181,6 @@
         trendingOrder = [];
         applyAllFilters();
       } catch (error) {
-        console.error("Loading error:", error);
         $("product-list").innerHTML = "";
         const errorBox = document.createElement("div");
         errorBox.className = "empty";
@@ -4360,7 +4189,7 @@
       }
     }
 
-    /* SEARCH AND LOCATION FILTERS */
+    /* SEARCH RESULTS DROPDOWN */
     function renderSearchResults(items) {
       const box = $("search-results");
       const query = $("search").value.trim();
@@ -4382,12 +4211,13 @@
 
       box.style.padding = "0";
 
-      items.slice(0, 10).forEach(item => {
+      items.slice(0, 8).forEach(item => {
         const result = document.createElement("div");
         result.className = "search-result-item";
 
         const img = document.createElement("img");
         img.src = item.image_urls?.[0] || "https://placehold.co/100x100?text=Ad";
+        img.loading = "lazy";
 
         const info = document.createElement("div");
 
@@ -4417,22 +4247,11 @@
       }
     });
 
-    /* CATEGORY FILTERS & TABS */
+    /* CATEGORY FILTERS, TOP STRIP & TABS */
     let activeProductTab = "trending";
     let trendingOrder = [];
 
     function applyProductTab(items) {
-      const sortMode = $("sort-select")?.value || "default";
-      if (sortMode === "newest") {
-        return [...items].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-      }
-      if (sortMode === "price-asc") {
-        return [...items].sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
-      }
-      if (sortMode === "price-desc") {
-        return [...items].sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
-      }
-
       if (activeProductTab === "latest") {
         return [...items].sort((a, b) =>
           new Date(b.created_at) - new Date(a.created_at)
@@ -4469,7 +4288,7 @@
 
     let selectedCategory = "";
 
-    /* TOP FILTER PANEL */
+    /* FILTER PANEL */
     const filterPanel = $("filter-panel");
     const filterToggle = $("filter-toggle");
 
@@ -4509,7 +4328,6 @@
         return;
       }
       selectedCategory = $("category-filter").value;
-      $("header-cat-select").value = selectedCategory;
       syncCategoryHighlight();
       applyAllFilters();
       updateFilterCount();
@@ -4518,7 +4336,6 @@
 
     $("filter-reset").addEventListener("click", () => {
       ["category-filter", "province-filter", "location-search-filter", "condition-filter", "min-price-filter", "max-price-filter"].forEach(id => $(id).value = "");
-      $("header-cat-select").value = "";
       $("district-filter").innerHTML = '<option value="">All Districts</option>';
       $("district-filter").disabled = true;
       selectedCategory = "";
@@ -4537,7 +4354,7 @@
       document.querySelectorAll("#category-list .category").forEach(el => {
         el.classList.toggle("active-cat", selectedCategory && el.dataset.category === selectedCategory);
       });
-      document.querySelectorAll("#quick-strip .os-strip-pill").forEach(el => {
+      document.querySelectorAll("#os-top-strip .os-strip-item").forEach(el => {
         el.classList.toggle("active", el.dataset.stripCat === selectedCategory);
       });
     }
@@ -4545,20 +4362,20 @@
     function quickSelectCategory(cat) {
       selectedCategory = cat;
       $("category-filter").value = cat;
-      $("header-cat-select").value = cat;
       syncCategoryHighlight();
       updateFilterCount();
       applyAllFilters();
     }
 
-    $("header-cat-select").addEventListener("change", e => {
-      quickSelectCategory(e.target.value);
-    });
+    function quickSelectProvince(prov) {
+      $("province-filter").value = prov;
+      $("province-filter").dispatchEvent(new Event("change"));
+    }
 
-    $("quick-strip").addEventListener("click", e => {
-      const btn = e.target.closest("[data-strip-cat]");
-      if (!btn) return;
-      quickSelectCategory(btn.dataset.stripCat);
+    $("os-top-strip").addEventListener("click", e => {
+      const item = e.target.closest("[data-strip-cat]");
+      if (!item) return;
+      quickSelectCategory(item.dataset.stripCat);
       $("products").scrollIntoView({ behavior: "smooth" });
     });
 
@@ -4572,12 +4389,6 @@
       const maxRaw = $("max-price-filter").value.trim();
       const minPrice = minRaw === "" ? null : Number(minRaw);
       const maxPrice = maxRaw === "" ? null : Number(maxRaw);
-      const filterError = $("filter-error");
-      if (filterError) {
-        filterError.textContent = (minPrice !== null && maxPrice !== null && minPrice > maxPrice)
-          ? "Minimum price cannot be higher than maximum price."
-          : "";
-      }
 
       const filtered = allListings.filter(item => {
         const location = (item.location || "").toLowerCase();
@@ -4603,7 +4414,7 @@
       });
 
       $("product-heading").textContent =
-        selectedCategory ? selectedCategory + " Ads in Nepal" : (query ? "Search Results" : "Fresh Recommendations");
+        selectedCategory ? selectedCategory + " in Nepal" : (query ? "Search Results" : "Featured & Fresh Ads");
 
       const displayed = applyProductTab(filtered);
       renderListings(displayed);
@@ -4615,9 +4426,7 @@
       if (!category) return;
 
       const clicked = category.dataset.category;
-      const nextCat = selectedCategory === clicked ? "" : clicked;
-      quickSelectCategory(nextCat);
-
+      quickSelectCategory(selectedCategory === clicked ? "" : clicked);
       $("products").scrollIntoView({ behavior: "smooth" });
     });
 
@@ -4627,15 +4436,13 @@
       $("province-filter").value = "";
       $("district-filter").innerHTML = '<option value="">All Districts</option>';
       $("district-filter").disabled = true;
-      ["category-filter", "condition-filter", "min-price-filter", "max-price-filter"].forEach(id => $(id).value = "");
-      $("header-cat-select").value = "";
-      $("sort-select").value = "default";
+      ["category-filter", "location-search-filter", "condition-filter", "min-price-filter", "max-price-filter"].forEach(id => $(id).value = "");
       $("filter-error").textContent = "";
       updateFilterCount();
 
       selectedCategory = "";
       syncCategoryHighlight();
-      $("product-heading").textContent = "Fresh Recommendations";
+      $("product-heading").textContent = "Featured & Fresh Ads";
 
       applyAllFilters();
       $("search-results").style.display = "none";
@@ -4644,7 +4451,7 @@
     /* EDIT PRODUCT SPECIFICATIONS */
     const editSpecificationContainer = document.createElement("div");
     editSpecificationContainer.style.cssText =
-      "margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-subtle);";
+      "margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface-alt);";
 
     const editSpecificationHeading = document.createElement("strong");
     editSpecificationHeading.textContent = "Ad Specifications";
@@ -4675,7 +4482,7 @@
         input.dataset.specKey = field;
         input.value = saved[field] || "";
         input.style.cssText =
-          "width:100%;padding:9px 11px;border:1px solid var(--border-strong);border-radius:8px;background:white;font-size:13px;";
+          "width:100%;padding:9px 11px;border:1px solid var(--border-strong);border-radius:6px;background:white;font-size:13px;";
         editSpecificationInputs.appendChild(input);
       });
     }
@@ -4709,14 +4516,14 @@
     const specificationContainer = document.createElement("div");
     specificationContainer.id = "listing-specifications";
     specificationContainer.style.cssText =
-      "margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-subtle);";
+      "margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface-alt);";
 
     const specificationHeading = document.createElement("strong");
     specificationHeading.textContent = "Ad Specifications";
     specificationHeading.style.fontSize = "13.5px";
 
     const specificationNote = document.createElement("p");
-    specificationNote.textContent = "Fill in relevant details to help buyers find your ad faster.";
+    specificationNote.textContent = "Fill in details so buyers can find your ad easily.";
     specificationNote.style.cssText = "font-size:12px;color:var(--muted);margin:3px 0 10px;";
 
     const specificationInputs = document.createElement("div");
@@ -4741,7 +4548,7 @@
         input.placeholder = field;
         input.dataset.specKey = field;
         input.style.cssText =
-          "width:100%;padding:9px 11px;border:1px solid var(--border-strong);border-radius:8px;background:white;font-size:13px;";
+          "width:100%;padding:9px 11px;border:1px solid var(--border-strong);border-radius:6px;background:white;font-size:13px;";
         specificationInputs.appendChild(input);
       });
     }
@@ -4773,7 +4580,6 @@
         remove.type = "button";
         remove.className = "image-preview-remove";
         remove.textContent = "×";
-        remove.setAttribute("aria-label", "Remove photo " + (index + 1));
         remove.addEventListener("click", () => {
           selectedListingFiles.splice(index, 1);
           syncListingPhotoInput();
@@ -4794,7 +4600,7 @@
       const newlySelected = Array.from(e.target.files || []);
       const combined = [...selectedListingFiles, ...newlySelected];
       if (combined.length > 8) {
-        setMessage("listing-message", "You can add up to 8 photos. Remove a photo before adding more.");
+        setMessage("listing-message", "You can add up to 8 photos.");
         syncListingPhotoInput();
         return;
       }
@@ -4808,7 +4614,7 @@
       selectedListingFiles = combined;
       syncListingPhotoInput();
       renderListingPhotoPreview();
-      setMessage("listing-message", selectedListingFiles.length + " photo(s) ready to upload.", false);
+      setMessage("listing-message", selectedListingFiles.length + " photo(s) ready.", false);
     });
 
     $("listing-form").addEventListener("submit", async e => {
@@ -4826,23 +4632,9 @@
         setMessage("listing-message", "Please choose at least one photo.");
         return;
       }
-      if (files.length > 8) {
-        setMessage("listing-message", "You can upload up to 8 photos.");
-        return;
-      }
-      for (const file of files) {
-        if (!file.type.startsWith("image/")) {
-          setMessage("listing-message", "Please select image files only.");
-          return;
-        }
-        if (file.size > 5 * 1024 * 1024) {
-          setMessage("listing-message", "Each image must be smaller than 5 MB.");
-          return;
-        }
-      }
 
       button.disabled = true;
-      button.textContent = "Publishing Ad...";
+      button.textContent = "Uploading photos...";
       const uploadedPaths = [];
       try {
         const imageUrls = [];
@@ -4902,7 +4694,7 @@
         syncListingPhotoInput();
         renderListingPhotoPreview();
         hideModal("sell-modal");
-        $("product-heading").textContent = "Fresh Recommendations";
+        $("product-heading").textContent = "Featured & Fresh Ads";
         $("search").value = "";
         selectedCategory = "";
         syncCategoryHighlight();
@@ -4910,15 +4702,13 @@
         $("products").scrollIntoView({ behavior: "smooth" });
         alert("Your ad is now live!");
       } catch (error) {
-        console.error("Publish error:", error);
         if (uploadedPaths.length) {
-          const { error: cleanupError } = await db.storage.from("product-images").remove(uploadedPaths);
-          if (cleanupError) console.warn("Uploaded image cleanup:", cleanupError.message);
+          await db.storage.from("product-images").remove(uploadedPaths);
         }
         setMessage("listing-message", error.message);
       } finally {
         button.disabled = false;
-        button.textContent = "Publish Ad Now";
+        button.textContent = "Publish Free Ad";
       }
     });
 
@@ -5004,10 +4794,8 @@
         await loadListings();
         alert("Your ad has been updated!");
       } catch (error) {
-        console.error("Edit listing error:", error);
         if (uploadedPaths.length) {
-          const { error: cleanupError } = await db.storage.from("product-images").remove(uploadedPaths);
-          if (cleanupError) console.warn("Edited image cleanup:", cleanupError.message);
+          await db.storage.from("product-images").remove(uploadedPaths);
         }
         setMessage("edit-message", error.message);
       } finally {
@@ -5020,7 +4808,7 @@
     async function openChat() {
       if (!currentUser) {
         openAuth();
-        setMessage("auth-message", "Please log in to open Chats.");
+        setMessage("auth-message", "Please log in to use Chat.");
         return;
       }
 
@@ -5030,7 +4818,7 @@
       $("chat-form").style.display = "none";
 
       const body = $("chat-body");
-      body.textContent = "Loading your conversations...";
+      body.textContent = "Loading conversations...";
 
       const { data: conversations, error } = await db
         .from("conversations")
@@ -5039,66 +4827,34 @@
         .order("created_at", { ascending: false });
 
       if (error) {
-        body.textContent = "Unable to load conversations. Please try again.";
-        console.error(error);
+        body.textContent = "Unable to load conversations.";
         return;
       }
 
       if (!conversations || !conversations.length) {
         body.innerHTML = "";
         const empty = document.createElement("div");
-        empty.style.cssText = "text-align:center;padding:55px 15px;color:var(--muted);";
-        empty.textContent = "💬 No chats yet. Click 'Chat with Seller' on any ad to start messaging.";
+        empty.style.cssText = "text-align:center;padding:50px 15px;color:var(--muted);";
+        empty.textContent = "💬 No conversations yet. Click 'Chat' on any ad to message the seller.";
         body.appendChild(empty);
         return;
       }
 
-      const listingIds = [
-        ...new Set(conversations.map(c => c.listing_id).filter(Boolean))
-      ];
-
-      const userIds = [
-        ...new Set(conversations.map(c =>
-          c.buyer_id === currentUser.id ? c.seller_id : c.buyer_id
-        ))
-      ];
-
+      const listingIds = [...new Set(conversations.map(c => c.listing_id).filter(Boolean))];
+      const userIds = [...new Set(conversations.map(c => c.buyer_id === currentUser.id ? c.seller_id : c.buyer_id))];
       const conversationIds = conversations.map(c => c.id);
 
       const [listingResult, profileResult, messageResult] = await Promise.all([
-        db.from("listings")
-          .select("id,title,image_urls")
-          .in("id", listingIds),
-
-        db.from("profiles")
-          .select("id,username,full_name,avatar_url")
-          .in("id", userIds),
-
-        db.from("messages")
-          .select("conversation_id,content,created_at,sender_id")
-          .in("conversation_id", conversationIds)
-          .order("created_at", { ascending: false })
+        db.from("listings").select("id,title,image_urls").in("id", listingIds),
+        db.from("profiles").select("id,username,full_name,avatar_url").in("id", userIds),
+        db.from("messages").select("conversation_id,content,created_at,sender_id").in("conversation_id", conversationIds).order("created_at", { ascending: false })
       ]);
 
-      if (listingResult.error || profileResult.error || messageResult.error) {
-        console.error(
-          listingResult.error,
-          profileResult.error,
-          messageResult.error
-        );
-        body.textContent = "Could not load all chat details. Please try again.";
-        return;
-      }
-
       const listingMap = {};
-      (listingResult.data || []).forEach(item => {
-        listingMap[item.id] = item;
-      });
+      (listingResult.data || []).forEach(item => { listingMap[item.id] = item; });
 
       const profileMap = {};
-      (profileResult.data || []).forEach(profile => {
-        profileMap[profile.id] = profile;
-      });
+      (profileResult.data || []).forEach(profile => { profileMap[profile.id] = profile; });
 
       const latestMessageMap = {};
       (messageResult.data || []).forEach(message => {
@@ -5113,7 +4869,7 @@
       search.type = "text";
       search.placeholder = "🔍 Search chats...";
       search.style.cssText =
-        "width:100%;padding:11px 14px;border:1px solid var(--border-strong);border-radius:10px;margin-bottom:12px;background:white;font-size:14px;outline:none;";
+        "width:100%;padding:10px 14px;border:1px solid var(--border-strong);border-radius:8px;margin-bottom:12px;background:white;font-size:13.5px;outline:none;";
 
       body.appendChild(search);
 
@@ -5121,28 +4877,415 @@
       body.appendChild(list);
 
       conversations.forEach(conversation => {
-        const otherUserId =
-          conversation.buyer_id === currentUser.id
-            ? conversation.seller_id
-            : conversation.buyer_id;
-
+        const otherUserId = conversation.buyer_id === currentUser.id ? conversation.seller_id : conversation.buyer_id;
         const profile = profileMap[otherUserId] || {};
         const listing = listingMap[conversation.listing_id] || {};
         const latest = latestMessageMap[conversation.id];
-
-        const name =
-          profile.full_name ||
-          profile.username ||
-          "Nepal Bazaar User";
+        const name = profile.full_name || profile.username || "Nepal Bazaar User";
 
         const card = document.createElement("button");
         card.className = "chat-list-item";
-        card.style.cssText =
-          "display:flex;align-items:center;gap:12px;width:100%;text-align:left;";
+        card.style.cssText = "display:flex;align-items:center;gap:12px;width:100%;text-align:left;";
 
         const avatar = document.createElement("div");
         avatar.style.cssText =
-          "width:46px;height:46px;min-width:46px;border-radius:50%;background:var(--os-blue-soft);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--os-blue);overflow:hidden;";
+          "width:44px;height:44px;min-width:44px;border-radius:50%;background:var(--os-blue-soft);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--os-blue);overflow:hidden;";
 
         if (profile.avatar_url) {
-          const
+          const image = document.createElement("img");
+          image.src = profile.avatar_url;
+          image.alt = "";
+          image.style.cssText = "width:100%;height:100%;object-fit:cover;";
+          avatar.appendChild(image);
+        } else {
+          avatar.textContent = name.charAt(0).toUpperCase();
+        }
+
+        const info = document.createElement("div");
+        info.style.cssText = "flex:1;min-width:0;";
+
+        const top = document.createElement("div");
+        top.style.cssText = "display:flex;justify-content:space-between;gap:8px;align-items:center;";
+
+        const userName = document.createElement("strong");
+        userName.textContent = name;
+        userName.style.cssText = "font-size:14.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+
+        const time = document.createElement("small");
+        time.style.cssText = "color:var(--muted);font-size:11px;white-space:nowrap;";
+        if (latest) {
+          time.textContent = new Date(latest.created_at).toLocaleDateString();
+        }
+
+        top.append(userName, time);
+
+        const product = document.createElement("div");
+        product.textContent = "📦 " + (listing.title || "Ad conversation");
+        product.style.cssText =
+          "font-size:12px;font-weight:700;color:var(--os-blue);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+
+        const preview = document.createElement("div");
+        preview.textContent = latest
+          ? (latest.sender_id === currentUser.id ? "You: " : "") + latest.content
+          : "Start chatting";
+        preview.style.cssText =
+          "font-size:12.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+
+        info.append(top, product, preview);
+        card.append(avatar, info);
+
+        card.addEventListener("click", () => {
+          openExistingConversation(conversation.id);
+        });
+
+        list.appendChild(card);
+      });
+
+      search.addEventListener("input", () => {
+        const query = search.value.toLowerCase().trim();
+        Array.from(list.children).forEach(card => {
+          card.style.display = card.textContent.toLowerCase().includes(query) ? "flex" : "none";
+        });
+      });
+    }
+
+    $("chat-top").onclick = openChat;
+    $("chat-mobile").onclick = e => {
+      e.preventDefault();
+      openChat();
+    };
+    $("chat-close").onclick = () => {
+      $("chat-modal").classList.remove("open");
+    };
+
+    /* LOAD CHAT MESSAGES */
+    async function loadChatMessages(conversationId) {
+      const body = $("chat-body");
+      body.textContent = "Loading messages...";
+
+      const { data, error } = await db
+        .from("messages")
+        .select("id,sender_id,content,created_at,attachment_path,attachment_name,attachment_mime")
+        .eq("conversation_id", conversationId)
+        .order("created_at", { ascending: true });
+
+      if (error) {
+        body.textContent = "Could not load messages: " + error.message;
+        return;
+      }
+
+      body.textContent = "";
+
+      if (!data || data.length === 0) {
+        body.textContent = "No messages yet. Say hello!";
+      }
+
+      for (const message of (data || [])) {
+        const bubble = document.createElement("div");
+        bubble.className = "chat-message";
+
+        if (message.sender_id === currentUser.id) {
+          bubble.classList.add("mine");
+        }
+
+        if (message.content) {
+          const text = document.createElement("div");
+          text.textContent = message.content;
+          bubble.appendChild(text);
+        }
+
+        if (message.attachment_path) {
+          const { data: fileData, error: fileError } = await db.storage
+            .from("chat-files")
+            .createSignedUrl(message.attachment_path, 3600);
+
+          if (!fileError && fileData) {
+            if (message.attachment_mime?.startsWith("image/")) {
+              const img = document.createElement("img");
+              img.src = fileData.signedUrl;
+              img.loading = "lazy";
+              img.alt = message.attachment_name || "Chat image";
+              img.style.cssText = "max-width:100%;max-height:280px;border-radius:8px;display:block;margin-top:5px;";
+              bubble.appendChild(img);
+            } else {
+              const link = document.createElement("a");
+              link.href = fileData.signedUrl;
+              link.target = "_blank";
+              link.rel = "noopener";
+              link.style.textDecoration = "underline";
+              link.textContent = "📎 " + (message.attachment_name || "Download attachment");
+              bubble.appendChild(link);
+            }
+          }
+        }
+
+        body.appendChild(bubble);
+      }
+
+      body.scrollTop = body.scrollHeight;
+      $("chat-form").style.display = "flex";
+    }
+
+    /* SEND CHAT MESSAGE */
+    async function sendChatMessage(conversationId) {
+      const input = $("chat-input");
+      const fileInput = $("chat-file");
+
+      const content = input.value.trim();
+      const file = fileInput.files[0];
+
+      if (!content && !file) return;
+
+      const sendButton = $("chat-send");
+      sendButton.disabled = true;
+      sendButton.textContent = "…";
+
+      try {
+        let attachment = {};
+
+        if (file) {
+          if (file.size > 10 * 1024 * 1024) {
+            throw new Error("Attachment must be smaller than 10 MB.");
+          }
+
+          const path = conversationId + "/" + currentUser.id + "/" + crypto.randomUUID() + "-" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+          const { error: uploadError } = await db.storage
+            .from("chat-files")
+            .upload(path, file, {
+              contentType: file.type || "application/octet-stream",
+              upsert: false
+            });
+
+          if (uploadError) throw uploadError;
+
+          attachment = {
+            attachment_path: path,
+            attachment_name: file.name,
+            attachment_mime: file.type
+          };
+        }
+
+        const { error } = await db.from("messages").insert({
+          conversation_id: conversationId,
+          sender_id: currentUser.id,
+          content: content,
+          ...attachment
+        });
+
+        if (error) throw error;
+
+        input.value = "";
+        fileInput.value = "";
+
+        await loadChatMessages(conversationId);
+      } catch (error) {
+        alert("Message failed: " + error.message);
+      } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = "➤";
+      }
+    }
+
+    /* OPEN EXISTING CONVERSATION */
+    async function openExistingConversation(conversationId) {
+      const { data: conversation, error } = await db
+        .from("conversations")
+        .select("id,listing_id,buyer_id,seller_id")
+        .eq("id", conversationId)
+        .single();
+
+      if (error) {
+        alert("Could not open conversation: " + error.message);
+        return;
+      }
+
+      currentConversationId = conversation.id;
+      const otherUserId = conversation.buyer_id === currentUser.id ? conversation.seller_id : conversation.buyer_id;
+
+      const { data: chatUser } = await db
+        .from("profiles")
+        .select("id,username,full_name,avatar_url")
+        .eq("id", otherUserId)
+        .single();
+
+      if (chatSubscription) {
+        await db.removeChannel(chatSubscription);
+        chatSubscription = null;
+      }
+
+      const heading = $("chat-heading");
+      heading.replaceChildren();
+
+      const backButton = document.createElement("button");
+      backButton.textContent = "←";
+      backButton.className = "btn light";
+      backButton.style.cssText = "font-size:16px;padding:4px 10px;";
+      backButton.onclick = () => openChat();
+
+      const avatar = document.createElement("img");
+      avatar.src = chatUser?.avatar_url || "https://placehold.co/100x100?text=User";
+      avatar.alt = "";
+      avatar.style.cssText = "width:34px;height:34px;border-radius:50%;object-fit:cover;";
+
+      const name = document.createElement("strong");
+      name.textContent = chatUser?.full_name || chatUser?.username || "Nepal Bazaar User";
+      name.style.cssText = "flex:1;font-size:14.5px;color:#fff;";
+
+      heading.append(backButton, avatar, name);
+      heading.style.cssText = "display:flex;align-items:center;gap:10px;flex:1;";
+      $("chat-input").value = "";
+      $("chat-file").value = "";
+      $("chat-form").style.display = "flex";
+
+      await loadChatMessages(conversation.id);
+
+      chatSubscription = db
+        .channel("chat-" + conversation.id)
+        .on("postgres_changes", {
+          event: "INSERT",
+          schema: "public",
+          table: "messages",
+          filter: "conversation_id=eq." + conversation.id
+        }, async payload => {
+          if (payload.new.sender_id !== currentUser.id) {
+            const badge = $("chat-unread");
+            badge.textContent = Number(badge.textContent || 0) + 1;
+          }
+          await loadChatMessages(conversation.id);
+        })
+        .subscribe();
+
+      $("chat-form").onsubmit = async e => {
+        e.preventDefault();
+        await sendChatMessage(conversation.id);
+      };
+    }
+
+    /* START NEW CONVERSATION */
+    async function startConversation(item) {
+      if (!currentUser) {
+        openAuth();
+        setMessage("auth-message", "Please log in to chat with the advertiser.");
+        return;
+      }
+
+      if (item.user_id === currentUser.id) {
+        alert("This is your own ad.");
+        return;
+      }
+
+      $("chat-modal").classList.add("open");
+      $("chat-heading").textContent = "💬 Chats";
+      $("chat-body").textContent = "Opening chat...";
+
+      let { data: conversation, error } = await db
+        .from("conversations")
+        .select("id")
+        .eq("listing_id", item.id)
+        .eq("buyer_id", currentUser.id)
+        .maybeSingle();
+
+      if (error) {
+        $("chat-body").textContent = "Could not open chat: " + error.message;
+        return;
+      }
+
+      if (!conversation) {
+        const result = await db
+          .from("conversations")
+          .insert({
+            listing_id: item.id,
+            buyer_id: currentUser.id,
+            seller_id: item.user_id
+          })
+          .select("id")
+          .single();
+
+        if (result.error) {
+          $("chat-body").textContent = "Could not start chat: " + result.error.message;
+          return;
+        }
+
+        conversation = result.data;
+      }
+
+      await openExistingConversation(conversation.id);
+    }
+
+    /* START APPLICATION */
+    async function startApp() {
+      try {
+        if (!window.supabase) {
+          throw new Error("Supabase library did not load. Please refresh.");
+        }
+
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const { data, error } = await db.auth.getSession();
+        if (error) throw error;
+
+        currentUser = data.session?.user || null;
+        updateAccount();
+
+        db.auth.onAuthStateChange((_event, session) => {
+          currentUser = session?.user || null;
+          updateAccount();
+
+          setTimeout(async () => {
+            await loadFavorites();
+            await loadListings();
+          }, 0);
+        });
+
+        await loadFavorites();
+        await loadListings();
+      } catch (error) {
+        $("product-list").innerHTML = "";
+        const errorBox = document.createElement("div");
+        errorBox.className = "empty";
+        errorBox.textContent = "Connection error: " + error.message;
+        $("product-list").appendChild(errorBox);
+      }
+    }
+
+    /* RUN */
+    startApp();
+
+    /* MOBILE NAVIGATION SCROLL EFFECT */
+    (function() {
+      const nav = document.querySelector(".mobile-nav");
+      const postAd = document.getElementById("post-ad-bar");
+
+      if (!nav || !postAd) return;
+
+      let lastScroll = window.scrollY;
+      let ticking = false;
+
+      window.addEventListener("scroll", function() {
+        if (ticking) return;
+        ticking = true;
+
+        requestAnimationFrame(function() {
+          const currentScroll = window.scrollY;
+          const difference = currentScroll - lastScroll;
+
+          if (currentScroll < 50) {
+            nav.classList.remove("nav-hidden");
+            postAd.classList.remove("show-post-ad");
+          } else if (difference > 5) {
+            nav.classList.add("nav-hidden");
+            postAd.classList.add("show-post-ad");
+          } else if (difference < -5) {
+            nav.classList.remove("nav-hidden");
+            postAd.classList.remove("show-post-ad");
+          }
+
+          lastScroll = currentScroll;
+          ticking = false;
+        });
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
