@@ -3511,6 +3511,76 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
 
+    /* FLOATING PRODUCT PAGE ACTION BAR (LEFT: CHAT NOW, RIGHT: FOLLOW) */
+    .nb-product-float-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 520;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 14px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.2s ease, transform 0.22s ease;
+    }
+
+    body.product-route.product-float-visible .nb-product-float-bar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nb-product-float-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 46px;
+      padding: 0 18px;
+      border-radius: var(--radius-full);
+      font-size: 13.5px;
+      font-weight: 800;
+      border: none;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .nb-product-float-btn:active {
+      transform: scale(0.97);
+    }
+
+    .nb-product-float-chat {
+      background: var(--os-blue);
+      color: #ffffff;
+    }
+
+    .nb-product-float-chat:hover {
+      background: var(--os-blue-hover);
+    }
+
+    .nb-product-float-follow {
+      background: var(--surface);
+      color: var(--os-blue);
+      border: 1.5px solid var(--os-blue);
+    }
+
+    .nb-product-float-follow.is-following {
+      background: var(--os-blue-soft);
+      color: var(--os-blue);
+      border-color: var(--os-blue-border);
+    }
+
+    .nb-product-float-follow.is-following:hover {
+      background: #fee2e2;
+      color: #dc2626;
+      border-color: #fca5a5;
+    }
+
     /* ==========================================================================
        17. RESPONSIVE BREAKPOINTS
        ========================================================================== */
@@ -3618,7 +3688,16 @@
       .mobile-nav {
         display: flex;
       }
+      body.product-route .mobile-nav {
+        display: none !important;
+      }
       .post-ad-bar {
+        display: flex;
+      }
+      body.product-route .post-ad-bar {
+        display: none !important;
+      }
+      body.product-route .nb-product-float-bar {
         display: flex;
       }
       body {
@@ -4090,6 +4169,17 @@
         <rect x="3" y="6" width="18" height="13" rx="2.5"/>
         <circle cx="12" cy="12.5" r="3"/>
       </svg>
+    </button>
+  </div>
+
+  <!-- FLOATING PRODUCT PAGE MOBILE ACTION BAR (LEFT: CHAT NOW, RIGHT: FOLLOW) -->
+  <div class="nb-product-float-bar" id="nb-product-float-bar" aria-label="Product Quick Actions">
+    <button type="button" class="nb-product-float-btn nb-product-float-chat" id="nb-float-chat-btn">
+      <span>💬</span>
+      <span>Chat Now</span>
+    </button>
+    <button type="button" class="nb-product-float-btn nb-product-float-follow" id="nb-float-follow-btn">
+      <span>+ Follow</span>
     </button>
   </div>
 
@@ -5589,6 +5679,8 @@
       const finishUnmount = () => {
         host.replaceChildren();
         document.body.classList.remove("product-route");
+        document.body.classList.remove("product-float-visible");
+        window.__nbActiveProductItem = null;
         syncMobileNavRouteState(false);
         requestAnimationFrame(() => window.scrollTo({ top: restoreScrollY, behavior: "instant" }));
       };
@@ -6068,6 +6160,9 @@
         }
       };
 
+      window.__nbActiveProductItem = item;
+      document.body.classList.remove("product-float-visible");
+      await syncProductFloatFollowButton(item);
       await loadReviews();
     }
 
@@ -8499,6 +8594,48 @@
       }
     });
 
+    /* FLOATING PRODUCT ACTION BAR (CHAT NOW LEFT / FOLLOW RIGHT) */
+    async function syncProductFloatFollowButton(item) {
+      const btn = $("nb-float-follow-btn");
+      if (!btn) return;
+      const targetUserId = item?.user_id;
+      if (!targetUserId || (currentUser && currentUser.id === targetUserId)) {
+        btn.style.display = "none";
+        return;
+      }
+      btn.style.display = "inline-flex";
+      btn.classList.remove("is-following");
+      btn.textContent = "+ Follow";
+
+      if (!currentUser || !db) return;
+      try {
+        const { followerIds } = await fetchFollowNetwork(targetUserId);
+        const isFollowing = followerIds.includes(currentUser.id);
+        btn.classList.toggle("is-following", isFollowing);
+        btn.textContent = isFollowing ? "✓ Following" : "+ Follow";
+      } catch (_err) {
+        // Keep default label if check fails
+      }
+    }
+
+    if ($("nb-float-chat-btn")) {
+      $("nb-float-chat-btn").addEventListener("click", () => {
+        const item = window.__nbActiveProductItem;
+        if (!item) return;
+        closeProductRoute({ replaceUrl: true });
+        startConversation(item);
+      });
+    }
+
+    if ($("nb-float-follow-btn")) {
+      $("nb-float-follow-btn").addEventListener("click", async () => {
+        const item = window.__nbActiveProductItem;
+        if (!item?.user_id) return;
+        await toggleFollowUser(item.user_id);
+        await syncProductFloatFollowButton(item);
+      });
+    }
+
     /* MOBILE BOTTOM BAR SCROLL BEHAVIOR */
     let lastScrollY = window.scrollY;
     let scrollTimer = null;
@@ -8508,20 +8645,25 @@
       const postAd = document.getElementById("post-ad-bar");
       if (nav) nav.classList.remove("nav-hidden");
       if (postAd) postAd.classList.remove("show-post-ad");
+      document.body.classList.remove("product-float-visible");
     }
 
     function hideMobileBarsForPostAd() {
       const nav = document.querySelector(".mobile-nav");
       const postAd = document.getElementById("post-ad-bar");
       if (window.innerWidth <= 800) {
-        if (nav) nav.classList.add("nav-hidden");
-        if (postAd) postAd.classList.add("show-post-ad");
+        if (document.body.classList.contains("product-route")) {
+          document.body.classList.add("product-float-visible");
+        } else {
+          if (nav) nav.classList.add("nav-hidden");
+          if (postAd) postAd.classList.add("show-post-ad");
+        }
       }
     }
 
     window.addEventListener("scroll", () => {
       const currentScrollY = window.scrollY;
-      if (currentScrollY > lastScrollY && currentScrollY > 90) {
+      if (currentScrollY > lastScrollY && currentScrollY > 24) {
         hideMobileBarsForPostAd();
       } else if (currentScrollY < lastScrollY) {
         showMobileBars();
@@ -8529,7 +8671,7 @@
       lastScrollY = currentScrollY;
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(() => {
-        if (window.scrollY <= 90) showMobileBars();
+        if (window.scrollY <= 24) showMobileBars();
       }, 250);
     }, { passive: true });
 
