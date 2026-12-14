@@ -8,6 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem("nb_theme") || "white";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
@@ -42,6 +48,349 @@
       --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.09);
       --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.16);
       --transition: 0.18s ease;
+    }
+
+    /* ==========================================================================
+       DARK THEME OVERRIDES (data-theme="dark")
+       ========================================================================== */
+    html[data-theme="dark"] {
+      --os-blue: #3b82f6;
+      --os-blue-hover: #2563eb;
+      --os-blue-soft: rgba(59, 130, 246, 0.16);
+      --os-blue-border: rgba(59, 130, 246, 0.42);
+      --os-green: #22c55e;
+      --os-green-hover: #16a34a;
+      --os-orange: #f97316;
+      --os-orange-hover: #ea580c;
+      --surface: #161b22;
+      --surface-alt: #1f2630;
+      --bg: #0d1117;
+      --ink: #f1f5f9;
+      --ink-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #2a3441;
+      --border-strong: #3b4758;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.75);
+    }
+
+    html[data-theme="dark"] .os-topbar {
+      background: #091526;
+    }
+
+    html[data-theme="dark"] header {
+      background: #111827;
+      border-bottom: 1px solid var(--border);
+    }
+
+    html[data-theme="dark"] .os-cat-strip {
+      background: #161b22;
+      border-bottom-color: var(--border);
+    }
+
+    html[data-theme="dark"] .os-strip-item.active .os-strip-icon-box,
+    html[data-theme="dark"] .os-strip-item:hover .os-strip-icon-box {
+      background: #1f2937;
+    }
+
+    html[data-theme="dark"] .search {
+      background: #1f2630;
+      border: 1px solid var(--border-strong);
+    }
+
+    html[data-theme="dark"] .search input {
+      color: var(--ink);
+    }
+
+    html[data-theme="dark"] .nb-filter-grid select,
+    html[data-theme="dark"] .nb-filter-grid input,
+    html[data-theme="dark"] .field input,
+    html[data-theme="dark"] .field textarea,
+    html[data-theme="dark"] .field select {
+      background: #0d1117;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    html[data-theme="dark"] #listing-specifications input,
+    html[data-theme="dark"] #edit-modal input[data-spec-key],
+    html[data-theme="dark"] .detail-reviews select,
+    html[data-theme="dark"] .detail-reviews textarea {
+      background: #0d1117 !important;
+      color: var(--ink) !important;
+      border-color: var(--border-strong) !important;
+    }
+
+    html[data-theme="dark"] .hero {
+      background: linear-gradient(100deg, #1d4ed8 0%, #1e3a8a 62%, #0f172a 100%);
+    }
+
+    html[data-theme="dark"] .product-media {
+      background: #1f2630;
+    }
+
+    html[data-theme="dark"] .product-media.is-loading::before {
+      background: linear-gradient(90deg, #1f2630 25%, #2a3441 50%, #1f2630 75%);
+      background-size: 200% 100%;
+    }
+
+    html[data-theme="dark"] .verified-name-frame {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(180, 83, 9, 0.16));
+      color: #fde68a;
+      border-color: #f59e0b;
+    }
+
+    html[data-theme="dark"] .mobile-nav {
+      background: #161b22;
+      border-top-color: var(--border);
+    }
+
+    html[data-theme="dark"] .mobile-nav-item {
+      color: var(--ink-secondary);
+    }
+
+    html[data-theme="dark"] .mobile-nav-item.active {
+      color: #60a5fa;
+    }
+
+    html[data-theme="dark"] .mobile-nav-item:not(.active):not(.sell-nav) svg[fill="#111827"] {
+      fill: #cbd5e1;
+    }
+
+    html[data-theme="dark"] .mobile-nav-item:not(.active):not(.sell-nav) svg[stroke="#111827"] {
+      stroke: #cbd5e1;
+    }
+
+    html[data-theme="dark"] .mobile-nav-item:not(.active):not(.sell-nav) svg rect[fill="#111827"] {
+      fill: #cbd5e1;
+    }
+
+    html[data-theme="dark"] .mobile-nav-item.sell-nav .sell-icon {
+      border-color: #161b22;
+    }
+
+    html[data-theme="dark"] .mobile-badge {
+      border-color: #161b22;
+    }
+
+    html[data-theme="dark"] .os-safety-box {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+    }
+
+    html[data-theme="dark"] .os-safety-box strong {
+      color: #fbbf24;
+    }
+
+    html[data-theme="dark"] #page-loader {
+      background: rgba(13, 17, 23, 0.92);
+    }
+
+    /* Dark Theme for Gemini Chat Shell */
+    html[data-theme="dark"] .gem-chat-shell {
+      background: #161b22;
+      border-color: var(--border);
+    }
+
+    html[data-theme="dark"] .gem-sidebar {
+      background: #0d1117;
+      border-right-color: var(--border);
+    }
+
+    html[data-theme="dark"] .gem-brand,
+    html[data-theme="dark"] .gem-thread-name,
+    html[data-theme="dark"] .gem-active-title,
+    html[data-theme="dark"] .gem-msg-bubble,
+    html[data-theme="dark"] #chat-input {
+      color: var(--ink);
+    }
+
+    html[data-theme="dark"] .gem-search-input {
+      background: #1f2630;
+      color: var(--ink);
+    }
+
+    html[data-theme="dark"] .gem-search-input:focus {
+      background: #161b22;
+    }
+
+    html[data-theme="dark"] .gem-thread-item:hover {
+      background: #1f2630;
+    }
+
+    html[data-theme="dark"] .gem-thread-item.active {
+      background: rgba(59, 130, 246, 0.24);
+      color: #93c5fd;
+    }
+
+    html[data-theme="dark"] .gem-main,
+    html[data-theme="dark"] .gem-composer-wrap {
+      background: #161b22;
+    }
+
+    html[data-theme="dark"] .gem-header {
+      border-bottom-color: var(--border);
+    }
+
+    html[data-theme="dark"] .gem-icon-btn,
+    html[data-theme="dark"] .gem-attach-btn {
+      color: var(--ink-secondary);
+    }
+
+    html[data-theme="dark"] .gem-icon-btn:hover,
+    html[data-theme="dark"] .gem-attach-btn:hover {
+      background: #1f2630;
+      color: var(--ink);
+    }
+
+    html[data-theme="dark"] .gem-msg-row:not(.mine) .gem-msg-bubble {
+      background: #1f2630;
+      border-color: var(--border);
+    }
+
+    html[data-theme="dark"] .gem-msg-row.mine .gem-msg-bubble {
+      background: #1e3a8a;
+      color: #f8fafc;
+    }
+
+    html[data-theme="dark"] .gem-composer {
+      background: #1f2630;
+    }
+
+    html[data-theme="dark"] .gem-composer:focus-within {
+      background: #0d1117;
+      border-color: var(--os-blue);
+    }
+
+    html[data-theme="dark"] .gem-chip {
+      background: #1f2630;
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+
+    html[data-theme="dark"] .gem-chip:hover {
+      background: #2a3441;
+      color: var(--ink);
+    }
+
+    html[data-theme="dark"] .gem-ai-drawer {
+      background: #1f2630;
+      border-color: var(--border-strong);
+    }
+
+    html[data-theme="dark"] .gem-preset-btn,
+    html[data-theme="dark"] .gem-offer-input-wrap,
+    html[data-theme="dark"] .gem-offer-preview-note,
+    html[data-theme="dark"] .gem-ai-reply-card {
+      background: #0d1117;
+      border-color: var(--border);
+      color: var(--ink);
+    }
+
+    html[data-theme="dark"] .gem-offer-input-wrap input {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    html[data-theme="dark"] .gem-offer-card {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.45), rgba(88, 28, 135, 0.35));
+      border-color: #3b82f6;
+    }
+
+    html[data-theme="dark"] .gem-offer-amount {
+      color: #4ade80;
+    }
+
+    html[data-theme="dark"] .gem-offer-sub {
+      color: #cbd5e1;
+    }
+
+    /* Theme Switcher Cards inside Account Settings */
+    .nb-theme-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .nb-theme-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      text-align: left;
+      transition: all var(--transition);
+    }
+
+    .nb-theme-card:hover {
+      border-color: var(--os-blue);
+    }
+
+    .nb-theme-card.active {
+      border-color: var(--os-blue);
+      background: var(--os-blue-soft);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    }
+
+    .nb-theme-preview {
+      width: 100%;
+      height: 54px;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .nb-theme-preview.is-white {
+      background: #f8fafc;
+    }
+
+    .nb-theme-preview.is-white span:first-child {
+      display: block;
+      width: 55%;
+      height: 8px;
+      border-radius: 4px;
+      background: #0165e1;
+    }
+
+    .nb-theme-preview.is-white span:last-child {
+      display: block;
+      width: 82%;
+      height: 16px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+    }
+
+    .nb-theme-preview.is-dark {
+      background: #0d1117;
+    }
+
+    .nb-theme-preview.is-dark span:first-child {
+      display: block;
+      width: 55%;
+      height: 8px;
+      border-radius: 4px;
+      background: #3b82f6;
+    }
+
+    .nb-theme-preview.is-dark span:last-child {
+      display: block;
+      width: 82%;
+      height: 16px;
+      border-radius: 4px;
+      background: #161b22;
+      border: 1px solid #30363d;
     }
 
     *, *::before, *::after {
@@ -1237,12 +1586,9 @@
     /* ==========================================================================
        10. VERIFIED SELLER BADGE, GOLDEN CIRCLE & HOME-PAGE VISIBILITY
        ========================================================================== */
-    /* Hide Chat & Location ONLY on the Home Page feed */
+    /* Hide Location & quick card chat ONLY on the Home Page feed; keep mobile & top chat navigation visible and functional */
     body.home-page .product .location,
-    body.home-page .product .os-quick-chat,
-    body.home-page .chat-button,
-    body.home-page #chat-mobile,
-    body.home-page #profile-messages {
+    body.home-page .product .os-quick-chat {
       display: none !important;
     }
 
@@ -3428,10 +3774,59 @@
           <button class="btn profile-menu-btn" id="profile-favorites">♥ Favorite Ads</button>
           <button class="btn profile-menu-btn" id="profile-messages">💬 Messages</button>
           <button class="btn profile-menu-btn" id="profile-edit">✏️ Edit Profile</button>
+          <button class="btn profile-menu-btn" id="profile-settings" style="justify-content:space-between;">
+            <span>⚙️ Settings</span>
+            <span id="profile-theme-pill" style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:9999px;background:var(--os-blue-soft);color:var(--os-blue);">☀️ White Theme</span>
+          </button>
           <button class="btn profile-menu-btn" id="admin-panel-button" style="display:none;border-color:var(--os-blue);color:var(--os-blue);background:var(--os-blue-soft);">🛡️ Seller Verification Admin</button>
         </div>
 
         <button class="btn light" id="profile-logout" style="width:100%;margin-top:20px;color:#dc2626;padding:13px;">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT SETTINGS MODAL -->
+  <div class="modal" id="settings-modal">
+    <div class="dialog" style="max-width:460px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <h2 style="margin:0;">⚙️ Account Settings</h2>
+        <button type="button" class="btn light" id="settings-close" style="padding:6px 11px;">✕</button>
+      </div>
+
+      <div style="padding:14px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-alt);">
+        <strong style="display:block;font-size:14.5px;color:var(--ink);">Appearance &amp; Theme</strong>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:2px;">Choose between crisp White mode and low-glare Dark mode.</p>
+
+        <div class="nb-theme-options">
+          <button type="button" class="nb-theme-card active" id="theme-opt-white" data-set-theme="white">
+            <div class="nb-theme-preview is-white">
+              <span></span>
+              <span></span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+              <strong style="font-size:13.5px;">☀️ White</strong>
+              <span class="nb-theme-check" id="check-theme-white" style="color:var(--os-blue);font-weight:800;">✓</span>
+            </div>
+            <span style="font-size:11.5px;color:var(--muted);">Bright &amp; clean daylight look</span>
+          </button>
+
+          <button type="button" class="nb-theme-card" id="theme-opt-dark" data-set-theme="dark">
+            <div class="nb-theme-preview is-dark">
+              <span></span>
+              <span></span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+              <strong style="font-size:13.5px;">🌙 Dark</strong>
+              <span class="nb-theme-check" id="check-theme-dark" style="color:var(--os-blue);font-weight:800;display:none;">✓</span>
+            </div>
+            <span style="font-size:11.5px;color:var(--muted);">Easy on eyes in low light</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:16px;">
+        <button type="button" class="btn btn-blue" id="settings-done" style="width:100%;">Done</button>
       </div>
     </div>
   </div>
@@ -4204,6 +4599,59 @@
     $("profile-logout").onclick = () => {
       hideModal("profile-modal");
       logout();
+    };
+
+    /* THEME MANAGEMENT (WHITE & DARK) */
+    function applyAppTheme(themeName) {
+      const theme = themeName === "dark" ? "dark" : "white";
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("nb_theme", theme);
+
+      const whiteBtn = $("theme-opt-white");
+      const darkBtn = $("theme-opt-dark");
+      const whiteCheck = $("check-theme-white");
+      const darkCheck = $("check-theme-dark");
+      const pill = $("profile-theme-pill");
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+      if (whiteBtn && darkBtn) {
+        whiteBtn.classList.toggle("active", theme === "white");
+        darkBtn.classList.toggle("active", theme === "dark");
+      }
+      if (whiteCheck && darkCheck) {
+        whiteCheck.style.display = theme === "white" ? "inline" : "none";
+        darkCheck.style.display = theme === "dark" ? "inline" : "none";
+      }
+      if (pill) {
+        pill.textContent = theme === "dark" ? "🌙 Dark Theme" : "☀️ White Theme";
+      }
+      if (metaTheme) {
+        metaTheme.setAttribute("content", theme === "dark" ? "#111827" : "#0165e1");
+      }
+    }
+
+    applyAppTheme(localStorage.getItem("nb_theme") || "white");
+
+    document.querySelectorAll("[data-set-theme]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        applyAppTheme(btn.dataset.setTheme);
+      });
+    });
+
+    $("profile-settings").onclick = () => {
+      hideModal("profile-modal");
+      applyAppTheme(localStorage.getItem("nb_theme") || "white");
+      showModal("settings-modal");
+    };
+
+    $("settings-close").onclick = () => {
+      hideModal("settings-modal");
+      openProfile();
+    };
+
+    $("settings-done").onclick = () => {
+      hideModal("settings-modal");
+      openProfile();
     };
 
     /* PROFILE PHOTO UPLOAD */
