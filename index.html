@@ -198,18 +198,6 @@
       background: rgba(13, 17, 23, 0.92);
     }
 
-    html[data-theme="dark"] .detail-message-button {
-      background: rgba(34, 197, 94, 0.30);
-      border-color: rgba(34, 197, 94, 0.55);
-      color: #86efac;
-    }
-
-    html[data-theme="dark"] .detail-message-button:hover {
-      background: rgba(34, 197, 94, 0.42);
-      border-color: #4ade80;
-      color: #bbf7d0;
-    }
-
     /* Dark Theme for Gemini Chat Shell */
     html[data-theme="dark"] .gem-chat-shell {
       background: #161b22;
@@ -455,6 +443,19 @@
     img {
       display: block;
       max-width: 100%;
+    }
+
+    /* Modern Chat Icon SVG Helper Styling */
+    .nb-modern-chat-icon {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .nb-chat-icon-pure-green {
+      color: #00ff00 !important;
     }
 
     /* ==========================================================================
@@ -1569,6 +1570,9 @@
       border: 1px solid var(--os-blue-border);
       font-size: 11.5px;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .os-quick-chat:hover {
@@ -3301,7 +3305,6 @@
     .detail-slide-arrow.prev { left: 12px; }
     .detail-slide-arrow.next { right: 12px; }
 
-    /* Bottom-left photo counter pill + bottom-center pagination dots + bottom-right badge */
     .detail-photo-counter {
       position: absolute;
       left: 12px;
@@ -3395,7 +3398,7 @@
       border-radius: 3px;
     }
 
-    /* Main Info & Action Stack matching 25760.jpg */
+    /* Main Info & Action Stack matching 25760.jpg + requested Call/Chat/Fav/Share styling */
     .detail-summary-card {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -3457,12 +3460,15 @@
       gap: 10px;
     }
 
+    /* Pure blue Call button (#0000ff) with running/sweeping white hover effect */
     .detail-call-button {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       height: 46px;
       border-radius: 10px;
       border: none;
-      background: #1877f2;
+      background-color: #0000ff;
       color: #ffffff;
       font-size: 16px;
       font-weight: 700;
@@ -3470,34 +3476,49 @@
       align-items: center;
       justify-content: center;
       gap: 9px;
-      box-shadow: 0 2px 6px rgba(24, 119, 242, 0.25);
+      box-shadow: 0 2px 6px rgba(0, 0, 255, 0.25);
     }
 
-    .detail-call-button:hover {
-      background: #1464cf;
+    .detail-call-button::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.85) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
     }
 
-    /* 30% Green Chat Button on Product Page */
+    .detail-call-button:hover::before {
+      left: 140%;
+    }
+
+    /* Chat button: no green fill, black border, pure green icon only */
     .detail-message-button {
       width: 100%;
       height: 46px;
       border-radius: 10px;
-      border: 1.5px solid rgba(34, 169, 71, 0.55);
-      background: rgba(34, 169, 71, 0.30);
-      color: #15803d;
+      border: 1.5px solid #000000;
+      background: var(--surface);
+      color: var(--ink);
       font-size: 16px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .detail-message-button:hover {
-      background: rgba(34, 169, 71, 0.42);
-      border-color: #22a947;
-      color: #14532d;
+      background: var(--surface-alt);
     }
 
     .detail-secondary-actions {
@@ -3507,10 +3528,11 @@
       margin-top: 2px;
     }
 
+    /* Favourite & Share buttons: black border */
     .detail-secondary-btn {
       height: 44px;
       border-radius: 10px;
-      border: 1.5px solid #cbd5e0;
+      border: 1.5px solid #000000;
       background: var(--surface);
       color: var(--ink);
       font-size: 15px;
@@ -3523,11 +3545,10 @@
 
     .detail-secondary-btn:hover {
       background: var(--surface-alt);
-      border-color: var(--os-blue);
     }
 
     .detail-secondary-btn.is-fav {
-      border-color: #e11d48;
+      border-color: #000000;
       color: #e11d48;
     }
 
@@ -4155,7 +4176,7 @@
 
       <!-- DESKTOP NAV -->
       <nav class="desktop-nav">
-        <button class="chat-button" id="chat-top">💬 Chats <span id="chat-unread">0</span></button>
+        <button class="chat-button" id="chat-top"><span class="js-section-chat-icon"></span> Chats <span id="chat-unread">0</span></button>
         <div class="nb-notif-wrap" id="desktop-notif-wrap">
           <button type="button" class="nb-notif-btn" id="notif-top-btn" title="Follow Notifications" aria-label="Follow Notifications" aria-expanded="false" aria-controls="notif-dropdown">
             <span>🔔</span>
@@ -4291,7 +4312,7 @@
       </div>
       <div class="hero-trust-badges">
         <span>✓ Verified Users</span>
-        <span>💬 Instant Direct Chat</span>
+        <span><span class="js-section-chat-icon"></span> Instant Direct Chat</span>
         <span>📍 77 Districts Covered</span>
       </div>
     </div>
@@ -4424,10 +4445,7 @@
 
     <a href="#" id="chat-mobile" class="mobile-nav-item">
       <span class="mobile-nav-icon">
-        <svg viewBox="0 0 24 24" fill="#111827" aria-hidden="true">
-          <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2h11A2.5 2.5 0 0 1 20 4.5v8A2.5 2.5 0 0 1 17.5 15H9.2l-3.7 3.1c-.48.4-1.2.06-1.2-.57V4.5z"/>
-          <path d="M8.5 17.2h9.5a2.5 2.5 0 0 0 2.5-2.5V8.5l1.7 1.4a1.2 1.2 0 0 1 .42.92v7.68c0 .63-.72.97-1.2.57L17.7 16.5H9.4l-.9.7z" opacity="0.92"/>
-        </svg>
+        <span class="js-section-chat-icon"></span>
         <span class="mobile-badge" id="mobile-chat-badge">0</span>
       </span>
       <span>Chats</span>
@@ -4482,7 +4500,7 @@
   <!-- FLOATING PRODUCT PAGE ACTION BAR (LEFT: CHAT NOW, RIGHT: FOLLOW) -->
   <div class="nb-product-float-bar" id="nb-product-float-bar" aria-label="Product Quick Actions">
     <button type="button" class="nb-product-float-btn nb-product-float-chat" id="nb-float-chat-btn">
-      <span>💬</span>
+      <span class="js-section-chat-icon"></span>
       <span>Chat Now</span>
     </button>
     <button type="button" class="nb-product-float-btn nb-product-float-follow" id="nb-float-follow-btn">
@@ -4658,11 +4676,6 @@
           <input id="edit-username" type="text" placeholder="Your username">
         </div>
         <div class="field">
-          <label>Phone Number (Direct Call on Your Ads)</label>
-          <input id="edit-phone" type="tel" inputmode="tel" placeholder="e.g. +977 98XXXXXXXX">
-          <span class="field-hint">Buyers can call this number directly from your product page.</span>
-        </div>
-        <div class="field">
           <label>Location</label>
           <input id="edit-location" type="text" placeholder="Your city or location">
         </div>
@@ -4733,7 +4746,7 @@
         <div class="profile-menu-list">
           <button class="btn profile-menu-btn" id="profile-my-listings">📦 My Published Ads</button>
           <button class="btn profile-menu-btn" id="profile-favorites">♥ Favorite Ads</button>
-          <button class="btn profile-menu-btn" id="profile-messages">💬 Messages</button>
+          <button class="btn profile-menu-btn" id="profile-messages"><span class="js-section-chat-icon"></span> Messages</button>
           <button class="btn profile-menu-btn" id="profile-edit">✏️ Edit Profile</button>
           <button class="btn profile-menu-btn" id="profile-settings" style="justify-content:space-between;">
             <span>⚙️ Settings</span>
@@ -4985,6 +4998,65 @@
       .replace(/'/g, "&#39;");
 
     const money = value => "रु " + Number(value).toLocaleString("en-IN");
+
+    /* Mask the last 3 digits of any phone number with "XX" */
+    function maskLastThreeDigitsWithXX(phoneStr) {
+      const cleaned = String(phoneStr || "").replace(/\s+/g, "").trim();
+      if (!cleaned) return "670106XX";
+      let replaced = 0;
+      const out = [];
+      for (let i = cleaned.length - 1; i >= 0; i--) {
+        if (/\d/.test(cleaned[i]) && replaced < 3) {
+          replaced++;
+          if (replaced === 1) {
+            out.unshift("XX");
+          }
+        } else {
+          out.unshift(cleaned[i]);
+        }
+      }
+      return out.join("");
+    }
+
+    /* Modern chat SVG icon used consistently across the section */
+    function createModernChatIconSVG(extraClass = "") {
+      const span = document.createElement("span");
+      span.className = "nb-modern-chat-icon" + (extraClass ? " " + extraClass : "");
+      span.setAttribute("aria-hidden", "true");
+      span.innerHTML = `
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          <line x1="8" y1="10" x2="16" y2="10" />
+          <line x1="8" y1="14" x2="13" y2="14" />
+        </svg>
+      `;
+      return span;
+    }
+
+    /* Modern share SVG icon */
+    function createModernShareIconSVG() {
+      const span = document.createElement("span");
+      span.className = "nb-modern-chat-icon";
+      span.setAttribute("aria-hidden", "true");
+      span.innerHTML = `
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </svg>
+      `;
+      return span;
+    }
+
+    function hydrateSectionChatIcons() {
+      document.querySelectorAll(".js-section-chat-icon").forEach(slot => {
+        slot.replaceChildren(createModernChatIconSVG());
+      });
+    }
+
+    hydrateSectionChatIcons();
 
     function createGoldVerifiedBadgeSVG() {
       const span = document.createElement("span");
@@ -5507,7 +5579,7 @@
 
       const { data: profile } = await db
         .from("profiles")
-        .select("full_name,username,avatar_url,phone")
+        .select("full_name,username,avatar_url")
         .eq("id", currentUser.id)
         .maybeSingle();
 
@@ -5680,22 +5752,20 @@
       e.target.value = "";
     });
 
-    /* EDIT PROFILE (WITH CUSTOM PHONE NUMBER FIELD) */
+    /* EDIT PROFILE */
     $("profile-edit").onclick = async () => {
       if (!currentUser) return;
       hideModal("profile-modal");
 
       const { data: profile } = await db
         .from("profiles")
-        .select("full_name,username,phone,location")
+        .select("full_name,username,location")
         .eq("id", currentUser.id)
         .maybeSingle();
 
       $("edit-full-name").value =
         profile?.full_name || currentUser.user_metadata?.full_name || "";
       $("edit-username").value = profile?.username || "";
-      $("edit-phone").value =
-        profile?.phone || currentUser.user_metadata?.phone || "";
       $("edit-location").value = profile?.location || "";
       $("edit-profile-message").textContent = "";
 
@@ -5710,7 +5780,6 @@
 
       const fullName = $("edit-full-name").value.trim();
       const username = $("edit-username").value.trim();
-      const phone = $("edit-phone").value.trim();
       const location = $("edit-location").value.trim();
 
       if (!fullName || !username) {
@@ -5728,7 +5797,6 @@
           id: currentUser.id,
           full_name: fullName,
           username: username,
-          phone: phone,
           location: location
         }, { onConflict: "id" });
 
@@ -5740,33 +5808,8 @@
       }
 
       await db.auth.updateUser({
-        data: { full_name: fullName, phone: phone }
+        data: { full_name: fullName }
       });
-
-      // Keep local listing seller objects synchronized with the updated phone & profile
-      allListings = allListings.map(listing => {
-        if (listing.user_id !== currentUser.id) return listing;
-        return {
-          ...listing,
-          seller: {
-            ...(listing.seller || { id: currentUser.id }),
-            full_name: fullName,
-            username: username,
-            phone: phone,
-            location: location
-          }
-        };
-      });
-
-      if (window.__nbActiveProductItem?.user_id === currentUser.id) {
-        window.__nbActiveProductItem.seller = {
-          ...(window.__nbActiveProductItem.seller || { id: currentUser.id }),
-          full_name: fullName,
-          username: username,
-          phone: phone,
-          location: location
-        };
-      }
 
       button.disabled = false;
       button.textContent = "Save Changes";
@@ -6189,7 +6232,6 @@
         updateSlideUI(index, true);
       }
 
-      // Pointer / Touch Swipe & Mouse Drag Support
       let pointerDown = false;
       let startX = 0;
       let deltaX = 0;
@@ -6284,7 +6326,7 @@
 
       updateSlideUI(0, false);
 
-      /* 2. SUMMARY CARD (PRICE + NOTIFY PRICE DROP, TITLE, CONDITION, CALL, 30% GREEN CHAT, FAVOURITE & SHARE) */
+      /* 2. SUMMARY CARD (PRICE + NOTIFY PRICE DROP, TITLE, CONDITION, CALL, CHAT, FAVOURITE & SHARE) */
       const summaryCard = document.createElement("div");
       summaryCard.className = "detail-summary-card";
 
@@ -6328,39 +6370,27 @@
       const actionStack = document.createElement("div");
       actionStack.className = "detail-action-stack";
 
-      const rawPhone = (item.seller?.phone || item.phone || "").trim();
+      const rawPhone = item.seller?.phone || item.phone || "";
+      const maskedDisplay = maskLastThreeDigitsWithXX(rawPhone);
       const callBtn = document.createElement("button");
       callBtn.type = "button";
       callBtn.className = "detail-call-button";
-      const callLabel = rawPhone ? `Call ${rawPhone}` : "Call Seller";
-      callBtn.innerHTML = `<span>📞</span><span>${escapeHtml(callLabel)}</span>`;
-      callBtn.onclick = async () => {
-        let phoneToDial = rawPhone;
-        if (!phoneToDial && db && item.user_id) {
-          const { data: freshProf } = await db
-            .from("profiles")
-            .select("phone")
-            .eq("id", item.user_id)
-            .maybeSingle();
-          if (freshProf?.phone) {
-            phoneToDial = freshProf.phone.trim();
-            if (item.seller) item.seller.phone = phoneToDial;
-            callBtn.innerHTML = `<span>📞</span><span>Call ${escapeHtml(phoneToDial)}</span>`;
-          }
-        }
-        if (phoneToDial) {
-          window.location.href = `tel:${phoneToDial.replace(/[^+\d]/g, "")}`;
+      callBtn.innerHTML = `<span>📞</span><span>${escapeHtml(maskedDisplay)}</span>`;
+      callBtn.onclick = () => {
+        if (rawPhone) {
+          window.location.href = `tel:${rawPhone.replace(/[^+\d]/g, "")}`;
         } else {
-          alert("Seller has not added a phone number yet. Opening chat instead.");
-          closeProductRoute({ replaceUrl: true });
           startConversation(item);
         }
       };
 
+      /* Chat button: black border, no green button background, pure green chat icon only */
       const messageButton = document.createElement("button");
       messageButton.type = "button";
       messageButton.className = "detail-message-button";
-      messageButton.innerHTML = `<span>💬</span><span>Chat</span>`;
+      const chatLabel = document.createElement("span");
+      chatLabel.textContent = "Chat";
+      messageButton.append(createModernChatIconSVG("nb-chat-icon-pure-green"), chatLabel);
       messageButton.onclick = () => {
         closeProductRoute({ replaceUrl: true });
         startConversation(item);
@@ -6384,7 +6414,9 @@
       const shareBtn = document.createElement("button");
       shareBtn.type = "button";
       shareBtn.className = "detail-secondary-btn";
-      shareBtn.innerHTML = `<span>⤴</span><span>Share</span>`;
+      const shareTextSpan = document.createElement("span");
+      shareTextSpan.textContent = "Share";
+      shareBtn.append(createModernShareIconSVG(), shareTextSpan);
       shareBtn.onclick = async () => {
         const shareUrl = new URL(window.location.href);
         shareUrl.searchParams.set("listing", item.id);
@@ -6394,8 +6426,8 @@
             await navigator.share({ title: item.title, url: urlStr });
           } else if (navigator.clipboard && window.isSecureContext) {
             await navigator.clipboard.writeText(urlStr);
-            shareBtn.innerHTML = `<span>✓</span><span>Copied</span>`;
-            setTimeout(() => { shareBtn.innerHTML = `<span>⤴</span><span>Share</span>`; }, 1500);
+            shareTextSpan.textContent = "Copied";
+            setTimeout(() => { shareTextSpan.textContent = "Share"; }, 1500);
           }
         } catch (_) {}
       };
@@ -6404,7 +6436,7 @@
       actionStack.append(callBtn, messageButton, secondaryRow);
       summaryCard.append(priceRow, heading, conditionLine, actionStack);
 
-      /* 3. KEY-VALUE SPECIFICATION & ATTRIBUTE CARD (MATCHING 25760.JPG BOTTOM CARD) */
+      /* 3. KEY-VALUE SPECIFICATION & ATTRIBUTE CARD */
       const kvCard = document.createElement("div");
       kvCard.className = "detail-kv-card";
 
@@ -6808,404 +6840,160 @@
         if (item.seller.is_verified) {
           sellerWrap.appendChild(createVerifiedUserElement(displayName));
         } else {
-          const name = document.createElement("span");
-          name.textContent = displayName;
-          name.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
-          sellerWrap.appendChild(name);
+          const sellerText = document.createElement("span");
+          sellerText.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+          sellerText.textContent = displayName;
+          sellerWrap.appendChild(sellerText);
         }
-      } else {
-        sellerWrap.textContent = "Advertiser";
       }
 
-      const chatBtn = document.createElement("button");
-      chatBtn.type = "button";
-      chatBtn.className = "os-quick-chat";
-      chatBtn.textContent = "💬 Chat";
-      chatBtn.onclick = e => {
-        e.preventDefault();
+      const quickChatBtn = document.createElement("button");
+      quickChatBtn.type = "button";
+      quickChatBtn.className = "os-quick-chat";
+      const quickChatLabel = document.createElement("span");
+      quickChatLabel.textContent = "Chat";
+      quickChatBtn.append(createModernChatIconSVG(), quickChatLabel);
+      quickChatBtn.addEventListener("click", e => {
         e.stopPropagation();
         startConversation(item);
-      };
+      });
 
-      sellerRow.append(sellerWrap, chatBtn);
-      info.append(price, title, desc, tags, location, sellerRow);
-      card.append(media, info);
-
-      if (currentUser && item.user_id === currentUser.id) {
-        const edit = document.createElement("button");
-        edit.type = "button";
-        edit.className = "edit-listing";
-        edit.title = "Edit Ad";
-        edit.textContent = "✏️";
-        edit.onclick = e => {
-          e.preventDefault();
-          e.stopPropagation();
-          openEdit(item);
-        };
-        card.appendChild(edit);
-      }
+      sellerRow.append(sellerWrap, quickChatBtn);
 
       const heart = document.createElement("button");
       heart.type = "button";
       heart.className = "heart";
+      heart.title = "Save to favorites";
       heart.textContent = favoriteIds.has(item.id) ? "♥" : "♡";
-      heart.onclick = e => {
-        e.preventDefault();
+      heart.addEventListener("click", e => {
         e.stopPropagation();
         toggleFavorite(item, heart);
-      };
-      card.appendChild(heart);
+      });
 
+      info.append(price, title, desc, tags, location, sellerRow);
+      card.append(media, heart);
+
+      if (currentUser && currentUser.id === item.user_id) {
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "edit-listing";
+        editButton.title = "Edit listing";
+        editButton.textContent = "✏️";
+        editButton.addEventListener("click", e => {
+          e.stopPropagation();
+          openEditModal(item);
+        });
+        card.appendChild(editButton);
+      }
+
+      card.appendChild(info);
       card.addEventListener("click", () => showProductDetails(item));
       return card;
     }
 
-    /* APPEND NEXT BATCH OF LAZY LISTINGS */
+    function updateLazyFooterState() {
+      const footer = $("lazy-load-footer");
+      const loadMoreBtn = $("load-more-btn");
+      if (!footer || !loadMoreBtn) return;
+
+      if (filteredListingsCache.length === 0 || renderedCount >= filteredListingsCache.length) {
+        footer.hidden = true;
+        feedLazyObserver.unobserve($("lazy-sentinel"));
+      } else {
+        footer.hidden = false;
+        const remaining = filteredListingsCache.length - renderedCount;
+        loadMoreBtn.textContent = `Load More Ads (${remaining} remaining)`;
+        feedLazyObserver.observe($("lazy-sentinel"));
+      }
+    }
+
     function appendNextListingBatch() {
       const list = $("product-list");
-      const footer = $("lazy-load-footer");
-      if (!list) return;
-
-      const nextSlice = filteredListingsCache.slice(renderedCount, renderedCount + LAZY_BATCH_SIZE);
-      if (!nextSlice.length) {
-        if (footer) footer.hidden = true;
+      const nextBatch = filteredListingsCache.slice(renderedCount, renderedCount + LAZY_BATCH_SIZE);
+      if (!nextBatch.length) {
+        updateLazyFooterState();
         return;
       }
 
       const fragment = document.createDocumentFragment();
-      nextSlice.forEach(item => {
+      nextBatch.forEach(item => {
         fragment.appendChild(createListingCard(item));
       });
       list.appendChild(fragment);
-      renderedCount += nextSlice.length;
 
-      if (footer) {
-        footer.hidden = renderedCount >= filteredListingsCache.length;
-      }
+      renderedCount += nextBatch.length;
+      updateLazyFooterState();
     }
 
-    $("load-more-btn")?.addEventListener("click", () => {
-      appendNextListingBatch();
-    });
-
-    /* RENDER LISTINGS (INITIALIZES LAZY BATCHING) */
+    /* RENDER LISTINGS (INITIALIZES LAZY BATCH RENDERING) */
     function renderListings(items) {
       const list = $("product-list");
       const countLabel = $("results-count-label");
-      const footer = $("lazy-load-footer");
-      const sentinel = $("lazy-sentinel");
-
-      filteredListingsCache = Array.isArray(items) ? items : [];
-      renderedCount = 0;
-      list.innerHTML = "";
+      const total = Array.isArray(items) ? items.length : 0;
 
       if (countLabel) {
-        countLabel.textContent = filteredListingsCache.length + (filteredListingsCache.length === 1 ? " ad" : " ads");
+        countLabel.textContent = `${total} ${total === 1 ? "ad" : "ads"}`;
       }
 
+      list.replaceChildren();
+      filteredListingsCache = Array.isArray(items) ? items : [];
+      renderedCount = 0;
+
       if (!filteredListingsCache.length) {
-        list.innerHTML = '<div class="empty">No matching ads found. Try adjusting your filters or post a free ad!</div>';
-        if (footer) footer.hidden = true;
+        list.innerHTML = '<div class="empty">No matching ads found. Try adjusting your filters or search keyword.</div>';
+        updateLazyFooterState();
         return;
       }
 
       appendNextListingBatch();
-
-      if (sentinel) {
-        feedLazyObserver.unobserve(sentinel);
-        if (renderedCount < filteredListingsCache.length) {
-          feedLazyObserver.observe(sentinel);
-        }
-      }
     }
 
-    /* LOAD LISTINGS */
-    async function loadListings() {
-      if (!db) return;
-
-      const { data, error } = await db
-        .from("listings")
-        .select("*")
-        .eq("status", "active")
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        $("product-list").innerHTML = `<div class="empty">Could not load ads: ${escapeHtml(error.message)}</div>`;
-        return;
-      }
-
-      allListings = data || [];
-
-      const sellerIds = [...new Set(allListings.map(item => item.user_id))];
-      let sellerMap = {};
-
-      if (sellerIds.length) {
-        const { data: sellers } = await db
-          .from("profiles")
-          .select("id,full_name,username,location,is_verified,phone")
-          .in("id", sellerIds);
-
-        (sellers || []).forEach(seller => {
-          sellerMap[seller.id] = seller;
-        });
-      }
-
-      allListings = allListings.map(item => ({
-        ...item,
-        seller: sellerMap[item.user_id] || null
-      }));
-
-      renderListings(allListings);
-    }
+    $("load-more-btn").addEventListener("click", () => {
+      appendNextListingBatch();
+    });
 
     /* ==========================================================================
-       REAL-TIME GEMINI-STYLE CHAT SYSTEM + OFFER BUILDER & AI SMART REPLIES
+       GEMINI-INSPIRED REAL-TIME CHAT + CONTEXTUAL PRODUCT CARD + AI OFFER & REPLIES
        ========================================================================== */
-    let activeOtherUser = null;
-    let selectedOfferPercent = 10;
-
-    function formatChatTime(isoString) {
-      if (!isoString) return "";
-      const d = new Date(isoString);
+    function formatMsgTime(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
       return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
 
-    function openChat() {
-      if (!currentUser) {
-        openAuth();
-        setMessage("auth-message", "Please log in to open your messages.");
-        return;
-      }
-      showModal("chat-modal");
-      markChatsAsSeen();
-      loadChatThreads();
+    function parseOfferFromText(text) {
+      if (!text) return null;
+      const match = String(text).match(/\[OFFER:(\d+)\]\s*([\s\S]*)/i);
+      if (!match) return null;
+      return {
+        amount: Number(match[1]),
+        note: (match[2] || "").trim()
+      };
     }
 
-    $("chat-top").onclick = openChat;
-    $("chat-mobile").onclick = e => {
-      e.preventDefault();
-      openChat();
-    };
-
-    function closeChatModal() {
-      hideModal("chat-modal");
-      $("gem-ai-drawer").hidden = true;
-      $("gem-ai-toggle").classList.remove("active");
+    function getListingById(listingId) {
+      if (!listingId) return null;
+      return allListings.find(item => String(item.id) === String(listingId)) || null;
     }
 
-    $("chat-close").onclick = closeChatModal;
-    $("chat-close-sidebar").onclick = closeChatModal;
-
-    $("gem-back-btn").onclick = () => {
-      $("gem-sidebar").classList.remove("hidden-mobile");
-      $("gem-ai-drawer").hidden = true;
-    };
-
-    $("gem-thread-search").addEventListener("input", e => {
-      const q = e.target.value.trim().toLowerCase();
-      document.querySelectorAll(".gem-thread-item").forEach(btn => {
-        const text = btn.textContent.toLowerCase();
-        btn.style.display = text.includes(q) ? "flex" : "none";
-      });
-    });
-
-    /* AI OFFER & SMART REPLY DRAWER LOGIC */
-    function getBaseListingPrice() {
-      return Number(activeChatListing?.price || 0);
+    function buildProductCardMarkup(listing, badgeText = "📦 Listing") {
+      if (!listing) return "";
+      const thumb = (Array.isArray(listing.image_urls) && listing.image_urls[0])
+        || "https://placehold.co/120x120/eef5ff/0165e1?text=Ad";
+      return `
+        <div class="gem-inline-product-card" data-open-listing-id="${escapeHtml(listing.id)}" title="Open listing details">
+          <img src="${escapeHtml(thumb)}" alt="${escapeHtml(listing.title)}">
+          <div style="min-width:0;flex:1;">
+            <span class="gem-inline-product-badge">${escapeHtml(badgeText)}</span>
+            <div class="gem-inline-product-title">${escapeHtml(listing.title)}</div>
+            <div class="gem-inline-product-price">${escapeHtml(money(listing.price))}</div>
+          </div>
+        </div>
+      `;
     }
 
-    function updateOfferPreview(priceAmount, discountPct = null) {
-      const basePrice = getBaseListingPrice();
-      const input = $("gem-offer-amount");
-      const savingsEl = $("gem-offer-savings");
-      const noteEl = $("gem-offer-note");
-      const title = activeChatListing?.title || "this item";
-
-      if (priceAmount !== null && priceAmount !== undefined) {
-        input.value = Math.max(1, Math.round(priceAmount));
-      }
-
-      const offerVal = Number(input.value || 0);
-      if (basePrice > 0 && offerVal > 0 && offerVal < basePrice) {
-        const saved = basePrice - offerVal;
-        const pct = discountPct !== null ? discountPct : Math.round((saved / basePrice) * 100);
-        savingsEl.textContent = `${pct}% off (Save ${money(saved)})`;
-      } else if (basePrice > 0 && offerVal >= basePrice) {
-        savingsEl.textContent = "Full asking price";
-      } else {
-        savingsEl.textContent = "";
-      }
-
-      if (offerVal > 0) {
-        noteEl.value = `Hi! Would you accept ${money(offerVal)} for ${title}? I'm ready to inspect and buy.`;
-      }
-    }
-
-    function populateAiDrawer() {
-      const basePrice = getBaseListingPrice();
-      const presetsContainer = $("gem-offer-presets");
-      presetsContainer.innerHTML = "";
-
-      const presets = basePrice > 0
-        ? [
-            { label: "5% Off", sub: "Polite deal", pct: 5, amount: Math.round(basePrice * 0.95) },
-            { label: "10% Off", sub: "Smart offer", pct: 10, amount: Math.round(basePrice * 0.90) },
-            { label: "15% Off", sub: "Best bargain", pct: 15, amount: Math.round(basePrice * 0.85) }
-          ]
-        : [
-            { label: "रु 1,000", sub: "Starter offer", pct: null, amount: 1000 },
-            { label: "रु 5,000", sub: "Mid offer", pct: null, amount: 5000 },
-            { label: "रु 10,000", sub: "Direct offer", pct: null, amount: 10000 }
-          ];
-
-      presets.forEach((p, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "gem-preset-btn" + (idx === 1 ? " selected" : "");
-        btn.innerHTML = `<strong>${money(p.amount)}</strong><span>${p.label} • ${p.sub}</span>`;
-        btn.onclick = () => {
-          presetsContainer.querySelectorAll(".gem-preset-btn").forEach(b => b.classList.remove("selected"));
-          btn.classList.add("selected");
-          selectedOfferPercent = p.pct;
-          updateOfferPreview(p.amount, p.pct);
-        };
-        presetsContainer.appendChild(btn);
-      });
-
-      updateOfferPreview(presets[1].amount, presets[1].pct);
-
-      const replyList = $("gem-ai-reply-list");
-      replyList.innerHTML = "";
-
-      const title = activeChatListing?.title || "the item";
-      const location = activeChatListing?.location || "your area";
-      const smartSuggestions = lastIncomingMessageText
-        ? [
-            { tag: "Availability", text: `Yes, ${title} is still available! Would you like to come see it?` },
-            { tag: "Negotiate", text: `Thanks for your message! My best final price for ${title} is ${basePrice ? money(Math.round(basePrice * 0.95)) : "negotiable in person"}.` },
-            { tag: "Meetup", text: `We can meet in a public spot around ${location} today or tomorrow. What time works for you?` },
-            { tag: "Details", text: `Everything works smoothly with no hidden issues. Let me know if you need more photos.` }
-          ]
-        : [
-            { tag: "Inquiry", text: `Hi! Is ${title} still available for purchase?` },
-            { tag: "Best Price", text: `Hello! Is the price for ${title} negotiable if I buy today?` },
-            { tag: "Inspection", text: `Hi, can we meet near ${location} so I can inspect ${title}?` },
-            { tag: "Condition", text: `Could you share any accessories included or warranty details for ${title}?` }
-          ];
-
-      smartSuggestions.forEach(item => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "gem-ai-reply-card";
-        card.innerHTML = `<span>${escapeHtml(item.text)}</span><span class="gem-ai-reply-tag">${item.tag}</span>`;
-        card.onclick = () => {
-          $("chat-input").value = item.text;
-          $("gem-ai-drawer").hidden = true;
-          $("gem-ai-toggle").classList.remove("active");
-          $("chat-input").focus();
-        };
-        replyList.appendChild(card);
-      });
-    }
-
-    $("gem-ai-toggle").onclick = () => {
-      const drawer = $("gem-ai-drawer");
-      const isOpening = drawer.hidden;
-      if (isOpening) {
-        populateAiDrawer();
-        drawer.hidden = false;
-        $("gem-ai-toggle").classList.add("active");
-      } else {
-        drawer.hidden = true;
-        $("gem-ai-toggle").classList.remove("active");
-      }
-    };
-
-    $("gem-ai-close").onclick = () => {
-      $("gem-ai-drawer").hidden = true;
-      $("gem-ai-toggle").classList.remove("active");
-    };
-
-    $("gem-tab-offer").onclick = () => {
-      $("gem-tab-offer").classList.add("active");
-      $("gem-tab-replies").classList.remove("active");
-      $("gem-panel-offer").style.display = "block";
-      $("gem-panel-replies").style.display = "none";
-    };
-
-    $("gem-tab-replies").onclick = () => {
-      $("gem-tab-replies").classList.add("active");
-      $("gem-tab-offer").classList.remove("active");
-      $("gem-panel-replies").style.display = "block";
-      $("gem-panel-offer").style.display = "none";
-    };
-
-    $("gem-offer-amount").addEventListener("input", () => {
-      selectedOfferPercent = null;
-      document.querySelectorAll(".gem-preset-btn").forEach(b => b.classList.remove("selected"));
-      updateOfferPreview(null, null);
-    });
-
-    $("gem-insert-offer-btn").onclick = () => {
-      const amount = Number($("gem-offer-amount").value || 0);
-      if (!amount) return;
-      const note = $("gem-offer-note").value.trim();
-      $("chat-input").value = note || `💰 Offer: ${money(amount)}`;
-      $("gem-ai-drawer").hidden = true;
-      $("gem-ai-toggle").classList.remove("active");
-      $("chat-input").focus();
-    };
-
-    $("gem-send-offer-btn").onclick = async () => {
-      if (!currentConversationId || !currentUser || !db) return;
-      const amount = Number($("gem-offer-amount").value || 0);
-      if (amount <= 0) {
-        alert("Please enter a valid offer amount.");
-        return;
-      }
-      const basePrice = getBaseListingPrice();
-      const note = $("gem-offer-note").value.trim() || `Offer for ${activeChatListing?.title || "item"}`;
-      const payload = JSON.stringify({
-        type: "offer",
-        amount,
-        originalPrice: basePrice,
-        title: activeChatListing?.title || "Listing",
-        note
-      });
-
-      const btn = $("gem-send-offer-btn");
-      btn.disabled = true;
-      btn.textContent = "Sending...";
-
-      const { error } = await db.from("messages").insert({
-        conversation_id: currentConversationId,
-        sender_id: currentUser.id,
-        body: payload
-      });
-
-      btn.disabled = false;
-      btn.textContent = "✦ Send Offer Now";
-
-      if (error) {
-        alert("Could not send offer: " + error.message);
-        return;
-      }
-
-      $("gem-ai-drawer").hidden = true;
-      $("gem-ai-toggle").classList.remove("active");
-      loadChatThreads();
-    };
-
-    document.querySelectorAll(".gem-chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        const prompt = chip.dataset.prompt;
-        if (!prompt) return;
-        $("chat-input").value = prompt;
-        $("chat-input").focus();
-      });
-    });
-
-    function syncChatProductContextBar(listing) {
+    function renderChatProductContextBar(listing) {
       const bar = $("gem-product-context-bar");
       if (!bar) return;
 
@@ -7214,76 +7002,239 @@
         return;
       }
 
-      const thumbUrl = Array.isArray(listing.image_urls) && listing.image_urls[0]
-        ? listing.image_urls[0]
-        : "https://placehold.co/100x100/eef5ff/0165e1?text=Ad";
-
-      $("gem-product-context-img").src = thumbUrl;
-      $("gem-product-context-title").textContent = listing.title || "Marketplace Listing";
-      $("gem-product-context-price").textContent = listing.price !== undefined ? money(listing.price) : "";
+      const thumb = (Array.isArray(listing.image_urls) && listing.image_urls[0])
+        || "https://placehold.co/120x120/eef5ff/0165e1?text=Ad";
+      $("gem-product-context-img").src = thumb;
+      $("gem-product-context-img").alt = listing.title || "Listing";
+      $("gem-product-context-title").textContent = listing.title || "Listing";
+      $("gem-product-context-price").textContent = money(listing.price || 0);
       $("gem-product-context-badge").textContent = attachProductCardOnNextSend
-        ? "✨ Will attach to next message"
-        : "📦 Discussing this ad";
+        ? "✦ Card attached on next send"
+        : "📦 Listing Inquiry";
       bar.hidden = false;
     }
 
-    function updateChatHeader(otherUser, listing) {
-      const heading = $("chat-heading");
-      heading.innerHTML = "";
-
-      const avatarWrap = document.createElement("div");
-      avatarWrap.className = "gem-thread-avatar";
-      avatarWrap.style.cssText = "width:36px;height:36px;min-width:36px;font-size:14px;";
-
-      const displayName = otherUser?.full_name || otherUser?.username || "Nepal Bazaar User";
-      if (otherUser?.avatar_url) {
-        const img = document.createElement("img");
-        img.src = otherUser.avatar_url;
-        img.alt = displayName;
-        avatarWrap.appendChild(img);
+    function setMobileSidebarState(showSidebar) {
+      const sidebar = $("gem-sidebar");
+      if (!sidebar) return;
+      if (window.innerWidth <= 800) {
+        sidebar.classList.toggle("hidden-mobile", !showSidebar);
       } else {
-        avatarWrap.textContent = displayName.trim().charAt(0).toUpperCase() || "U";
+        sidebar.classList.remove("hidden-mobile");
       }
-
-      const info = document.createElement("div");
-      info.style.minWidth = "0";
-
-      const titleRow = document.createElement("div");
-      titleRow.className = "gem-active-title";
-      titleRow.style.cssText = "display:flex;align-items:center;gap:6px;";
-      if (otherUser?.is_verified) {
-        titleRow.appendChild(createVerifiedUserElement(displayName));
-      } else {
-        titleRow.textContent = displayName;
-      }
-
-      const subRow = document.createElement("div");
-      subRow.className = "gem-active-sub";
-      subRow.textContent = listing
-        ? `📦 ${listing.title} • ${money(listing.price)}`
-        : "Direct Marketplace Chat";
-
-      info.append(titleRow, subRow);
-      heading.append(avatarWrap, info);
-
-      if (otherUser?.id) {
-        heading.style.cursor = "pointer";
-        heading.title = "View user profile & follow";
-        heading.onclick = () => {
-          closeChatModal();
-          openPublicUserProfile(otherUser.id, otherUser);
-        };
-      } else {
-        heading.style.cursor = "default";
-        heading.onclick = null;
-      }
-
-      syncChatProductContextBar(listing);
     }
 
-    async function loadChatThreads() {
-      const threadList = $("gem-thread-list");
+    function closeAiDrawer() {
+      const drawer = $("gem-ai-drawer");
+      const toggle = $("gem-ai-toggle");
+      if (drawer) drawer.hidden = true;
+      if (toggle) toggle.classList.remove("active");
+    }
+
+    function renderAiOfferBuilder() {
+      const basePrice = Number(activeChatListing?.price) || 10000;
+      const presetsContainer = $("gem-offer-presets");
+      const amountInput = $("gem-offer-amount");
+      const noteInput = $("gem-offer-note");
+      const savingsEl = $("gem-offer-savings");
+
+      const presets = [
+        { label: "Fair Offer (-10%)", mult: 0.9 },
+        { label: "Budget (-18%)", mult: 0.82 },
+        { label: "Quick Deal (-5%)", mult: 0.95 }
+      ];
+
+      presetsContainer.innerHTML = "";
+      presets.forEach((p, idx) => {
+        const val = Math.max(100, Math.round((basePrice * p.mult) / 50) * 50);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gem-preset-btn" + (idx === 0 ? " selected" : "");
+        btn.innerHTML = `<strong>${escapeHtml(money(val))}</strong><span>${escapeHtml(p.label)}</span>`;
+        btn.addEventListener("click", () => {
+          presetsContainer.querySelectorAll(".gem-preset-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          amountInput.value = val;
+          updateOfferSavingsPreview();
+        });
+        presetsContainer.appendChild(btn);
+      });
+
+      const defaultOffer = Math.max(100, Math.round((basePrice * 0.9) / 50) * 50);
+      if (!amountInput.value) amountInput.value = defaultOffer;
+      if (!noteInput.value) {
+        noteInput.value = `Hi! Would you accept ${money(defaultOffer)} for ${activeChatListing?.title || "this item"}?`;
+      }
+
+      function updateOfferSavingsPreview() {
+        const offerVal = Number(amountInput.value) || 0;
+        if (basePrice > 0 && offerVal > 0 && offerVal < basePrice) {
+          const diff = basePrice - offerVal;
+          const pct = Math.round((diff / basePrice) * 100);
+          savingsEl.textContent = `Save ${money(diff)} (${pct}% off)`;
+        } else if (offerVal >= basePrice && basePrice > 0) {
+          savingsEl.textContent = "At/above asking price";
+        } else {
+          savingsEl.textContent = "";
+        }
+      }
+
+      amountInput.oninput = () => {
+        presetsContainer.querySelectorAll(".gem-preset-btn").forEach(b => b.classList.remove("selected"));
+        updateOfferSavingsPreview();
+      };
+      updateOfferSavingsPreview();
+    }
+
+    function renderAiSmartReplies() {
+      const listEl = $("gem-ai-reply-list");
+      const title = activeChatListing?.title || "this item";
+      const priceStr = activeChatListing?.price ? money(activeChatListing.price) : "your listed price";
+      const loc = activeChatListing?.location || "your area";
+
+      const suggestions = [
+        {
+          tag: "Availability",
+          text: `Hi! Is "${title}" still available? I can pay promptly if it's in good condition.`
+        },
+        {
+          tag: "Negotiate",
+          text: `Hello! You listed "${title}" at ${priceStr} — what is your best final price for a quick buyer?`
+        },
+        {
+          tag: "Meetup",
+          text: `Can we meet today around ${loc} to inspect "${title}" in person?`
+        },
+        {
+          tag: "Details",
+          text: lastIncomingMessageText
+            ? `Thanks for sharing! Could you confirm any warranty, accessories, or defects on "${title}"?`
+            : `Could you share more details about the condition, usage history, and included accessories for "${title}"?`
+        }
+      ];
+
+      listEl.innerHTML = "";
+      suggestions.forEach(s => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gem-ai-reply-card";
+        btn.innerHTML = `
+          <span>${escapeHtml(s.text)}</span>
+          <span class="gem-ai-reply-tag">${escapeHtml(s.tag)}</span>
+        `;
+        btn.addEventListener("click", () => {
+          $("chat-input").value = s.text;
+          $("chat-input").focus();
+          closeAiDrawer();
+        });
+        listEl.appendChild(btn);
+      });
+    }
+
+    function openAiDrawer(initialTab = "offer") {
+      const drawer = $("gem-ai-drawer");
+      const toggle = $("gem-ai-toggle");
+      if (!drawer) return;
+
+      const isAlreadyOpen = !drawer.hidden;
+      if (isAlreadyOpen && drawer.dataset.activeTab === initialTab) {
+        closeAiDrawer();
+        return;
+      }
+
+      drawer.hidden = false;
+      drawer.dataset.activeTab = initialTab;
+      if (toggle) toggle.classList.add("active");
+
+      const isOffer = initialTab === "offer";
+      $("gem-tab-offer").classList.toggle("active", isOffer);
+      $("gem-tab-replies").classList.toggle("active", !isOffer);
+      $("gem-panel-offer").style.display = isOffer ? "block" : "none";
+      $("gem-panel-replies").style.display = isOffer ? "none" : "block";
+
+      if (isOffer) renderAiOfferBuilder();
+      else renderAiSmartReplies();
+    }
+
+    $("gem-ai-toggle").addEventListener("click", () => {
+      openAiDrawer($("gem-ai-drawer").hidden ? "offer" : $("gem-ai-drawer").dataset.activeTab || "offer");
+    });
+
+    $("gem-ai-close").addEventListener("click", closeAiDrawer);
+    $("gem-tab-offer").addEventListener("click", () => openAiDrawer("offer"));
+    $("gem-tab-replies").addEventListener("click", () => openAiDrawer("replies"));
+
+    $("gem-insert-offer-btn").addEventListener("click", () => {
+      const amt = Number($("gem-offer-amount").value);
+      if (!amt || amt <= 0) return;
+      const note = $("gem-offer-note").value.trim();
+      const itemLabel = activeChatListing?.title ? ` for "${activeChatListing.title}"` : "";
+      $("chat-input").value = note || `My offer is ${money(amt)}${itemLabel}.`;
+      $("chat-input").focus();
+      closeAiDrawer();
+    });
+
+    $("gem-send-offer-btn").addEventListener("click", async () => {
+      const amt = Number($("gem-offer-amount").value);
+      if (!amt || amt <= 0) return;
+      const note = $("gem-offer-note").value.trim() || `Offer of ${money(amt)} submitted`;
+      closeAiDrawer();
+      await sendMessagePayload(`[OFFER:${amt}] ${note}`, selectedChatFile);
+    });
+
+    function openChat() {
+      if (!currentUser) {
+        openAuth();
+        setMessage("auth-message", "Please log in to use messages.");
+        return;
+      }
+
+      markChatsAsSeen();
+      showModal("chat-modal");
+      setMobileSidebarState(true);
+      loadConversations();
+    }
+
+    $("chat-top").onclick = openChat;
+    $("chat-mobile").onclick = e => {
+      e.preventDefault();
+      openChat();
+    };
+
+    $("chat-close").onclick = () => {
+      closeAiDrawer();
+      hideModal("chat-modal");
+    };
+
+    $("chat-close-sidebar").onclick = () => {
+      closeAiDrawer();
+      hideModal("chat-modal");
+    };
+
+    $("gem-back-btn").addEventListener("click", () => {
+      setMobileSidebarState(true);
+    });
+
+    $("gem-thread-search").addEventListener("input", e => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll("#gem-thread-list .gem-thread-item").forEach(item => {
+        const hay = (item.dataset.search || "").toLowerCase();
+        item.style.display = !q || hay.includes(q) ? "flex" : "none";
+      });
+    });
+
+    document.querySelectorAll("#gem-chips .gem-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        $("chat-input").value = chip.dataset.prompt || "";
+        $("chat-input").focus();
+      });
+    });
+
+    async function loadConversations() {
       if (!currentUser || !db) return;
+
+      const threadList = $("gem-thread-list");
+      threadList.innerHTML = '<div style="padding:18px;text-align:center;color:#5f6368;font-size:13px;">Loading conversations...</div>';
 
       const { data: convos, error } = await db
         .from("conversations")
@@ -7292,157 +7243,129 @@
         .order("created_at", { ascending: false });
 
       if (error) {
-        threadList.innerHTML = `<div style="padding:16px;color:#dc2626;font-size:13px;">${escapeHtml(error.message)}</div>`;
+        threadList.innerHTML = `<div style="padding:18px;color:#dc2626;font-size:13px;">Error: ${escapeHtml(error.message)}</div>`;
         return;
       }
+
+      userConversationIds = new Set((convos || []).map(c => c.id));
 
       if (!convos || !convos.length) {
-        threadList.innerHTML = `<div style="padding:24px 14px;text-align:center;color:#5f6368;font-size:13px;">No conversations yet.<br>Tap <strong>Chat</strong> on any listing to start!</div>`;
+        threadList.innerHTML = '<div style="padding:24px 16px;text-align:center;color:#5f6368;font-size:13px;">No conversations yet.<br>Open any listing and tap <strong>Chat</strong>.</div>';
         return;
       }
 
-      const otherUserIds = [...new Set(convos.map(c => c.buyer_id === currentUser.id ? c.seller_id : c.buyer_id))];
+      const otherIds = [...new Set(convos.map(c => c.buyer_id === currentUser.id ? c.seller_id : c.buyer_id))];
       const listingIds = [...new Set(convos.map(c => c.listing_id).filter(Boolean))];
 
-      const [profilesRes, listingsRes] = await Promise.all([
-        otherUserIds.length
-          ? db.from("profiles").select("id,full_name,username,avatar_url,is_verified").in("id", otherUserIds)
-          : { data: [] },
+      const [{ data: profiles }, { data: listings }, { data: recentMsgs }] = await Promise.all([
+        db.from("profiles").select("id,full_name,username,avatar_url").in("id", otherIds),
         listingIds.length
-          ? db.from("listings").select("id,title,price,location,image_urls").in("id", listingIds)
-          : { data: [] }
+          ? db.from("listings").select("id,title,price,location,image_urls,user_id").in("id", listingIds)
+          : Promise.resolve({ data: [] }),
+        db.from("messages")
+          .select("conversation_id,body,created_at")
+          .in("conversation_id", convos.map(c => c.id))
+          .order("created_at", { ascending: false })
       ]);
 
-      const profileMap = {};
-      (profilesRes.data || []).forEach(p => { profileMap[p.id] = p; });
-
-      const listingMap = {};
-      (listingsRes.data || []).forEach(l => { listingMap[l.id] = l; });
+      const profileMap = Object.fromEntries((profiles || []).map(p => [p.id, p]));
+      const listingMap = Object.fromEntries((listings || []).map(l => [l.id, l]));
+      const lastMsgMap = {};
+      (recentMsgs || []).forEach(m => {
+        if (!lastMsgMap[m.conversation_id]) lastMsgMap[m.conversation_id] = m;
+      });
 
       threadList.innerHTML = "";
 
       convos.forEach(convo => {
         const otherId = convo.buyer_id === currentUser.id ? convo.seller_id : convo.buyer_id;
-        const otherUser = profileMap[otherId] || { id: otherId, full_name: "Nepal Bazaar User" };
-        const listing = listingMap[convo.listing_id] || null;
-        const displayName = otherUser.full_name || otherUser.username || "User";
+        const prof = profileMap[otherId];
+        const listing = listingMap[convo.listing_id] || getListingById(convo.listing_id);
+        const lastMsg = lastMsgMap[convo.id];
+        const displayName = prof?.full_name || prof?.username || "Nepal Bazaar User";
+        const initial = displayName.trim().charAt(0).toUpperCase() || "U";
+
+        let previewText = "Start chatting...";
+        if (lastMsg?.body) {
+          const parsedOffer = parseOfferFromText(lastMsg.body);
+          previewText = parsedOffer ? `💰 Offer: ${money(parsedOffer.amount)}` : lastMsg.body;
+        }
 
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "gem-thread-item" + (convo.id === currentConversationId ? " active" : "");
+        btn.dataset.search = `${displayName} ${listing?.title || ""} ${previewText}`;
 
-        const avatar = document.createElement("div");
-        avatar.className = "gem-thread-avatar";
-        if (otherUser.avatar_url) {
-          const img = document.createElement("img");
-          img.src = otherUser.avatar_url;
-          img.alt = displayName;
-          avatar.appendChild(img);
-        } else {
-          avatar.textContent = displayName.trim().charAt(0).toUpperCase() || "U";
-        }
-
-        const meta = document.createElement("div");
-        meta.className = "gem-thread-meta";
-
-        const top = document.createElement("div");
-        top.className = "gem-thread-top";
-
-        const nameEl = document.createElement("span");
-        nameEl.className = "gem-thread-name";
-        nameEl.textContent = displayName + (otherUser.is_verified ? " ✓" : "");
-
-        const timeEl = document.createElement("span");
-        timeEl.className = "gem-thread-time";
-        timeEl.textContent = new Date(convo.created_at).toLocaleDateString([], { month: "short", day: "numeric" });
-
-        top.append(nameEl, timeEl);
-
-        const listingEl = document.createElement("div");
-        listingEl.className = "gem-thread-listing";
-        listingEl.textContent = listing ? `${listing.title} (${money(listing.price)})` : "Marketplace Inquiry";
-
-        const previewEl = document.createElement("div");
-        previewEl.className = "gem-thread-preview";
-        previewEl.textContent = "Tap to view messages";
-
-        meta.append(top, listingEl, previewEl);
-        btn.append(avatar, meta);
+        btn.innerHTML = `
+          <div class="gem-thread-avatar">
+            ${prof?.avatar_url ? `<img src="${escapeHtml(prof.avatar_url)}" alt="">` : escapeHtml(initial)}
+          </div>
+          <div class="gem-thread-meta">
+            <div class="gem-thread-top">
+              <span class="gem-thread-name">${escapeHtml(displayName)}</span>
+              <span class="gem-thread-time">${escapeHtml(formatMsgTime(lastMsg?.created_at || convo.created_at))}</span>
+            </div>
+            ${listing ? `<div class="gem-thread-listing">📦 ${escapeHtml(listing.title)} · ${escapeHtml(money(listing.price))}</div>` : ""}
+            <div class="gem-thread-preview">${escapeHtml(previewText)}</div>
+          </div>
+        `;
 
         btn.addEventListener("click", () => {
-          openConversationThread(convo.id, otherUser, listing);
+          selectConversation(convo, prof, listing);
         });
 
         threadList.appendChild(btn);
       });
+
+      if (!currentConversationId && convos[0]) {
+        const firstConvo = convos[0];
+        const otherId = firstConvo.buyer_id === currentUser.id ? firstConvo.seller_id : firstConvo.buyer_id;
+        const firstListing = listingMap[firstConvo.listing_id] || getListingById(firstConvo.listing_id);
+        selectConversation(firstConvo, profileMap[otherId], firstListing, false);
+      }
     }
 
-    async function openConversationThread(conversationId, otherUser, listing) {
-      currentConversationId = conversationId;
-      activeOtherUser = otherUser;
-      activeChatListing = listing;
-      lastIncomingMessageText = "";
+    async function selectConversation(convo, otherProfile, listing, shouldHideMobileSidebar = true) {
+      currentConversationId = convo.id;
+      activeChatListing = listing || getListingById(convo.listing_id) || null;
+      markChatsAsSeen();
 
-      $("gem-sidebar").classList.add("hidden-mobile");
+      document.querySelectorAll("#gem-thread-list .gem-thread-item").forEach(el => {
+        el.classList.toggle("active", el.dataset.convoId === convo.id);
+      });
+
+      const otherId = convo.buyer_id === currentUser.id ? convo.seller_id : convo.buyer_id;
+      const displayName = otherProfile?.full_name || otherProfile?.username || "Nepal Bazaar User";
+      const initial = displayName.trim().charAt(0).toUpperCase() || "U";
+
+      $("chat-heading").innerHTML = `
+        <div class="gem-thread-avatar" style="width:36px;height:36px;font-size:14px;">
+          ${otherProfile?.avatar_url ? `<img src="${escapeHtml(otherProfile.avatar_url)}" alt="">` : escapeHtml(initial)}
+        </div>
+        <div style="min-width:0;">
+          <div class="gem-active-title">${escapeHtml(displayName)}</div>
+          <div class="gem-active-sub">${activeChatListing ? `${escapeHtml(activeChatListing.title)} · ${escapeHtml(money(activeChatListing.price))}` : "Direct Message"}</div>
+        </div>
+      `;
+
+      renderChatProductContextBar(activeChatListing);
       $("gem-chips").style.display = "flex";
       $("gem-composer-wrap").style.display = "block";
-      $("gem-ai-drawer").hidden = true;
-      $("gem-ai-toggle").classList.remove("active");
+      closeAiDrawer();
 
-      updateChatHeader(otherUser, listing);
-      markChatsAsSeen();
-      loadChatThreads();
+      if (shouldHideMobileSidebar) {
+        setMobileSidebarState(false);
+      }
 
-      await loadMessages(conversationId);
-      subscribeToConversation(conversationId);
+      await loadMessages(convo.id, otherId, displayName, initial);
+      subscribeToMessages(convo.id, otherId, displayName, initial);
     }
 
-    async function startConversation(listing) {
-      if (!currentUser) {
-        openAuth();
-        setMessage("auth-message", "Please log in to chat with the seller.");
-        return;
-      }
+    function appendMessageBubble(msg, otherId, otherName, otherInitial) {
+      const body = $("chat-body");
+      const welcome = body.querySelector(".gem-welcome");
+      if (welcome) welcome.remove();
 
-      if (listing.user_id === currentUser.id) {
-        alert("This is your own listing.");
-        return;
-      }
-
-      openChat();
-
-      let { data: convo, error } = await db
-        .from("conversations")
-        .select("*")
-        .eq("listing_id", listing.id)
-        .eq("buyer_id", currentUser.id)
-        .maybeSingle();
-
-      if (!convo && !error) {
-        const res = await db
-          .from("conversations")
-          .insert({
-            listing_id: listing.id,
-            buyer_id: currentUser.id,
-            seller_id: listing.user_id
-          })
-          .select()
-          .single();
-
-        convo = res.data;
-        error = res.error;
-      }
-
-      if (error || !convo) {
-        alert("Could not start chat: " + (error?.message || "Unknown error"));
-        return;
-      }
-
-      attachProductCardOnNextSend = true;
-      await openConversationThread(convo.id, listing.seller, listing);
-    }
-
-    function renderMessageBubble(msg) {
       const isMine = msg.sender_id === currentUser.id;
       if (!isMine && msg.body) {
         lastIncomingMessageText = msg.body;
@@ -7453,150 +7376,93 @@
 
       const avatar = document.createElement("div");
       avatar.className = "gem-msg-avatar";
-      if (!isMine) {
-        const otherName = activeOtherUser?.full_name || activeOtherUser?.username || "U";
-        if (activeOtherUser?.avatar_url) {
-          const img = document.createElement("img");
-          img.src = activeOtherUser.avatar_url;
-          img.alt = otherName;
-          img.style.cssText = "width:100%;height:100%;object-fit:cover;";
-          avatar.appendChild(img);
-        } else {
-          avatar.textContent = otherName.trim().charAt(0).toUpperCase() || "U";
-        }
-      }
+      avatar.textContent = otherInitial || "U";
+      avatar.title = otherName;
 
       const bubble = document.createElement("div");
       bubble.className = "gem-msg-bubble";
 
-      let parsedOffer = null;
-      let parsedProductMessage = null;
-      if (msg.body && msg.body.startsWith("{")) {
-        try {
-          const obj = JSON.parse(msg.body);
-          if (obj && obj.type === "offer" && obj.amount) {
-            parsedOffer = obj;
-          } else if (obj && obj.type === "product_message" && obj.product) {
-            parsedProductMessage = obj;
-          }
-        } catch (_err) {
-          // Regular text message
-        }
+      let contentHtml = "";
+      const listingForCard = activeChatListing || getListingById(msg.listing_id);
+      if (msg.body && msg.body.startsWith("[PRODUCT_CARD]")) {
+        contentHtml += buildProductCardMarkup(listingForCard, "📦 Shared Listing");
       }
 
+      const parsedOffer = parseOfferFromText(msg.body);
       if (parsedOffer) {
-        const offerCard = document.createElement("div");
-        offerCard.className = "gem-offer-card";
-        const pctSaved = parsedOffer.originalPrice > parsedOffer.amount
-          ? ` (${Math.round(((parsedOffer.originalPrice - parsedOffer.amount) / parsedOffer.originalPrice) * 100)}% off asking price)`
-          : "";
-        offerCard.innerHTML = `
-          <div class="gem-offer-badge">💰 Official Price Offer</div>
-          <div class="gem-offer-amount">${money(parsedOffer.amount)}</div>
-          <div class="gem-offer-sub">${escapeHtml(parsedOffer.title || "Item")}${escapeHtml(pctSaved)}</div>
-        `;
-        bubble.appendChild(offerCard);
-
-        if (parsedOffer.note) {
-          const noteDiv = document.createElement("div");
-          noteDiv.textContent = parsedOffer.note;
-          bubble.appendChild(noteDiv);
-        }
-      } else if (parsedProductMessage) {
-        const prod = parsedProductMessage.product;
-        const prodCard = document.createElement("div");
-        prodCard.className = "gem-inline-product-card";
-        const imgUrl = prod.image || "https://placehold.co/120x120/eef5ff/0165e1?text=Ad";
-        prodCard.innerHTML = `
-          <img src="${escapeHtml(imgUrl)}" alt="">
-          <div style="min-width:0;flex:1;">
-            <span class="gem-inline-product-badge">📦 Product Inquiry</span>
-            <div class="gem-inline-product-title">${escapeHtml(prod.title || "Listing")}</div>
-            <div class="gem-inline-product-price">${prod.price !== undefined ? money(prod.price) : ""}</div>
+        contentHtml += `
+          <div class="gem-offer-card">
+            <div class="gem-offer-badge">✦ Price Offer</div>
+            <div class="gem-offer-amount">${escapeHtml(money(parsedOffer.amount))}</div>
+            ${parsedOffer.note ? `<div class="gem-offer-sub">${escapeHtml(parsedOffer.note)}</div>` : ""}
           </div>
         `;
-        prodCard.addEventListener("click", () => {
-          const targetListing = allListings.find(item => String(item.id) === String(prod.id));
-          if (targetListing) {
-            closeChatModal();
-            showProductDetails(targetListing);
-          }
-        });
-        bubble.appendChild(prodCard);
-
-        if (parsedProductMessage.text) {
-          const textDiv = document.createElement("div");
-          textDiv.textContent = parsedProductMessage.text;
-          bubble.appendChild(textDiv);
-        }
       } else if (msg.body) {
-        const textDiv = document.createElement("div");
-        textDiv.textContent = msg.body;
-        bubble.appendChild(textDiv);
+        const cleanBody = msg.body.replace(/^\[PRODUCT_CARD\]\s*/i, "").trim();
+        if (cleanBody) {
+          contentHtml += `<div>${escapeHtml(cleanBody)}</div>`;
+        }
       }
 
       if (msg.attachment_url) {
-        if (/\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(msg.attachment_url)) {
-          const img = document.createElement("img");
-          img.src = msg.attachment_url;
-          img.alt = "Attachment";
-          img.style.cssText = "max-width:240px;border-radius:12px;margin-top:6px;";
-          bubble.appendChild(img);
+        const isImg = /\.(png|jpe?g|gif|webp)(\?|$)/i.test(msg.attachment_url);
+        if (isImg) {
+          contentHtml += `<a href="${escapeHtml(msg.attachment_url)}" target="_blank" rel="noopener"><img src="${escapeHtml(msg.attachment_url)}" alt="Attachment" style="max-width:240px;border-radius:14px;margin-top:8px;"></a>`;
         } else {
-          const link = document.createElement("a");
-          link.href = msg.attachment_url;
-          link.target = "_blank";
-          link.rel = "noopener";
-          link.textContent = "📎 Open Attached File";
-          link.style.cssText = "display:inline-block;margin-top:6px;color:#0b57d0;font-weight:700;text-decoration:underline;";
-          bubble.appendChild(link);
+          contentHtml += `<a href="${escapeHtml(msg.attachment_url)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;color:#0b57d0;font-weight:600;text-decoration:underline;">📎 ${escapeHtml(msg.attachment_name || "Download attachment")}</a>`;
         }
       }
 
-      const timeEl = document.createElement("span");
-      timeEl.className = "gem-msg-time";
-      timeEl.textContent = formatChatTime(msg.created_at);
-      bubble.appendChild(timeEl);
+      contentHtml += `<span class="gem-msg-time">${escapeHtml(formatMsgTime(msg.created_at))}</span>`;
+      bubble.innerHTML = contentHtml;
+
+      bubble.querySelectorAll("[data-open-listing-id]").forEach(cardEl => {
+        cardEl.addEventListener("click", () => {
+          const targetListing = getListingById(cardEl.dataset.openListingId) || activeChatListing;
+          if (targetListing) {
+            closeAiDrawer();
+            hideModal("chat-modal");
+            showProductDetails(targetListing);
+          }
+        });
+      });
 
       row.append(avatar, bubble);
-      return row;
+      body.appendChild(row);
+      body.scrollTop = body.scrollHeight;
     }
 
-    async function loadMessages(conversationId) {
+    async function loadMessages(conversationId, otherId, otherName, otherInitial) {
       const body = $("chat-body");
-      body.innerHTML = `<div style="margin:auto;color:#5f6368;font-size:13.5px;">Loading conversation...</div>`;
+      body.innerHTML = '<div style="margin:auto;color:#5f6368;font-size:13px;">Loading messages...</div>';
 
-      const { data: messages, error } = await db
+      const { data: msgs, error } = await db
         .from("messages")
         .select("*")
         .eq("conversation_id", conversationId)
         .order("created_at", { ascending: true });
 
+      body.innerHTML = "";
+
       if (error) {
-        body.innerHTML = `<div style="margin:auto;color:#dc2626;font-size:13.5px;">${escapeHtml(error.message)}</div>`;
+        body.innerHTML = `<div style="margin:auto;color:#dc2626;font-size:13px;">Error loading messages: ${escapeHtml(error.message)}</div>`;
         return;
       }
 
-      body.innerHTML = "";
-
-      if (!messages || !messages.length) {
+      if (!msgs || !msgs.length) {
         body.innerHTML = `
           <div class="gem-welcome">
-            <div class="gem-welcome-title">✦ Say Hello</div>
-            <p class="gem-welcome-sub">Start the conversation below or tap <strong>Offer / AI</strong> to send a custom price offer.</p>
+            <div class="gem-welcome-title">✦ Start the conversation</div>
+            <p class="gem-welcome-sub">Send a message or tap a quick prompt below to chat with <strong>${escapeHtml(otherName)}</strong>.</p>
           </div>
         `;
         return;
       }
 
-      messages.forEach(msg => {
-        body.appendChild(renderMessageBubble(msg));
-      });
-
-      body.scrollTop = body.scrollHeight;
+      msgs.forEach(m => appendMessageBubble(m, otherId, otherName, otherInitial));
     }
 
-    function subscribeToConversation(conversationId) {
+    function subscribeToMessages(conversationId, otherId, otherName, otherInitial) {
       if (chatSubscription && db) {
         db.removeChannel(chatSubscription);
         chatSubscription = null;
@@ -7608,346 +7474,323 @@
           event: "INSERT",
           schema: "public",
           table: "messages",
-          filter: "conversation_id=eq." + conversationId
+          filter: `conversation_id=eq.${conversationId}`
         }, payload => {
+          const incoming = payload.new;
+          if (!incoming) return;
+          if (incoming.sender_id !== currentUser.id) {
+            markChatsAsSeen();
+          }
           const body = $("chat-body");
-          const welcome = body.querySelector(".gem-welcome");
-          if (welcome) welcome.remove();
-
-          body.appendChild(renderMessageBubble(payload.new));
-          body.scrollTop = body.scrollHeight;
-          markChatsAsSeen();
+          if (body.querySelector(`[data-msg-id="${incoming.id}"]`)) return;
+          appendMessageBubble(incoming, otherId, otherName, otherInitial);
         })
         .subscribe();
     }
+
+    async function startConversation(listing) {
+      if (!currentUser) {
+        openAuth();
+        setMessage("auth-message", "Please log in to chat with sellers.");
+        return;
+      }
+
+      if (currentUser.id === listing.user_id) {
+        alert("This is your own listing.");
+        return;
+      }
+
+      activeChatListing = listing;
+      attachProductCardOnNextSend = true;
+
+      let { data: existing } = await db
+        .from("conversations")
+        .select("*")
+        .eq("listing_id", listing.id)
+        .eq("buyer_id", currentUser.id)
+        .eq("seller_id", listing.user_id)
+        .maybeSingle();
+
+      if (!existing) {
+        const { data: created, error } = await db
+          .from("conversations")
+          .insert({
+            listing_id: listing.id,
+            buyer_id: currentUser.id,
+            seller_id: listing.user_id
+          })
+          .select()
+          .single();
+
+        if (error) {
+          alert("Could not start chat: " + error.message);
+          return;
+        }
+        existing = created;
+      }
+
+      userConversationIds.add(existing.id);
+      markChatsAsSeen();
+      showModal("chat-modal");
+      await loadConversations();
+
+      const { data: sellerProf } = await db
+        .from("profiles")
+        .select("id,full_name,username,avatar_url")
+        .eq("id", listing.user_id)
+        .maybeSingle();
+
+      await selectConversation(existing, sellerProf, listing, true);
+    }
+
+    let selectedChatFile = null;
 
     $("chat-file").addEventListener("change", e => {
       const file = e.target.files[0];
       const preview = $("gem-file-preview");
-      preview.innerHTML = "";
-
-      if (!file) return;
-
-      const pill = document.createElement("div");
-      pill.className = "gem-file-pill";
-      pill.innerHTML = `<span>📎 ${escapeHtml(file.name)}</span>`;
-
-      const removeBtn = document.createElement("button");
-      removeBtn.type = "button";
-      removeBtn.textContent = "✕";
-      removeBtn.style.cssText = "border:none;background:transparent;color:#0b57d0;font-weight:800;margin-left:4px;";
-      removeBtn.onclick = () => {
+      if (!file) {
+        selectedChatFile = null;
+        preview.innerHTML = "";
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        alert("File must be smaller than 10 MB.");
+        e.target.value = "";
+        return;
+      }
+      selectedChatFile = file;
+      preview.innerHTML = `
+        <div class="gem-file-pill">
+          <span>📎 ${escapeHtml(file.name)}</span>
+          <button type="button" id="gem-remove-file" style="border:none;background:none;color:#dc2626;font-weight:700;">✕</button>
+        </div>
+      `;
+      $("gem-remove-file").onclick = () => {
+        selectedChatFile = null;
         $("chat-file").value = "";
         preview.innerHTML = "";
       };
-
-      pill.appendChild(removeBtn);
-      preview.appendChild(pill);
     });
 
-    $("chat-form").addEventListener("submit", async e => {
-      e.preventDefault();
-      if (!currentConversationId || !currentUser || !db) return;
+    async function sendMessagePayload(rawText, fileObj) {
+      if (!currentConversationId || !currentUser) return;
 
-      const input = $("chat-input");
-      const fileInput = $("chat-file");
+      let text = (rawText || "").trim();
+      if (!text && !fileObj && !attachProductCardOnNextSend) return;
+
+      if (attachProductCardOnNextSend && activeChatListing) {
+        text = text ? `[PRODUCT_CARD] ${text}` : `[PRODUCT_CARD] Inquiry about "${activeChatListing.title}"`;
+        attachProductCardOnNextSend = false;
+        renderChatProductContextBar(activeChatListing);
+      }
+
       const sendBtn = $("chat-send");
-      const text = input.value.trim();
-      const file = fileInput.files[0];
-
-      if (!text && !file) return;
-
       sendBtn.disabled = true;
 
       try {
         let attachmentUrl = null;
+        let attachmentName = null;
 
-        if (file) {
-          if (file.size > 10 * 1024 * 1024) {
-            throw new Error("File must be smaller than 10 MB.");
-          }
-          const ext = file.name.split(".").pop().toLowerCase();
-          const path = `${currentConversationId}/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
-
+        if (fileObj) {
+          const ext = fileObj.name.split(".").pop().toLowerCase() || "bin";
+          const path = `${currentUser.id}/${currentConversationId}/${Date.now()}.${ext}`;
           const { error: upErr } = await db.storage
             .from("chat-attachments")
-            .upload(path, file, { contentType: file.type, upsert: false });
-
+            .upload(path, fileObj, { contentType: fileObj.type, upsert: false });
           if (upErr) throw upErr;
 
           const { data: pub } = db.storage.from("chat-attachments").getPublicUrl(path);
           attachmentUrl = pub.publicUrl;
+          attachmentName = fileObj.name;
         }
 
-        let messageBodyToSend = text;
-        if (attachProductCardOnNextSend && activeChatListing) {
-          messageBodyToSend = JSON.stringify({
-            type: "product_message",
-            text,
-            product: {
-              id: activeChatListing.id,
-              title: activeChatListing.title || "Listing",
-              price: activeChatListing.price,
-              image: Array.isArray(activeChatListing.image_urls) ? activeChatListing.image_urls[0] || "" : ""
-            }
-          });
-          attachProductCardOnNextSend = false;
-          syncChatProductContextBar(activeChatListing);
-        }
+        const { data: inserted, error } = await db
+          .from("messages")
+          .insert({
+            conversation_id: currentConversationId,
+            sender_id: currentUser.id,
+            body: text || (attachmentName ? `Sent ${attachmentName}` : ""),
+            attachment_url: attachmentUrl,
+            attachment_name: attachmentName
+          })
+          .select()
+          .single();
 
-        const { error: msgErr } = await db.from("messages").insert({
-          conversation_id: currentConversationId,
-          sender_id: currentUser.id,
-          body: messageBodyToSend,
-          attachment_url: attachmentUrl
-        });
+        if (error) throw error;
 
-        if (msgErr) throw msgErr;
-
-        input.value = "";
-        fileInput.value = "";
+        $("chat-input").value = "";
+        selectedChatFile = null;
+        $("chat-file").value = "";
         $("gem-file-preview").innerHTML = "";
-        loadChatThreads();
+        markChatsAsSeen();
+
+        if (inserted) {
+          appendMessageBubble(inserted, currentUser.id, "You", "Y");
+        }
       } catch (err) {
-        alert("Message failed: " + err.message);
+        alert("Failed to send message: " + err.message);
       } finally {
         sendBtn.disabled = false;
-        input.focus();
       }
+    }
+
+    $("chat-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      await sendMessagePayload($("chat-input").value, selectedChatFile);
     });
 
     /* ==========================================================================
-       USER FOLLOW SYSTEM, FOLLOWERS/FOLLOWING LISTS & REAL-TIME NOTIFICATIONS
+       USER FOLLOW / FOLLOWING / FOLLOWERS + TOP-RIGHT BELL NOTIFICATIONS
        ========================================================================== */
-    let activePublicProfileUserId = null;
-    let followNotificationsCache = [];
-    let followNotifSubscription = null;
+    const FOLLOW_NOTIF_STORAGE_KEY = "nb_follow_notifications_v1";
+    let publicProfileTargetUserId = null;
+    let publicProfileTargetMeta = null;
+    let followRealtimeChannel = null;
 
-    function getFollowNotifSeenKey() {
-      return currentUser ? `nb_follow_notif_seen_${currentUser.id}` : null;
-    }
-
-    function setFollowNotifBadge(count) {
-      const safe = Math.max(0, Number(count) || 0);
-      const label = safe > 99 ? "99+" : String(safe);
-      ["notif-top-badge", "notif-mobile-badge"].forEach(id => {
-        const el = $(id);
-        if (!el) return;
-        el.textContent = label;
-        el.classList.toggle("show", safe > 0);
-      });
-    }
-
-    function toggleNotifDropdown(forceOpen = null) {
-      const dd = $("notif-dropdown");
-      if (!dd) return;
-      const shouldOpen = forceOpen !== null ? forceOpen : dd.hidden;
-      dd.hidden = !shouldOpen;
-      ["notif-top-btn", "notif-mobile-btn"].forEach(id => {
-        const btn = $(id);
-        if (btn) btn.setAttribute("aria-expanded", String(shouldOpen));
-      });
-      if (shouldOpen && currentUser) {
-        renderFollowNotifications();
+    function getFollowNotifications() {
+      try {
+        const raw = localStorage.getItem(FOLLOW_NOTIF_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
       }
     }
 
-    function markAllFollowNotificationsRead() {
-      const key = getFollowNotifSeenKey();
-      if (key) {
-        localStorage.setItem(key, new Date().toISOString());
-      }
-      setFollowNotifBadge(0);
-      renderFollowNotifications();
+    function saveFollowNotifications(items) {
+      try {
+        localStorage.setItem(FOLLOW_NOTIF_STORAGE_KEY, JSON.stringify(items.slice(0, 40)));
+      } catch (_) {}
+      renderFollowNotificationBell();
     }
 
-    function renderFollowNotifications() {
-      const list = $("notif-list");
-      if (!list) return;
+    function pushFollowNotification(entry) {
+      const current = getFollowNotifications();
+      const dedupKey = `${entry.follower_id || entry.follower_name || ""}_${entry.created_at || Date.now()}`;
+      if (current.some(x => x._dedup === dedupKey)) return;
+      current.unshift({
+        id: entry.id || ("fn_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+        _dedup: dedupKey,
+        follower_id: entry.follower_id || null,
+        follower_name: entry.follower_name || "Someone",
+        message: entry.message || `${entry.follower_name || "Someone"} started following you`,
+        created_at: entry.created_at || new Date().toISOString(),
+        unread: true
+      });
+      saveFollowNotifications(current);
+    }
 
-      if (!currentUser) {
-        list.innerHTML = `<div class="nb-notif-empty">Please log in to see your follow notifications.</div>`;
+    function renderFollowNotificationBell() {
+      const items = getFollowNotifications();
+      const unreadCount = items.filter(x => x.unread).length;
+
+      [$("notif-top-badge"), $("notif-mobile-badge")].forEach(badge => {
+        if (!badge) return;
+        badge.textContent = unreadCount > 99 ? "99+" : String(unreadCount);
+        badge.classList.toggle("show", unreadCount > 0);
+      });
+
+      const listEl = $("notif-list");
+      if (!listEl) return;
+
+      if (!items.length) {
+        listEl.innerHTML = '<div class="nb-notif-empty">No new follower notifications yet.</div>';
         return;
       }
 
-      if (!followNotificationsCache.length) {
-        list.innerHTML = `<div class="nb-notif-empty">No one has followed you yet.</div>`;
-        return;
-      }
-
-      const seenIso = localStorage.getItem(getFollowNotifSeenKey()) || "1970-01-01T00:00:00.000Z";
-      list.innerHTML = "";
-
-      followNotificationsCache.forEach(item => {
+      listEl.innerHTML = "";
+      items.forEach(item => {
         const row = document.createElement("div");
-        const isUnread = item.created_at > seenIso;
-        row.className = "nb-notif-item" + (isUnread ? " unread" : "");
-
-        const name = item.profile?.full_name || item.profile?.username || "A user";
-        const initial = name.trim().charAt(0).toUpperCase() || "👤";
-        const timeStr = new Date(item.created_at).toLocaleString([], {
-          month: "short",
-          day: "numeric",
-          hour: "2-digit",
-          minute: "2-digit"
-        });
-
+        row.className = "nb-notif-item" + (item.unread ? " unread" : "");
+        const initial = (item.follower_name || "U").trim().charAt(0).toUpperCase();
         row.innerHTML = `
           <div class="nb-notif-icon">${escapeHtml(initial)}</div>
           <div class="nb-notif-body">
-            <div class="nb-notif-text"><strong>${escapeHtml(name)}</strong> started following you</div>
-            <div class="nb-notif-time">${escapeHtml(timeStr)}</div>
+            <div class="nb-notif-text">${escapeHtml(item.message)}</div>
+            <div class="nb-notif-time">${escapeHtml(formatMsgTime(item.created_at) || "Just now")}</div>
           </div>
         `;
-
-        row.addEventListener("click", () => {
-          toggleNotifDropdown(false);
-          openPublicUserProfile(item.follower_id, item.profile);
+        row.addEventListener("click", async () => {
+          const updated = getFollowNotifications().map(x => x.id === item.id ? { ...x, unread: false } : x);
+          saveFollowNotifications(updated);
+          $("notif-dropdown").hidden = true;
+          if (item.follower_id) {
+            await openPublicUserProfile(item.follower_id, { full_name: item.follower_name });
+          }
         });
-
-        list.appendChild(row);
+        listEl.appendChild(row);
       });
     }
 
-    async function loadFollowNotifications() {
-      if (!db || !currentUser) {
-        followNotificationsCache = [];
-        setFollowNotifBadge(0);
-        return;
-      }
-
-      const { data: rows, error } = await db
-        .from("user_follows")
-        .select("follower_id,created_at")
-        .eq("following_id", currentUser.id)
-        .order("created_at", { ascending: false })
-        .limit(30);
-
-      if (error) return;
-
-      const followerIds = [...new Set((rows || []).map(r => r.follower_id))];
-      const profileMap = {};
-
-      if (followerIds.length) {
-        const { data: profs } = await db
-          .from("profiles")
-          .select("id,full_name,username,avatar_url,location,is_verified")
-          .in("id", followerIds);
-        (profs || []).forEach(p => { profileMap[p.id] = p; });
-      }
-
-      followNotificationsCache = (rows || []).map(r => ({
-        follower_id: r.follower_id,
-        created_at: r.created_at,
-        profile: profileMap[r.follower_id] || null
-      }));
-
-      const seenIso = localStorage.getItem(getFollowNotifSeenKey()) || "1970-01-01T00:00:00.000Z";
-      const unreadCount = followNotificationsCache.filter(x => x.created_at > seenIso).length;
-      setFollowNotifBadge(unreadCount);
-      renderFollowNotifications();
-    }
-
-    async function setupFollowNotificationWatcher() {
-      if (followNotifSubscription && db) {
-        await db.removeChannel(followNotifSubscription);
-        followNotifSubscription = null;
-      }
-      if (!db || !currentUser) return;
-
-      await loadFollowNotifications();
-
-      followNotifSubscription = db
-        .channel("nb-user-follows-" + currentUser.id)
-        .on("postgres_changes", {
-          event: "INSERT",
-          schema: "public",
-          table: "user_follows",
-          filter: "following_id=eq." + currentUser.id
-        }, async () => {
-          await loadFollowNotifications();
-        })
-        .subscribe();
-    }
-
-    ["notif-top-btn", "notif-mobile-btn"].forEach(id => {
-      const btn = $(id);
-      if (!btn) return;
-      btn.addEventListener("click", e => {
-        e.stopPropagation();
-        if (!currentUser) {
-          openAuth();
-          setMessage("auth-message", "Please log in to view your follow notifications.");
-          return;
-        }
-        toggleNotifDropdown();
+    function toggleFollowDropdown(forceState) {
+      const dropdown = $("notif-dropdown");
+      if (!dropdown) return;
+      const nextOpen = typeof forceState === "boolean" ? forceState : dropdown.hidden;
+      dropdown.hidden = !nextOpen;
+      [$("notif-top-btn"), $("notif-mobile-btn")].forEach(btn => {
+        if (btn) btn.setAttribute("aria-expanded", String(nextOpen));
       });
+    }
+
+    $("notif-top-btn").addEventListener("click", e => {
+      e.stopPropagation();
+      toggleFollowDropdown();
     });
 
-    $("notif-mark-read-btn")?.addEventListener("click", e => {
+    $("notif-mobile-btn").addEventListener("click", e => {
       e.stopPropagation();
-      markAllFollowNotificationsRead();
+      toggleFollowDropdown();
+    });
+
+    $("notif-mark-read-btn").addEventListener("click", e => {
+      e.stopPropagation();
+      const updated = getFollowNotifications().map(x => ({ ...x, unread: false }));
+      saveFollowNotifications(updated);
     });
 
     document.addEventListener("click", e => {
-      const dd = $("notif-dropdown");
-      if (!dd || dd.hidden) return;
-      if (!e.target.closest("#notif-dropdown") && !e.target.closest(".nb-notif-wrap")) {
-        toggleNotifDropdown(false);
+      const dropdown = $("notif-dropdown");
+      if (!dropdown || dropdown.hidden) return;
+      if (!e.target.closest("#notif-dropdown") && !e.target.closest(".nb-notif-btn")) {
+        dropdown.hidden = true;
       }
     });
 
-    async function fetchUserFollowSummary(targetUserId) {
-      if (!db || !targetUserId) {
-        return { followers: [], following: [], isFollowing: false };
-      }
+    renderFollowNotificationBell();
 
-      const [followersRes, followingRes] = await Promise.all([
-        db.from("user_follows").select("follower_id,created_at").eq("following_id", targetUserId).order("created_at", { ascending: false }),
-        db.from("user_follows").select("following_id,created_at").eq("follower_id", targetUserId).order("created_at", { ascending: false })
+    async function fetchFollowCounts(userId) {
+      if (!db || !userId) return { followersCount: 0, followingCount: 0, isFollowing: false };
+
+      const [{ count: followersCount }, { count: followingCount }] = await Promise.all([
+        db.from("user_follows").select("follower_id", { count: "exact", head: true }).eq("following_id", userId),
+        db.from("user_follows").select("following_id", { count: "exact", head: true }).eq("follower_id", userId)
       ]);
 
-      const followerRows = followersRes.data || [];
-      const followingRows = followingRes.data || [];
-
-      const allUserIds = [...new Set([
-        ...followerRows.map(r => r.follower_id),
-        ...followingRows.map(r => r.following_id)
-      ])];
-
-      const profileMap = {};
-      if (allUserIds.length) {
-        const { data: profs } = await db
-          .from("profiles")
-          .select("id,full_name,username,avatar_url,location,is_verified")
-          .in("id", allUserIds);
-        (profs || []).forEach(p => { profileMap[p.id] = p; });
+      let isFollowing = false;
+      if (currentUser && currentUser.id !== userId) {
+        const { data: existing } = await db
+          .from("user_follows")
+          .select("follower_id")
+          .eq("follower_id", currentUser.id)
+          .eq("following_id", userId)
+          .maybeSingle();
+        isFollowing = Boolean(existing);
       }
 
-      const followers = followerRows.map(r => ({
-        userId: r.follower_id,
-        profile: profileMap[r.follower_id] || { id: r.follower_id, full_name: "Nepal Bazaar User" }
-      }));
-
-      const following = followingRows.map(r => ({
-        userId: r.following_id,
-        profile: profileMap[r.following_id] || { id: r.following_id, full_name: "Nepal Bazaar User" }
-      }));
-
-      const isFollowing = Boolean(
-        currentUser && followerRows.some(r => r.follower_id === currentUser.id)
-      );
-
-      return { followers, following, isFollowing };
+      return {
+        followersCount: Number(followersCount || 0),
+        followingCount: Number(followingCount || 0),
+        isFollowing
+      };
     }
 
-    async function toggleFollowUser(targetUserId) {
+    async function toggleFollowUser(targetUserId, targetName = "this user") {
       if (!currentUser) {
         openAuth();
         setMessage("auth-message", "Please log in to follow users.");
         return null;
       }
-      if (!targetUserId || targetUserId === currentUser.id || !db) return null;
+      if (!db || !targetUserId || currentUser.id === targetUserId) return null;
 
       const { data: existing } = await db
         .from("user_follows")
@@ -7982,620 +7825,412 @@
       }
     }
 
-    function renderFollowUsersList(containerEl, items, onSelectUser) {
-      containerEl.innerHTML = "";
-      if (!items.length) {
-        containerEl.innerHTML = `<div style="padding:14px;text-align:center;color:var(--muted);font-size:13px;">No users to display yet.</div>`;
-        return;
+    async function setupFollowRealtimeWatcher() {
+      if (followRealtimeChannel && db) {
+        await db.removeChannel(followRealtimeChannel);
+        followRealtimeChannel = null;
       }
+      if (!db || !currentUser) return;
 
-      items.forEach(entry => {
-        const prof = entry.profile || {};
-        const displayName = prof.full_name || prof.username || "Nepal Bazaar User";
-        const row = document.createElement("div");
-        row.className = "nb-follow-user-row";
+      followRealtimeChannel = db
+        .channel("nb-user-follows-" + currentUser.id)
+        .on("postgres_changes", {
+          event: "INSERT",
+          schema: "public",
+          table: "user_follows",
+          filter: `following_id=eq.${currentUser.id}`
+        }, async payload => {
+          const row = payload.new;
+          if (!row || row.follower_id === currentUser.id) return;
 
-        const meta = document.createElement("div");
-        meta.className = "nb-follow-user-meta";
+          let followerName = "A user";
+          const { data: prof } = await db
+            .from("profiles")
+            .select("full_name,username")
+            .eq("id", row.follower_id)
+            .maybeSingle();
+          if (prof) {
+            followerName = prof.full_name || prof.username || followerName;
+          }
 
-        const avatar = document.createElement("div");
-        avatar.className = "nb-follow-avatar";
-        if (prof.avatar_url) {
-          const img = document.createElement("img");
-          img.src = prof.avatar_url;
-          img.alt = displayName;
-          avatar.appendChild(img);
-        } else {
-          avatar.textContent = displayName.trim().charAt(0).toUpperCase() || "U";
-        }
-
-        const textWrap = document.createElement("div");
-        textWrap.style.minWidth = "0";
-        const nameDiv = document.createElement("div");
-        nameDiv.style.cssText = "font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";
-        nameDiv.textContent = displayName + (prof.is_verified ? " ✓" : "");
-
-        const locDiv = document.createElement("div");
-        locDiv.style.cssText = "font-size:11.5px;color:var(--muted);";
-        locDiv.textContent = prof.location ? `📍 ${prof.location}` : "Nepal Bazaar Member";
-
-        textWrap.append(nameDiv, locDiv);
-        meta.append(avatar, textWrap);
-        meta.addEventListener("click", () => onSelectUser(entry.userId, prof));
-
-        const viewBtn = document.createElement("button");
-        viewBtn.type = "button";
-        viewBtn.className = "btn light";
-        viewBtn.style.cssText = "padding:5px 10px;font-size:12px;";
-        viewBtn.textContent = "View";
-        viewBtn.addEventListener("click", () => onSelectUser(entry.userId, prof));
-
-        row.append(meta, viewBtn);
-        containerEl.appendChild(row);
-      });
-    }
-
-    async function refreshMyProfileFollowStats(openTab = null) {
-      if (!currentUser) return;
-      const summary = await fetchUserFollowSummary(currentUser.id);
-      $("my-followers-count").textContent = summary.followers.length;
-      $("my-following-count").textContent = summary.following.length;
-
-      if (openTab === "followers" || openTab === "following") {
-        $("my-follow-list-title").textContent = openTab === "followers"
-          ? `My Followers (${summary.followers.length})`
-          : `Following (${summary.following.length})`;
-        const listData = openTab === "followers" ? summary.followers : summary.following;
-        renderFollowUsersList($("my-follow-list-body"), listData, (uid, prof) => {
-          hideModal("profile-modal");
-          openPublicUserProfile(uid, prof);
-        });
-        $("my-follow-list-panel").classList.add("open");
-      }
-    }
-
-    $("my-followers-btn")?.addEventListener("click", () => refreshMyProfileFollowStats("followers"));
-    $("my-following-btn")?.addEventListener("click", () => refreshMyProfileFollowStats("following"));
-    $("my-follow-list-close")?.addEventListener("click", () => {
-      $("my-follow-list-panel").classList.remove("open");
-    });
-
-    async function openPublicUserProfile(userId, cachedProfile = null) {
-      if (!userId || !db) return;
-      if (currentUser && userId === currentUser.id) {
-        openProfile();
-        return;
-      }
-
-      activePublicProfileUserId = userId;
-      $("pub-follow-list-panel").classList.remove("open");
-      showModal("public-profile-modal");
-
-      let profile = cachedProfile;
-      if (!profile || !profile.full_name) {
-        const { data } = await db
-          .from("profiles")
-          .select("id,full_name,username,avatar_url,location,is_verified")
-          .eq("id", userId)
-          .maybeSingle();
-        if (data) profile = data;
-      }
-
-      const displayName = profile?.full_name || profile?.username || "Nepal Bazaar User";
-      const nameEl = $("pub-profile-name");
-      nameEl.innerHTML = "";
-      if (profile?.is_verified) {
-        nameEl.appendChild(createVerifiedUserElement(displayName));
-      } else {
-        nameEl.textContent = displayName;
-      }
-
-      $("pub-profile-location").textContent = "📍 " + (profile?.location || "Nepal");
-
-      const avatarWrap = $("pub-profile-avatar-wrap");
-      avatarWrap.innerHTML = "";
-      if (profile?.avatar_url) {
-        const img = document.createElement("img");
-        img.src = profile.avatar_url;
-        img.alt = displayName;
-        avatarWrap.appendChild(img);
-      } else {
-        avatarWrap.textContent = displayName.trim().charAt(0).toUpperCase() || "👤";
-      }
-
-      const userAds = allListings.filter(item => item.user_id === userId);
-      $("pub-listings-count").textContent = userAds.length;
-      const adsWrap = $("pub-profile-listings");
-      adsWrap.innerHTML = "";
-
-      if (!userAds.length) {
-        adsWrap.innerHTML = `<div style="padding:12px;text-align:center;color:var(--muted);font-size:13px;">No active ads from this user right now.</div>`;
-      } else {
-        userAds.slice(0, 8).forEach(ad => {
-          const row = document.createElement("div");
-          row.style.cssText = "display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface-alt);cursor:pointer;";
-          const thumb = ad.image_urls?.[0] || "https://placehold.co/80x80/eef5ff/0165e1?text=Ad";
-          row.innerHTML = `
-            <img src="${escapeHtml(thumb)}" alt="" style="width:46px;height:46px;border-radius:6px;object-fit:cover;flex-shrink:0;">
-            <div style="min-width:0;flex:1;">
-              <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(ad.title)}</div>
-              <div style="font-size:12.5px;font-weight:800;color:var(--os-green);">${money(ad.price)}</div>
-            </div>
-          `;
-          row.addEventListener("click", () => {
-            hideModal("public-profile-modal");
-            showProductDetails(ad);
+          pushFollowNotification({
+            follower_id: row.follower_id,
+            follower_name: followerName,
+            message: `${followerName} started following you`,
+            created_at: row.created_at || new Date().toISOString()
           });
-          adsWrap.appendChild(row);
-        });
-      }
 
-      await refreshPublicProfileFollowUI(null);
+          if ($("profile-modal")?.classList.contains("open")) {
+            await refreshMyProfileFollowStats(null);
+          }
+          if ($("public-profile-modal")?.classList.contains("open") && publicProfileTargetUserId === currentUser.id) {
+            await refreshPublicProfileFollowStats(currentUser.id);
+          }
+        })
+        .subscribe();
     }
 
-    async function refreshPublicProfileFollowUI(openTab = null) {
-      if (!activePublicProfileUserId) return;
-      const summary = await fetchUserFollowSummary(activePublicProfileUserId);
-
-      $("pub-followers-count").textContent = summary.followers.length;
-      $("pub-following-count").textContent = summary.following.length;
-
-      const followBtn = $("pub-profile-follow-btn");
-      followBtn.classList.toggle("is-following", summary.isFollowing);
-      followBtn.textContent = summary.isFollowing ? "✓ Following" : "+ Follow";
-
-      if (openTab === "followers" || openTab === "following") {
-        $("pub-follow-list-title").textContent = openTab === "followers"
-          ? `Followers (${summary.followers.length})`
-          : `Following (${summary.following.length})`;
-        const listData = openTab === "followers" ? summary.followers : summary.following;
-        renderFollowUsersList($("pub-follow-list-body"), listData, (uid, prof) => {
-          openPublicUserProfile(uid, prof);
-        });
-        $("pub-follow-list-panel").classList.add("open");
+    function renderFollowButtonVisual(btn, isFollowing, isOwnAccount = false) {
+      if (!btn) return;
+      if (isOwnAccount) {
+        btn.style.display = "none";
+        return;
       }
+      btn.style.display = "inline-flex";
+      btn.classList.toggle("is-following", Boolean(isFollowing));
+      btn.innerHTML = isFollowing
+        ? "<span>✓ Following</span>"
+        : "<span>+ Follow</span>";
     }
 
-    $("pub-profile-follow-btn")?.addEventListener("click", async () => {
-      if (!activePublicProfileUserId) return;
-      const btn = $("pub-profile-follow-btn");
-      btn.disabled = true;
-      await toggleFollowUser(activePublicProfileUserId);
-      btn.disabled = false;
-      await refreshPublicProfileFollowUI(null);
-    });
-
-    $("pub-followers-btn")?.addEventListener("click", () => refreshPublicProfileFollowUI("followers"));
-    $("pub-following-btn")?.addEventListener("click", () => refreshPublicProfileFollowUI("following"));
-    $("pub-follow-list-close")?.addEventListener("click", () => {
-      $("pub-follow-list-panel").classList.remove("open");
-    });
-    $("public-profile-close")?.addEventListener("click", () => hideModal("public-profile-modal"));
-
-    /* PRODUCT PAGE FLOATING BOTTOM BAR (LEFT: CHAT NOW, RIGHT: FOLLOW) */
     async function syncProductFloatFollowButton(item) {
-      const followBtn = $("nb-float-follow-btn");
-      if (!followBtn || !item) return;
+      const floatBtn = $("nb-float-follow-btn");
+      if (!floatBtn || !item || !item.user_id) return;
 
-      if (currentUser && item.user_id === currentUser.id) {
-        followBtn.classList.remove("is-following");
-        followBtn.innerHTML = `<span>✏️</span><span>Edit Ad</span>`;
+      const isOwn = Boolean(currentUser && currentUser.id === item.user_id);
+      if (isOwn) {
+        floatBtn.style.display = "none";
         return;
       }
-
-      if (!currentUser || !db || !item.user_id) {
-        followBtn.classList.remove("is-following");
-        followBtn.innerHTML = `<span>+ Follow</span>`;
-        return;
-      }
-
-      const { data: existing } = await db
-        .from("user_follows")
-        .select("follower_id")
-        .eq("follower_id", currentUser.id)
-        .eq("following_id", item.user_id)
-        .maybeSingle();
-
-      const isFollowing = Boolean(existing);
-      followBtn.classList.toggle("is-following", isFollowing);
-      followBtn.innerHTML = isFollowing
-        ? `<span>✓ Following</span>`
-        : `<span>+ Follow</span>`;
+      floatBtn.style.display = "inline-flex";
+      const stats = await fetchFollowCounts(item.user_id);
+      renderFollowButtonVisual(floatBtn, stats.isFollowing, false);
     }
 
-    $("nb-float-chat-btn")?.addEventListener("click", () => {
+    $("nb-float-chat-btn").addEventListener("click", () => {
       const item = window.__nbActiveProductItem;
       if (!item) return;
       closeProductRoute({ replaceUrl: true });
       startConversation(item);
     });
 
-    $("nb-float-follow-btn")?.addEventListener("click", async () => {
+    $("nb-float-follow-btn").addEventListener("click", async () => {
       const item = window.__nbActiveProductItem;
-      if (!item) return;
-
-      if (currentUser && item.user_id === currentUser.id) {
-        closeProductRoute({ replaceUrl: true });
-        openEdit(item);
-        return;
-      }
-
-      const btn = $("nb-float-follow-btn");
-      btn.disabled = true;
-      await toggleFollowUser(item.user_id);
-      btn.disabled = false;
-      await syncProductFloatFollowButton(item);
+      if (!item || !item.user_id) return;
+      const sellerName = item.seller?.full_name || item.seller?.username || "this seller";
+      const result = await toggleFollowUser(item.user_id, sellerName);
+      if (result === null) return;
+      renderFollowButtonVisual($("nb-float-follow-btn"), result, false);
     });
 
-    /* LISTING CREATION WITH PHOTO UPLOAD */
-    const MAX_PHOTOS = 8;
-    const MAX_PHOTO_SIZE = 5 * 1024 * 1024;
-    let selectedListingPhotos = [];
-
-    function syncListingInputFiles() {
-      const input = $("listing-image");
-      if (!input || typeof DataTransfer === "undefined") return;
-      const dt = new DataTransfer();
-      selectedListingPhotos.forEach(file => dt.items.add(file));
-      input.files = dt.files;
-    }
-
-    function renderListingPhotoPreviews() {
-      const grid = $("listing-image-preview");
-      const count = $("listing-photo-count");
-      if (!grid || !count) return;
-
-      grid.innerHTML = "";
-      if (!selectedListingPhotos.length) {
-        count.textContent = "No photos selected. First photo will be the cover.";
+    async function renderFollowUsersList(userIds, listBodyEl) {
+      listBodyEl.innerHTML = '<div style="padding:12px;text-align:center;color:var(--muted);font-size:13px;">Loading...</div>';
+      const cleanIds = [...new Set((userIds || []).filter(Boolean))];
+      if (!cleanIds.length) {
+        listBodyEl.innerHTML = '<div style="padding:12px;text-align:center;color:var(--muted);font-size:13px;">No users to show yet.</div>';
         return;
       }
 
-      count.textContent = selectedListingPhotos.length + (selectedListingPhotos.length === 1 ? " photo selected." : " photos selected.");
+      const { data: profiles } = await db
+        .from("profiles")
+        .select("id,full_name,username,avatar_url,location,is_verified")
+        .in("id", cleanIds);
 
-      selectedListingPhotos.forEach((file, index) => {
+      const profMap = Object.fromEntries((profiles || []).map(p => [p.id, p]));
+      listBodyEl.innerHTML = "";
+
+      cleanIds.forEach(uid => {
+        const p = profMap[uid] || { id: uid, full_name: "Nepal Bazaar User" };
+        const name = p.full_name || p.username || "Nepal Bazaar User";
+        const initial = name.trim().charAt(0).toUpperCase() || "U";
+
+        const row = document.createElement("div");
+        row.className = "nb-follow-user-row";
+
+        const meta = document.createElement("div");
+        meta.className = "nb-follow-user-meta";
+        meta.innerHTML = `
+          <div class="nb-follow-avatar">
+            ${p.avatar_url ? `<img src="${escapeHtml(p.avatar_url)}" alt="">` : escapeHtml(initial)}
+          </div>
+          <div style="min-width:0;">
+            <div style="font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(name)}</div>
+            <div style="font-size:11.5px;color:var(--muted);">📍 ${escapeHtml(p.location || "Nepal")}</div>
+          </div>
+        `;
+        meta.addEventListener("click", async () => {
+          hideModal("profile-modal");
+          await openPublicUserProfile(uid, p);
+        });
+
+        const viewBtn = document.createElement("button");
+        viewBtn.type = "button";
+        viewBtn.className = "btn light";
+        viewBtn.style.padding = "5px 10px";
+        viewBtn.style.fontSize = "12px";
+        viewBtn.textContent = "View";
+        viewBtn.addEventListener("click", async () => {
+          hideModal("profile-modal");
+          await openPublicUserProfile(uid, p);
+        });
+
+        row.append(meta, viewBtn);
+        listBodyEl.appendChild(row);
+      });
+    }
+
+    async function refreshMyProfileFollowStats(openTab = null) {
+      if (!currentUser || !db) return;
+      const counts = await fetchFollowCounts(currentUser.id);
+      $("my-followers-count").textContent = counts.followersCount;
+      $("my-following-count").textContent = counts.followingCount;
+
+      if (openTab === "followers") {
+        $("my-follow-list-title").textContent = `Followers (${counts.followersCount})`;
+        $("my-follow-list-panel").classList.add("open");
+        const { data } = await db.from("user_follows").select("follower_id").eq("following_id", currentUser.id);
+        await renderFollowUsersList((data || []).map(r => r.follower_id), $("my-follow-list-body"));
+      } else if (openTab === "following") {
+        $("my-follow-list-title").textContent = `Following (${counts.followingCount})`;
+        $("my-follow-list-panel").classList.add("open");
+        const { data } = await db.from("user_follows").select("following_id").eq("follower_id", currentUser.id);
+        await renderFollowUsersList((data || []).map(r => r.following_id), $("my-follow-list-body"));
+      }
+    }
+
+    $("my-followers-btn").addEventListener("click", () => refreshMyProfileFollowStats("followers"));
+    $("my-following-btn").addEventListener("click", () => refreshMyProfileFollowStats("following"));
+    $("my-follow-list-close").addEventListener("click", () => $("my-follow-list-panel").classList.remove("open"));
+
+    async function refreshPublicProfileFollowStats(userId, openTab = null) {
+      if (!db || !userId) return;
+      const counts = await fetchFollowCounts(userId);
+      $("pub-followers-count").textContent = counts.followersCount;
+      $("pub-following-count").textContent = counts.followingCount;
+      const isOwn = Boolean(currentUser && currentUser.id === userId);
+      renderFollowButtonVisual($("pub-profile-follow-btn"), counts.isFollowing, isOwn);
+
+      if (openTab === "followers") {
+        $("pub-follow-list-title").textContent = `Followers (${counts.followersCount})`;
+        $("pub-follow-list-panel").classList.add("open");
+        const { data } = await db.from("user_follows").select("follower_id").eq("following_id", userId);
+        await renderFollowUsersList((data || []).map(r => r.follower_id), $("pub-follow-list-body"));
+      } else if (openTab === "following") {
+        $("pub-follow-list-title").textContent = `Following (${counts.followingCount})`;
+        $("pub-follow-list-panel").classList.add("open");
+        const { data } = await db.from("user_follows").select("following_id").eq("follower_id", userId);
+        await renderFollowUsersList((data || []).map(r => r.following_id), $("pub-follow-list-body"));
+      }
+    }
+
+    async function openPublicUserProfile(userId, fallbackProfile = null) {
+      if (!userId || !db) return;
+      publicProfileTargetUserId = userId;
+      $("pub-follow-list-panel").classList.remove("open");
+
+      let prof = fallbackProfile || {};
+      const { data: dbProf } = await db
+        .from("profiles")
+        .select("id,full_name,username,avatar_url,location,is_verified")
+        .eq("id", userId)
+        .maybeSingle();
+      if (dbProf) prof = { ...prof, ...dbProf };
+      publicProfileTargetMeta = prof;
+
+      const displayName = prof.full_name || prof.username || "Nepal Bazaar User";
+      const avatarWrap = $("pub-profile-avatar-wrap");
+      if (prof.avatar_url) {
+        avatarWrap.innerHTML = `<img src="${escapeHtml(prof.avatar_url)}" alt="">`;
+      } else {
+        avatarWrap.textContent = displayName.trim().charAt(0).toUpperCase() || "👤";
+      }
+
+      const nameEl = $("pub-profile-name");
+      nameEl.innerHTML = "";
+      if (prof.is_verified) {
+        nameEl.appendChild(createVerifiedUserElement(displayName));
+      } else {
+        nameEl.textContent = displayName;
+      }
+
+      $("pub-profile-location").textContent = "📍 " + (prof.location || "Nepal");
+
+      const userAds = allListings.filter(item => item.user_id === userId);
+      $("pub-listings-count").textContent = userAds.length;
+      const listContainer = $("pub-profile-listings");
+      listContainer.innerHTML = "";
+
+      if (!userAds.length) {
+        listContainer.innerHTML = '<div style="padding:14px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--border);border-radius:8px;">No active ads right now.</div>';
+      } else {
+        userAds.forEach(ad => {
+          const card = document.createElement("div");
+          card.style.cssText = "display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface-alt);cursor:pointer;";
+          const thumb = (Array.isArray(ad.image_urls) && ad.image_urls[0]) || "https://placehold.co/80x80/e9eef5/718096?text=Ad";
+          card.innerHTML = `
+            <img src="${escapeHtml(thumb)}" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:6px;flex-shrink:0;">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(ad.title)}</div>
+              <div style="font-size:12.5px;font-weight:800;color:var(--os-green);">${escapeHtml(money(ad.price))}</div>
+            </div>
+          `;
+          card.addEventListener("click", () => {
+            hideModal("public-profile-modal");
+            showProductDetails(ad);
+          });
+          listContainer.appendChild(card);
+        });
+      }
+
+      await refreshPublicProfileFollowStats(userId, null);
+      showModal("public-profile-modal");
+    }
+
+    $("public-profile-close").addEventListener("click", () => hideModal("public-profile-modal"));
+
+    $("pub-profile-follow-btn").addEventListener("click", async () => {
+      if (!publicProfileTargetUserId) return;
+      const name = publicProfileTargetMeta?.full_name || publicProfileTargetMeta?.username || "this user";
+      const result = await toggleFollowUser(publicProfileTargetUserId, name);
+      if (result === null) return;
+      await refreshPublicProfileFollowStats(publicProfileTargetUserId, null);
+      if (window.__nbActiveProductItem && window.__nbActiveProductItem.user_id === publicProfileTargetUserId) {
+        renderFollowButtonVisual($("nb-float-follow-btn"), result, false);
+      }
+    });
+
+    $("pub-followers-btn").addEventListener("click", () => {
+      if (publicProfileTargetUserId) refreshPublicProfileFollowStats(publicProfileTargetUserId, "followers");
+    });
+
+    $("pub-following-btn").addEventListener("click", () => {
+      if (publicProfileTargetUserId) refreshPublicProfileFollowStats(publicProfileTargetUserId, "following");
+    });
+
+    $("pub-follow-list-close").addEventListener("click", () => $("pub-follow-list-panel").classList.remove("open"));
+
+    /* MULTIPLE IMAGE SELECTION & PREVIEW */
+    let selectedListingFiles = [];
+
+    function renderListingImagePreviews() {
+      const container = $("listing-image-preview");
+      const countText = $("listing-photo-count");
+      container.innerHTML = "";
+
+      selectedListingFiles.forEach((file, index) => {
+        const url = URL.createObjectURL(file);
         const item = document.createElement("div");
         item.className = "image-preview-item";
 
         const img = document.createElement("img");
-        img.src = URL.createObjectURL(file);
+        img.src = url;
         img.alt = file.name;
-        img.onload = () => URL.revokeObjectURL(img.src);
+        img.onload = () => URL.revokeObjectURL(url);
 
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "image-preview-remove";
-        remove.setAttribute("aria-label", "Remove photo " + file.name);
         remove.textContent = "×";
-        remove.onclick = () => {
-          selectedListingPhotos.splice(index, 1);
-          syncListingInputFiles();
-          renderListingPhotoPreviews();
-        };
+        remove.setAttribute("aria-label", "Remove image");
+        remove.addEventListener("click", () => {
+          selectedListingFiles.splice(index, 1);
+          renderListingImagePreviews();
+        });
 
-        item.append(img, remove);
-        grid.appendChild(item);
+        item.appendChild(img);
+        item.appendChild(remove);
+        container.appendChild(item);
       });
+
+      countText.textContent = selectedListingFiles.length
+        ? selectedListingFiles.length + " of 8 photos selected. First photo will be the cover."
+        : "No photos selected. First photo will be the cover.";
     }
 
-    $("listing-image")?.addEventListener("change", e => {
-      const incoming = Array.from(e.target.files || []);
-      let notice = "";
-
-      for (const file of incoming) {
-        if (!file.type.startsWith("image/")) {
-          notice = "Skipped non-image file: " + file.name;
-          continue;
-        }
-        if (file.size > MAX_PHOTO_SIZE) {
-          notice = "Each photo must be smaller than 5 MB (" + file.name + ").";
-          continue;
-        }
-        if (selectedListingPhotos.length >= MAX_PHOTOS) {
-          notice = "Maximum " + MAX_PHOTOS + " photos allowed per ad.";
+    $("listing-image").addEventListener("change", e => {
+      const files = Array.from(e.target.files || []);
+      for (const file of files) {
+        if (selectedListingFiles.length >= 8) {
+          setMessage("listing-message", "You can upload up to 8 images per listing.");
           break;
         }
-        const duplicate = selectedListingPhotos.some(
-          f => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified
-        );
-        if (!duplicate) selectedListingPhotos.push(file);
+        if (!file.type.startsWith("image/")) {
+          setMessage("listing-message", file.name + " is not an image file.");
+          continue;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          setMessage("listing-message", file.name + " is larger than 5 MB.");
+          continue;
+        }
+        selectedListingFiles.push(file);
       }
-
-      syncListingInputFiles();
-      renderListingPhotoPreviews();
-      if (notice) setMessage("listing-message", notice, true);
+      e.target.value = "";
+      renderListingImagePreviews();
     });
 
-    async function uploadImages(files) {
+    async function uploadListingImages(files, userId) {
       const urls = [];
-
       for (const file of files) {
-        if (!file.type.startsWith("image/")) {
-          throw new Error("Please select only image files.");
-        }
-
-        if (file.size > MAX_PHOTO_SIZE) {
-          throw new Error("Each photo must be smaller than 5 MB.");
-        }
-
-        const extension = file.name.split(".").pop().toLowerCase();
-        const fileName = currentUser.id + "/" + Date.now() + "-" + Math.random().toString(36).slice(2) + "." + extension;
+        const extension = (file.name.split(".").pop() || "jpg").toLowerCase();
+        const path = userId + "/" + Date.now() + "-" + Math.random().toString(36).slice(2) + "." + extension;
 
         const { error: uploadError } = await db.storage
           .from("listing-images")
-          .upload(fileName, file, { contentType: file.type, upsert: false });
+          .upload(path, file, {
+            contentType: file.type,
+            upsert: false
+          });
 
         if (uploadError) throw uploadError;
 
-        const { data } = db.storage.from("listing-images").getPublicUrl(fileName);
-        urls.push(data.publicUrl);
-      }
+        const { data: urlData } = db.storage
+          .from("listing-images")
+          .getPublicUrl(path);
 
+        urls.push(urlData.publicUrl);
+      }
       return urls;
     }
 
-    /* DYNAMIC SPECIFICATIONS BY CATEGORY */
-    const CATEGORY_SPEC_FIELDS = {
-      Vehicles: [
-        { key: "Brand", placeholder: "e.g. Honda, Toyota, Bajaj" },
-        { key: "Model", placeholder: "e.g. Pulsar 220F, Swift" },
-        { key: "Year", placeholder: "e.g. 2022" },
-        { key: "Mileage", placeholder: "e.g. 15,000 km" },
-        { key: "Fuel Type", placeholder: "e.g. Petrol, Diesel, Electric" },
-        { key: "Transmission", placeholder: "e.g. Manual, Automatic" }
-      ],
-      Mobiles: [
-        { key: "Brand", placeholder: "e.g. Apple, Samsung, Xiaomi" },
-        { key: "Model", placeholder: "e.g. iPhone 15 Pro, Galaxy S24" },
-        { key: "Storage", placeholder: "e.g. 128 GB, 256 GB" },
-        { key: "RAM", placeholder: "e.g. 8 GB, 12 GB" },
-        { key: "Battery Health", placeholder: "e.g. 92%" }
-      ],
-      Electronics: [
-        { key: "Brand", placeholder: "e.g. Dell, Sony, LG" },
-        { key: "Model", placeholder: "e.g. XPS 15, PlayStation 5" },
-        { key: "Processor / Specs", placeholder: "e.g. Core i7, 16GB RAM, 512GB SSD" },
-        { key: "Warranty", placeholder: "e.g. 6 months left, None" }
-      ],
-      Property: [
-        { key: "Property Type", placeholder: "e.g. House, Land, Flat, Room" },
-        { key: "Area", placeholder: "e.g. 4 Aana, 1200 sq. ft." },
-        { key: "Bedrooms", placeholder: "e.g. 3 BHK" },
-        { key: "Road Access", placeholder: "e.g. 20 ft pitched road" },
-        { key: "Furnishing", placeholder: "e.g. Semi-Furnished, Unfurnished" }
-      ],
-      Fashion: [
-        { key: "Brand", placeholder: "e.g. Nike, Zara, Local" },
-        { key: "Size", placeholder: "e.g. M, L, XL, 42" },
-        { key: "Material", placeholder: "e.g. Cotton, Leather" },
-        { key: "Gender", placeholder: "e.g. Men, Women, Unisex" }
-      ],
-      Furniture: [
-        { key: "Material", placeholder: "e.g. Teak Wood, Metal, Fabric" },
-        { key: "Dimensions", placeholder: "e.g. 6ft x 4ft" },
-        { key: "Color", placeholder: "e.g. Walnut Brown" }
-      ],
-      "Home & Living": [
-        { key: "Brand", placeholder: "e.g. CG, Philips, Baltra" },
-        { key: "Material / Type", placeholder: "e.g. Stainless Steel, Ceramic" }
-      ],
-      Sports: [
-        { key: "Brand", placeholder: "e.g. Yonex, Adidas, Cosco" },
-        { key: "Sport Type", placeholder: "e.g. Football, Badminton, Gym" }
-      ],
-      Books: [
-        { key: "Author", placeholder: "e.g. Laxmi Prasad Devkota" },
-        { key: "Edition / Subject", placeholder: "e.g. 2024 Edition, Engineering" }
-      ],
-      Kids: [
-        { key: "Age Group", placeholder: "e.g. 2-5 Years" },
-        { key: "Brand / Material", placeholder: "e.g. Wooden Toy, Cotton" }
-      ],
-      Services: [
-        { key: "Service Type", placeholder: "e.g. Plumbing, Web Design, Tuition" },
-        { key: "Experience", placeholder: "e.g. 5 Years" },
-        { key: "Availability", placeholder: "e.g. 7 days a week" }
-      ],
-      Other: [
-        { key: "Brand / Type", placeholder: "e.g. Specify brand or type" },
-        { key: "Details", placeholder: "e.g. Key specification" }
-      ]
-    };
-
-    const specsField = document.createElement("div");
-    specsField.className = "field";
-    specsField.innerHTML = `
-      <label>Specifications (Optional)</label>
-      <div id="listing-specifications" style="display:grid;gap:8px;margin-top:6px;">
-        <p style="font-size:12px;color:var(--muted);">Select a category first to enter item specifications.</p>
-      </div>
-    `;
-    const imageFieldEl = $("listing-image").closest(".field");
-    imageFieldEl.parentNode.insertBefore(specsField, imageFieldEl);
-
-    function renderSpecificationInputs(category, container, existingSpecs = {}) {
-      container.innerHTML = "";
-      const fields = CATEGORY_SPEC_FIELDS[category];
-      if (!fields || !fields.length) {
-        container.innerHTML = '<p style="font-size:12px;color:var(--muted);">Select a category first to enter item specifications.</p>';
-        return;
-      }
-
-      fields.forEach(spec => {
-        const row = document.createElement("div");
-        row.style.cssText = "display:grid;grid-template-columns:125px 1fr;gap:8px;align-items:center;";
-
-        const label = document.createElement("span");
-        label.textContent = spec.key;
-        label.style.cssText = "font-size:12.5px;font-weight:700;color:var(--ink-secondary);";
-
-        const input = document.createElement("input");
-        input.type = "text";
-        input.placeholder = spec.placeholder;
-        input.dataset.specKey = spec.key;
-        input.value = existingSpecs[spec.key] || "";
-        input.style.cssText = "padding:8px 10px;border:1px solid var(--border-strong);border-radius:6px;font-size:13px;";
-
-        row.append(label, input);
-        container.appendChild(row);
-      });
-    }
-
-    function readSpecificationInputs(container) {
-      const specs = {};
-      container.querySelectorAll("input[data-spec-key]").forEach(input => {
-        const val = input.value.trim();
-        if (val) specs[input.dataset.specKey] = val;
-      });
-      return specs;
-    }
-
-    $("listing-category").addEventListener("change", e => {
-      renderSpecificationInputs(e.target.value, $("listing-specifications"));
-    });
-
-    const editSpecsField = document.createElement("div");
-    editSpecsField.className = "field";
-    editSpecsField.innerHTML = `
-      <label>Specifications (Optional)</label>
-      <div id="edit-specifications" style="display:grid;gap:8px;margin-top:6px;"></div>
-    `;
-    const editImageFieldEl = $("edit-image").closest(".field");
-    editImageFieldEl.parentNode.insertBefore(editSpecsField, editImageFieldEl);
-
-    $("edit-category").addEventListener("change", e => {
-      renderSpecificationInputs(e.target.value, $("edit-specifications"));
-    });
-
-    function openEdit(item) {
-      if (!currentUser || item.user_id !== currentUser.id) return;
-
-      editingListing = item;
-      $("edit-title").value = item.title || "";
-      $("edit-description").value = item.description || "";
-      $("edit-price").value = item.price ?? "";
-      $("edit-category").value = item.category || "";
-      $("edit-condition").value = item.condition || "Used";
-      renderSpecificationInputs(item.category || "", $("edit-specifications"), item.specifications || {});
-      $("edit-image").value = "";
-      $("edit-message").textContent = "";
-
-      const parts = (item.location || "").split(",").map(s => s.trim());
-      const district = parts[0] || "";
-      const province = parts[1] || "";
-
-      $("edit-province").value = province;
-      $("edit-district").innerHTML = '<option value="">Choose District</option>';
-
-      if (province && nepalLocations[province]) {
-        nepalLocations[province].forEach(d => {
-          const opt = document.createElement("option");
-          opt.value = d;
-          opt.textContent = d;
-          $("edit-district").appendChild(opt);
-        });
-        $("edit-district").disabled = false;
-        $("edit-district").value = district;
-      } else {
-        $("edit-district").disabled = true;
-      }
-
-      showModal("edit-modal");
-    }
-
-    $("edit-form").addEventListener("submit", async e => {
-      e.preventDefault();
-      if (!currentUser || !editingListing || !db) return;
-
-      const button = $("edit-save");
-      button.disabled = true;
-      button.textContent = "Saving...";
-
-      try {
-        const files = Array.from($("edit-image").files || []);
-        const existingUrls = Array.isArray(editingListing.image_urls)
-          ? editingListing.image_urls
-          : [];
-
-        if (existingUrls.length + files.length > 8) {
-          throw new Error("You can have at most 8 photos per ad.");
-        }
-
-        const newUrls = files.length ? await uploadImages(files) : [];
-
-        const { error } = await db
-          .from("listings")
-          .update({
-            title: $("edit-title").value.trim(),
-            description: $("edit-description").value.trim(),
-            price: Number($("edit-price").value),
-            category: $("edit-category").value,
-            condition: $("edit-condition").value,
-            specifications: readSpecificationInputs($("edit-specifications")),
-            location: $("edit-district").value + ", " + $("edit-province").value,
-            image_urls: [...existingUrls, ...newUrls]
-          })
-          .eq("id", editingListing.id)
-          .eq("user_id", currentUser.id);
-
-        if (error) throw error;
-
-        editingListing = null;
-        hideModal("edit-modal");
-        await loadListings();
-      } catch (error) {
-        setMessage("edit-message", error.message);
-      } finally {
-        button.disabled = false;
-        button.textContent = "Save Changes";
-      }
-    });
-
+    /* CREATE LISTING */
     $("listing-form").addEventListener("submit", async e => {
       e.preventDefault();
-      if (!currentUser) {
-        openAuth();
-        return;
-      }
+      if (!currentUser || !db) return;
 
+      const title = $("listing-title").value.trim();
+      const description = $("listing-description").value.trim();
+      const price = Number($("listing-price").value);
+      const category = $("listing-category").value;
+      const condition = $("listing-condition").value;
+      const province = $("listing-province").value;
+      const district = $("listing-district").value;
+      const location = district && province ? district + ", " + province : district || province;
       const button = $("publish-button");
-      const files = selectedListingPhotos.length
-        ? [...selectedListingPhotos]
-        : Array.from($("listing-image").files || []);
 
-      if (files.length > MAX_PHOTOS) {
-        setMessage("listing-message", "Please choose up to " + MAX_PHOTOS + " photos.");
+      if (!title || !category || !province || !district || Number.isNaN(price) || price < 0) {
+        setMessage("listing-message", "Please fill in all required fields, including province and district.");
         return;
       }
 
       button.disabled = true;
-      button.textContent = "Publishing...";
+      button.textContent = "Uploading photos...";
 
       try {
-        const imageUrls = await uploadImages(files);
+        const imageUrls = await uploadListingImages(selectedListingFiles, currentUser.id);
+        button.textContent = "Publishing...";
 
         const { error } = await db.from("listings").insert({
           user_id: currentUser.id,
-          title: $("listing-title").value.trim(),
-          description: $("listing-description").value.trim(),
-          price: Number($("listing-price").value),
-          category: $("listing-category").value,
-          condition: $("listing-condition").value,
-          specifications: readSpecificationInputs($("listing-specifications")),
-          location: $("listing-district").value + ", " + $("listing-province").value,
-          image_urls: imageUrls,
-          status: "active"
+          title,
+          description,
+          price,
+          category,
+          condition,
+          location,
+          image_urls: imageUrls
         });
 
         if (error) throw error;
 
         $("listing-form").reset();
-        $("listing-specifications").innerHTML = '<p style="font-size:12px;color:var(--muted);">Select a category first to enter item specifications.</p>';
-        selectedListingPhotos = [];
-        syncListingInputFiles();
-        renderListingPhotoPreviews();
-        hideModal("sell-modal");
+        $("listing-district").innerHTML = '<option value="">Choose District</option>';
+        $("listing-district").disabled = true;
+        selectedListingFiles = [];
+        renderListingImagePreviews();
+        setMessage("listing-message", "Your listing is now live!", false);
+
         await loadListings();
+        setTimeout(() => hideModal("sell-modal"), 600);
       } catch (error) {
         setMessage("listing-message", error.message);
       } finally {
@@ -8604,141 +8239,308 @@
       }
     });
 
-    /* FILTER POPOVER & FILTERING */
-    const FILTER_INPUT_IDS = [
-      "category-filter",
-      "province-filter",
-      "district-filter",
-      "location-search-filter",
-      "condition-filter",
-      "min-price-filter",
-      "max-price-filter"
-    ];
+    /* EDIT LISTING */
+    function openEditModal(item) {
+      if (!currentUser || currentUser.id !== item.user_id) {
+        alert("You can only edit your own listings.");
+        return;
+      }
+
+      editingListing = item;
+      $("edit-title").value = item.title || "";
+      $("edit-description").value = item.description || "";
+      $("edit-price").value = item.price ?? "";
+      $("edit-category").value = item.category || "";
+      $("edit-condition").value = item.condition || "Used";
+
+      const parts = (item.location || "").split(",").map(p => p.trim());
+      const districtVal = parts[0] || "";
+      const provinceVal = parts[1] || "";
+
+      const provinceSelect = $("edit-province");
+      const districtSelect = $("edit-district");
+
+      provinceSelect.value = nepalLocations[provinceVal] ? provinceVal : "";
+      districtSelect.innerHTML = '<option value="">Choose District</option>';
+
+      if (provinceSelect.value) {
+        nepalLocations[provinceSelect.value].forEach(d => {
+          const opt = document.createElement("option");
+          opt.value = d;
+          opt.textContent = d;
+          districtSelect.appendChild(opt);
+        });
+        districtSelect.disabled = false;
+        districtSelect.value = districtVal;
+      } else {
+        districtSelect.disabled = true;
+      }
+
+      $("edit-image").value = "";
+      $("edit-message").textContent = "";
+      showModal("edit-modal");
+    }
+
+    $("edit-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!editingListing || !currentUser || !db) return;
+
+      const title = $("edit-title").value.trim();
+      const description = $("edit-description").value.trim();
+      const price = Number($("edit-price").value);
+      const category = $("edit-category").value;
+      const condition = $("edit-condition").value;
+      const province = $("edit-province").value;
+      const district = $("edit-district").value;
+      const location = district && province ? district + ", " + province : district || province;
+      const newFiles = Array.from($("edit-image").files || []);
+      const button = $("edit-save");
+
+      if (!title || !category || !province || !district || Number.isNaN(price) || price < 0) {
+        setMessage("edit-message", "Please fill in all required fields.");
+        return;
+      }
+
+      const existingImages = Array.isArray(editingListing.image_urls) ? editingListing.image_urls : [];
+      if (existingImages.length + newFiles.length > 8) {
+        setMessage("edit-message", "Total images per listing cannot exceed 8.");
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Saving...";
+
+      try {
+        const addedUrls = await uploadListingImages(newFiles, currentUser.id);
+        const finalImages = existingImages.concat(addedUrls);
+
+        const { error } = await db
+          .from("listings")
+          .update({
+            title,
+            description,
+            price,
+            category,
+            condition,
+            location,
+            image_urls: finalImages
+          })
+          .eq("id", editingListing.id)
+          .eq("user_id", currentUser.id);
+
+        if (error) throw error;
+
+        hideModal("edit-modal");
+        editingListing = null;
+        await loadListings();
+      } catch (err) {
+        setMessage("edit-message", err.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Save Changes";
+      }
+    });
+
+    /* ==========================================================================
+       FILTER PANEL, TOP PNG CAROUSEL & LIVE SEARCH
+       ========================================================================== */
+    const filterToggle = $("filter-toggle");
+    const filterPanel = $("filter-panel");
+    const filterClose = $("filter-close");
+    const filterApply = $("filter-apply");
+    const filterReset = $("filter-reset");
+    const filterError = $("filter-error");
+    const filterCount = $("filter-count");
+    const categoryFilter = $("category-filter");
+    const locationSearchFilter = $("location-search-filter");
+    const conditionFilter = $("condition-filter");
+    const minPriceFilter = $("min-price-filter");
+    const maxPriceFilter = $("max-price-filter");
+
+    function syncCategoryVisuals(selectedCat) {
+      document.querySelectorAll(".category[data-category]").forEach(tile => {
+        tile.classList.toggle("active-cat", Boolean(selectedCat) && tile.dataset.category === selectedCat);
+      });
+      document.querySelectorAll("#os-top-strip .os-strip-item").forEach(item => {
+        item.classList.toggle("active", (item.dataset.stripCat || "") === (selectedCat || ""));
+      });
+    }
 
     function setFilterPanelOpen(open) {
-      const panel = $("filter-panel");
-      const toggle = $("filter-toggle");
-      if (!panel || !toggle) return;
-
-      panel.hidden = !open;
-      toggle.setAttribute("aria-expanded", String(open));
+      filterPanel.hidden = !open;
+      filterToggle.setAttribute("aria-expanded", String(open));
       if (open) {
-        $("search-results").style.display = "none";
+        filterError.textContent = "";
+        categoryFilter.focus();
       }
+    }
+
+    function validatePriceRange() {
+      const minRaw = minPriceFilter.value.trim();
+      const maxRaw = maxPriceFilter.value.trim();
+      const min = minRaw === "" ? null : Number(minRaw);
+      const max = maxRaw === "" ? null : Number(maxRaw);
+
+      if ((min !== null && Number.isNaN(min)) || (max !== null && Number.isNaN(max))) {
+        filterError.textContent = "Enter valid numeric prices.";
+        return false;
+      }
+      if (min !== null && min < 0) {
+        filterError.textContent = "Minimum price cannot be negative.";
+        return false;
+      }
+      if (max !== null && max < 0) {
+        filterError.textContent = "Maximum price cannot be negative.";
+        return false;
+      }
+      if (min !== null && max !== null && min > max) {
+        filterError.textContent = "Minimum price cannot be greater than maximum price.";
+        return false;
+      }
+      filterError.textContent = "";
+      return true;
     }
 
     function updateFilterCount() {
-      const badge = $("filter-count");
-      if (!badge) return;
+      let active = 0;
+      if (categoryFilter.value) active++;
+      if ($("province-filter").value) active++;
+      if ($("district-filter").value) active++;
+      if (locationSearchFilter.value.trim()) active++;
+      if (conditionFilter.value) active++;
+      if (minPriceFilter.value.trim() !== "") active++;
+      if (maxPriceFilter.value.trim() !== "") active++;
 
-      const count = FILTER_INPUT_IDS.reduce((total, id) => {
-        const field = $(id);
-        return total + (field && field.value.trim() !== "" ? 1 : 0);
-      }, 0);
-
-      badge.textContent = count;
-      badge.hidden = count === 0;
-    }
-
-    function readPriceBound(id) {
-      const raw = $(id)?.value.trim() ?? "";
-      if (raw === "") return null;
-      const parsed = Number(raw);
-      return Number.isFinite(parsed) && parsed >= 0 ? parsed : NaN;
-    }
-
-    function validatePriceBounds() {
-      const minPrice = readPriceBound("min-price-filter");
-      const maxPrice = readPriceBound("max-price-filter");
-      const errorBox = $("filter-error");
-      let message = "";
-
-      if (Number.isNaN(minPrice) || Number.isNaN(maxPrice)) {
-        message = "Enter valid non-negative prices.";
-      } else if (minPrice !== null && maxPrice !== null && minPrice > maxPrice) {
-        message = "Minimum price cannot be greater than maximum price.";
-      }
-
-      if (errorBox) errorBox.textContent = message;
-      return { valid: message === "", minPrice, maxPrice };
-    }
-
-    function syncActiveCategoryHighlights(category) {
-      document.querySelectorAll(".category").forEach(tile => {
-        tile.classList.toggle("active-cat", tile.dataset.category === category);
-      });
-      document.querySelectorAll(".os-strip-item").forEach(strip => {
-        strip.classList.toggle("active", (strip.dataset.stripCat || "") === category);
-      });
+      filterCount.textContent = String(active);
+      filterCount.hidden = active === 0;
     }
 
     function applyAllFilters() {
-      const { valid, minPrice, maxPrice } = validatePriceBounds();
-      updateFilterCount();
-      if (!valid) return;
+      if (!validatePriceRange()) return false;
 
-      const query = $("search").value.trim().toLowerCase();
-      const category = $("category-filter").value;
-      const province = $("province-filter").value;
-      const district = $("district-filter").value;
-      const locationText = $("location-search-filter").value.trim().toLowerCase();
-      const condition = $("condition-filter").value.toLowerCase();
+      const keyword = $("search").value.trim().toLowerCase();
+      const cat = categoryFilter.value;
+      const prov = $("province-filter").value;
+      const dist = $("district-filter").value;
+      const area = locationSearchFilter.value.trim().toLowerCase();
+      const cond = conditionFilter.value;
+      const minP = minPriceFilter.value.trim() === "" ? null : Number(minPriceFilter.value);
+      const maxP = maxPriceFilter.value.trim() === "" ? null : Number(maxPriceFilter.value);
 
-      syncActiveCategoryHighlights(category);
+      syncCategoryVisuals(cat);
 
-      const results = allListings.filter(item => {
-        const title = (item.title || "").toLowerCase();
-        const description = (item.description || "").toLowerCase();
-        const location = (item.location || "").toLowerCase();
-        const itemCategory = (item.category || "").toLowerCase();
-        const itemCondition = (item.condition || "").toLowerCase();
-        const price = Number(item.price);
+      const filtered = allListings.filter(item => {
+        if (cat && item.category !== cat) return false;
+        const locStr = (item.location || "").toLowerCase();
+        if (prov && !locStr.includes(prov.toLowerCase())) return false;
+        if (dist && !locStr.includes(dist.toLowerCase())) return false;
+        if (area && !locStr.includes(area)) return false;
+        if (cond && (item.condition || "Used") !== cond) return false;
 
-        const matchesText =
-          !query ||
-          title.includes(query) ||
-          description.includes(query) ||
-          location.includes(query) ||
-          itemCategory.includes(query);
+        const price = Number(item.price || 0);
+        if (minP !== null && price < minP) return false;
+        if (maxP !== null && price > maxP) return false;
 
-        const matchesCategory = !category || item.category === category;
-        const matchesProvince = !province || location.includes(province.toLowerCase());
-        const matchesDistrict = !district || location.includes(district.toLowerCase());
-        const matchesLocationText = !locationText || location.includes(locationText);
-        const matchesCondition = !condition || itemCondition === condition;
-        const matchesMinPrice = minPrice === null || (Number.isFinite(price) && price >= minPrice);
-        const matchesMaxPrice = maxPrice === null || (Number.isFinite(price) && price <= maxPrice);
-
-        return matchesText &&
-          matchesCategory &&
-          matchesProvince &&
-          matchesDistrict &&
-          matchesLocationText &&
-          matchesCondition &&
-          matchesMinPrice &&
-          matchesMaxPrice;
+        if (keyword) {
+          const hay = `${item.title || ""} ${item.description || ""} ${item.category || ""} ${item.location || ""}`.toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
       });
 
-      const headingParts = [];
-      if (category) headingParts.push(category);
-      if (district) headingParts.push(district);
-      else if (province) headingParts.push(province);
-      if (locationText) headingParts.push(`"${$("location-search-filter").value.trim()}"`);
-      if (condition) headingParts.push($("condition-filter").value);
-      if (minPrice !== null || maxPrice !== null) {
-        headingParts.push(`NPR ${minPrice !== null ? minPrice.toLocaleString("en-IN") : "0"}–${maxPrice !== null ? maxPrice.toLocaleString("en-IN") : "any"}`);
-      }
-      if (query) headingParts.push(`"${$("search").value.trim()}"`);
-
-      $("product-heading").textContent = headingParts.length
-        ? headingParts.join(" • ")
-        : "Featured & Fresh Ads";
-
-      renderListings(results);
+      $("product-heading").textContent = cat ? `${cat} Ads` : "Filtered Ads";
+      renderListings(filtered);
+      updateFilterCount();
+      return true;
     }
 
+    filterToggle.addEventListener("click", e => {
+      e.stopPropagation();
+      setFilterPanelOpen(filterPanel.hidden);
+    });
+
+    filterClose.addEventListener("click", () => setFilterPanelOpen(false));
+
+    filterApply.addEventListener("click", () => {
+      if (applyAllFilters()) {
+        setFilterPanelOpen(false);
+        $("products").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    filterReset.addEventListener("click", () => {
+      categoryFilter.value = "";
+      $("province-filter").value = "";
+      $("district-filter").innerHTML = '<option value="">All Districts</option>';
+      $("district-filter").disabled = true;
+      locationSearchFilter.value = "";
+      conditionFilter.value = "";
+      minPriceFilter.value = "";
+      maxPriceFilter.value = "";
+      filterError.textContent = "";
+      syncCategoryVisuals("");
+      updateFilterCount();
+      $("product-heading").textContent = "Featured & Fresh Ads";
+      renderListings(allListings);
+    });
+
+    [categoryFilter, conditionFilter].forEach(el => {
+      el.addEventListener("change", () => {
+        applyAllFilters();
+        updateFilterCount();
+      });
+    });
+
+    [locationSearchFilter, minPriceFilter, maxPriceFilter].forEach(el => {
+      el.addEventListener("input", () => {
+        applyAllFilters();
+        updateFilterCount();
+      });
+    });
+
+    document.addEventListener("click", e => {
+      if (!filterPanel.hidden && !filterPanel.contains(e.target) && !filterToggle.contains(e.target)) {
+        setFilterPanelOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !filterPanel.hidden) {
+        setFilterPanelOpen(false);
+      }
+    });
+
+    /* TOP CATEGORY CAROUSEL CLICK */
+    document.querySelectorAll("#os-top-strip .os-strip-item").forEach(stripItem => {
+      stripItem.addEventListener("click", () => {
+        const cat = stripItem.dataset.stripCat || "";
+        categoryFilter.value = cat;
+        syncCategoryVisuals(cat);
+        if (!cat) {
+          $("product-heading").textContent = "Featured & Fresh Ads";
+          renderListings(allListings);
+          updateFilterCount();
+        } else {
+          applyAllFilters();
+        }
+        $("products").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    /* CATEGORY GRID CLICK */
+    document.querySelectorAll(".category[data-category]").forEach(tile => {
+      tile.addEventListener("click", () => {
+        const cat = tile.dataset.category;
+        categoryFilter.value = cat;
+        syncCategoryVisuals(cat);
+        applyAllFilters();
+        $("products").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
     function quickSelectCategory(cat) {
-      $("category-filter").value = cat;
+      categoryFilter.value = cat;
+      syncCategoryVisuals(cat);
       applyAllFilters();
     }
 
@@ -8747,284 +8549,180 @@
       $("province-filter").dispatchEvent(new Event("change"));
     }
 
-    /* TOP HORIZONTAL CATEGORY CAROUSEL CLICK + MOUSE DRAG-TO-SCROLL */
-    const topStrip = $("os-top-strip");
-    let stripIsDown = false;
-    let stripStartX = 0;
-    let stripScrollLeft = 0;
-    let stripDragged = false;
-
-    if (topStrip) {
-      topStrip.addEventListener("mousedown", e => {
-        stripIsDown = true;
-        stripDragged = false;
-        stripStartX = e.pageX - topStrip.offsetLeft;
-        stripScrollLeft = topStrip.scrollLeft;
-      });
-
-      topStrip.addEventListener("mouseleave", () => {
-        stripIsDown = false;
-      });
-
-      topStrip.addEventListener("mouseup", () => {
-        stripIsDown = false;
-      });
-
-      topStrip.addEventListener("mousemove", e => {
-        if (!stripIsDown) return;
-        const x = e.pageX - topStrip.offsetLeft;
-        const walk = x - stripStartX;
-        if (Math.abs(walk) > 6) {
-          stripDragged = true;
-          e.preventDefault();
-          topStrip.scrollLeft = stripScrollLeft - walk * 1.4;
-        }
-      });
-    }
-
-    document.querySelectorAll(".os-strip-item").forEach(btn => {
-      btn.addEventListener("click", e => {
-        if (stripDragged) {
-          e.preventDefault();
-          return;
-        }
-        $("category-filter").value = btn.dataset.stripCat || "";
-        applyAllFilters();
-        btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-        $("products").scrollIntoView({ behavior: "smooth" });
-      });
-    });
-
-    function resetAllFilters() {
+    $("show-all").onclick = () => {
       $("search").value = "";
-      $("category-filter").value = "";
-      $("province-filter").value = "";
-      $("district-filter").innerHTML = '<option value="">All Districts</option>';
-      $("district-filter").disabled = true;
-      $("location-search-filter").value = "";
-      $("condition-filter").value = "";
-      $("min-price-filter").value = "";
-      $("max-price-filter").value = "";
-      $("search-results").style.display = "none";
+      filterReset.click();
+    };
 
-      if ($("filter-error")) $("filter-error").textContent = "";
-      updateFilterCount();
-      syncActiveCategoryHighlights("");
+    /* TABS */
+    $("trending-tab").onclick = () => {
+      $("trending-tab").classList.add("active");
+      $("latest-tab").classList.remove("active");
       $("product-heading").textContent = "Featured & Fresh Ads";
       renderListings(allListings);
-    }
+    };
 
-    $("filter-toggle").addEventListener("click", () => {
-      setFilterPanelOpen($("filter-panel").hidden);
-    });
+    $("latest-tab").onclick = () => {
+      $("latest-tab").classList.add("active");
+      $("trending-tab").classList.remove("active");
+      $("product-heading").textContent = "Latest Ads";
+      const sorted = [...allListings].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      renderListings(sorted);
+    };
 
-    $("filter-close").addEventListener("click", () => setFilterPanelOpen(false));
+    /* LIVE SEARCH DROPDOWN + FEED FILTER */
+    const searchInput = $("search");
+    const searchResults = $("search-results");
 
-    $("filter-apply").addEventListener("click", () => {
-      if (!validatePriceBounds().valid) return;
-      applyAllFilters();
-      setFilterPanelOpen(false);
-      $("products").scrollIntoView({ behavior: "smooth" });
-    });
-
-    $("filter-reset").addEventListener("click", () => {
-      resetAllFilters();
-      setFilterPanelOpen(false);
-    });
-
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && !$("filter-panel").hidden) {
-        setFilterPanelOpen(false);
-      }
-    });
-
-    document.addEventListener("click", e => {
-      const panel = $("filter-panel");
-      if (!panel || panel.hidden) return;
-      if (!panel.contains(e.target) && !e.target.closest("#filter-toggle")) {
-        setFilterPanelOpen(false);
-      }
-    });
-
-    $("category-filter").addEventListener("change", applyAllFilters);
-    $("condition-filter").addEventListener("change", applyAllFilters);
-    $("location-search-filter").addEventListener("input", applyAllFilters);
-    $("min-price-filter").addEventListener("input", applyAllFilters);
-    $("max-price-filter").addEventListener("input", applyAllFilters);
-
-    $("search").addEventListener("input", () => {
-      const query = $("search").value.trim().toLowerCase();
-      const box = $("search-results");
-
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
       applyAllFilters();
 
-      if (!query) {
-        box.style.display = "none";
-        box.innerHTML = "";
+      if (!q) {
+        searchResults.style.display = "none";
         return;
       }
 
-      const matches = allListings.filter(item => {
-        const title = (item.title || "").toLowerCase();
-        const description = (item.description || "").toLowerCase();
-        const location = (item.location || "").toLowerCase();
-        const category = (item.category || "").toLowerCase();
-        return title.includes(query) || description.includes(query) || location.includes(query) || category.includes(query);
-      }).slice(0, 8);
+      const matches = allListings
+        .filter(item =>
+          (item.title || "").toLowerCase().includes(q) ||
+          (item.category || "").toLowerCase().includes(q) ||
+          (item.location || "").toLowerCase().includes(q)
+        )
+        .slice(0, 7);
 
-      box.innerHTML = "";
-
+      searchResults.innerHTML = "";
       if (!matches.length) {
-        box.innerHTML = '<div class="search-result-item"><div><strong>No matching ads found</strong><span>Try another keyword</span></div></div>';
-      } else {
-        matches.forEach(item => {
-          const row = document.createElement("div");
-          row.className = "search-result-item";
-
-          const img = document.createElement("img");
-          img.src = item.image_urls?.[0] || "https://placehold.co/92x92/eef5ff/0165e1?text=Ad";
-          img.alt = item.title;
-
-          const text = document.createElement("div");
-          const name = document.createElement("strong");
-          name.textContent = item.title;
-
-          const meta = document.createElement("span");
-          meta.textContent = money(item.price) + " • " + (item.location || "Nepal");
-
-          text.append(name, meta);
-          row.append(img, text);
-          row.onclick = () => {
-            box.style.display = "none";
-            showProductDetails(item);
-          };
-
-          box.appendChild(row);
-        });
+        searchResults.innerHTML = '<div style="padding:12px 14px;color:var(--muted);font-size:13px;">No quick matches found</div>';
+        searchResults.style.display = "block";
+        return;
       }
 
-      box.style.display = "block";
+      matches.forEach(m => {
+        const row = document.createElement("div");
+        row.className = "search-result-item";
+        const thumb = (Array.isArray(m.image_urls) && m.image_urls[0]) || "https://placehold.co/92x92/e9eef5/718096?text=Ad";
+        row.innerHTML = `
+          <img src="${escapeHtml(thumb)}" alt="">
+          <div style="min-width:0;flex:1;">
+            <strong>${escapeHtml(m.title)}</strong>
+            <span>${escapeHtml(money(m.price))} · ${escapeHtml(m.location || "Nepal")}</span>
+          </div>
+        `;
+        row.addEventListener("click", () => {
+          searchResults.style.display = "none";
+          showProductDetails(m);
+        });
+        searchResults.appendChild(row);
+      });
+      searchResults.style.display = "block";
     });
 
     document.addEventListener("click", e => {
       if (!e.target.closest(".search-wrap")) {
-        $("search-results").style.display = "none";
+        searchResults.style.display = "none";
       }
     });
 
-    document.querySelectorAll(".category").forEach(button => {
-      button.onclick = () => {
-        $("category-filter").value = button.dataset.category;
-        applyAllFilters();
-        $("products").scrollIntoView({ behavior: "smooth" });
-      };
-    });
+    /* LOAD LISTINGS FROM SUPABASE */
+    async function loadListings() {
+      if (!db) return;
 
-    function showTrendingProducts() {
-      $("trending-tab").classList.add("active");
-      $("latest-tab").classList.remove("active");
-      $("product-heading").textContent = "Featured & Fresh Ads";
+      const { data: rows, error } = await db
+        .from("listings")
+        .select("*")
+        .order("created_at", { ascending: false });
 
-      const trending = [...allListings].sort((a, b) => {
-        const aScore = (a.seller?.is_verified ? 2 : 0) + (a.image_urls?.length ? 1 : 0);
-        const bScore = (b.seller?.is_verified ? 2 : 0) + (b.image_urls?.length ? 1 : 0);
-        if (bScore !== aScore) return bScore - aScore;
-        return new Date(b.created_at) - new Date(a.created_at);
-      });
+      if (error) {
+        $("product-list").innerHTML = `<div class="empty">Failed to load listings: ${escapeHtml(error.message)}</div>`;
+        return;
+      }
 
-      renderListings(trending);
+      const list = rows || [];
+      const sellerIds = [...new Set(list.map(r => r.user_id).filter(Boolean))];
+      let profileMap = {};
+
+      if (sellerIds.length) {
+        const { data: profiles } = await db
+          .from("profiles")
+          .select("id,full_name,username,avatar_url,location,is_verified")
+          .in("id", sellerIds);
+
+        (profiles || []).forEach(p => {
+          profileMap[p.id] = p;
+        });
+      }
+
+      allListings = list.map(row => ({
+        ...row,
+        seller: profileMap[row.user_id] || null
+      }));
+
+      renderListings(allListings);
+
+      const deepLinkId = getListingIdFromUrl();
+      if (deepLinkId) {
+        const targetItem = allListings.find(item => String(item.id) === String(deepLinkId));
+        if (targetItem) {
+          showProductDetails(targetItem, { skipHistory: true });
+        }
+      }
     }
 
-    function showLatestProducts() {
-      $("latest-tab").classList.add("active");
-      $("trending-tab").classList.remove("active");
-      $("product-heading").textContent = "Latest Ads";
+    /* SCROLL BEHAVIOR FOR MOBILE BOTTOM BAR & FLOATING PRODUCT ACTION BAR */
+    let lastScrollY = window.scrollY;
+    window.addEventListener("scroll", () => {
+      const currentY = window.scrollY;
+      const mobileNav = document.querySelector(".mobile-nav");
+      const postAdBar = $("post-ad-bar");
 
-      const latest = [...allListings].sort((a, b) =>
-        new Date(b.created_at) - new Date(a.created_at)
-      );
+      if (document.body.classList.contains("product-route")) {
+        const showProductFloat = currentY > 90;
+        document.body.classList.toggle("product-float-visible", showProductFloat);
+        lastScrollY = currentY;
+        return;
+      }
 
-      renderListings(latest);
-    }
+      document.body.classList.remove("product-float-visible");
 
-    $("trending-tab").onclick = showTrendingProducts;
-    $("latest-tab").onclick = showLatestProducts;
-    $("show-all").onclick = resetAllFilters;
+      if (window.innerWidth <= 800) {
+        if (currentY > lastScrollY && currentY > 80) {
+          if (mobileNav) mobileNav.classList.add("nav-hidden");
+          if (postAdBar) postAdBar.classList.add("show-post-ad");
+        } else if (currentY < lastScrollY) {
+          if (mobileNav) mobileNav.classList.remove("nav-hidden");
+          if (postAdBar) postAdBar.classList.remove("show-post-ad");
+        }
+      }
+      lastScrollY = currentY;
+    }, { passive: true });
 
-    /* STARTUP */
-    async function init() {
-      db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    /* INITIALIZE SUPABASE & SESSION */
+    (async function initApp() {
+      if (!window.supabase || !SUPABASE_URL || !SUPABASE_KEY) {
+        $("product-list").innerHTML = '<div class="empty">Configure Supabase credentials to load listings.</div>';
+        return;
+      }
+
+      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
       const { data: { session } } = await db.auth.getSession();
       currentUser = session?.user || null;
-
       updateAccount();
       await setupGlobalMessagesWatcher();
-      await setupFollowNotificationWatcher();
+      await setupFollowRealtimeWatcher();
       await loadFavorites();
       await loadListings();
-
-      const initialListingId = getListingIdFromUrl();
-      if (initialListingId) {
-        const matched = allListings.find(item => String(item.id) === String(initialListingId));
-        if (matched) {
-          showProductDetails(matched, { skipHistory: true });
-        }
-      }
 
       db.auth.onAuthStateChange(async (_event, newSession) => {
         currentUser = newSession?.user || null;
         updateAccount();
         await setupGlobalMessagesWatcher();
-        await setupFollowNotificationWatcher();
+        await setupFollowRealtimeWatcher();
         await loadFavorites();
         await loadListings();
       });
-    }
-
-    init();
-
-    /* SMART SCROLL-HIDE NAVIGATION + FLOATING POST AD PILL + PRODUCT FLOAT BAR */
-    let lastScrollY = window.scrollY;
-    let isScrollingTicking = false;
-    const mobileNav = document.querySelector(".mobile-nav");
-    const postAdBar = $("post-ad-bar");
-
-    window.addEventListener("scroll", () => {
-      if (!isScrollingTicking) {
-        window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
-          const scrollDelta = currentScrollY - lastScrollY;
-          const isProductPage = document.body.classList.contains("product-route");
-
-          if (isProductPage) {
-            if (currentScrollY > 220) {
-              document.body.classList.add("product-float-visible");
-            } else {
-              document.body.classList.remove("product-float-visible");
-            }
-            lastScrollY = currentScrollY;
-            isScrollingTicking = false;
-            return;
-          }
-
-          if (currentScrollY <= 60) {
-            mobileNav?.classList.remove("nav-hidden");
-            postAdBar?.classList.remove("show-post-ad");
-          } else if (scrollDelta > 8) {
-            mobileNav?.classList.add("nav-hidden");
-            postAdBar?.classList.add("show-post-ad");
-          } else if (scrollDelta < -8) {
-            mobileNav?.classList.remove("nav-hidden");
-            postAdBar?.classList.remove("show-post-ad");
-          }
-
-          lastScrollY = currentScrollY;
-          isScrollingTicking = false;
-        });
-        isScrollingTicking = true;
-      }
-    }, { passive: true });
+    })();
   </script>
 </body>
 </html>
