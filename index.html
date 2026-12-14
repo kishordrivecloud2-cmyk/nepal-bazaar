@@ -7489,67 +7489,67 @@
     });
 
     /* ==========================================================================
-       USER FOLLOW / FOLLOWING / FOLLOWERS SYSTEM
+       USER FOLLOW / FOLLOWING / FOLLOWERS SYSTEM (SUPABASE public.user_follows)
        ========================================================================== */
     let activePublicProfileUser = null;
+    let isFollowActionBusy = false;
 
-    function getFollowStorageKey(userId) {
-      return `nb_user_follows_${userId}`;
-    }
-
-    function readLocalFollowMap(userId) {
-      try {
-        const raw = localStorage.getItem(getFollowStorageKey(userId));
-        const parsed = raw ? JSON.parse(raw) : null;
-        return {
-          followers: Array.isArray(parsed?.followers) ? parsed.followers : [],
-          following: Array.isArray(parsed?.following) ? parsed.following : []
-        };
-      } catch (_err) {
-        return { followers: [], following: [] };
+    function notifyFollowFeedback(msg, isError = false) {
+      const targetPanel = $("pub-follow-list-panel");
+      if (targetPanel) {
+        let statusEl = $("pub-follow-status-banner");
+        if (!statusEl) {
+          statusEl = document.createElement("div");
+          statusEl.id = "pub-follow-status-banner";
+          statusEl.style.cssText = "margin-top:8px;font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:8px;display:none;";
+          targetPanel.parentNode.insertBefore(statusEl, targetPanel);
+        }
+        if (!msg) {
+          statusEl.style.display = "none";
+          statusEl.textContent = "";
+        } else {
+          statusEl.style.display = "block";
+          statusEl.style.color = isError ? "#dc2626" : "#15803d";
+          statusEl.style.background = isError ? "rgba(220, 38, 38, 0.1)" : "rgba(21, 128, 61, 0.1)";
+          statusEl.textContent = msg;
+        }
       }
-    }
-
-    function writeLocalFollowMap(userId, map) {
-      try {
-        localStorage.setItem(getFollowStorageKey(userId), JSON.stringify({
-          followers: [...new Set(map.followers || [])],
-          following: [...new Set(map.following || [])]
-        }));
-      } catch (_err) {}
+      if (isError) {
+        console.warn("[Follow System]:", msg);
+      }
     }
 
     async function fetchFollowNetwork(targetUserId) {
-      let followerIds = [];
-      let followingIds = [];
-      let dbBacked = false;
-
-      if (db && targetUserId) {
-        try {
-          const [fRes, gRes] = await Promise.all([
-            db.from("user_follows").select("follower_id").eq("following_id", targetUserId),
-            db.from("user_follows").select("following_id").eq("follower_id", targetUserId)
-          ]);
-          if (!fRes.error && !gRes.error) {
-            followerIds = (fRes.data || []).map(r => r.follower_id).filter(Boolean);
-            followingIds = (gRes.data || []).map(r => r.following_id).filter(Boolean);
-            dbBacked = true;
-          }
-        } catch (_err) {
-          dbBacked = false;
-        }
+      if (!db || !targetUserId) {
+        return { followerIds: [], followingIds: [] };
       }
 
-      const local = readLocalFollowMap(targetUserId);
-      if (!dbBacked) {
-        followerIds = local.followers;
-        followingIds = local.following;
-      } else {
-        followerIds = [...new Set([...followerIds, ...local.followers])];
-        followingIds = [...new Set([...followingIds, ...local.following])];
+      const [followersRes, followingRes] = await Promise.all([
+        db
+          .from("user_follows")
+          .select("follower_id")
+          .eq("following_id", targetUserId),
+        db
+          .from("user_follows")
+          .select("following_id")
+          .eq("follower_id", targetUserId)
+      ]);
+
+      if (followersRes.error) {
+        throw followersRes.error;
+      }
+      if (followingRes.error) {
+        throw followingRes.error;
       }
 
-      return { followerIds, followingIds, dbBacked };
+      const followerIds = [...new Set(
+        (followersRes.data || []).map(r => r.follower_id).filter(Boolean)
+      )];
+      const followingIds = [...new Set(
+        (followingRes.data || []).map(r => r.following_id).filter(Boolean)
+      )];
+
+      return { followerIds, followingIds };
     }
 
     async function toggleFollowUser(targetUserId) {
@@ -7558,41 +7558,86 @@
         setMessage("auth-message", "Please log in to follow users.");
         return;
       }
-      if (!targetUserId || targetUserId === currentUser.id) return;
 
-      const { followerIds } = await fetchFollowNetwork(targetUserId);
-      const isCurrentlyFollowing = followerIds.includes(currentUser.id);
+      if (!targetUserId || targetUserId === currentUser.id || isFollowActionBusy) {
+        return;
+      }
 
-      const targetLocal = readLocalFollowMap(targetUserId);
-      const myLocal = readLocalFollowMap(currentUser.id);
+      isFollowActionBusy = true;
+      const followBtn = $("pub-profile-follow-btn");
+      if (followBtn) {
+        followBtn.disabled = true;
+        followBtn.textContent = "Saving...";
+      }
+      notifyFollowFeedback("");
 
-      if (isCurrentlyFollowing) {
-        targetLocal.followers = targetLocal.followers.filter(id => id !== currentUser.id);
-        myLocal.following = myLocal.following.filter(id => id !== targetUserId);
-        if (db) {
-          await db.from("user_follows")
+      try {
+        // Ensure active session is valid before authenticated write
+        const { data: sessionData } = await db.auth.getSession();
+        const authedUserId = sessionData?.session?.user?.id || currentUser.id;
+        if (!authedUserId) {
+          throw new Error("Your session has expired. Please sign in again.");
+        }
+
+        const { data: existingRow, error: checkError } = await db
+          .from("user_follows")
+          .select("id")
+          .eq("follower_id", authedUserId)
+          .eq("following_id", targetUserId)
+          .maybeSingle();
+
+        if (checkError) {
+          throw checkError;
+        }
+
+        if (existingRow) {
+          const { error: deleteError } = await db
+            .from("user_follows")
             .delete()
-            .eq("follower_id", currentUser.id)
-            .eq("following_id", targetUserId)
-            .catch(() => {});
+            .eq("id", existingRow.id)
+            .eq("follower_id", authedUserId);
+
+          if (deleteError) {
+            throw deleteError;
+          }
+          notifyFollowFeedback("Unfollowed user.");
+        } else {
+          const { error: insertError } = await db
+            .from("user_follows")
+            .insert({
+              follower_id: authedUserId,
+              following_id: targetUserId
+            });
+
+          if (insertError) {
+            throw insertError;
+          }
+          notifyFollowFeedback("Now following user!");
         }
-      } else {
-        targetLocal.followers = [...new Set([...targetLocal.followers, currentUser.id])];
-        myLocal.following = [...new Set([...myLocal.following, targetUserId])];
-        if (db) {
-          await db.from("user_follows")
-            .upsert({ follower_id: currentUser.id, following_id: targetUserId }, { onConflict: "follower_id,following_id" })
-            .catch(() => {});
+
+        if (activePublicProfileUser && activePublicProfileUser.id === targetUserId) {
+          const openType = $("pub-follow-list-panel")?.classList.contains("open")
+            ? ($("pub-follow-list-title")?.textContent.toLowerCase().startsWith("following") ? "following" : "followers")
+            : null;
+          await refreshPublicProfileFollowUI(targetUserId, openType);
+        }
+
+        const myOpenType = $("my-follow-list-panel")?.classList.contains("open")
+          ? ($("my-follow-list-title")?.textContent.toLowerCase().startsWith("following") ? "following" : "followers")
+          : null;
+        await refreshMyProfileFollowStats(myOpenType);
+      } catch (err) {
+        const errMsg = err?.message || "Could not update follow status.";
+        notifyFollowFeedback("Follow action failed: " + errMsg, true);
+        if (activePublicProfileUser && activePublicProfileUser.id === targetUserId) {
+          await refreshPublicProfileFollowUI(targetUserId, null).catch(() => {});
+        }
+      } finally {
+        isFollowActionBusy = false;
+        if (followBtn) {
+          followBtn.disabled = false;
         }
       }
-
-      writeLocalFollowMap(targetUserId, targetLocal);
-      writeLocalFollowMap(currentUser.id, myLocal);
-
-      if (activePublicProfileUser && activePublicProfileUser.id === targetUserId) {
-        await refreshPublicProfileFollowUI(targetUserId);
-      }
-      await refreshMyProfileFollowStats(null);
     }
 
     async function hydrateUsersByIds(userIds) {
@@ -7608,14 +7653,18 @@
 
       if (db) {
         try {
-          const { data: profiles } = await db
+          const { data: profiles, error } = await db
             .from("profiles")
             .select("id,full_name,username,avatar_url,location,is_verified")
             .in("id", unique);
-          (profiles || []).forEach(p => {
-            map[p.id] = { ...(map[p.id] || {}), ...p };
-          });
-        } catch (_err) {}
+          if (!error && profiles) {
+            profiles.forEach(p => {
+              map[p.id] = { ...(map[p.id] || {}), ...p };
+            });
+          }
+        } catch (err) {
+          console.warn("[Follow System] Profile lookup warning:", err);
+        }
       }
 
       return unique.map(id => map[id] || {
@@ -7680,20 +7729,24 @@
     }
 
     async function refreshMyProfileFollowStats(openListType = null) {
-      if (!currentUser) return;
-      const { followerIds, followingIds } = await fetchFollowNetwork(currentUser.id);
-      $("my-followers-count").textContent = followerIds.length;
-      $("my-following-count").textContent = followingIds.length;
+      if (!currentUser || !db) return;
+      try {
+        const { followerIds, followingIds } = await fetchFollowNetwork(currentUser.id);
+        $("my-followers-count").textContent = followerIds.length;
+        $("my-following-count").textContent = followingIds.length;
 
-      if (openListType === "followers" || openListType === "following") {
-        const ids = openListType === "followers" ? followerIds : followingIds;
-        $("my-follow-list-title").textContent = openListType === "followers"
-          ? `Followers (${ids.length})`
-          : `Following (${ids.length})`;
-        $("my-follow-list-panel").classList.add("open");
-        $("my-follow-list-body").innerHTML = `<div style="padding:10px;color:var(--muted);font-size:12.5px;">Loading...</div>`;
-        const users = await hydrateUsersByIds(ids);
-        renderFollowUserRows($("my-follow-list-body"), users, openListType);
+        if (openListType === "followers" || openListType === "following") {
+          const ids = openListType === "followers" ? followerIds : followingIds;
+          $("my-follow-list-title").textContent = openListType === "followers"
+            ? `Followers (${ids.length})`
+            : `Following (${ids.length})`;
+          $("my-follow-list-panel").classList.add("open");
+          $("my-follow-list-body").innerHTML = `<div style="padding:10px;color:var(--muted);font-size:12.5px;">Loading...</div>`;
+          const users = await hydrateUsersByIds(ids);
+          renderFollowUserRows($("my-follow-list-body"), users, openListType);
+        }
+      } catch (err) {
+        console.warn("[Follow System] My profile stats error:", err);
       }
     }
 
@@ -7720,29 +7773,33 @@
     };
 
     async function refreshPublicProfileFollowUI(userId, openListType = null) {
-      const { followerIds, followingIds } = await fetchFollowNetwork(userId);
-      $("pub-followers-count").textContent = followerIds.length;
-      $("pub-following-count").textContent = followingIds.length;
+      try {
+        const { followerIds, followingIds } = await fetchFollowNetwork(userId);
+        $("pub-followers-count").textContent = followerIds.length;
+        $("pub-following-count").textContent = followingIds.length;
 
-      const followBtn = $("pub-profile-follow-btn");
-      if (currentUser && currentUser.id === userId) {
-        followBtn.style.display = "none";
-      } else {
-        followBtn.style.display = "inline-flex";
-        const isFollowing = Boolean(currentUser && followerIds.includes(currentUser.id));
-        followBtn.classList.toggle("is-following", isFollowing);
-        followBtn.textContent = isFollowing ? "✓ Following" : "+ Follow";
-      }
+        const followBtn = $("pub-profile-follow-btn");
+        if (currentUser && currentUser.id === userId) {
+          followBtn.style.display = "none";
+        } else {
+          followBtn.style.display = "inline-flex";
+          const isFollowing = Boolean(currentUser && followerIds.includes(currentUser.id));
+          followBtn.classList.toggle("is-following", isFollowing);
+          followBtn.textContent = isFollowing ? "✓ Following" : "+ Follow";
+        }
 
-      if (openListType === "followers" || openListType === "following") {
-        const ids = openListType === "followers" ? followerIds : followingIds;
-        $("pub-follow-list-title").textContent = openListType === "followers"
-          ? `Followers (${ids.length})`
-          : `Following (${ids.length})`;
-        $("pub-follow-list-panel").classList.add("open");
-        $("pub-follow-list-body").innerHTML = `<div style="padding:10px;color:var(--muted);font-size:12.5px;">Loading...</div>`;
-        const users = await hydrateUsersByIds(ids);
-        renderFollowUserRows($("pub-follow-list-body"), users, openListType);
+        if (openListType === "followers" || openListType === "following") {
+          const ids = openListType === "followers" ? followerIds : followingIds;
+          $("pub-follow-list-title").textContent = openListType === "followers"
+            ? `Followers (${ids.length})`
+            : `Following (${ids.length})`;
+          $("pub-follow-list-panel").classList.add("open");
+          $("pub-follow-list-body").innerHTML = `<div style="padding:10px;color:var(--muted);font-size:12.5px;">Loading...</div>`;
+          const users = await hydrateUsersByIds(ids);
+          renderFollowUserRows($("pub-follow-list-body"), users, openListType);
+        }
+      } catch (err) {
+        notifyFollowFeedback("Could not load follow counts: " + (err?.message || "Unknown error"), true);
       }
     }
 
@@ -7753,6 +7810,7 @@
         return;
       }
 
+      notifyFollowFeedback("");
       const [hydrated] = await hydrateUsersByIds([userId]);
       const userObj = { ...(fallbackProfile || {}), ...(hydrated || {}), id: userId };
       activePublicProfileUser = userObj;
@@ -7834,6 +7892,7 @@
 
     $("public-profile-close").onclick = () => {
       activePublicProfileUser = null;
+      notifyFollowFeedback("");
       hideModal("public-profile-modal");
     };
 
