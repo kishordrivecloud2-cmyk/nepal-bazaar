@@ -1729,6 +1729,171 @@
     }
 
     /* ==========================================================================
+       11B. TOP-RIGHT NOTIFICATION BELL & FOLLOW ALERTS
+       ========================================================================== */
+    .nb-notif-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nb-notif-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 18px;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .nb-notif-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .nb-notif-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: var(--radius-full);
+      background: var(--os-orange);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--os-blue);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .nb-notif-badge.show {
+      display: inline-flex;
+    }
+
+    .nb-notif-dropdown {
+      position: fixed;
+      top: 62px;
+      right: clamp(14px, 3vw, 32px);
+      width: min(360px, calc(100vw - 28px));
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      z-index: 1200;
+      overflow: hidden;
+      animation: fadeIn 0.15s ease;
+    }
+
+    .nb-notif-dropdown[hidden] {
+      display: none !important;
+    }
+
+    .nb-notif-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .nb-notif-head strong {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .nb-notif-clear {
+      border: none;
+      background: transparent;
+      color: var(--os-blue);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--radius-xs);
+    }
+
+    .nb-notif-clear:hover {
+      background: var(--os-blue-soft);
+    }
+
+    .nb-notif-list {
+      max-height: 310px;
+      overflow-y: auto;
+    }
+
+    .nb-notif-empty {
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nb-notif-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .nb-notif-item:last-child {
+      border-bottom: none;
+    }
+
+    .nb-notif-item.unread {
+      background: var(--os-blue-soft);
+    }
+
+    .nb-notif-item:hover {
+      background: var(--surface-alt);
+    }
+
+    .nb-notif-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--os-blue);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nb-notif-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nb-notif-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .nb-notif-time {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
        12. MODALS & FORMS
        ========================================================================== */
     .modal {
@@ -3340,6 +3505,21 @@
         gap: 10px;
         padding: 10px 14px;
       }
+      .header-main {
+        padding-right: 62px;
+      }
+      .nb-notif-wrap.mobile-pinned {
+        position: fixed;
+        top: 10px;
+        right: 12px;
+        z-index: 150;
+      }
+      .nb-notif-wrap.mobile-pinned .nb-notif-btn {
+        width: 38px;
+        height: 38px;
+        background: rgba(255, 255, 255, 0.16);
+        box-shadow: var(--shadow-sm);
+      }
       .logo, .header-logo {
         font-size: 20px;
       }
@@ -3556,9 +3736,34 @@
       <!-- DESKTOP NAV -->
       <nav class="desktop-nav">
         <button class="chat-button" id="chat-top">💬 Chats <span id="chat-unread">0</span></button>
+        <div class="nb-notif-wrap" id="desktop-notif-wrap">
+          <button type="button" class="nb-notif-btn" id="notif-top-btn" title="Follow Notifications" aria-label="Follow Notifications" aria-expanded="false" aria-controls="notif-dropdown">
+            <span>🔔</span>
+            <span class="nb-notif-badge" id="notif-top-badge">0</span>
+          </button>
+        </div>
         <button class="btn light" id="account-top">Login / Register</button>
         <button class="btn primary" id="sell-top">📷 Post Ad Free</button>
       </nav>
+
+      <!-- MOBILE TOP-RIGHT NOTIFICATION BELL -->
+      <div class="nb-notif-wrap mobile-pinned" id="mobile-notif-wrap">
+        <button type="button" class="nb-notif-btn" id="notif-mobile-btn" title="Follow Notifications" aria-label="Follow Notifications" aria-expanded="false" aria-controls="notif-dropdown">
+          <span>🔔</span>
+          <span class="nb-notif-badge" id="notif-mobile-badge">0</span>
+        </button>
+      </div>
+
+      <!-- FOLLOW NOTIFICATIONS POPOVER -->
+      <div class="nb-notif-dropdown" id="notif-dropdown" hidden>
+        <div class="nb-notif-head">
+          <strong>🔔 Follow Notifications</strong>
+          <button type="button" class="nb-notif-clear" id="notif-mark-read-btn">Mark all read</button>
+        </div>
+        <div class="nb-notif-list" id="notif-list">
+          <div class="nb-notif-empty">No new follower notifications yet.</div>
+        </div>
+      </div>
     </div>
 
     <!-- TOP QUICK CATEGORY CAROUSEL WITH PNG ICONS -->
@@ -7896,6 +8101,231 @@
       hideModal("public-profile-modal");
     };
 
+    /* ==========================================================================
+       FOLLOW NOTIFICATIONS SYSTEM (TOP-RIGHT BELL + SUPABASE REALTIME)
+       ========================================================================== */
+    let followNotifications = [];
+    let unreadFollowCount = 0;
+    let followsRealtimeSubscription = null;
+
+    function getFollowSeenStorageKey() {
+      return currentUser ? `nb_follow_notif_seen_${currentUser.id}` : null;
+    }
+
+    function renderFollowNotificationBadge() {
+      const count = Math.max(0, Number(unreadFollowCount) || 0);
+      const label = count > 99 ? "99+" : String(count);
+
+      ["notif-top-badge", "notif-mobile-badge"].forEach(id => {
+        const el = $(id);
+        if (!el) return;
+        el.textContent = label;
+        el.classList.toggle("show", count > 0);
+      });
+    }
+
+    function renderFollowNotificationList() {
+      const listEl = $("notif-list");
+      if (!listEl) return;
+      listEl.innerHTML = "";
+
+      if (!currentUser) {
+        listEl.innerHTML = `<div class="nb-notif-empty">Log in to see who followed you.</div>`;
+        return;
+      }
+
+      if (!followNotifications.length) {
+        listEl.innerHTML = `<div class="nb-notif-empty">No new follower notifications yet.</div>`;
+        return;
+      }
+
+      followNotifications.forEach(n => {
+        const row = document.createElement("div");
+        row.className = "nb-notif-item" + (n.isUnread ? " unread" : "");
+
+        const icon = document.createElement("div");
+        icon.className = "nb-notif-icon";
+        icon.textContent = (n.followerName || "U").trim().charAt(0).toUpperCase() || "👤";
+
+        const body = document.createElement("div");
+        body.className = "nb-notif-body";
+
+        const text = document.createElement("div");
+        text.className = "nb-notif-text";
+        text.textContent = `${n.followerName} followed you`;
+
+        const time = document.createElement("div");
+        time.className = "nb-notif-time";
+        time.textContent = n.created_at
+          ? new Date(n.created_at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+          : "Just now";
+
+        body.append(text, time);
+        row.append(icon, body);
+
+        row.onclick = async () => {
+          n.isUnread = false;
+          unreadFollowCount = followNotifications.filter(x => x.isUnread).length;
+          renderFollowNotificationBadge();
+          renderFollowNotificationList();
+          $("notif-dropdown").hidden = true;
+          if (n.follower_id) {
+            await openPublicUserProfile(n.follower_id, {
+              id: n.follower_id,
+              full_name: n.followerName
+            });
+          }
+        };
+
+        listEl.appendChild(row);
+      });
+    }
+
+    async function refreshFollowNotifications() {
+      if (!db || !currentUser) {
+        followNotifications = [];
+        unreadFollowCount = 0;
+        renderFollowNotificationBadge();
+        renderFollowNotificationList();
+        return;
+      }
+
+      try {
+        const { data: rows, error } = await db
+          .from("user_follows")
+          .select("id,follower_id,following_id,created_at")
+          .eq("following_id", currentUser.id)
+          .order("created_at", { ascending: false })
+          .limit(25);
+
+        if (error) {
+          console.warn("[Follow Notifications]:", error.message);
+          return;
+        }
+
+        const followRows = rows || [];
+        const followerIds = [...new Set(followRows.map(r => r.follower_id).filter(Boolean))];
+        const hydratedMap = {};
+        if (followerIds.length) {
+          const users = await hydrateUsersByIds(followerIds);
+          users.forEach(u => {
+            hydratedMap[u.id] = u;
+          });
+        }
+
+        const seenKey = getFollowSeenStorageKey();
+        const lastSeenIso = seenKey ? (localStorage.getItem(seenKey) || "") : "";
+        const lastSeenMs = lastSeenIso ? new Date(lastSeenIso).getTime() : 0;
+
+        followNotifications = followRows.map(r => {
+          const createdMs = r.created_at ? new Date(r.created_at).getTime() : Date.now();
+          const isUnread = createdMs > lastSeenMs;
+          const prof = hydratedMap[r.follower_id];
+          return {
+            id: r.id,
+            follower_id: r.follower_id,
+            followerName: prof?.full_name || prof?.username || "Nepal Bazaar User",
+            created_at: r.created_at,
+            isUnread
+          };
+        });
+
+        unreadFollowCount = followNotifications.filter(n => n.isUnread).length;
+        renderFollowNotificationBadge();
+        renderFollowNotificationList();
+      } catch (err) {
+        console.warn("[Follow Notifications]:", err);
+      }
+    }
+
+    function markAllFollowNotificationsRead() {
+      const seenKey = getFollowSeenStorageKey();
+      if (seenKey) {
+        localStorage.setItem(seenKey, new Date().toISOString());
+      }
+      followNotifications.forEach(n => { n.isUnread = false; });
+      unreadFollowCount = 0;
+      renderFollowNotificationBadge();
+      renderFollowNotificationList();
+    }
+
+    async function setupFollowNotificationsWatcher() {
+      if (followsRealtimeSubscription && db) {
+        await db.removeChannel(followsRealtimeSubscription);
+        followsRealtimeSubscription = null;
+      }
+
+      if (!db || !currentUser) {
+        await refreshFollowNotifications();
+        return;
+      }
+
+      await refreshFollowNotifications();
+
+      followsRealtimeSubscription = db
+        .channel("nb-user-follows-incoming-" + currentUser.id)
+        .on("postgres_changes", {
+          event: "INSERT",
+          schema: "public",
+          table: "user_follows",
+          filter: "following_id=eq." + currentUser.id
+        }, async () => {
+          await refreshFollowNotifications();
+          await refreshMyProfileFollowStats(null);
+        })
+        .on("postgres_changes", {
+          event: "DELETE",
+          schema: "public",
+          table: "user_follows"
+        }, async () => {
+          await refreshFollowNotifications();
+          await refreshMyProfileFollowStats(null);
+        })
+        .subscribe();
+    }
+
+    function toggleFollowDropdown(triggerBtn) {
+      if (!currentUser) {
+        openAuth();
+        setMessage("auth-message", "Please log in to view follow notifications.");
+        return;
+      }
+      const dropdown = $("notif-dropdown");
+      const willOpen = dropdown.hidden;
+      dropdown.hidden = !willOpen;
+      if (triggerBtn) {
+        triggerBtn.setAttribute("aria-expanded", String(willOpen));
+      }
+      if (willOpen) {
+        renderFollowNotificationList();
+      }
+    }
+
+    $("notif-top-btn").addEventListener("click", e => {
+      e.stopPropagation();
+      toggleFollowDropdown($("notif-top-btn"));
+    });
+
+    $("notif-mobile-btn").addEventListener("click", e => {
+      e.stopPropagation();
+      toggleFollowDropdown($("notif-mobile-btn"));
+    });
+
+    $("notif-mark-read-btn").addEventListener("click", e => {
+      e.stopPropagation();
+      markAllFollowNotificationsRead();
+    });
+
+    document.addEventListener("click", e => {
+      const dropdown = $("notif-dropdown");
+      if (!dropdown || dropdown.hidden) return;
+      if (!e.target.closest("#notif-dropdown") && !e.target.closest(".nb-notif-btn")) {
+        dropdown.hidden = true;
+        $("notif-top-btn").setAttribute("aria-expanded", "false");
+        $("notif-mobile-btn").setAttribute("aria-expanded", "false");
+      }
+    });
+
     /* MOBILE BOTTOM BAR SCROLL BEHAVIOR */
     let lastScrollY = window.scrollY;
     let scrollTimer = null;
@@ -7949,7 +8379,13 @@
         updateAccount();
         if (currentUser) {
           await setupGlobalMessagesWatcher();
+          await setupFollowNotificationsWatcher();
         } else {
+          if (followsRealtimeSubscription) {
+            await db.removeChannel(followsRealtimeSubscription);
+            followsRealtimeSubscription = null;
+          }
+          await refreshFollowNotifications();
           if (globalMessagesSubscription) {
             await db.removeChannel(globalMessagesSubscription);
             globalMessagesSubscription = null;
@@ -7968,6 +8404,7 @@
           updateAccount();
           if (currentUser) {
             await setupGlobalMessagesWatcher();
+            await setupFollowNotificationsWatcher();
           }
           await loadFavorites();
           await loadListings();
