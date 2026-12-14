@@ -105,29 +105,6 @@
     .light { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
     .light:hover:not(:disabled) { border-color: var(--os-blue); color: var(--os-blue); background: var(--os-blue-soft); }
 
-    /* CONNECTED HOME STAGE */
-    #home-stage {
-      transition: transform 0.28s var(--transition), filter 0.28s var(--transition), border-radius 0.28s var(--transition);
-      transform-origin: center 18%;
-    }
-
-    body.nb-stack-active #home-stage {
-      transform: scale(0.968) translateY(8px);
-      filter: brightness(0.88) saturate(0.94);
-      border-radius: 18px;
-      overflow: hidden;
-    }
-
-    body.nb-stack-active.nb-home-interactive #home-stage {
-      pointer-events: auto;
-      filter: brightness(0.96);
-    }
-
-    body.nb-stack-active:not(.nb-home-interactive) #home-stage {
-      pointer-events: none;
-      user-select: none;
-    }
-
     /* HEADER & CATEGORY STRIP */
     header {
       position: sticky;
@@ -303,13 +280,12 @@
       font-weight: 700;
     }
 
-    /* MODALS & OVERLAYS (BASE STYLES) */
+    /* IN-BROWSER PAGES & DIALOGS (NO PIP) */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.34);
-      backdrop-filter: blur(2px);
+      background: rgba(15, 23, 42, 0.45);
       z-index: 1100;
       align-items: center;
       justify-content: center;
@@ -323,11 +299,10 @@
       border-radius: var(--radius-lg);
       padding: 22px;
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 88dvh;
       overflow-y: auto;
       box-shadow: var(--shadow-lg);
-      animation: nbSpringIn 0.26s var(--transition);
     }
 
     .product-detail-overlay {
@@ -335,36 +310,28 @@
       inset: 0;
       z-index: 1200;
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
-      padding: 16px;
-      background: rgba(15, 23, 42, 0.34);
-      backdrop-filter: blur(2px);
+      background: var(--bg);
+      overflow-y: auto;
     }
 
     .product-detail-panel {
       width: 100%;
-      max-width: 1040px;
-      height: 88dvh;
-      max-height: 88dvh;
-      overflow-y: auto;
-      padding: 20px;
+      max-width: 1280px;
+      min-height: 100%;
+      padding: 20px clamp(14px, 3vw, 32px) 40px;
       background: var(--bg);
       color: var(--ink);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-lg);
-      animation: nbSpringIn 0.26s var(--transition);
     }
 
     .chat-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.34);
-      backdrop-filter: blur(2px);
+      background: var(--bg);
       z-index: 1250;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
       padding: 16px;
     }
@@ -372,20 +339,18 @@
 
     .gem-chat-shell {
       width: 100%;
-      max-width: 980px;
-      height: 84dvh;
-      max-height: 84dvh;
+      max-width: 1200px;
+      height: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       display: flex;
       overflow: hidden;
-      box-shadow: var(--shadow-lg);
-      animation: nbSpringIn 0.26s var(--transition);
+      box-shadow: var(--shadow-md);
     }
 
     .gem-sidebar {
-      width: 280px;
+      width: 300px;
       background: var(--surface-alt);
       border-right: 1px solid var(--border);
       display: flex;
@@ -457,20 +422,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
       border-radius: var(--radius-sm);
       background: var(--surface);
       border: 1px solid var(--border);
     }
-    .detail-layout-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; }
-    .detail-gallery, .detail-summary-card, .detail-section {
+    .detail-layout-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 18px; }
+    .detail-gallery, .detail-summary-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 18px;
     }
-    .detail-main-photo { width: 100%; height: 340px; object-fit: contain; border-radius: var(--radius-sm); background: #111827; }
+    .detail-main-photo { width: 100%; height: 380px; object-fit: contain; border-radius: var(--radius-sm); background: #111827; }
     .detail-price { font-size: 24px; font-weight: 800; color: var(--os-green); margin-bottom: 6px; }
     .detail-title { font-size: 20px; font-weight: 800; margin-bottom: 12px; }
 
@@ -513,11 +478,6 @@
       box-shadow: var(--shadow-lg);
     }
 
-    @keyframes nbSpringIn {
-      0% { opacity: 0; transform: translate(var(--origin-x, 0px), var(--origin-y, 16px)) scale(0.92); }
-      100% { opacity: 1; transform: translate(0, 0) scale(1); }
-    }
-
     @media (max-width: 850px) {
       .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .detail-layout-grid { grid-template-columns: 1fr; }
@@ -525,191 +485,64 @@
       .mobile-nav { display: flex; }
       .post-ad-bar { display: block; }
       body { padding-bottom: 68px; }
+      .chat-modal.open { padding: 0; }
+      .gem-chat-shell { border-radius: 0; }
       .gem-sidebar { width: 100%; position: absolute; inset: 0; z-index: 5; }
       .gem-sidebar.hidden-mobile { display: none; }
-    }
-
-    /* ==========================================================================
-       CONNECTED PIP DOCK & FLOATING PIP MODE (PLACED LAST FOR GUARANTEED OVERRIDE)
-       ========================================================================== */
-    .nb-pip-dock {
-      position: fixed;
-      top: 14px;
-      right: 16px;
-      z-index: 2000;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 10px;
-      border-radius: var(--radius-full);
-      background: var(--surface);
-      color: var(--ink);
-      border: 1.5px solid var(--os-blue);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
-      max-width: calc(100vw - 24px);
-    }
-    .nb-pip-dock.is-visible { display: inline-flex !important; }
-
-    .nb-pip-home-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-      border: 1px solid var(--os-blue-border);
-      background: var(--os-blue-soft);
-      color: var(--os-blue);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .nb-pip-home-mini-screen {
-      width: 20px;
-      height: 14px;
-      border-radius: 3px;
-      background: var(--os-blue);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5px;
-      padding: 2px;
-    }
-    .nb-pip-home-mini-screen i { background: #fff; border-radius: 1px; display: block; }
-
-    .nb-pip-breadcrumb {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 180px;
-    }
-
-    .nb-pip-ctrl {
-      height: 28px;
-      padding: 0 10px;
-      border-radius: var(--radius-full);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-alt);
-      color: var(--ink);
-      font-size: 11.5px;
-      font-weight: 800;
-    }
-    .nb-pip-ctrl:hover { border-color: var(--os-blue); color: var(--os-blue); }
-
-    /* Floating corner PiP mode */
-    body.nb-pip-minimized .modal.open,
-    body.nb-pip-minimized .product-detail-overlay,
-    body.nb-pip-minimized .chat-modal.open {
-      inset: auto 16px 20px auto !important;
-      width: min(350px, calc(100vw - 24px)) !important;
-      height: min(320px, 48dvh) !important;
-      background: transparent !important;
-      backdrop-filter: none !important;
-      padding: 0 !important;
-      pointer-events: none !important;
-      z-index: 1950 !important;
-    }
-
-    body.nb-pip-minimized .modal.open:not(.nb-pip-active-layer),
-    body.nb-pip-minimized .product-detail-overlay:not(.nb-pip-active-layer),
-    body.nb-pip-minimized .chat-modal.open:not(.nb-pip-active-layer) {
-      display: none !important;
-    }
-
-    body.nb-pip-minimized .nb-pip-active-layer > .dialog,
-    body.nb-pip-minimized .nb-pip-active-layer > .product-detail-panel,
-    body.nb-pip-minimized .nb-pip-active-layer > .gem-chat-shell {
-      pointer-events: auto !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      height: 100% !important;
-      max-height: 100% !important;
-      padding: 12px !important;
-      border-radius: 16px !important;
-      border: 2px solid var(--os-blue) !important;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35) !important;
-      animation: none !important;
-    }
-
-    body.nb-pip-minimized .detail-main-photo { height: 130px !important; }
-    body.nb-pip-minimized .detail-layout-grid { grid-template-columns: 1fr !important; gap: 10px !important; }
-    body.nb-pip-minimized .gem-sidebar { display: none !important; }
-    body.nb-pip-minimized .gem-messages { padding: 10px !important; }
-
-    @media (max-width: 850px) {
-      .nb-pip-dock { top: 8px; right: 8px; padding: 5px 8px; gap: 6px; }
-      .nb-pip-breadcrumb { max-width: 96px; font-size: 11px; }
     }
   </style>
 </head>
 
 <body class="home-page">
-  <!-- CONNECTED PIP DOCK & MINI-HOME BAR -->
-  <div class="nb-pip-dock" id="nb-pip-dock" role="region" aria-label="Connected Picture-in-Picture Dock">
-    <button type="button" class="nb-pip-home-btn" id="nb-pip-home-btn" title="One-tap return to Home feed">
-      <span class="nb-pip-home-mini-screen" aria-hidden="true">
-        <i></i><i></i><i></i><i></i>
-      </span>
-      <span>Home</span>
-    </button>
-    <span class="nb-pip-breadcrumb" id="nb-pip-breadcrumb">Home</span>
-    <button type="button" class="nb-pip-ctrl" id="nb-pip-toggle-btn" title="Toggle Floating PiP Window">⤢ PiP</button>
-    <button type="button" class="nb-pip-ctrl" id="nb-pip-back-btn" title="Close Active View">✕</button>
-  </div>
+  <header>
+    <div class="header-main">
+      <a class="logo" href="#home" id="logo-home-link">
+        NepalBazaar <span class="logo-badge">FREE</span>
+      </a>
 
-  <!-- CONNECTED HOME STAGE -->
-  <div id="home-stage">
-    <header>
-      <div class="header-main">
-        <a class="logo" href="#home" id="logo-home-link">
-          NepalBazaar <span class="logo-badge">FREE</span>
-        </a>
-
-        <div class="search-wrap">
-          <div class="search">
-            <input id="search" placeholder="Search for cars, mobiles, electronics, property...">
-            <button type="button" class="search-icon" id="search-btn">🔍 Search</button>
-          </div>
-        </div>
-
-        <nav class="desktop-nav">
-          <button type="button" class="chat-button" id="chat-top">💬 Chats <span id="chat-unread">0</span></button>
-          <button type="button" class="btn light" id="account-top">Login / Register</button>
-          <button type="button" class="btn primary" id="sell-top">📷 Post Ad Free</button>
-        </nav>
-      </div>
-
-      <div class="os-cat-strip" id="os-top-strip">
-        <div class="os-cat-strip-inner">
-          <div class="os-strip-item active" data-cat="">All Ads</div>
-          <div class="os-strip-item" data-cat="Mobiles">Mobiles</div>
-          <div class="os-strip-item" data-cat="Vehicles">Vehicles</div>
-          <div class="os-strip-item" data-cat="Property">Property</div>
-          <div class="os-strip-item" data-cat="Electronics">Electronics</div>
-          <div class="os-strip-item" data-cat="Furniture">Furniture</div>
-          <div class="os-strip-item" data-cat="Fashion">Fashion</div>
-          <div class="os-strip-item" data-cat="Services">Services</div>
+      <div class="search-wrap">
+        <div class="search">
+          <input id="search" placeholder="Search for cars, mobiles, electronics, property...">
+          <button type="button" class="search-icon" id="search-btn">🔍 Search</button>
         </div>
       </div>
-    </header>
 
-    <main class="container" id="products">
-      <div class="heading">
-        <h2 id="product-heading">Featured &amp; Fresh Ads</h2>
-        <button type="button" class="btn light" id="show-all">Reset</button>
-      </div>
+      <nav class="desktop-nav">
+        <button type="button" class="chat-button" id="chat-top">💬 Chats <span id="chat-unread">0</span></button>
+        <button type="button" class="btn light" id="account-top">Login / Register</button>
+        <button type="button" class="btn primary" id="sell-top">📷 Post Ad Free</button>
+      </nav>
+    </div>
 
-      <div class="product-tabs">
-        <button type="button" class="product-tab active" id="trending-tab">🔥 Featured</button>
-        <button type="button" class="product-tab" id="latest-tab">🕒 Latest Ads</button>
+    <div class="os-cat-strip" id="os-top-strip">
+      <div class="os-cat-strip-inner">
+        <div class="os-strip-item active" data-cat="">All Ads</div>
+        <div class="os-strip-item" data-cat="Mobiles">Mobiles</div>
+        <div class="os-strip-item" data-cat="Vehicles">Vehicles</div>
+        <div class="os-strip-item" data-cat="Property">Property</div>
+        <div class="os-strip-item" data-cat="Electronics">Electronics</div>
+        <div class="os-strip-item" data-cat="Furniture">Furniture</div>
+        <div class="os-strip-item" data-cat="Fashion">Fashion</div>
+        <div class="os-strip-item" data-cat="Services">Services</div>
       </div>
+    </div>
+  </header>
 
-      <div class="products" id="product-list">
-        <div class="empty">Loading ads...</div>
-      </div>
-    </main>
-  </div>
+  <main class="container" id="products">
+    <div class="heading">
+      <h2 id="product-heading">Featured &amp; Fresh Ads</h2>
+      <button type="button" class="btn light" id="show-all">Reset</button>
+    </div>
+
+    <div class="product-tabs">
+      <button type="button" class="product-tab active" id="trending-tab">🔥 Featured</button>
+      <button type="button" class="product-tab" id="latest-tab">🕒 Latest Ads</button>
+    </div>
+
+    <div class="products" id="product-list">
+      <div class="empty">Loading ads...</div>
+    </div>
+  </main>
 
   <!-- MOBILE BOTTOM NAV -->
   <div class="mobile-nav" id="mobile-nav">
@@ -724,7 +557,7 @@
   </div>
 
   <!-- AUTH MODAL -->
-  <div class="modal" id="auth-modal" data-pip-label="Login / Register">
+  <div class="modal" id="auth-modal">
     <div class="dialog">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h2 id="auth-title" style="margin:0;">Login to Nepal Bazaar</h2>
@@ -754,7 +587,7 @@
   </div>
 
   <!-- PROFILE MODAL -->
-  <div class="modal" id="profile-modal" data-pip-label="My Account">
+  <div class="modal" id="profile-modal">
     <div class="dialog">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <h2 id="profile-name" style="margin:0;">My Account</h2>
@@ -771,7 +604,7 @@
   </div>
 
   <!-- PUBLIC USER PROFILE MODAL -->
-  <div class="modal" id="public-profile-modal" data-pip-label="Seller Profile">
+  <div class="modal" id="public-profile-modal">
     <div class="dialog">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <h2 id="pub-profile-name" style="margin:0;">Seller Profile</h2>
@@ -783,7 +616,7 @@
   </div>
 
   <!-- SELL MODAL -->
-  <div class="modal" id="sell-modal" data-pip-label="Post Free Ad">
+  <div class="modal" id="sell-modal">
     <div class="dialog">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h2 style="margin:0;">Post a Free Ad</h2>
@@ -813,13 +646,13 @@
     </div>
   </div>
 
-  <!-- CHAT MODAL -->
-  <div class="chat-modal" id="chat-modal" data-pip-label="Bazaar Chats">
+  <!-- CHAT VIEW -->
+  <div class="chat-modal" id="chat-modal">
     <div class="gem-chat-shell">
       <aside class="gem-sidebar" id="gem-sidebar">
         <div class="gem-sidebar-top">
           <span>✦ Bazaar Chats</span>
-          <button type="button" class="btn light" id="chat-close-sidebar" style="padding:4px 9px;">✕</button>
+          <button type="button" class="btn light" id="chat-close-sidebar" style="padding:4px 9px;">← Home</button>
         </div>
         <div class="gem-thread-list" id="gem-thread-list">
           <div style="padding:16px;color:var(--muted);font-size:13px;">No conversations yet.</div>
@@ -835,7 +668,7 @@
               <div id="chat-active-sub" style="font-size:12px;color:var(--os-blue);">Select a thread or tap Chat on any ad</div>
             </div>
           </div>
-          <button type="button" class="btn light" id="chat-close" style="padding:4px 9px;">✕</button>
+          <button type="button" class="btn light" id="chat-close" style="padding:4px 9px;">✕ Close</button>
         </div>
 
         <div class="gem-messages" id="chat-body">
@@ -876,104 +709,28 @@
     let chatSubscription = null;
     let signupMode = false;
 
-    /* ==========================================================================
-       CONNECTED PIP STACK & MINI-HOME CONTROLLER
-       ========================================================================== */
-    const pipStack = [];
-    let isPipFloating = false;
-    let lastTapOrigin = { x: 0, y: 16 };
-
-    function recordTapOrigin(e) {
-      if (e && typeof e.clientX === "number" && typeof e.clientY === "number") {
-        lastTapOrigin = {
-          x: Math.max(-140, Math.min(140, e.clientX - window.innerWidth / 2)),
-          y: Math.max(-140, Math.min(140, e.clientY - window.innerHeight / 2))
-        };
-      } else {
-        lastTapOrigin = { x: 0, y: 16 };
-      }
-      document.documentElement.style.setProperty("--origin-x", lastTapOrigin.x + "px");
-      document.documentElement.style.setProperty("--origin-y", lastTapOrigin.y + "px");
+    function syncHomePageClass() {
+      const hasDetail = Boolean(document.querySelector(".product-detail-overlay"));
+      const hasModal = Boolean(document.querySelector(".modal.open"));
+      const hasChat = Boolean($("chat-modal")?.classList.contains("open"));
+      document.body.classList.toggle("home-page", !hasDetail && !hasModal && !hasChat);
     }
 
-    document.addEventListener("pointerdown", recordTapOrigin, { capture: true });
-
-    function prunePipStack() {
-      while (pipStack.length > 0) {
-        const top = pipStack[pipStack.length - 1];
-        const alive = top.kind === "detail"
-          ? Boolean(top.el && top.el.isConnected)
-          : Boolean(top.el && top.el.classList.contains("open"));
-        if (alive) break;
-        pipStack.pop();
-      }
-    }
-
-    function syncPipState() {
-      prunePipStack();
-
-      document.querySelectorAll(".nb-pip-active-layer").forEach(el => el.classList.remove("nb-pip-active-layer"));
-
-      const dock = $("nb-pip-dock");
-      const crumb = $("nb-pip-breadcrumb");
-      const toggleBtn = $("nb-pip-toggle-btn");
-
-      if (pipStack.length > 0) {
-        const top = pipStack[pipStack.length - 1];
-        top.el.classList.add("nb-pip-active-layer");
-
-        document.body.classList.remove("home-page");
-        document.body.classList.add("nb-stack-active");
-        document.body.classList.toggle("nb-pip-minimized", isPipFloating);
-        document.body.classList.toggle("nb-home-interactive", isPipFloating);
-
-        if (dock) dock.classList.add("is-visible");
-        if (crumb) crumb.textContent = "Home › " + (top.label || "View");
-        if (toggleBtn) toggleBtn.textContent = isPipFloating ? "⛶ Full" : "⤢ PiP";
-      } else {
-        isPipFloating = false;
-        document.body.classList.remove("nb-stack-active", "nb-pip-minimized", "nb-home-interactive");
-        document.body.classList.add("home-page");
-        if (dock) dock.classList.remove("is-visible");
-      }
-    }
-
-    function pushModalToPip(modalId, label) {
-      const el = $(modalId);
+    function openModal(id) {
+      const el = $(id);
       if (!el) return;
-      for (let i = pipStack.length - 1; i >= 0; i--) {
-        if (pipStack[i].el === el) pipStack.splice(i, 1);
-      }
-      isPipFloating = false;
       el.classList.add("open");
-      pipStack.push({ kind: "modal", el, label: label || el.dataset.pipLabel || modalId });
-      syncPipState();
+      syncHomePageClass();
     }
 
-    function removeModalFromPip(modalId) {
-      const el = $(modalId);
+    function closeModal(id) {
+      const el = $(id);
       if (!el) return;
       el.classList.remove("open");
-      for (let i = pipStack.length - 1; i >= 0; i--) {
-        if (pipStack[i].el === el) pipStack.splice(i, 1);
-      }
-      syncPipState();
+      syncHomePageClass();
     }
 
-    function pushDetailToPip(overlayEl, label, closeFn) {
-      isPipFloating = false;
-      pipStack.push({ kind: "detail", el: overlayEl, label: label || "Ad Details", closeFn });
-      syncPipState();
-    }
-
-    function removeDetailFromPip(overlayEl) {
-      for (let i = pipStack.length - 1; i >= 0; i--) {
-        if (pipStack[i].el === overlayEl) pipStack.splice(i, 1);
-      }
-      syncPipState();
-    }
-
-    function goHomeFromPip() {
+    function returnToHome() {
       document.querySelectorAll(".product-detail-overlay").forEach(ov => ov.remove());
       document.querySelectorAll(".modal.open").forEach(m => m.classList.remove("open"));
       const chatModal = $("chat-modal");
@@ -983,40 +740,18 @@
         db.removeChannel(chatSubscription);
         chatSubscription = null;
       }
-      pipStack.length = 0;
-      isPipFloating = false;
-      syncPipState();
+      syncHomePageClass();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    $("nb-pip-home-btn").addEventListener("click", goHomeFromPip);
-    $("logo-home-link").addEventListener("click", goHomeFromPip);
+    $("logo-home-link").addEventListener("click", returnToHome);
     $("nav-home-mobile").addEventListener("click", e => {
       e.preventDefault();
-      goHomeFromPip();
-    });
-
-    $("nb-pip-toggle-btn").addEventListener("click", () => {
-      if (!pipStack.length) return;
-      isPipFloating = !isPipFloating;
-      syncPipState();
-    });
-
-    $("nb-pip-back-btn").addEventListener("click", () => {
-      prunePipStack();
-      if (!pipStack.length) return;
-      const top = pipStack[pipStack.length - 1];
-      if (top.kind === "detail" && typeof top.closeFn === "function") {
-        top.closeFn();
-      } else if (top.el && top.el.id === "chat-modal") {
-        closeChat();
-      } else if (top.el) {
-        removeModalFromPip(top.el.id);
-      }
+      returnToHome();
     });
 
     document.querySelectorAll("[data-close]").forEach(btn => {
-      btn.addEventListener("click", () => removeModalFromPip(btn.dataset.close));
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
     });
 
     /* ==========================================================================
@@ -1028,7 +763,7 @@
 
     function openAuth() {
       $("auth-message").textContent = "";
-      pushModalToPip("auth-modal", "Login / Register");
+      openModal("auth-modal");
     }
 
     $("auth-switch").addEventListener("click", e => {
@@ -1063,7 +798,7 @@
           currentUser = data.user;
         }
         updateAccountUI();
-        if (currentUser) removeModalFromPip("auth-modal");
+        if (currentUser) closeModal("auth-modal");
       } catch (err) {
         $("auth-message").textContent = err.message;
       } finally {
@@ -1078,10 +813,10 @@
       }
       $("profile-name").textContent = currentUser.user_metadata?.full_name || "My Account";
       $("profile-email").textContent = currentUser.email || "";
-      pushModalToPip("profile-modal", "My Account");
+      openModal("profile-modal");
     }
 
-    $("profile-close").addEventListener("click", () => removeModalFromPip("profile-modal"));
+    $("profile-close").addEventListener("click", () => closeModal("profile-modal"));
     $("profile-theme-toggle").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "white" : "dark";
       document.documentElement.setAttribute("data-theme", next);
@@ -1091,7 +826,7 @@
       if (db) await db.auth.signOut();
       currentUser = null;
       updateAccountUI();
-      removeModalFromPip("profile-modal");
+      closeModal("profile-modal");
     });
 
     $("account-top").addEventListener("click", openProfile);
@@ -1103,14 +838,14 @@
         return;
       }
       $("listing-message").textContent = "";
-      pushModalToPip("sell-modal", "Post Free Ad");
+      openModal("sell-modal");
     }
 
     $("sell-top").addEventListener("click", openSell);
     $("sell-mobile").addEventListener("click", e => { e.preventDefault(); openSell(); });
     $("floating-sell-btn").addEventListener("click", openSell);
     $("profile-post").addEventListener("click", () => {
-      removeModalFromPip("profile-modal");
+      closeModal("profile-modal");
       openSell();
     });
 
@@ -1131,7 +866,7 @@
         });
         if (error) throw error;
         $("listing-form").reset();
-        removeModalFromPip("sell-modal");
+        closeModal("sell-modal");
         await loadListings();
       } catch (err) {
         $("listing-message").textContent = err.message;
@@ -1141,7 +876,7 @@
     });
 
     /* ==========================================================================
-       LISTINGS & PRODUCT DETAIL LAYER
+       LISTINGS & IN-BROWSER PRODUCT DETAIL PAGE
        ========================================================================== */
     function applyTabOrder(items) {
       if (activeProductTab === "latest") {
@@ -1230,6 +965,8 @@
     }
 
     function openProductDetail(item) {
+      document.querySelectorAll(".product-detail-overlay").forEach(ov => ov.remove());
+
       const overlay = document.createElement("div");
       overlay.className = "product-detail-overlay";
 
@@ -1239,20 +976,21 @@
       const topbar = document.createElement("div");
       topbar.className = "detail-topbar";
       const crumb = document.createElement("span");
-      crumb.textContent = "NepalBazaar › " + (item.category || "Ad");
+      crumb.textContent = "← Home / " + (item.category || "Ad");
       crumb.style.fontWeight = "700";
 
       const closeBtn = document.createElement("button");
       closeBtn.type = "button";
       closeBtn.className = "btn light";
-      closeBtn.textContent = "✕ Close";
+      closeBtn.textContent = "← Back to Home";
 
       const closeDetail = () => {
-        removeDetailFromPip(overlay);
         overlay.remove();
+        syncHomePageClass();
       };
       closeBtn.onclick = closeDetail;
-      overlay.onclick = e => { if (e.target === overlay) closeDetail(); };
+      crumb.style.cursor = "pointer";
+      crumb.onclick = closeDetail;
 
       topbar.append(crumb, closeBtn);
 
@@ -1291,8 +1029,7 @@
       panel.append(topbar, grid);
       overlay.appendChild(panel);
       document.body.appendChild(overlay);
-
-      pushDetailToPip(overlay, item.title || "Ad Details", closeDetail);
+      syncHomePageClass();
     }
 
     async function openPublicProfile(userId, fallbackProfile = null) {
@@ -1310,13 +1047,13 @@
         row.style.cssText = "padding:10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;";
         row.innerHTML = `<strong>${escapeHtml(ad.title)}</strong><span style="color:var(--os-green);font-weight:800;">${escapeHtml(money(ad.price))}</span>`;
         row.onclick = () => {
-          removeModalFromPip("public-profile-modal");
+          closeModal("public-profile-modal");
           openProductDetail(ad);
         };
         wrap.appendChild(row);
       });
 
-      pushModalToPip("public-profile-modal", profile.full_name || "Seller Profile");
+      openModal("public-profile-modal");
     }
 
     async function loadListings() {
@@ -1346,10 +1083,10 @@
     }
 
     /* ==========================================================================
-       CHAT LAYER
+       CHAT VIEW
        ========================================================================== */
     function closeChat() {
-      removeModalFromPip("chat-modal");
+      closeModal("chat-modal");
       currentConversationId = null;
       if (chatSubscription && db) {
         db.removeChannel(chatSubscription);
@@ -1402,7 +1139,7 @@
         openAuth();
         return;
       }
-      pushModalToPip("chat-modal", "Bazaar Chats");
+      openModal("chat-modal");
       $("gem-sidebar").classList.remove("hidden-mobile");
       $("gem-back-btn").style.display = "none";
 
@@ -1487,7 +1224,7 @@
     $("chat-top").addEventListener("click", openChat);
     $("chat-mobile").addEventListener("click", e => { e.preventDefault(); openChat(); });
     $("profile-messages").addEventListener("click", () => {
-      removeModalFromPip("profile-modal");
+      closeModal("profile-modal");
       openChat();
     });
     $("chat-close").addEventListener("click", closeChat);
