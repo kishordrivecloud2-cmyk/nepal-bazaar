@@ -5222,7 +5222,18 @@
 
         db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        const { data, error } = await db.auth.getSession();
+        const sessionRequest = db.auth.getSession();
+
+const timeoutRequest = new Promise((_, reject) => {
+  setTimeout(() => {
+    reject(new Error("Supabase connection timed out. Please check your connection."));
+  }, 12000);
+});
+
+const { data, error } = await Promise.race([
+  sessionRequest,
+  timeoutRequest
+]);
         if (error) throw error;
 
         currentUser = data.session?.user || null;
