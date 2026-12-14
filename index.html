@@ -4341,6 +4341,14 @@
     const SUPABASE_KEY = "sb_publishable_r_cVknvX2hmV4Duo3g_J7w__zrPM5sx";
 
     const $ = id => document.getElementById(id);
+    const escapeHtml = value => String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+
     const money = value => "रु " + Number(value).toLocaleString("en-IN");
 
     function createGoldVerifiedBadgeSVG() {
@@ -5905,7 +5913,7 @@
     }
 
     $("load-more-btn").addEventListener("click", appendNextListingBatch);
-    feedLazyObserver.observe($("lazy-sentinel"));
+    if ($("lazy-sentinel")) feedLazyObserver.observe($("lazy-sentinel"));
 
     /* OPEN EDIT LISTING */
     function openEditListing(item) {
@@ -6671,7 +6679,7 @@
 
       const pill = document.createElement("div");
       pill.className = "gem-file-pill";
-      pill.innerHTML = `<span>📎 ${file.name}</span>`;
+      pill.innerHTML = `<span>📎 ${escapeHtml(file.name)}</span>`;
 
       const removeBtn = document.createElement("button");
       removeBtn.type = "button";
@@ -6814,21 +6822,21 @@
         ];
       } else if (/meet|location|place|kathmandu|pokhara|lalitpur|bhaktapur|time|come/.test(lastMsg)) {
         suggestions = [
-          { tag: "Confirm Meetup", text: `That location works great for me. Does today around 4:00 PM suit you?` },
-          { tag: "Inspect First", text: `Sounds good! I'll check the condition of ${title} in person and settle payment right away.` },
-          { tag: "Share Contact", text: `Let's finalize the exact landmark here before heading out.` }
+          { tag: "Public Spot", text: `A busy public landmark near you works great for me. Let's inspect it together.` },
+          { tag: "Today Pickup", text: `I can head over today—please share a nearby landmark or pin when you're free.` },
+          { tag: "Confirm Time", text: `Does later this afternoon work for you?` }
         ];
-      } else if (/available|yes|still|condition|bill|warranty|box/.test(lastMsg)) {
+      } else if (/available|still|sell|sold|chha/.test(lastMsg)) {
         suggestions = [
-          { tag: "Ask Details", text: `Great! Are the original bill, box, and accessories included with ${title}?` },
-          { tag: "Negotiate", text: `Glad it's available! Is the listed price negotiable for an immediate buyer?` },
-          { tag: "Schedule Visit", text: `I'd love to inspect ${title} in person. When are you free today or tomorrow?` }
+          { tag: "Ask Condition", text: `Good to hear! Are there any scratches, repairs, or missing accessories on ${title}?` },
+          { tag: "Bill & Warranty", text: `Do you still have the original bill, box, or any remaining warranty for ${title}?` },
+          { tag: "Make Offer", text: `I'm interested in ${title}. What is the lowest price you're comfortable with?` }
         ];
       } else {
         suggestions = [
-          { tag: "Availability", text: `Hi! Is ${title} still available? I'm very interested and ready to buy.` },
-          { tag: "Condition Check", text: `Could you share if there are any scratches, repairs, or issues with ${title}?` },
-          { tag: "Best Price", text: `What is your final best price for ${title} if I pick it up today?` }
+          { tag: "Polite & Clear", text: `Hi! I'm interested in ${title}—is the condition exactly as shown in the photos?` },
+          { tag: "Negotiate", text: `Hello! Is the listed price negotiable for a quick and smooth deal?` },
+          { tag: "Quick Check", text: `Hi there! When is the best time to chat or check out ${title}?` }
         ];
       }
 
@@ -6836,7 +6844,7 @@
         const card = document.createElement("button");
         card.type = "button";
         card.className = "gem-ai-reply-card";
-        card.innerHTML = `<span>${item.text}</span><span class="gem-ai-reply-tag">${item.tag}</span>`;
+        card.innerHTML = `<span>${escapeHtml(item.text)}</span><span class="gem-ai-reply-tag">${escapeHtml(item.tag)}</span>`;
         card.onclick = () => {
           $("chat-input").value = item.text;
           toggleAiDrawer(false);
@@ -6846,164 +6854,103 @@
       });
     }
 
-    async function renderSidebarThreads(activeId = null) {
-      const threadList = $("gem-thread-list");
-      threadList.innerHTML = `<div style="padding:20px;text-align:center;color:#5f6368;font-size:13px;">Loading conversations...</div>`;
+    function parseOfferMessage(text) {
+      if (!text) return null;
+      const match = text.match(/^\[OFFER:(\d+(?:\.\d+)?):(\d+)\]\s*(.*)$/s);
+      if (!match) return null;
+      return {
+        amount: Number(match[1]),
+        pct: Number(match[2]),
+        note: match[3] || ""
+      };
+    }
 
-      const { data: conversations, error } = await db
-        .from("conversations")
-        .select("id,listing_id,buyer_id,seller_id,created_at")
-        .or(`buyer_id.eq.${currentUser.id},seller_id.eq.${currentUser.id}`)
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        threadList.textContent = "Unable to load conversations.";
-        return [];
+    function parseProductCardPayload(text) {
+      if (!text) return null;
+      const match = text.match(/^\[\[PRODUCT_CARD:(\{.*?\})\]\]\s*(.*)$/s);
+      if (!match) return null;
+      try {
+        const meta = JSON.parse(match[1]);
+        return {
+          meta,
+          bodyText: match[2] || ""
+        };
+      } catch (_err) {
+        return null;
       }
+    }
 
-      if (!conversations || !conversations.length) {
-        threadList.innerHTML = `<div style="padding:28px 14px;text-align:center;color:#5f6368;font-size:13px;">No conversations yet.<br>Tap <b>Chat</b> on any ad to start.</div>`;
-        return [];
-      }
+    function buildProductCardPayload(listing) {
+      if (!listing || !listing.title) return "";
+      const safeMeta = {
+        id: listing.id || "",
+        title: String(listing.title).slice(0, 120),
+        price: Number(listing.price) || 0,
+        image: listing.image_urls?.[0] || "https://placehold.co/160x160/e9eef5/718096?text=Ad",
+        category: listing.category || "",
+        location: listing.location || ""
+      };
+      return `[[PRODUCT_CARD:${JSON.stringify(safeMeta)}]]`;
+    }
 
-      userConversationIds = new Set(conversations.map(c => c.id));
+    function renderInlineProductCard(meta) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "gem-inline-product-card";
+      card.title = "View listing details";
 
-      const listingIds = [...new Set(conversations.map(c => c.listing_id).filter(Boolean))];
-      const userIds = [...new Set(conversations.map(c => c.buyer_id === currentUser.id ? c.seller_id : c.buyer_id))];
-      const conversationIds = conversations.map(c => c.id);
+      const img = document.createElement("img");
+      img.src = meta.image || "https://placehold.co/160x160/e9eef5/718096?text=Ad";
+      img.alt = meta.title || "Listing";
 
-      const [listingResult, profileResult, messageResult] = await Promise.all([
-        db.from("listings").select("id,title,price,image_urls").in("id", listingIds),
-        db.from("profiles").select("id,username,full_name,avatar_url").in("id", userIds),
-        db.from("messages").select("conversation_id,content,created_at,sender_id").in("conversation_id", conversationIds).order("created_at", { ascending: false })
-      ]);
+      const textCol = document.createElement("div");
+      textCol.style.minWidth = "0";
 
-      const listingMap = {};
-      (listingResult.data || []).forEach(item => { listingMap[item.id] = item; });
+      const badge = document.createElement("div");
+      badge.className = "gem-inline-product-badge";
+      badge.textContent = "📦 Listing";
 
-      const profileMap = {};
-      (profileResult.data || []).forEach(profile => { profileMap[profile.id] = profile; });
+      const titleEl = document.createElement("div");
+      titleEl.className = "gem-inline-product-title";
+      titleEl.textContent = meta.title || "Marketplace Item";
 
-      const latestMessageMap = {};
-      (messageResult.data || []).forEach(message => {
-        if (!latestMessageMap[message.conversation_id]) {
-          latestMessageMap[message.conversation_id] = message;
-        }
-      });
+      const priceEl = document.createElement("div");
+      priceEl.className = "gem-inline-product-price";
+      priceEl.textContent = money(meta.price || 0);
 
-      threadList.innerHTML = "";
+      textCol.append(badge, titleEl, priceEl);
+      card.append(img, textCol);
 
-      conversations.forEach(conversation => {
-        const otherUserId = conversation.buyer_id === currentUser.id ? conversation.seller_id : conversation.buyer_id;
-        const profile = profileMap[otherUserId] || {};
-        const listing = listingMap[conversation.listing_id] || {};
-        const latest = latestMessageMap[conversation.id];
-        const name = profile.full_name || profile.username || "Nepal Bazaar User";
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "gem-thread-item" + (conversation.id === activeId ? " active" : "");
-
-        const avatar = document.createElement("div");
-        avatar.className = "gem-thread-avatar";
-        if (profile.avatar_url) {
-          const img = document.createElement("img");
-          img.src = profile.avatar_url;
-          img.alt = "";
-          avatar.appendChild(img);
-        } else {
-          avatar.textContent = name.charAt(0).toUpperCase();
-        }
-
-        const meta = document.createElement("div");
-        meta.className = "gem-thread-meta";
-
-        const top = document.createElement("div");
-        top.className = "gem-thread-top";
-
-        const nameEl = document.createElement("span");
-        nameEl.className = "gem-thread-name";
-        nameEl.textContent = name;
-
-        const timeEl = document.createElement("span");
-        timeEl.className = "gem-thread-time";
-        if (latest) {
-          timeEl.textContent = new Date(latest.created_at).toLocaleDateString([], { month: "short", day: "numeric" });
-        }
-
-        top.append(nameEl, timeEl);
-
-        const listingEl = document.createElement("div");
-        listingEl.className = "gem-thread-listing";
-        listingEl.textContent = listing.title || "Marketplace Item";
-
-        const previewEl = document.createElement("div");
-        previewEl.className = "gem-thread-preview";
-        const rawPreview = latest?.content
-          ? latest.content
-              .replace(/^\[PRODUCT:[^\]]+\]\s*/, "📦 ")
-              .replace(/^\[OFFER:[^\]]+\]\s*/, "💰 Offer: ")
-          : "Attachment";
-        previewEl.textContent = latest
-          ? (latest.sender_id === currentUser.id ? "You: " : "") + rawPreview
-          : "Tap to start chatting";
-
-        meta.append(top, listingEl, previewEl);
-        btn.append(avatar, meta);
-
-        btn.addEventListener("click", () => {
-          openExistingConversation(conversation.id);
-        });
-
-        threadList.appendChild(btn);
-      });
-
-      const searchInput = $("gem-thread-search");
-      searchInput.oninput = () => {
-        const q = searchInput.value.toLowerCase().trim();
-        Array.from(threadList.children).forEach(el => {
-          el.style.display = el.textContent.toLowerCase().includes(q) ? "flex" : "none";
-        });
+      card.onclick = () => {
+        const fullItem = allListings.find(l => String(l.id) === String(meta.id)) || {
+          id: meta.id,
+          title: meta.title,
+          price: meta.price,
+          image_urls: meta.image ? [meta.image] : [],
+          category: meta.category || "Other",
+          location: meta.location || "Nepal",
+          condition: "Used",
+          description: "View full details from the seller."
+        };
+        showProductDetails(fullItem);
       };
 
-      return conversations;
+      return card;
     }
 
     async function openChat() {
       if (!currentUser) {
         openAuth();
-        setMessage("auth-message", "Please log in to use Chat.");
+        setMessage("auth-message", "Please log in to use chat.");
         return;
       }
 
-      currentConversationId = null;
-      activeChatListing = null;
       attachProductCardOnNextSend = false;
       updateChatProductContextBar(null);
-      $("gem-ai-drawer").hidden = true;
-      $("gem-ai-toggle").classList.remove("active");
       markChatsAsSeen();
-
       $("chat-modal").classList.add("open");
       $("gem-sidebar").classList.remove("hidden-mobile");
-      $("gem-chips").style.display = "none";
-      $("gem-composer-wrap").style.display = "none";
-
-      $("chat-heading").innerHTML = `
-        <div>
-          <div class="gem-active-title">Bazaar Chats</div>
-          <div class="gem-active-sub">Direct buyer &amp; seller messaging</div>
-        </div>
-      `;
-
-      $("chat-body").innerHTML = `
-        <div class="gem-welcome">
-          <div class="gem-welcome-title">✦ Welcome to Bazaar Chat</div>
-          <p class="gem-welcome-sub">Choose a conversation on the left to continue chatting or negotiate directly with buyers and sellers.</p>
-        </div>
-      `;
-
-      await renderSidebarThreads();
+      await loadConversations();
     }
 
     $("chat-top").onclick = openChat;
@@ -7012,340 +6959,11 @@
       openChat();
     };
 
-    /* LOAD CHAT MESSAGES IN GEMINI CONVERSATIONAL STREAM */
-    async function loadChatMessages(conversationId, otherUserAvatar = null) {
-      const body = $("chat-body");
-      body.innerHTML = `<div style="text-align:center;color:#5f6368;padding:24px;">Loading messages...</div>`;
-
-      const { data, error } = await db
-        .from("messages")
-        .select("id,sender_id,content,created_at,attachment_path,attachment_name,attachment_mime")
-        .eq("conversation_id", conversationId)
-        .order("created_at", { ascending: true });
-
-      if (error) {
-        body.textContent = "Could not load messages: " + error.message;
-        return;
-      }
-
-      body.innerHTML = "";
-      lastIncomingMessageText = "";
-
-      if (!data || data.length === 0) {
-        body.innerHTML = `
-          <div class="gem-welcome">
-            <div class="gem-welcome-title">✦ Start the conversation</div>
-            <p class="gem-welcome-sub">Use <strong>✦ Offer / AI</strong> or the quick prompts below to ask questions and send structured price offers.</p>
-          </div>
-        `;
-      }
-
-      for (const message of (data || [])) {
-        const isMine = message.sender_id === currentUser.id;
-        if (!isMine && message.content) {
-          lastIncomingMessageText = message.content;
-        }
-
-        const row = document.createElement("div");
-        row.className = "gem-msg-row" + (isMine ? " mine" : "");
-
-        const avatar = document.createElement("div");
-        avatar.className = "gem-msg-avatar";
-        if (!isMine) {
-          if (otherUserAvatar) {
-            const avImg = document.createElement("img");
-            avImg.src = otherUserAvatar;
-            avImg.style.cssText = "width:100%;height:100%;object-fit:cover;";
-            avatar.appendChild(avImg);
-          } else {
-            avatar.innerHTML = `<span class="gem-sparkle" style="font-size:15px;">✦</span>`;
-          }
-        }
-
-        const bubble = document.createElement("div");
-        bubble.className = "gem-msg-bubble";
-
-        if (message.content) {
-          let remainingText = message.content;
-          const productMatch = remainingText.match(/^\[PRODUCT:([^|\]]+)\|([^|\]]+)\|([^|\]]*)\|([^\]]*)\]\s*(.*)$/s);
-
-          if (productMatch) {
-            const refListingId = productMatch[1];
-            const refTitle = productMatch[2];
-            const refPrice = Number(productMatch[3]) || 0;
-            const refImg = productMatch[4] || "https://placehold.co/120x120/e9eef5/718096?text=Ad";
-            remainingText = productMatch[5] || "";
-
-            const prodCard = document.createElement("div");
-            prodCard.className = "gem-inline-product-card";
-            prodCard.title = "View listing details";
-
-            const pImg = document.createElement("img");
-            pImg.src = refImg;
-            pImg.alt = refTitle;
-
-            const pInfo = document.createElement("div");
-            pInfo.style.minWidth = "0";
-
-            const pBadge = document.createElement("div");
-            pBadge.className = "gem-inline-product-badge";
-            pBadge.textContent = "📦 Product Inquiry";
-
-            const pTitle = document.createElement("div");
-            pTitle.className = "gem-inline-product-title";
-            pTitle.textContent = refTitle;
-
-            const pPrice = document.createElement("div");
-            pPrice.className = "gem-inline-product-price";
-            pPrice.textContent = money(refPrice);
-
-            pInfo.append(pBadge, pTitle, pPrice);
-            prodCard.append(pImg, pInfo);
-
-            prodCard.onclick = () => {
-              const matched = allListings.find(x => String(x.id) === String(refListingId));
-              if (matched) {
-                closeChatModal();
-                showProductDetails(matched);
-              }
-            };
-
-            bubble.appendChild(prodCard);
-          }
-
-          const offerMatch = remainingText.match(/^\[OFFER:(\d+):(\d+)\]\s*(.*)$/s);
-          if (offerMatch) {
-            const offerAmt = Number(offerMatch[1]);
-            const discountPct = Number(offerMatch[2]);
-            const noteText = offerMatch[3];
-
-            const offerCard = document.createElement("div");
-            offerCard.className = "gem-offer-card";
-            offerCard.innerHTML = `
-              <div class="gem-offer-badge">✦ Official Price Offer</div>
-              <div class="gem-offer-amount">${money(offerAmt)}</div>
-              <div class="gem-offer-sub">${discountPct > 0 ? discountPct + "% below asking price" : "Direct Buyer Offer"}</div>
-            `;
-            bubble.appendChild(offerCard);
-
-            if (noteText) {
-              const text = document.createElement("div");
-              text.textContent = noteText;
-              bubble.appendChild(text);
-            }
-          } else if (remainingText) {
-            const text = document.createElement("div");
-            text.textContent = remainingText;
-            bubble.appendChild(text);
-          }
-        }
-
-        if (message.attachment_path) {
-          const { data: fileData, error: fileError } = await db.storage
-            .from("chat-files")
-            .createSignedUrl(message.attachment_path, 3600);
-
-          if (!fileError && fileData) {
-            if (message.attachment_mime?.startsWith("image/")) {
-              const img = document.createElement("img");
-              img.src = fileData.signedUrl;
-              img.loading = "lazy";
-              img.alt = message.attachment_name || "Chat image";
-              img.style.cssText = "max-width:100%;max-height:280px;border-radius:14px;display:block;margin-top:8px;";
-              bubble.appendChild(img);
-            } else {
-              const link = document.createElement("a");
-              link.href = fileData.signedUrl;
-              link.target = "_blank";
-              link.rel = "noopener";
-              link.style.cssText = "display:inline-block;margin-top:6px;color:#0b57d0;font-weight:600;text-decoration:underline;";
-              link.textContent = "📎 " + (message.attachment_name || "Download attachment");
-              bubble.appendChild(link);
-            }
-          }
-        }
-
-        const time = document.createElement("span");
-        time.className = "gem-msg-time";
-        time.textContent = new Date(message.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        bubble.appendChild(time);
-
-        row.append(avatar, bubble);
-        body.appendChild(row);
-      }
-
-      body.scrollTop = body.scrollHeight;
-      $("gem-chips").style.display = "flex";
-      $("gem-composer-wrap").style.display = "block";
-    }
-
-    /* SEND CHAT MESSAGE */
-    async function sendChatMessage(conversationId) {
-      const input = $("chat-input");
-      const fileInput = $("chat-file");
-
-      let content = input.value.trim();
-      const file = fileInput.files[0];
-
-      if (!content && !file) return;
-
-      if (attachProductCardOnNextSend && activeChatListing && activeChatListing.id) {
-        const safeTitle = String(activeChatListing.title || "Product").replace(/[|\]]/g, " ").trim();
-        const safePrice = Number(activeChatListing.price) || 0;
-        const safeImg = (activeChatListing.image_urls?.[0] || "").replace(/[|\]]/g, "");
-        content = `[PRODUCT:${activeChatListing.id}|${safeTitle}|${safePrice}|${safeImg}] ${content}`;
-        attachProductCardOnNextSend = false;
-        updateChatProductContextBar(activeChatListing, false);
-      }
-
-      const sendButton = $("chat-send");
-      sendButton.disabled = true;
-
-      try {
-        let attachment = {};
-
-        if (file) {
-          if (file.size > 10 * 1024 * 1024) {
-            throw new Error("Attachment must be smaller than 10 MB.");
-          }
-
-          const path = conversationId + "/" + currentUser.id + "/" + crypto.randomUUID() + "-" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-
-          const { error: uploadError } = await db.storage
-            .from("chat-files")
-            .upload(path, file, {
-              contentType: file.type || "application/octet-stream",
-              upsert: false
-            });
-
-          if (uploadError) throw uploadError;
-
-          attachment = {
-            attachment_path: path,
-            attachment_name: file.name,
-            attachment_mime: file.type
-          };
-        }
-
-        const { error } = await db.from("messages").insert({
-          conversation_id: conversationId,
-          sender_id: currentUser.id,
-          content: content,
-          ...attachment
-        });
-
-        if (error) throw error;
-
-        input.value = "";
-        fileInput.value = "";
-        $("gem-file-preview").innerHTML = "";
-
-        await loadChatMessages(conversationId);
-        await renderSidebarThreads(conversationId);
-      } catch (error) {
-        alert("Message failed: " + error.message);
-      } finally {
-        sendButton.disabled = false;
-      }
-    }
-
-    /* OPEN EXISTING CONVERSATION */
-    async function openExistingConversation(conversationId) {
-      const { data: conversation, error } = await db
-        .from("conversations")
-        .select("id,listing_id,buyer_id,seller_id")
-        .eq("id", conversationId)
-        .single();
-
-      if (error) {
-        alert("Could not open conversation: " + error.message);
-        return;
-      }
-
-      currentConversationId = conversation.id;
-      $("gem-ai-drawer").hidden = true;
-      $("gem-ai-toggle").classList.remove("active");
-      markChatsAsSeen();
-      $("gem-sidebar").classList.add("hidden-mobile");
-
-      const otherUserId = conversation.buyer_id === currentUser.id ? conversation.seller_id : conversation.buyer_id;
-
-      const [{ data: chatUser }, { data: listingInfo }] = await Promise.all([
-        db.from("profiles").select("id,username,full_name,avatar_url").eq("id", otherUserId).maybeSingle(),
-        db.from("listings").select("id,title,price,image_urls").eq("id", conversation.listing_id).maybeSingle()
-      ]);
-
-      activeChatListing = listingInfo || { title: "Marketplace Item", price: 0, image_urls: [] };
-      updateChatProductContextBar(activeChatListing, attachProductCardOnNextSend);
-
-      if (chatSubscription) {
-        await db.removeChannel(chatSubscription);
-        chatSubscription = null;
-      }
-
-      const heading = $("chat-heading");
-      heading.innerHTML = "";
-
-      const avatar = document.createElement("img");
-      avatar.src = chatUser?.avatar_url || "https://placehold.co/100x100/e9eef6/0b57d0?text=" + (chatUser?.full_name || "U").charAt(0).toUpperCase();
-      avatar.alt = "";
-
-      const infoWrap = document.createElement("div");
-      infoWrap.style.minWidth = "0";
-
-      const name = document.createElement("div");
-      name.className = "gem-active-title";
-      name.style.cursor = "pointer";
-      name.title = "View user profile";
-      name.textContent = chatUser?.full_name || chatUser?.username || "Nepal Bazaar User";
-      name.onclick = () => {
-        closeChatModal();
-        openPublicUserProfile(otherUserId, chatUser);
-      };
-
-      const sub = document.createElement("div");
-      sub.className = "gem-active-sub";
-      sub.textContent = listingInfo
-        ? `${listingInfo.title} • ${money(listingInfo.price)}`
-        : "Direct Conversation";
-
-      infoWrap.append(name, sub);
-      heading.append(avatar, infoWrap);
-
-      $("chat-input").value = "";
-      $("chat-file").value = "";
-      $("gem-file-preview").innerHTML = "";
-      $("gem-chips").style.display = "flex";
-      $("gem-composer-wrap").style.display = "block";
-
-      await renderSidebarThreads(conversation.id);
-      await loadChatMessages(conversation.id, chatUser?.avatar_url || null);
-
-      chatSubscription = db
-        .channel("chat-" + conversation.id)
-        .on("postgres_changes", {
-          event: "INSERT",
-          schema: "public",
-          table: "messages",
-          filter: "conversation_id=eq." + conversation.id
-        }, async () => {
-          markChatsAsSeen();
-          await loadChatMessages(conversation.id, chatUser?.avatar_url || null);
-          await renderSidebarThreads(conversation.id);
-        })
-        .subscribe();
-
-      $("chat-form").onsubmit = async e => {
-        e.preventDefault();
-        await sendChatMessage(conversation.id);
-      };
-    }
-
-    /* START NEW CONVERSATION */
+    /* START CONVERSATION WITH SELLER */
     async function startConversation(item) {
       if (!currentUser) {
         openAuth();
-        setMessage("auth-message", "Please log in to chat with the advertiser.");
+        setMessage("auth-message", "Please log in to message the seller.");
         return;
       }
 
@@ -7354,201 +6972,665 @@
         return;
       }
 
-      $("chat-modal").classList.add("open");
-      $("gem-sidebar").classList.add("hidden-mobile");
-      $("chat-body").innerHTML = `<div style="text-align:center;color:#5f6368;padding:40px;">Opening conversation...</div>`;
-
-      let { data: conversation, error } = await db
+      const { data: existing, error: findError } = await db
         .from("conversations")
-        .select("id")
+        .select("*")
         .eq("listing_id", item.id)
         .eq("buyer_id", currentUser.id)
+        .eq("seller_id", item.user_id)
         .maybeSingle();
 
-      if (error) {
-        $("chat-body").textContent = "Could not open chat: " + error.message;
+      if (findError) {
+        alert("Could not start chat: " + findError.message);
         return;
       }
 
+      let conversation = existing;
+
       if (!conversation) {
-        const result = await db
+        const { data: created, error: createError } = await db
           .from("conversations")
           .insert({
             listing_id: item.id,
             buyer_id: currentUser.id,
             seller_id: item.user_id
           })
-          .select("id")
+          .select()
           .single();
 
-        if (result.error) {
-          $("chat-body").textContent = "Could not start chat: " + result.error.message;
+        if (createError) {
+          alert("Could not create conversation: " + createError.message);
           return;
         }
-
-        conversation = result.data;
+        conversation = created;
         userConversationIds.add(conversation.id);
       }
 
+      const fullListing = allListings.find(l => l.id === item.id) || item;
+      activeChatListing = fullListing;
       attachProductCardOnNextSend = true;
-      await openExistingConversation(conversation.id);
-      if (item && item.title) {
-        $("chat-input").value = `Hi, I'm interested in "${item.title}". Is it still available?`;
-        $("chat-input").focus();
+
+      markChatsAsSeen();
+      $("chat-modal").classList.add("open");
+      await loadConversations(conversation.id, fullListing);
+    }
+
+    /* LOAD CONVERSATIONS LIST */
+    let cachedConversations = [];
+
+    function renderConversationThreads(filterText = "") {
+      const list = $("gem-thread-list");
+      list.innerHTML = "";
+      const query = filterText.trim().toLowerCase();
+
+      const matches = cachedConversations.filter(c => {
+        if (!query) return true;
+        const name = (c._otherName || "").toLowerCase();
+        const title = (c._listingTitle || "").toLowerCase();
+        const lastMsg = (c.last_message || "").toLowerCase();
+        return name.includes(query) || title.includes(query) || lastMsg.includes(query);
+      });
+
+      if (!matches.length) {
+        list.innerHTML = `<div style="padding:24px 14px;text-align:center;color:#5f6368;font-size:13px;">${
+          query ? "No matching chats." : "No conversations yet.<br>Tap <strong>Chat</strong> on any listing to start."
+        }</div>`;
+        return;
+      }
+
+      matches.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gem-thread-item" + (c.id === currentConversationId ? " active" : "");
+
+        const avatar = document.createElement("div");
+        avatar.className = "gem-thread-avatar";
+        if (c._otherAvatar) {
+          const img = document.createElement("img");
+          img.src = c._otherAvatar;
+          img.alt = c._otherName;
+          avatar.appendChild(img);
+        } else {
+          avatar.textContent = (c._otherName || "U").trim().charAt(0).toUpperCase();
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "gem-thread-meta";
+
+        const topRow = document.createElement("div");
+        topRow.className = "gem-thread-top";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "gem-thread-name";
+        nameSpan.textContent = c._otherName;
+
+        const timeSpan = document.createElement("span");
+        timeSpan.className = "gem-thread-time";
+        timeSpan.textContent = c.last_message_at
+          ? new Date(c.last_message_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          : "";
+
+        topRow.append(nameSpan, timeSpan);
+
+        const listingDiv = document.createElement("div");
+        listingDiv.className = "gem-thread-listing";
+        listingDiv.textContent = c._listingTitle;
+
+        const previewDiv = document.createElement("div");
+        previewDiv.className = "gem-thread-preview";
+        const parsedOffer = parseOfferMessage(c.last_message || "");
+        const parsedCard = parseProductCardPayload(c.last_message || "");
+        const cleanPreview = parsedOffer
+          ? `💰 Offer: ${money(parsedOffer.amount)}`
+          : parsedCard
+            ? (parsedCard.bodyText || `📦 ${parsedCard.meta?.title || "Shared a listing"}`)
+            : (c.last_message || "Start chatting...");
+        previewDiv.textContent = cleanPreview;
+
+        meta.append(topRow, listingDiv, previewDiv);
+        btn.append(avatar, meta);
+
+        btn.onclick = () => {
+          attachProductCardOnNextSend = false;
+          openConversation(c.id, c._otherName, c._listingTitle, c._otherAvatar, c._listingObj);
+          if (window.innerWidth <= 800) {
+            $("gem-sidebar").classList.add("hidden-mobile");
+          }
+        };
+
+        list.appendChild(btn);
+      });
+    }
+
+    $("gem-thread-search").addEventListener("input", e => {
+      renderConversationThreads(e.target.value);
+    });
+
+    async function loadConversations(selectId = null, overrideListing = null) {
+      const list = $("gem-thread-list");
+      list.innerHTML = '<div style="padding:20px;text-align:center;color:#5f6368;font-size:13px;">Loading chats...</div>';
+
+      const { data: convos, error } = await db
+        .from("conversations")
+        .select("*")
+        .or(`buyer_id.eq.${currentUser.id},seller_id.eq.${currentUser.id}`)
+        .order("last_message_at", { ascending: false, nullsFirst: false });
+
+      if (error) {
+        list.innerHTML = `<div style="padding:16px;color:#dc2626;font-size:13px;">Error: ${escapeHtml(error.message)}</div>`;
+        return;
+      }
+
+      if (!convos || !convos.length) {
+        cachedConversations = [];
+        renderConversationThreads("");
+        return;
+      }
+
+      userConversationIds = new Set(convos.map(c => c.id));
+
+      const otherIds = [...new Set(convos.map(c =>
+        c.buyer_id === currentUser.id ? c.seller_id : c.buyer_id
+      ))];
+
+      const listingIds = [...new Set(convos.map(c => c.listing_id).filter(Boolean))];
+
+      const { data: profiles } = await db
+        .from("profiles")
+        .select("id,full_name,username,avatar_url,is_verified")
+        .in("id", otherIds);
+
+      const { data: listings } = listingIds.length
+        ? await db.from("listings").select("id,title,price,image_urls,category,location").in("id", listingIds)
+        : { data: [] };
+
+      const profileMap = {};
+      (profiles || []).forEach(p => { profileMap[p.id] = p; });
+
+      const listingMap = {};
+      (listings || []).forEach(l => { listingMap[l.id] = l; });
+
+      cachedConversations = convos.map(c => {
+        const otherId = c.buyer_id === currentUser.id ? c.seller_id : c.buyer_id;
+        const prof = profileMap[otherId];
+        const lst = listingMap[c.listing_id] || allListings.find(l => l.id === c.listing_id) || null;
+        return {
+          ...c,
+          _otherId: otherId,
+          _otherName: prof?.full_name || prof?.username || "Nepal Bazaar User",
+          _otherAvatar: prof?.avatar_url || "",
+          _otherVerified: Boolean(prof?.is_verified),
+          _listingTitle: lst?.title || "Marketplace Item",
+          _listingObj: lst
+        };
+      });
+
+      renderConversationThreads($("gem-thread-search").value);
+
+      const target = cachedConversations.find(c => c.id === selectId) || cachedConversations[0];
+      if (target) {
+        const chosenListing = (overrideListing && target.id === selectId) ? overrideListing : target._listingObj;
+        await openConversation(
+          target.id,
+          target._otherName,
+          target._listingTitle,
+          target._otherAvatar,
+          chosenListing,
+          target._otherId,
+          target._otherVerified
+        );
+        if (window.innerWidth <= 800) {
+          $("gem-sidebar").classList.add("hidden-mobile");
+        }
       }
     }
 
-    /* START APPLICATION */
-    async function startApp() {
+    /* OPEN CONVERSATION + REAL-TIME SUBSCRIPTION */
+    async function openConversation(conversationId, otherName, listingTitle, otherAvatar = "", listingObj = null, otherUserId = "", otherVerified = false) {
+      currentConversationId = conversationId;
+      activeChatListing = listingObj || allListings.find(l => l.title === listingTitle) || {
+        title: listingTitle || "Marketplace Item",
+        price: 10000
+      };
+      updateChatProductContextBar(activeChatListing, attachProductCardOnNextSend);
+      markChatsAsSeen();
+      renderConversationThreads($("gem-thread-search").value);
+
+      const headerUser = $("chat-heading");
+      headerUser.innerHTML = "";
+
+      if (otherAvatar) {
+        const avatarImg = document.createElement("img");
+        avatarImg.src = otherAvatar;
+        avatarImg.alt = otherName;
+        headerUser.appendChild(avatarImg);
+      }
+
+      const infoBox = document.createElement("div");
+      infoBox.style.minWidth = "0";
+
+      const titleEl = document.createElement("div");
+      titleEl.className = "gem-active-title";
+      titleEl.style.display = "flex";
+      titleEl.style.alignItems = "center";
+      titleEl.style.gap = "5px";
+
+      const nameClick = document.createElement("span");
+      nameClick.textContent = otherName;
+      nameClick.style.cursor = "pointer";
+      nameClick.title = "View user profile";
+      nameClick.onclick = () => {
+        if (otherUserId) {
+          openPublicUserProfile(otherUserId, {
+            id: otherUserId,
+            full_name: otherName,
+            avatar_url: otherAvatar,
+            is_verified: otherVerified
+          });
+        }
+      };
+      titleEl.appendChild(nameClick);
+
+      if (otherVerified) {
+        titleEl.appendChild(createGoldVerifiedBadgeSVG());
+      }
+
+      const subEl = document.createElement("div");
+      subEl.className = "gem-active-sub";
+      subEl.textContent = listingTitle + (activeChatListing?.price ? ` • ${money(activeChatListing.price)}` : "");
+
+      infoBox.append(titleEl, subEl);
+      headerUser.appendChild(infoBox);
+
+      $("gem-chips").style.display = "flex";
+      $("gem-composer-wrap").style.display = "block";
+
+      if (!$("gem-ai-drawer").hidden) {
+        populateOfferBuilder();
+        populateAiSmartReplies();
+      }
+
+      await loadMessages(conversationId);
+
+      if (chatSubscription) {
+        await db.removeChannel(chatSubscription);
+      }
+
+      chatSubscription = db
+        .channel("chat-room-" + conversationId)
+        .on("postgres_changes", {
+          event: "INSERT",
+          schema: "public",
+          table: "messages",
+          filter: "conversation_id=eq." + conversationId
+        }, payload => {
+          appendMessageBubble(payload.new, otherName, otherAvatar);
+          if (payload.new && payload.new.sender_id !== currentUser?.id) {
+            lastIncomingMessageText = payload.new.message_text || "";
+            if (!$("gem-ai-drawer").hidden) {
+              populateAiSmartReplies();
+            }
+          }
+        })
+        .subscribe();
+    }
+
+    function appendMessageBubble(m, otherName = "User", otherAvatar = "") {
+      const body = $("chat-body");
+      const welcome = body.querySelector(".gem-welcome");
+      if (welcome) welcome.remove();
+
+      const existing = body.querySelector(`[data-msg-id="${m.id}"]`);
+      if (existing) return;
+
+      const isMine = m.sender_id === currentUser.id;
+      const row = document.createElement("div");
+      row.className = "gem-msg-row" + (isMine ? " mine" : "");
+      if (m.id) row.dataset.msgId = m.id;
+
+      const avatar = document.createElement("div");
+      avatar.className = "gem-msg-avatar";
+      if (!isMine) {
+        if (otherAvatar) {
+          const img = document.createElement("img");
+          img.src = otherAvatar;
+          img.alt = otherName;
+          avatar.appendChild(img);
+        } else {
+          avatar.textContent = "✦";
+        }
+      }
+
+      const bubble = document.createElement("div");
+      bubble.className = "gem-msg-bubble";
+
+      let rawText = m.message_text || "";
+      const cardData = parseProductCardPayload(rawText);
+      if (cardData) {
+        bubble.appendChild(renderInlineProductCard(cardData.meta));
+        rawText = cardData.bodyText;
+      }
+
+      const offerData = parseOfferMessage(rawText);
+
+      if (offerData) {
+        const offerCard = document.createElement("div");
+        offerCard.className = "gem-offer-card";
+        offerCard.innerHTML = `
+          <div class="gem-offer-badge">✦ Price Offer${offerData.pct > 0 ? ` • ${offerData.pct}% Off` : ""}</div>
+          <div class="gem-offer-amount">${money(offerData.amount)}</div>
+          <div class="gem-offer-sub">${isMine ? "Offer sent by you" : `Offer from ${otherName}`}</div>
+        `;
+        bubble.appendChild(offerCard);
+
+        if (offerData.note) {
+          const noteDiv = document.createElement("div");
+          noteDiv.textContent = offerData.note;
+          bubble.appendChild(noteDiv);
+        }
+      } else if (rawText) {
+        const textDiv = document.createElement("div");
+        textDiv.textContent = rawText;
+        bubble.appendChild(textDiv);
+      }
+
+      if (m.file_url) {
+        const isImage = /\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(m.file_url);
+        if (isImage) {
+          const img = document.createElement("img");
+          img.src = m.file_url;
+          img.style.cssText = "max-width:240px;border-radius:14px;margin-top:8px;display:block;cursor:pointer;";
+          img.onclick = () => window.open(m.file_url, "_blank");
+          bubble.appendChild(img);
+        } else {
+          const link = document.createElement("a");
+          link.href = m.file_url;
+          link.target = "_blank";
+          link.textContent = "📎 View Attachment";
+          link.style.cssText = "display:inline-block;margin-top:8px;color:#0b57d0;font-weight:600;text-decoration:underline;";
+          bubble.appendChild(link);
+        }
+      }
+
+      if (m.created_at) {
+        const timeSpan = document.createElement("span");
+        timeSpan.className = "gem-msg-time";
+        timeSpan.textContent = new Date(m.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        bubble.appendChild(timeSpan);
+      }
+
+      row.append(avatar, bubble);
+      body.appendChild(row);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    async function loadMessages(conversationId) {
+      const body = $("chat-body");
+      body.innerHTML = '<div style="margin:auto;color:#5f6368;font-size:13px;">Loading messages...</div>';
+
+      const { data: messages, error } = await db
+        .from("messages")
+        .select("*")
+        .eq("conversation_id", conversationId)
+        .order("created_at", { ascending: true });
+
+      body.innerHTML = "";
+
+      if (error) {
+        body.innerHTML = `<div style="margin:auto;color:#dc2626;font-size:13px;">Error: ${escapeHtml(error.message)}</div>`;
+        return;
+      }
+
+      if (!messages || !messages.length) {
+        body.innerHTML = `<div class="gem-welcome">
+          <div class="gem-welcome-title">✦ Start the conversation</div>
+          <p class="gem-welcome-sub">Ask a question, make a price offer, or use a quick prompt below.</p>
+        </div>`;
+        lastIncomingMessageText = "";
+        return;
+      }
+
+      const incoming = messages.filter(m => m.sender_id !== currentUser.id && m.message_text);
+      lastIncomingMessageText = incoming.length ? incoming[incoming.length - 1].message_text : "";
+
+      messages.forEach(m => appendMessageBubble(m));
+      body.scrollTop = body.scrollHeight;
+    }
+
+    async function sendChatMessage(conversationId) {
+      const input = $("chat-input");
+      const fileInput = $("chat-file");
+      const sendBtn = $("chat-send");
+
+      let text = input.value.trim();
+      const file = fileInput.files[0];
+
+      if (!text && !file) return;
+
+      if (attachProductCardOnNextSend && activeChatListing && activeChatListing.title && activeChatListing.title !== "Marketplace Item") {
+        const cardPrefix = buildProductCardPayload(activeChatListing);
+        if (cardPrefix && !text.startsWith("[[PRODUCT_CARD:")) {
+          text = text ? `${cardPrefix} ${text}` : cardPrefix;
+        }
+        attachProductCardOnNextSend = false;
+        updateChatProductContextBar(activeChatListing, false);
+      }
+
+      sendBtn.disabled = true;
+
       try {
-        if (!window.supabase) {
-          throw new Error("Supabase library did not load. Please refresh.");
+        let fileUrl = null;
+
+        if (file) {
+          const ext = file.name.split(".").pop();
+          const path = `${currentUser.id}/${Date.now()}.${ext}`;
+
+          const { error: uploadError } = await db.storage
+            .from("chat-files")
+            .upload(path, file);
+
+          if (uploadError) throw uploadError;
+
+          const { data: urlData } = db.storage
+            .from("chat-files")
+            .getPublicUrl(path);
+
+          fileUrl = urlData.publicUrl;
         }
 
-        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const { data: inserted, error } = await db
+          .from("messages")
+          .insert({
+            conversation_id: conversationId,
+            sender_id: currentUser.id,
+            message_text: text || null,
+            file_url: fileUrl
+          })
+          .select()
+          .single();
 
-        const sessionRequest = db.auth.getSession();
-
-        const timeoutRequest = new Promise((_, reject) => {
-          setTimeout(() => {
-            reject(new Error("Supabase connection timed out. Please check your connection."));
-          }, 12000);
-        });
-
-        const { data, error } = await Promise.race([
-          sessionRequest,
-          timeoutRequest
-        ]);
         if (error) throw error;
 
-        currentUser = data.session?.user || null;
-        updateAccount();
+        const previewText = text || "📎 Sent an attachment";
+        await db
+          .from("conversations")
+          .update({
+            last_message: previewText,
+            last_message_at: new Date().toISOString()
+          })
+          .eq("id", conversationId);
 
-        db.auth.onAuthStateChange((_event, session) => {
-          currentUser = session?.user || null;
-          updateAccount();
+        input.value = "";
+        fileInput.value = "";
+        $("gem-file-preview").innerHTML = "";
 
-          setTimeout(async () => {
-            await setupGlobalMessagesWatcher();
-            await loadFavorites();
-            await loadListings();
-          }, 0);
-        });
+        if (inserted) {
+          appendMessageBubble(inserted);
+        }
 
-        await setupGlobalMessagesWatcher();
-        await loadFavorites();
-        await loadListings();
-      } catch (error) {
-        $("product-list").innerHTML = "";
-        const errorBox = document.createElement("div");
-        errorBox.className = "empty";
-        errorBox.textContent = "Connection error: " + error.message;
-        $("product-list").appendChild(errorBox);
+        const convoItem = cachedConversations.find(c => c.id === conversationId);
+        if (convoItem) {
+          convoItem.last_message = previewText;
+          convoItem.last_message_at = new Date().toISOString();
+          renderConversationThreads($("gem-thread-search").value);
+        }
+      } catch (err) {
+        alert("Message failed: " + err.message);
+      } finally {
+        sendBtn.disabled = false;
+        input.focus();
       }
     }
+
+    $("chat-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!currentConversationId) return;
+      await sendChatMessage(currentConversationId);
+    });
 
     /* ==========================================================================
-       USER-TO-USER FOLLOW RELATIONSHIP & PROFILE FOLLOWERS/FOLLOWING DETAILS
+       USER FOLLOW / FOLLOWING / FOLLOWERS SYSTEM
        ========================================================================== */
-    let followingUserIds = new Set();
-    let viewedPublicProfileId = null;
+    let activePublicProfileUser = null;
 
-    async function loadFollowingSet() {
-      followingUserIds = new Set();
-      if (!db || !currentUser) return;
-      try {
-        const { data, error } = await db
-          .from("user_follows")
-          .select("following_id")
-          .eq("follower_id", currentUser.id);
-        if (!error && data) {
-          data.forEach(r => followingUserIds.add(r.following_id));
-        }
-      } catch (_err) {
-        // Ignore if table not yet created until run in SQL
-      }
+    function getFollowStorageKey(userId) {
+      return `nb_user_follows_${userId}`;
     }
 
-    async function fetchFollowCounts(targetUserId) {
-      if (!db || !targetUserId) return { followersCount: 0, followingCount: 0 };
+    function readLocalFollowMap(userId) {
       try {
-        const [{ count: followersCount }, { count: followingCount }] = await Promise.all([
-          db.from("user_follows").select("*", { count: "exact", head: true }).eq("following_id", targetUserId),
-          db.from("user_follows").select("*", { count: "exact", head: true }).eq("follower_id", targetUserId)
-        ]);
+        const raw = localStorage.getItem(getFollowStorageKey(userId));
+        const parsed = raw ? JSON.parse(raw) : null;
         return {
-          followersCount: followersCount || 0,
-          followingCount: followingCount || 0
+          followers: Array.isArray(parsed?.followers) ? parsed.followers : [],
+          following: Array.isArray(parsed?.following) ? parsed.following : []
         };
       } catch (_err) {
-        return { followersCount: 0, followingCount: 0 };
+        return { followers: [], following: [] };
       }
     }
 
-    async function fetchFollowUsersList(targetUserId, mode = "followers") {
-      if (!db || !targetUserId) return [];
+    function writeLocalFollowMap(userId, map) {
       try {
-        const isFollowers = mode === "followers";
-        const { data: rows, error } = await db
-          .from("user_follows")
-          .select(isFollowers ? "follower_id" : "following_id")
-          .eq(isFollowers ? "following_id" : "follower_id", targetUserId);
+        localStorage.setItem(getFollowStorageKey(userId), JSON.stringify({
+          followers: [...new Set(map.followers || [])],
+          following: [...new Set(map.following || [])]
+        }));
+      } catch (_err) {}
+    }
 
-        if (error || !rows || !rows.length) return [];
+    async function fetchFollowNetwork(targetUserId) {
+      let followerIds = [];
+      let followingIds = [];
+      let dbBacked = false;
 
-        const ids = [...new Set(rows.map(r => isFollowers ? r.follower_id : r.following_id).filter(Boolean))];
-        if (!ids.length) return [];
-
-        const { data: profiles } = await db
-          .from("profiles")
-          .select("id,full_name,username,avatar_url,location,is_verified")
-          .in("id", ids);
-
-        return profiles || [];
-      } catch (_err) {
-        return [];
+      if (db && targetUserId) {
+        try {
+          const [fRes, gRes] = await Promise.all([
+            db.from("user_follows").select("follower_id").eq("following_id", targetUserId),
+            db.from("user_follows").select("following_id").eq("follower_id", targetUserId)
+          ]);
+          if (!fRes.error && !gRes.error) {
+            followerIds = (fRes.data || []).map(r => r.follower_id).filter(Boolean);
+            followingIds = (gRes.data || []).map(r => r.following_id).filter(Boolean);
+            dbBacked = true;
+          }
+        } catch (_err) {
+          dbBacked = false;
+        }
       }
+
+      const local = readLocalFollowMap(targetUserId);
+      if (!dbBacked) {
+        followerIds = local.followers;
+        followingIds = local.following;
+      } else {
+        followerIds = [...new Set([...followerIds, ...local.followers])];
+        followingIds = [...new Set([...followingIds, ...local.following])];
+      }
+
+      return { followerIds, followingIds, dbBacked };
     }
 
     async function toggleFollowUser(targetUserId) {
       if (!currentUser) {
         openAuth();
         setMessage("auth-message", "Please log in to follow users.");
-        return false;
+        return;
       }
-      if (!targetUserId || targetUserId === currentUser.id) return false;
+      if (!targetUserId || targetUserId === currentUser.id) return;
 
-      if (followingUserIds.has(targetUserId)) {
-        const { error } = await db
-          .from("user_follows")
-          .delete()
-          .eq("follower_id", currentUser.id)
-          .eq("following_id", targetUserId);
-        if (error) {
-          alert("Could not unfollow user: " + error.message);
-          return false;
+      const { followerIds } = await fetchFollowNetwork(targetUserId);
+      const isCurrentlyFollowing = followerIds.includes(currentUser.id);
+
+      const targetLocal = readLocalFollowMap(targetUserId);
+      const myLocal = readLocalFollowMap(currentUser.id);
+
+      if (isCurrentlyFollowing) {
+        targetLocal.followers = targetLocal.followers.filter(id => id !== currentUser.id);
+        myLocal.following = myLocal.following.filter(id => id !== targetUserId);
+        if (db) {
+          await db.from("user_follows")
+            .delete()
+            .eq("follower_id", currentUser.id)
+            .eq("following_id", targetUserId)
+            .catch(() => {});
         }
-        followingUserIds.delete(targetUserId);
       } else {
-        const { error } = await db
-          .from("user_follows")
-          .insert({
-            follower_id: currentUser.id,
-            following_id: targetUserId
-          });
-        if (error) {
-          alert("Could not follow user: " + error.message);
-          return false;
+        targetLocal.followers = [...new Set([...targetLocal.followers, currentUser.id])];
+        myLocal.following = [...new Set([...myLocal.following, targetUserId])];
+        if (db) {
+          await db.from("user_follows")
+            .upsert({ follower_id: currentUser.id, following_id: targetUserId }, { onConflict: "follower_id,following_id" })
+            .catch(() => {});
         }
-        followingUserIds.add(targetUserId);
       }
-      return true;
+
+      writeLocalFollowMap(targetUserId, targetLocal);
+      writeLocalFollowMap(currentUser.id, myLocal);
+
+      if (activePublicProfileUser && activePublicProfileUser.id === targetUserId) {
+        await refreshPublicProfileFollowUI(targetUserId);
+      }
+      await refreshMyProfileFollowStats(null);
     }
 
-    function renderFollowUsersIntoContainer(container, users, onAfterAction) {
+    async function hydrateUsersByIds(userIds) {
+      const unique = [...new Set((userIds || []).filter(Boolean))];
+      if (!unique.length) return [];
+
+      const map = {};
+      allListings.forEach(item => {
+        if (item.user_id && unique.includes(item.user_id) && item.seller) {
+          map[item.user_id] = { id: item.user_id, ...item.seller };
+        }
+      });
+
+      if (db) {
+        try {
+          const { data: profiles } = await db
+            .from("profiles")
+            .select("id,full_name,username,avatar_url,location,is_verified")
+            .in("id", unique);
+          (profiles || []).forEach(p => {
+            map[p.id] = { ...(map[p.id] || {}), ...p };
+          });
+        } catch (_err) {}
+      }
+
+      return unique.map(id => map[id] || {
+        id,
+        full_name: id === currentUser?.id ? (currentUser.user_metadata?.full_name || "You") : "Nepal Bazaar User",
+        username: "",
+        avatar_url: "",
+        is_verified: false
+      });
+    }
+
+    function renderFollowUserRows(container, users, listType) {
       container.innerHTML = "";
       if (!users.length) {
-        container.innerHTML = `<div style="padding:14px;text-align:center;color:var(--muted);font-size:13px;">No users to show yet.</div>`;
+        container.innerHTML = `<div style="padding:14px;text-align:center;color:var(--muted);font-size:13px;">No ${escapeHtml(listType)} yet.</div>`;
         return;
       }
 
@@ -7556,245 +7638,286 @@
         const row = document.createElement("div");
         row.className = "nb-follow-user-row";
 
-        const meta = document.createElement("div");
-        meta.className = "nb-follow-user-meta";
+        const left = document.createElement("div");
+        left.className = "nb-follow-user-meta";
 
         const av = document.createElement("div");
         av.className = "nb-follow-avatar";
-        const displayName = u.full_name || u.username || "Nepal Bazaar User";
+        const displayName = u.full_name || u.username || "User";
         if (u.avatar_url) {
           const img = document.createElement("img");
           img.src = u.avatar_url;
           img.alt = displayName;
           av.appendChild(img);
         } else {
-          av.textContent = displayName.charAt(0).toUpperCase();
+          av.textContent = displayName.trim().charAt(0).toUpperCase() || "U";
         }
 
-        const info = document.createElement("div");
-        info.style.minWidth = "0";
+        const nameWrap = document.createElement("div");
+        nameWrap.style.minWidth = "0";
+
         const nameEl = document.createElement("div");
-        nameEl.style.cssText = "font-size:13.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;";
+        nameEl.style.cssText = "font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:4px;";
+        nameEl.textContent = displayName;
         if (u.is_verified) {
-          nameEl.appendChild(createVerifiedUserElement(displayName));
-        } else {
-          nameEl.textContent = displayName;
+          nameEl.appendChild(createGoldVerifiedBadgeSVG());
         }
 
-        const locEl = document.createElement("div");
-        locEl.style.cssText = "font-size:11.5px;color:var(--muted);";
-        locEl.textContent = u.location ? "📍 " + u.location : "Nepal Bazaar Member";
+        const subEl = document.createElement("div");
+        subEl.style.cssText = "font-size:11.5px;color:var(--muted);";
+        subEl.textContent = u.location ? `📍 ${u.location}` : "Nepal Bazaar Member";
 
-        info.append(nameEl, locEl);
-        meta.append(av, info);
-        meta.onclick = () => {
+        nameWrap.append(nameEl, subEl);
+        left.append(av, nameWrap);
+        left.onclick = () => {
           hideModal("profile-modal");
           openPublicUserProfile(u.id, u);
         };
 
-        row.appendChild(meta);
-
-        if (currentUser && u.id !== currentUser.id) {
-          const isFollowing = followingUserIds.has(u.id);
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "nb-follow-btn" + (isFollowing ? " is-following" : "");
-          btn.style.padding = "5px 11px";
-          btn.style.fontSize = "12px";
-          btn.textContent = isFollowing ? "Following" : "+ Follow";
-          btn.onclick = async e => {
-            e.stopPropagation();
-            btn.disabled = true;
-            const ok = await toggleFollowUser(u.id);
-            btn.disabled = false;
-            if (ok && typeof onAfterAction === "function") {
-              await onAfterAction();
-            }
-          };
-          row.appendChild(btn);
-        }
-
+        row.appendChild(left);
         container.appendChild(row);
       });
     }
 
-    async function refreshMyProfileFollowStats(listModeToKeepOpen = null) {
+    async function refreshMyProfileFollowStats(openListType = null) {
       if (!currentUser) return;
-      await loadFollowingSet();
-      const { followersCount, followingCount } = await fetchFollowCounts(currentUser.id);
-      $("my-followers-count").textContent = followersCount;
-      $("my-following-count").textContent = followingCount;
+      const { followerIds, followingIds } = await fetchFollowNetwork(currentUser.id);
+      $("my-followers-count").textContent = followerIds.length;
+      $("my-following-count").textContent = followingIds.length;
 
-      if (listModeToKeepOpen) {
-        const users = await fetchFollowUsersList(currentUser.id, listModeToKeepOpen);
-        $("my-follow-list-title").textContent = listModeToKeepOpen === "followers"
-          ? `Followers (${followersCount})`
-          : `Following (${followingCount})`;
+      if (openListType === "followers" || openListType === "following") {
+        const ids = openListType === "followers" ? followerIds : followingIds;
+        $("my-follow-list-title").textContent = openListType === "followers"
+          ? `Followers (${ids.length})`
+          : `Following (${ids.length})`;
         $("my-follow-list-panel").classList.add("open");
-        renderFollowUsersIntoContainer($("my-follow-list-body"), users, () => refreshMyProfileFollowStats(listModeToKeepOpen));
+        $("my-follow-list-body").innerHTML = `<div style="padding:10px;color:var(--muted);font-size:12.5px;">Loading...</div>`;
+        const users = await hydrateUsersByIds(ids);
+        renderFollowUserRows($("my-follow-list-body"), users, openListType);
       }
     }
 
-    $("my-followers-btn").onclick = () => refreshMyProfileFollowStats("followers");
-    $("my-following-btn").onclick = () => refreshMyProfileFollowStats("following");
-    $("my-follow-list-close").onclick = () => $("my-follow-list-panel").classList.remove("open");
+    $("my-followers-btn").onclick = () => {
+      const panel = $("my-follow-list-panel");
+      if (panel.classList.contains("open") && $("my-follow-list-title").textContent.startsWith("Followers")) {
+        panel.classList.remove("open");
+      } else {
+        refreshMyProfileFollowStats("followers");
+      }
+    };
 
-    async function refreshPublicProfileFollowUI(userId, listModeToKeepOpen = null) {
-      await loadFollowingSet();
-      const { followersCount, followingCount } = await fetchFollowCounts(userId);
-      $("pub-followers-count").textContent = followersCount;
-      $("pub-following-count").textContent = followingCount;
+    $("my-following-btn").onclick = () => {
+      const panel = $("my-follow-list-panel");
+      if (panel.classList.contains("open") && $("my-follow-list-title").textContent.startsWith("Following")) {
+        panel.classList.remove("open");
+      } else {
+        refreshMyProfileFollowStats("following");
+      }
+    };
+
+    $("my-follow-list-close").onclick = () => {
+      $("my-follow-list-panel").classList.remove("open");
+    };
+
+    async function refreshPublicProfileFollowUI(userId, openListType = null) {
+      const { followerIds, followingIds } = await fetchFollowNetwork(userId);
+      $("pub-followers-count").textContent = followerIds.length;
+      $("pub-following-count").textContent = followingIds.length;
 
       const followBtn = $("pub-profile-follow-btn");
       if (currentUser && currentUser.id === userId) {
         followBtn.style.display = "none";
       } else {
         followBtn.style.display = "inline-flex";
-        const isFollowing = followingUserIds.has(userId);
+        const isFollowing = Boolean(currentUser && followerIds.includes(currentUser.id));
         followBtn.classList.toggle("is-following", isFollowing);
-        followBtn.textContent = isFollowing ? "Following ✓" : "+ Follow";
+        followBtn.textContent = isFollowing ? "✓ Following" : "+ Follow";
       }
 
-      if (listModeToKeepOpen) {
-        const users = await fetchFollowUsersList(userId, listModeToKeepOpen);
-        $("pub-follow-list-title").textContent = listModeToKeepOpen === "followers"
-          ? `Followers (${followersCount})`
-          : `Following (${followingCount})`;
+      if (openListType === "followers" || openListType === "following") {
+        const ids = openListType === "followers" ? followerIds : followingIds;
+        $("pub-follow-list-title").textContent = openListType === "followers"
+          ? `Followers (${ids.length})`
+          : `Following (${ids.length})`;
         $("pub-follow-list-panel").classList.add("open");
-        renderFollowUsersIntoContainer($("pub-follow-list-body"), users, () => refreshPublicProfileFollowUI(userId, listModeToKeepOpen));
+        $("pub-follow-list-body").innerHTML = `<div style="padding:10px;color:var(--muted);font-size:12.5px;">Loading...</div>`;
+        const users = await hydrateUsersByIds(ids);
+        renderFollowUserRows($("pub-follow-list-body"), users, openListType);
       }
     }
 
-    async function openPublicUserProfile(targetUserId, fallbackProfile = null) {
-      if (!targetUserId || !db) return;
-      if (currentUser && targetUserId === currentUser.id) {
-        hideModal("public-profile-modal");
+    async function openPublicUserProfile(userId, fallbackProfile = null) {
+      if (!userId) return;
+      if (currentUser && userId === currentUser.id) {
         await openProfile();
         return;
       }
 
-      viewedPublicProfileId = targetUserId;
-      $("pub-follow-list-panel").classList.remove("open");
-      showModal("public-profile-modal");
+      const [hydrated] = await hydrateUsersByIds([userId]);
+      const userObj = { ...(fallbackProfile || {}), ...(hydrated || {}), id: userId };
+      activePublicProfileUser = userObj;
 
-      let profile = fallbackProfile;
-      const { data: fetchedProfile } = await db
-        .from("profiles")
-        .select("id,full_name,username,avatar_url,location,is_verified")
-        .eq("id", targetUserId)
-        .maybeSingle();
+      const displayName = userObj.full_name || userObj.username || "Nepal Bazaar User";
+      const nameEl = $("pub-profile-name");
+      nameEl.textContent = "";
+      const spanName = document.createElement("span");
+      spanName.textContent = displayName;
+      nameEl.appendChild(spanName);
+      if (userObj.is_verified) {
+        nameEl.appendChild(createGoldVerifiedBadgeSVG());
+      }
 
-      if (fetchedProfile) profile = fetchedProfile;
+      $("pub-profile-location").textContent = "📍 " + (userObj.location || "Nepal");
 
-      const displayName = profile?.full_name || profile?.username || "Nepal Bazaar User";
-      const avatarWrap = $("pub-profile-avatar-wrap");
-      avatarWrap.innerHTML = "";
-      if (profile?.avatar_url) {
+      const avWrap = $("pub-profile-avatar-wrap");
+      avWrap.innerHTML = "";
+      if (userObj.avatar_url) {
         const img = document.createElement("img");
-        img.src = profile.avatar_url;
+        img.src = userObj.avatar_url;
         img.alt = displayName;
-        avatarWrap.appendChild(img);
+        avWrap.appendChild(img);
       } else {
-        avatarWrap.textContent = displayName.charAt(0).toUpperCase();
+        avWrap.textContent = displayName.trim().charAt(0).toUpperCase() || "👤";
       }
 
-      const nameContainer = $("pub-profile-name");
-      nameContainer.innerHTML = "";
-      if (profile?.is_verified) {
-        nameContainer.appendChild(createVerifiedUserElement(displayName));
-      } else {
-        nameContainer.textContent = displayName;
-      }
-
-      const userAds = allListings.filter(item => item.user_id === targetUserId);
-      $("pub-profile-location").textContent = "📍 " + (profile?.location || userAds[0]?.location || "Nepal");
-
-      const listingsContainer = $("pub-profile-listings");
-      listingsContainer.innerHTML = "";
+      const userAds = allListings.filter(l => l.user_id === userId);
       $("pub-listings-count").textContent = userAds.length;
+      const listContainer = $("pub-profile-listings");
+      listContainer.innerHTML = "";
 
       if (!userAds.length) {
-        listingsContainer.innerHTML = `<div style="padding:12px;border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:13px;">No active ads right now.</div>`;
+        listContainer.innerHTML = `<div style="padding:12px;border:1px dashed var(--border);border-radius:8px;color:var(--muted);font-size:13px;text-align:center;">No active ads right now.</div>`;
       } else {
-        userAds.forEach(ad => {
-          const card = document.createElement("div");
-          card.style.cssText = "display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-alt);cursor:pointer;";
-          const thumb = document.createElement("img");
-          thumb.src = ad.image_urls?.[0] || "https://placehold.co/100x100?text=Ad";
-          thumb.style.cssText = "width:46px;height:46px;border-radius:6px;object-fit:cover;flex-shrink:0;";
-          const info = document.createElement("div");
-          info.style.minWidth = "0";
-          info.innerHTML = `<div style="font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${ad.title}</div><div style="font-size:12.5px;font-weight:800;color:var(--os-green);">${money(ad.price)}</div>`;
-          card.append(thumb, info);
-          card.onclick = () => {
+        userAds.slice(0, 8).forEach(ad => {
+          const row = document.createElement("div");
+          row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-alt);cursor:pointer;";
+          row.innerHTML = `
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(ad.title)}</div>
+              <div style="font-size:12px;font-weight:800;color:var(--os-green);">${money(ad.price)}</div>
+            </div>
+            <span style="font-size:12px;color:var(--os-blue);font-weight:700;">View ›</span>
+          `;
+          row.onclick = () => {
             hideModal("public-profile-modal");
             showProductDetails(ad);
           };
-          listingsContainer.appendChild(card);
+          listContainer.appendChild(row);
         });
       }
 
-      await refreshPublicProfileFollowUI(targetUserId, null);
+      $("pub-follow-list-panel").classList.remove("open");
+      $("pub-profile-follow-btn").onclick = () => toggleFollowUser(userId);
+      $("pub-followers-btn").onclick = () => {
+        const panel = $("pub-follow-list-panel");
+        if (panel.classList.contains("open") && $("pub-follow-list-title").textContent.startsWith("Followers")) {
+          panel.classList.remove("open");
+        } else {
+          refreshPublicProfileFollowUI(userId, "followers");
+        }
+      };
+      $("pub-following-btn").onclick = () => {
+        const panel = $("pub-follow-list-panel");
+        if (panel.classList.contains("open") && $("pub-follow-list-title").textContent.startsWith("Following")) {
+          panel.classList.remove("open");
+        } else {
+          refreshPublicProfileFollowUI(userId, "following");
+        }
+      };
+      $("pub-follow-list-close").onclick = () => {
+        $("pub-follow-list-panel").classList.remove("open");
+      };
+
+      showModal("public-profile-modal");
+      await refreshPublicProfileFollowUI(userId, null);
     }
 
-    $("pub-profile-close").onclick = () => hideModal("public-profile-modal");
-    $("pub-profile-follow-btn").onclick = async () => {
-      if (!viewedPublicProfileId) return;
-      const btn = $("pub-profile-follow-btn");
-      btn.disabled = true;
-      const isListOpen = $("pub-follow-list-panel").classList.contains("open");
-      const currentMode = $("pub-follow-list-title").textContent.toLowerCase().includes("following") ? "following" : "followers";
-      const ok = await toggleFollowUser(viewedPublicProfileId);
-      btn.disabled = false;
-      if (ok) {
-        await refreshPublicProfileFollowUI(viewedPublicProfileId, isListOpen ? currentMode : null);
-      }
+    $("public-profile-close").onclick = () => {
+      activePublicProfileUser = null;
+      hideModal("public-profile-modal");
     };
-    $("pub-followers-btn").onclick = () => {
-      if (viewedPublicProfileId) refreshPublicProfileFollowUI(viewedPublicProfileId, "followers");
-    };
-    $("pub-following-btn").onclick = () => {
-      if (viewedPublicProfileId) refreshPublicProfileFollowUI(viewedPublicProfileId, "following");
-    };
-    $("pub-follow-list-close").onclick = () => $("pub-follow-list-panel").classList.remove("open");
 
-    /* RUN */
-    startApp();
+    /* MOBILE BOTTOM BAR SCROLL BEHAVIOR */
+    let lastScrollY = window.scrollY;
+    let scrollTimer = null;
 
-    /* MOBILE NAVIGATION SCROLL EFFECT (ORIGINAL FUNCTION PRESERVED) */
-    (function() {
+    function showMobileBars() {
       const nav = document.querySelector(".mobile-nav");
       const postAd = document.getElementById("post-ad-bar");
+      if (nav) nav.classList.remove("nav-hidden");
+      if (postAd) postAd.classList.remove("show-post-ad");
+    }
 
-      if (!nav || !postAd) return;
+    function hideMobileBarsForPostAd() {
+      const nav = document.querySelector(".mobile-nav");
+      const postAd = document.getElementById("post-ad-bar");
+      if (window.innerWidth <= 800) {
+        if (nav) nav.classList.add("nav-hidden");
+        if (postAd) postAd.classList.add("show-post-ad");
+      }
+    }
 
-      let lastScroll = window.scrollY;
-      let ticking = false;
+    window.addEventListener("scroll", () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > lastScrollY && currentScrollY > 90) {
+        hideMobileBarsForPostAd();
+      } else if (currentScrollY < lastScrollY) {
+        showMobileBars();
+      }
+      lastScrollY = currentScrollY;
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        if (window.scrollY <= 90) showMobileBars();
+      }, 250);
+    }, { passive: true });
 
-      window.addEventListener("scroll", function() {
-        if (ticking) return;
-        ticking = true;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 800) showMobileBars();
+    });
 
-        requestAnimationFrame(function() {
-          const currentScroll = window.scrollY;
-          const difference = currentScroll - lastScroll;
+    /* INITIALIZE SUPABASE & SESSION */
+    if (!window.supabase || !window.supabase.createClient) {
+      $("product-list").innerHTML = "";
+      const errorBox = document.createElement("div");
+      errorBox.className = "empty";
+      errorBox.textContent = "Could not load site library. Please refresh.";
+      $("product-list").appendChild(errorBox);
+    } else {
+      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-          if (currentScroll < 50) {
-            nav.classList.remove("nav-hidden");
-            postAd.classList.remove("show-post-ad");
-          } else if (difference > 5) {
-            nav.classList.add("nav-hidden");
-            postAd.classList.add("show-post-ad");
-          } else if (difference < -5) {
-            nav.classList.remove("nav-hidden");
-            postAd.classList.remove("show-post-ad");
+      db.auth.onAuthStateChange(async (_event, session) => {
+        currentUser = session?.user || null;
+        updateAccount();
+        if (currentUser) {
+          await setupGlobalMessagesWatcher();
+        } else {
+          if (globalMessagesSubscription) {
+            await db.removeChannel(globalMessagesSubscription);
+            globalMessagesSubscription = null;
           }
+          userConversationIds = new Set();
+          setChatUnreadBadge(0);
+        }
+        await loadFavorites();
+        applyAllFilters();
+      });
 
-          lastScroll = currentScroll;
-          ticking = false;
-        });
-      }, { passive: true });
-    })();
+      (async () => {
+        try {
+          const { data: { session } } = await db.auth.getSession();
+          currentUser = session?.user || null;
+          updateAccount();
+          if (currentUser) {
+            await setupGlobalMessagesWatcher();
+          }
+          await loadFavorites();
+          await loadListings();
+        } catch (err) {
+          console.error("Initial session/listing load error:", err);
+          await loadListings();
+        }
+      })();
+    }
   </script>
 </body>
 </html>
