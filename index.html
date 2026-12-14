@@ -1235,33 +1235,69 @@
     }
 
     /* ==========================================================================
-       10. VERIFIED SELLER BADGE & FRAME
+       10. VERIFIED SELLER BADGE, GOLDEN CIRCLE & HOME-PAGE VISIBILITY
        ========================================================================== */
+    /* Hide Chat & Location ONLY on the Home Page feed */
+    body.home-page .product .location,
+    body.home-page .product .os-quick-chat,
+    body.home-page .chat-button,
+    body.home-page #chat-mobile,
+    body.home-page #profile-messages {
+      display: none !important;
+    }
+
     .verified-badge {
       display: inline-flex;
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
       align-items: center;
       justify-content: center;
       vertical-align: middle;
-      margin-left: 4px;
-      border-radius: 50%;
-      background: var(--os-blue);
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 900;
+      margin-left: 5px;
+      filter: drop-shadow(0 1px 2px rgba(180, 83, 9, 0.35));
+    }
+
+    .verified-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .verified-name-frame {
       display: inline-flex;
       align-items: center;
-      padding: 1px 6px;
-      border: 1px solid var(--os-blue-border);
-      border-radius: var(--radius-xs);
-      background: var(--os-blue-soft);
-      color: var(--os-blue);
+      gap: 6px;
+      padding: 2px 10px 2px 4px;
+      border: 1.5px solid #D97706;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(253, 230, 138, 0.24), rgba(217, 119, 6, 0.1));
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(254, 243, 199, 0.65);
+      color: #78350F;
       font-weight: 700;
+      max-width: 100%;
+    }
+
+    .verified-gold-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 48%, #B45309 100%);
+      color: #1F1605;
+      font-size: 10px;
+      font-weight: 800;
+      box-shadow: 0 0 0 1.5px rgba(253, 230, 138, 0.65);
+      flex-shrink: 0;
+    }
+
+    .verified-name-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* ==========================================================================
@@ -2820,7 +2856,7 @@
   </style>
 </head>
 
-<body>
+<body class="home-page">
   <!-- LOADING SCREEN -->
   <div id="page-loader">
     <div class="loader-logo">Nepal Bazaar 🇳🇵</div>
@@ -3586,6 +3622,49 @@
 
     const $ = id => document.getElementById(id);
     const money = value => "रु " + Number(value).toLocaleString("en-IN");
+
+    function createGoldVerifiedBadgeSVG() {
+      const span = document.createElement("span");
+      span.className = "verified-badge";
+      span.setAttribute("title", "Verified Seller");
+      span.setAttribute("aria-label", "Verified Seller");
+      span.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="nbGoldSealGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="42%" stop-color="#F59E0B"/>
+              <stop offset="76%" stop-color="#D97706"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <linearGradient id="nbGoldInnerRing" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#92400E" stop-opacity="0.45"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 1.5L14.2 3.1L16.9 2.7L18.1 5.1L20.7 6L20.7 8.7L22.5 10.7L21.3 13.1L22.1 15.7L19.9 17.3L19.5 20L16.8 20.4L15.2 22.6L12.7 21.7L10.3 22.9L8.4 20.9L5.7 20.9L4.9 18.3L2.5 17L3.1 14.3L1.5 12L3.1 9.7L2.5 7L4.9 5.7L5.7 3.1L8.4 3.1L10.3 1.1L12 1.5Z" fill="url(#nbGoldSealGrad)"/>
+          <circle cx="12" cy="12" r="7.2" stroke="url(#nbGoldInnerRing)" stroke-width="1"/>
+          <path d="M8.6 12.2L10.9 14.5L15.6 9.6" stroke="#1F1605" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
+      return span;
+    }
+
+    function createVerifiedUserElement(displayName) {
+      const frame = document.createElement("span");
+      frame.className = "verified-name-frame";
+
+      const circle = document.createElement("span");
+      circle.className = "verified-gold-circle";
+      circle.textContent = (displayName || "U").trim().charAt(0).toUpperCase();
+
+      const text = document.createElement("span");
+      text.className = "verified-name-text";
+      text.textContent = displayName;
+
+      frame.append(circle, text, createGoldVerifiedBadgeSVG());
+      return frame;
+    }
 
     let db = null;
     let currentUser = null;
@@ -4459,11 +4538,19 @@
       const close = document.createElement("button");
       close.textContent = "✕ Close";
       close.className = "btn light";
-      close.onclick = () => overlay.remove();
+      document.body.classList.remove("home-page");
+      const closeDetailOverlay = () => {
+        overlay.remove();
+        if (!$("chat-modal").classList.contains("open")) {
+          document.body.classList.add("home-page");
+        }
+      };
+
+      close.onclick = closeDetailOverlay;
       topBar.append(crumb, close);
 
       overlay.onclick = e => {
-        if (e.target === overlay) overlay.remove();
+        if (e.target === overlay) closeDetailOverlay();
       };
 
       const images = Array.isArray(item.image_urls) && item.image_urls.length
@@ -4534,7 +4621,7 @@
       messageButton.textContent = "💬 Chat with Advertiser";
       messageButton.className = "btn detail-message-button";
       messageButton.onclick = () => {
-        overlay.remove();
+        closeDetailOverlay();
         startConversation(item);
       };
 
@@ -4548,12 +4635,11 @@
 
       const sellerName = document.createElement("p");
       sellerName.className = "detail-seller-name";
-      sellerName.textContent = item.seller?.full_name || item.seller?.username || "Nepal Bazaar User";
+      const sellerDisplayName = item.seller?.full_name || item.seller?.username || "Nepal Bazaar User";
       if (item.seller?.is_verified) {
-        const verified = document.createElement("span");
-        verified.className = "verified-badge";
-        verified.textContent = "✓";
-        sellerName.appendChild(verified);
+        sellerName.appendChild(createVerifiedUserElement(sellerDisplayName));
+      } else {
+        sellerName.textContent = sellerDisplayName;
       }
 
       const sellerLocation = document.createElement("p");
@@ -4930,17 +5016,13 @@
       sellerWrap.style.cssText = "display:flex;align-items:center;min-width:0;overflow:hidden;";
 
       if (item.seller) {
-        const name = document.createElement("span");
-        name.textContent = item.seller.full_name || item.seller.username || "User";
-        name.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
-
+        const displayName = item.seller.full_name || item.seller.username || "User";
         if (item.seller.is_verified) {
-          name.className = "verified-name-frame";
-          const badge = document.createElement("span");
-          badge.className = "verified-badge";
-          badge.textContent = "✓";
-          sellerWrap.append(name, badge);
+          sellerWrap.appendChild(createVerifiedUserElement(displayName));
         } else {
+          const name = document.createElement("span");
+          name.textContent = displayName;
+          name.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
           sellerWrap.appendChild(name);
         }
       } else {
