@@ -452,7 +452,7 @@
       height: 19px;
       padding: 0 5px;
       border-radius: var(--radius-full);
-      background: var(--os-orange);
+      background: #f0444d;
       color: #ffffff;
       font-size: 11px;
       font-weight: 800;
@@ -1296,7 +1296,7 @@
     footer {
       background: #1b2432;
       color: #cbd5e0;
-      padding: 36px 20px 125px;
+      padding: 36px 20px 95px;
       margin-top: 36px;
     }
 
@@ -1982,165 +1982,128 @@
     }
 
     /* ==========================================================================
-       16. MODERN 5-ITEM MOBILE BOTTOM NAVIGATION BAR
+       16. MOBILE NAV & FLOATING POST AD PILL (FUNCTIONS PRESERVED, ICONS UPDATED)
        ========================================================================== */
-    .bottom-navigation {
+    .mobile-nav {
       display: none;
       position: fixed;
-      left: 0;
       bottom: 0;
-      width: 100%;
-      height: calc(74px + env(safe-area-inset-bottom));
-      padding-bottom: env(safe-area-inset-bottom);
+      left: 0;
+      right: 0;
+      z-index: 500;
+      min-height: 62px;
       background: #ffffff;
       border-top: 1px solid var(--border);
-      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.07);
-      grid-template-columns: repeat(5, 1fr);
-      align-items: start;
-      z-index: 1000;
+      justify-content: space-around;
+      align-items: center;
+      padding: 5px 4px max(7px, env(safe-area-inset-bottom));
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
-    .nav-item {
-      height: 100%;
-      border: none;
-      background: transparent;
+    .mobile-nav.nav-hidden {
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .mobile-nav-item {
+      position: relative;
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding-top: 10px;
-      gap: 4px;
-      cursor: pointer;
-      color: #111111;
-      position: relative;
-      font-family: inherit;
-      -webkit-tap-highlight-color: transparent;
-      transition: color 0.15s ease;
-    }
-
-    .nav-icon {
-      width: 26px;
-      height: 26px;
-      display: flex;
-      align-items: center;
       justify-content: center;
-    }
-
-    .nav-icon svg {
-      width: 100%;
-      height: 100%;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .nav-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      color: #111111;
-      line-height: 1.1;
-    }
-
-    .nav-item.active {
-      color: #1769d2;
-    }
-
-    .nav-item.active .nav-label {
-      color: #1769d2;
-    }
-
-    /* Home solid icon */
-    .home-icon svg {
-      fill: currentColor;
-      stroke: currentColor;
-    }
-
-    /* Chat notification badge */
-    .notification-badge {
-      position: absolute;
-      top: 4px;
-      right: calc(50% - 24px);
-      min-width: 20px;
-      height: 20px;
-      padding: 0 5px;
-      background: #f0444d;
-      border: 2px solid #ffffff;
-      border-radius: 50%;
-      color: #ffffff;
+      gap: 3px;
+      color: var(--muted);
       font-size: 11px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 3;
-    }
-
-    /* Center Elevated Orange Add Listing Button */
-    .add-item {
-      padding-top: 0;
-      gap: 0;
-    }
-
-    .add-button {
-      width: 60px;
-      height: 60px;
-      background: #f5a000;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      position: absolute;
-      top: -26px;
-      left: 50%;
-      transform: translateX(-50%);
-      box-shadow: 0 0 0 5px #ffffff, 0 4px 14px rgba(245, 160, 0, 0.36);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .add-item:active .add-button {
-      transform: translateX(-50%) scale(0.94);
-    }
-
-    .add-button svg {
-      width: 34px;
-      height: 34px;
-      fill: #ffffff;
-      stroke: #ffffff;
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .add-label {
-      position: absolute;
-      top: 40px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 11.5px;
       font-weight: 700;
-      white-space: nowrap;
-      color: #111111;
-      line-height: 1.1;
     }
 
-    @media (max-width: 350px) {
-      .nav-label,
-      .add-label {
-        font-size: 10px;
-      }
-      .add-button {
-        width: 54px;
-        height: 54px;
-        top: -22px;
-      }
-      .add-button svg {
-        width: 30px;
-        height: 30px;
-      }
+    .mobile-nav-item img.mobile-png-icon {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .mobile-badge {
+      position: absolute;
+      top: -2px;
+      right: calc(50% - 22px);
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 9999px;
+      background: #f0444d;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #ffffff;
+    }
+
+    .mobile-nav-item.sell-nav {
+      color: var(--os-orange);
+      transform: translateY(-7px);
+    }
+
+    .mobile-nav-item.sell-nav .sell-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--os-orange);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(255, 106, 0, 0.35);
+    }
+
+    .mobile-nav-item.sell-nav .sell-icon img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .post-ad-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.85);
+      z-index: 490;
+      display: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.22s ease;
+    }
+
+    .post-ad-bar.show-post-ad {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .post-ad-bar button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--os-orange);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-full);
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(255, 106, 0, 0.38);
+    }
+
+    .post-ad-bar img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
     }
 
     /* ==========================================================================
@@ -2232,15 +2195,15 @@
         width: 135px;
       }
 
-      /* Show Modern Mobile Bottom Navigation Bar */
-      .bottom-navigation {
-        display: grid;
+      .mobile-nav {
+        display: flex;
       }
-
+      .post-ad-bar {
+        display: flex;
+      }
       body {
-        padding-bottom: calc(92px + env(safe-area-inset-bottom));
+        padding-bottom: 72px;
       }
-
       .os-footer-grid {
         grid-template-columns: 1fr;
       }
@@ -2598,89 +2561,44 @@
     </div>
   </footer>
 
-  <!-- MODERN 5-ITEM MOBILE BOTTOM NAVIGATION BAR -->
-  <nav class="bottom-navigation" aria-label="Main mobile navigation">
-    <!-- 1. Home -->
-    <button type="button"
-            class="nav-item active"
-            data-page="Home"
-            aria-label="Home"
-            aria-current="page">
-      <span class="nav-icon home-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M3 10.5L12 3l9 7.5v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>
-        </svg>
-      </span>
-      <span class="nav-label">Home</span>
-    </button>
+  <!-- MOBILE BOTTOM NAVIGATION (ORIGINAL FUNCTIONS & SCROLL PILL PRESERVED, ICONS UPDATED) -->
+  <div class="mobile-nav">
+    <a href="#home" class="mobile-nav-item">
+      <img class="mobile-png-icon" src="https://img.icons8.com/3d-fluency/94/home.png" alt="Home">
+      <span>Home</span>
+    </a>
 
-    <!-- 2. Chats -->
-    <button type="button"
-            class="nav-item"
-            data-page="Chats"
-            id="chat-mobile"
-            aria-label="Chats, 0 unread messages">
-      <span class="nav-icon">
-        <svg viewBox="0 0 48 48">
-          <path d="M5 8h29a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H17l-9 8v-8H5a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z"
-                transform="translate(3 0)"/>
-          <path d="M14 24h25a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H25l-8 4v-9"
-                transform="translate(-2 -5)"/>
-        </svg>
-      </span>
-      <span class="notification-badge" id="chat-count" style="display:none;">0</span>
-      <span class="nav-label">Chats</span>
-    </button>
+    <a href="#categories" class="mobile-nav-item">
+      <img class="mobile-png-icon" src="https://img.icons8.com/3d-fluency/94/grid.png" alt="Categories">
+      <span>Categories</span>
+    </a>
 
-    <!-- 3. Add Listing (Elevated Center Orange Floating Action Button) -->
-    <button type="button"
-            class="nav-item add-item"
-            id="sell-mobile"
-            aria-label="Add Listing">
-      <span class="add-button">
-        <svg viewBox="0 0 64 64">
-          <path d="M10 16h10l5-7h15l5 7h9a5 5 0 0 1 5 5v31a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V21a5 5 0 0 1 5-5z"
-                stroke="white" stroke-width="3"/>
-          <circle cx="32" cy="36" r="14" fill="#f5a000"/>
-          <path d="M32 28v16M24 36h16"
-                stroke="#ffffff"
-                stroke-width="4"/>
-        </svg>
+    <a href="#" id="sell-mobile" class="mobile-nav-item sell-nav">
+      <span class="sell-icon">
+        <img src="https://img.icons8.com/3d-fluency/94/add.png" alt="Post Ad">
       </span>
-      <span class="add-label">Add Listing</span>
-    </button>
+      <span>Post Ad</span>
+    </a>
 
-    <!-- 4. Listings -->
-    <button type="button"
-            class="nav-item"
-            data-page="Listings"
-            aria-label="Listings">
-      <span class="nav-icon">
-        <svg viewBox="0 0 24 24">
-          <rect x="5" y="2" width="14" height="20" rx="2"/>
-          <path d="M8 5h8M8 8h8"/>
-          <rect x="8" y="11" width="8" height="8" rx="0.5"/>
-        </svg>
-      </span>
-      <span class="nav-label">Listings</span>
-    </button>
+    <a href="#" id="chat-mobile" class="mobile-nav-item">
+      <img class="mobile-png-icon" src="https://img.icons8.com/3d-fluency/94/chat-bubble.png" alt="Chats">
+      <span class="mobile-badge" id="mobile-chat-badge">0</span>
+      <span>Chats</span>
+    </a>
 
-    <!-- 5. Account -->
-    <button type="button"
-            class="nav-item"
-            data-page="Account"
-            id="account-mobile"
-            aria-label="Account">
-      <span class="nav-icon">
-        <svg viewBox="0 0 24 24">
-          <circle cx="12" cy="7" r="4" fill="currentColor"/>
-          <path d="M3 21c0-5 3.5-8 9-8s9 3 9 8"
-                fill="currentColor"/>
-        </svg>
-      </span>
-      <span class="nav-label">Account</span>
+    <a href="#" id="account-mobile" class="mobile-nav-item">
+      <img class="mobile-png-icon" src="https://img.icons8.com/3d-fluency/94/user-male-circle.png" alt="Account">
+      <span>Account</span>
+    </a>
+  </div>
+
+  <!-- FLOATING MOBILE POST AD PILL -->
+  <div class="post-ad-bar" id="post-ad-bar">
+    <button type="button" onclick="openSell()">
+      <span>Post Free Ad</span>
+      <img src="https://img.icons8.com/3d-fluency/94/camera.png" alt="">
     </button>
-  </nav>
+  </div>
 
   <!-- REAL-TIME CHAT MODAL -->
   <div class="chat-modal" id="chat-modal">
@@ -2971,6 +2889,8 @@
     let signupMode = false;
     let currentConversationId = null;
     let chatSubscription = null;
+    let globalMessagesSubscription = null;
+    let userConversationIds = new Set();
 
     /* LAZY LOADING STATE */
     const LAZY_BATCH_SIZE = 12;
@@ -3200,65 +3120,113 @@
     });
 
     /* ==========================================================================
-       MOBILE BOTTOM NAVIGATION INTERACTIONS & DYNAMIC CHAT BADGE
+       UNREAD MESSAGE COUNT BADGE & REAL-TIME INCOMING MESSAGE SYNC
        ========================================================================== */
-    const bottomNavItems = document.querySelectorAll(".bottom-navigation .nav-item[data-page]");
-
-    function setActiveBottomNav(pageName) {
-      bottomNavItems.forEach(nav => {
-        const isMatch = nav.dataset.page === pageName;
-        nav.classList.toggle("active", isMatch);
-        if (isMatch) {
-          nav.setAttribute("aria-current", "page");
-        } else {
-          nav.removeAttribute("aria-current");
-        }
-      });
+    function getLastChatSeenKey() {
+      return currentUser ? `nb_last_chat_seen_${currentUser.id}` : null;
     }
 
-    function updateChatCount(count) {
-      const numericCount = Math.max(0, Number(count) || 0);
+    function setChatUnreadBadge(count) {
+      const safeCount = Math.max(0, Number(count) || 0);
       const desktopBadge = $("chat-unread");
-      const mobileBadge = $("chat-count");
-      const chatNavBtn = document.querySelector('.bottom-navigation [data-page="Chats"]');
+      const mobileBadge = $("mobile-chat-badge");
 
       if (desktopBadge) {
-        desktopBadge.textContent = numericCount;
+        desktopBadge.textContent = safeCount;
       }
       if (mobileBadge) {
-        mobileBadge.textContent = numericCount > 99 ? "99+" : numericCount;
-        mobileBadge.style.display = numericCount > 0 ? "flex" : "none";
-      }
-      if (chatNavBtn) {
-        chatNavBtn.setAttribute("aria-label", `Chats, ${numericCount} unread messages`);
+        mobileBadge.textContent = safeCount > 99 ? "99+" : safeCount;
+        mobileBadge.style.display = safeCount > 0 ? "flex" : "none";
       }
     }
 
-    bottomNavItems.forEach(item => {
-      item.addEventListener("click", () => {
-        const page = item.dataset.page;
-        setActiveBottomNav(page);
+    function markChatsAsSeen() {
+      const key = getLastChatSeenKey();
+      if (key) {
+        localStorage.setItem(key, new Date().toISOString());
+      }
+      setChatUnreadBadge(0);
+    }
 
-        if (page === "Home") {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else if (page === "Chats") {
-          openChat();
-        } else if (page === "Listings") {
-          const productsSection = $("products");
-          if (productsSection) {
-            productsSection.scrollIntoView({ behavior: "smooth" });
-          }
-        } else if (page === "Account") {
-          if (currentUser) openProfile();
-          else openAuth();
+    async function refreshUnreadChatCount() {
+      if (!db || !currentUser) {
+        userConversationIds = new Set();
+        setChatUnreadBadge(0);
+        return;
+      }
+
+      try {
+        const { data: convos, error: convoError } = await db
+          .from("conversations")
+          .select("id")
+          .or(`buyer_id.eq.${currentUser.id},seller_id.eq.${currentUser.id}`);
+
+        if (convoError) return;
+
+        const ids = (convos || []).map(c => c.id);
+        userConversationIds = new Set(ids);
+
+        if (!ids.length) {
+          setChatUnreadBadge(0);
+          return;
         }
-      });
-    });
 
-    $("sell-mobile").addEventListener("click", e => {
-      e.preventDefault();
-      openSell();
-    });
+        const key = getLastChatSeenKey();
+        const sinceIso = localStorage.getItem(key) || new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+
+        const { data: incomingMsgs, error: msgError } = await db
+          .from("messages")
+          .select("id,sender_id,created_at")
+          .in("conversation_id", ids)
+          .neq("sender_id", currentUser.id)
+          .gt("created_at", sinceIso);
+
+        if (!msgError) {
+          setChatUnreadBadge((incomingMsgs || []).length);
+        }
+      } catch (_err) {
+        // Ignore transient network errors during badge refresh
+      }
+    }
+
+    async function setupGlobalMessagesWatcher() {
+      if (globalMessagesSubscription && db) {
+        await db.removeChannel(globalMessagesSubscription);
+        globalMessagesSubscription = null;
+      }
+
+      if (!db || !currentUser) return;
+
+      await refreshUnreadChatCount();
+
+      globalMessagesSubscription = db
+        .channel("nb-incoming-messages-" + currentUser.id)
+        .on("postgres_changes", {
+          event: "INSERT",
+          schema: "public",
+          table: "messages"
+        }, async payload => {
+          const msg = payload.new;
+          if (!msg || msg.sender_id === currentUser.id) return;
+
+          // Re-check conversations in case a brand-new conversation was just started with this user
+          if (!userConversationIds.has(msg.conversation_id)) {
+            await refreshUnreadChatCount();
+            return;
+          }
+
+          const isChatOpen = $("chat-modal")?.classList.contains("open");
+          const isViewingThisThread = isChatOpen && currentConversationId === msg.conversation_id;
+
+          if (!isViewingThisThread) {
+            const currentCount = Number($("chat-unread")?.textContent || 0);
+            setChatUnreadBadge(currentCount + 1);
+          } else {
+            markChatsAsSeen();
+          }
+        })
+        .subscribe();
+    }
 
     /* AUTHENTICATION */
     function openAuth() {
@@ -3422,10 +3390,7 @@
       }
     }
 
-    $("profile-close").onclick = () => {
-      hideModal("profile-modal");
-      setActiveBottomNav("Home");
-    };
+    $("profile-close").onclick = () => hideModal("profile-modal");
 
     $("profile-post").onclick = () => {
       hideModal("profile-modal");
@@ -3434,7 +3399,6 @@
 
     $("profile-my-listings").onclick = () => {
       hideModal("profile-modal");
-      setActiveBottomNav("Listings");
       $("product-heading").textContent = "My Published Ads";
       $("search").value = "";
       renderListings(allListings.filter(item => item.user_id === currentUser.id));
@@ -3443,19 +3407,16 @@
 
     $("profile-favorites").onclick = () => {
       hideModal("profile-modal");
-      setActiveBottomNav("Listings");
       showFavorites();
     };
 
     $("profile-messages").onclick = () => {
       hideModal("profile-modal");
-      setActiveBottomNav("Chats");
       openChat();
     };
 
     $("profile-logout").onclick = () => {
       hideModal("profile-modal");
-      setActiveBottomNav("Home");
       logout();
     };
 
@@ -3591,15 +3552,27 @@
         return;
       }
 
+      if (globalMessagesSubscription) {
+        await db.removeChannel(globalMessagesSubscription);
+        globalMessagesSubscription = null;
+      }
+
       currentUser = null;
       favoriteIds.clear();
-      updateChatCount(0);
+      userConversationIds.clear();
+      setChatUnreadBadge(0);
       updateAccount();
       hideModal("auth-modal");
       await loadListings();
     }
 
     $("account-top").onclick = () => {
+      if (currentUser) openProfile();
+      else openAuth();
+    };
+
+    $("account-mobile").onclick = e => {
+      e.preventDefault();
       if (currentUser) openProfile();
       else openAuth();
     };
@@ -3645,6 +3618,7 @@
             currentUser = data.user;
             updateAccount();
             hideModal("auth-modal");
+            await setupGlobalMessagesWatcher();
             await loadFavorites();
             await loadListings();
           } else {
@@ -3661,6 +3635,7 @@
           currentUser = data.user;
           updateAccount();
           hideModal("auth-modal");
+          await setupGlobalMessagesWatcher();
           await loadFavorites();
           await loadListings();
         }
@@ -3686,6 +3661,10 @@
 
     $("sell-top").onclick = openSell;
     $("sell-main").onclick = openSell;
+    $("sell-mobile").onclick = e => {
+      e.preventDefault();
+      openSell();
+    };
 
     /* FAVORITES */
     async function loadFavorites() {
@@ -3849,7 +3828,6 @@
       messageButton.className = "btn detail-message-button";
       messageButton.onclick = () => {
         overlay.remove();
-        setActiveBottomNav("Chats");
         startConversation(item);
       };
 
@@ -4269,7 +4247,6 @@
       chatBtn.onclick = e => {
         e.preventDefault();
         e.stopPropagation();
-        setActiveBottomNav("Chats");
         startConversation(item);
       };
 
@@ -4381,7 +4358,7 @@
       const province = parts.slice(1).join(", ") || "";
 
       $("edit-province").value = province;
-      $("edit-district").innerHTML = '<option value="">Choose District</option>';
+      $("edit-district").innerHTML = '<option value="">All Districts</option>';
 
       if (province && nepalLocations[province]) {
         nepalLocations[province].forEach(d => {
@@ -4954,7 +4931,6 @@
         syncListingPhotoInput();
         renderListingPhotoPreview();
         hideModal("sell-modal");
-        setActiveBottomNav("Listings");
         $("product-heading").textContent = "Featured & Fresh Ads";
         $("search").value = "";
         selectedCategory = "";
@@ -5073,13 +5049,13 @@
         return;
       }
 
+      currentConversationId = null;
+      markChatsAsSeen();
+
       $("chat-modal").classList.add("open");
       $("chat-heading").textContent = "💬 My Chats";
       $("chat-body").innerHTML = "";
       $("chat-form").style.display = "none";
-
-      // Clear unread badge when opening inbox
-      updateChatCount(0);
 
       const body = $("chat-body");
       body.textContent = "Loading conversations...";
@@ -5103,6 +5079,8 @@
         body.appendChild(empty);
         return;
       }
+
+      userConversationIds = new Set(conversations.map(c => c.id));
 
       const listingIds = [...new Set(conversations.map(c => c.listing_id).filter(Boolean))];
       const userIds = [...new Set(conversations.map(c => c.buyer_id === currentUser.id ? c.seller_id : c.buyer_id))];
@@ -5214,9 +5192,14 @@
     }
 
     $("chat-top").onclick = openChat;
+    $("chat-mobile").onclick = e => {
+      e.preventDefault();
+      openChat();
+    };
     $("chat-close").onclick = () => {
+      currentConversationId = null;
+      markChatsAsSeen();
       $("chat-modal").classList.remove("open");
-      setActiveBottomNav("Home");
     };
 
     /* LOAD CHAT MESSAGES */
@@ -5362,6 +5345,7 @@
       }
 
       currentConversationId = conversation.id;
+      markChatsAsSeen();
       const otherUserId = conversation.buyer_id === currentUser.id ? conversation.seller_id : conversation.buyer_id;
 
       const { data: chatUser } = await db
@@ -5408,11 +5392,8 @@
           schema: "public",
           table: "messages",
           filter: "conversation_id=eq." + conversation.id
-        }, async payload => {
-          if (payload.new.sender_id !== currentUser.id) {
-            const currentUnread = Number($("chat-unread")?.textContent || 0);
-            updateChatCount(currentUnread + 1);
-          }
+        }, async () => {
+          markChatsAsSeen();
           await loadChatMessages(conversation.id);
         })
         .subscribe();
@@ -5469,6 +5450,7 @@
         }
 
         conversation = result.data;
+        userConversationIds.add(conversation.id);
       }
 
       await openExistingConversation(conversation.id);
@@ -5505,11 +5487,13 @@
           updateAccount();
 
           setTimeout(async () => {
+            await setupGlobalMessagesWatcher();
             await loadFavorites();
             await loadListings();
           }, 0);
         });
 
+        await setupGlobalMessagesWatcher();
         await loadFavorites();
         await loadListings();
       } catch (error) {
@@ -5523,6 +5507,41 @@
 
     /* RUN */
     startApp();
+
+    /* MOBILE NAVIGATION SCROLL EFFECT (ORIGINAL FUNCTION PRESERVED) */
+    (function() {
+      const nav = document.querySelector(".mobile-nav");
+      const postAd = document.getElementById("post-ad-bar");
+
+      if (!nav || !postAd) return;
+
+      let lastScroll = window.scrollY;
+      let ticking = false;
+
+      window.addEventListener("scroll", function() {
+        if (ticking) return;
+        ticking = true;
+
+        requestAnimationFrame(function() {
+          const currentScroll = window.scrollY;
+          const difference = currentScroll - lastScroll;
+
+          if (currentScroll < 50) {
+            nav.classList.remove("nav-hidden");
+            postAd.classList.remove("show-post-ad");
+          } else if (difference > 5) {
+            nav.classList.add("nav-hidden");
+            postAd.classList.add("show-post-ad");
+          } else if (difference < -5) {
+            nav.classList.remove("nav-hidden");
+            postAd.classList.remove("show-post-ad");
+          }
+
+          lastScroll = currentScroll;
+          ticking = false;
+        });
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>
