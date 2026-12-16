@@ -1199,8 +1199,24 @@
        ========================================================================== */
     .categories {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-auto-flow: column;
+      grid-template-rows: repeat(2, minmax(104px, auto));
+      grid-auto-columns: minmax(112px, 1fr);
       gap: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 2px 2px 8px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+
+    .categories::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .category {
+      scroll-snap-align: start;
     }
 
     .category {
@@ -4060,7 +4076,10 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .categories {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: none;
+        grid-template-rows: repeat(2, minmax(96px, auto));
+        grid-auto-flow: column;
+        grid-auto-columns: 118px;
       }
       .os-footer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4127,7 +4146,10 @@
       }
 
       .categories {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: none;
+        grid-template-rows: repeat(2, minmax(92px, auto));
+        grid-auto-flow: column;
+        grid-auto-columns: 104px;
         gap: 8px;
       }
       .category {
@@ -6662,6 +6684,20 @@
 
     function getListingIdFromUrl() {
       return new URLSearchParams(window.location.search).get("listing");
+    }
+
+    // The bottom Home button always returns to the home page and reloads all page data.
+    const mobileHomeRefreshButton = $("nav-home-mobile");
+    if (mobileHomeRefreshButton) {
+      mobileHomeRefreshButton.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const homeUrl = new URL(window.location.href);
+        homeUrl.searchParams.delete("listing");
+        homeUrl.hash = "home";
+        history.replaceState({}, "", homeUrl.pathname + homeUrl.search + homeUrl.hash);
+        window.location.reload();
+      }, true);
     }
 
     function syncMobileNavRouteState(isProductPage) {
