@@ -8,6 +8,50 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- PROMOTE PRODUCT TOP-BAR MODAL -->
+  <div class="modal" id="promote-modal">
+    <div class="dialog" style="max-width:480px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <h2 style="margin:0;">📢 Promote Your Product on Top Bar</h2>
+        <button type="button" class="btn light" data-close="promote-modal" style="padding:6px 11px;">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+        Feature your product or brand in the top smooth carousel so every visitor sees it first!
+      </p>
+      <form id="promote-form">
+        <div class="field">
+          <label>Badge Label</label>
+          <select id="promo-badge-input">
+            <option value="Sponsored">Sponsored</option>
+            <option value="Hot Deal">Hot Deal</option>
+            <option value="Featured">Featured</option>
+            <option value="New Launch">New Launch</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Product / Brand Headline</label>
+          <input id="promo-title-input" required maxlength="60" placeholder="e.g. iPhone 15 Pro Max - Best Price in Kathmandu">
+        </div>
+        <div class="field">
+          <label>Short Offer / Tagline</label>
+          <input id="promo-tagline-input" required maxlength="90" placeholder="e.g. Free home delivery + 1 year warranty">
+        </div>
+        <div class="field">
+          <label>Link to Your Published Ad (Optional)</label>
+          <select id="promo-listing-select">
+            <option value="">-- General Brand / Product Promotion --</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Button Text</label>
+          <input id="promo-cta-input" maxlength="20" value="View Offer" placeholder="e.g. Shop Now, View Ad">
+        </div>
+        <button type="submit" class="btn primary" style="width:100%;">✨ Add to Top Promotion Carousel</button>
+      </form>
+      <p class="message" id="promote-message"></p>
+    </div>
+  </div>
+
   <script>
     (function() {
       const savedTheme = localStorage.getItem("nb_theme") || "white";
@@ -78,9 +122,7 @@
       --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.75);
     }
 
-    html[data-theme="dark"] .os-topbar {
-      background: #091526;
-    }
+
 
     html[data-theme="dark"] header {
       background: #111827;
@@ -578,31 +620,187 @@
     /* ==========================================================================
        4. MULTI-TIER STICKY HEADER & PNG CATEGORY CAROUSEL STRIP
        ========================================================================== */
-    .os-topbar {
-      background: #0047a3;
-      color: rgba(255, 255, 255, 0.92);
-      font-size: 12px;
-      padding: 6px clamp(14px, 3vw, 32px);
+    /* ==========================================================================
+       TOP PROMOTION CAROUSEL BAR (REPLACES STATIC TOPBAR & SITE LOGO)
+       ========================================================================== */
+    .os-promo-topbar {
+      background: linear-gradient(90deg, #003b8e 0%, #0052cc 50%, #003b8e 100%);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
     }
 
-    .os-topbar-inner {
+    html[data-theme="dark"] .os-promo-topbar {
+      background: linear-gradient(90deg, #091324 0%, #112240 50%, #091324 100%);
+    }
+
+    .os-promo-inner {
       max-width: 1280px;
       margin: 0 auto;
+      padding: 7px clamp(14px, 3vw, 32px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .os-topbar-links {
+    .os-promo-viewport {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      height: 36px;
       display: flex;
       align-items: center;
-      gap: 16px;
     }
 
-    .os-topbar-links a:hover {
-      text-decoration: underline;
+    .os-promo-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+      will-change: transform;
+    }
+
+    .os-promo-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 4px;
+    }
+
+    .os-promo-slide-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .os-promo-tag {
+      background: var(--os-orange);
       color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-xs);
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .os-promo-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+
+    .os-promo-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .os-promo-text strong {
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .os-promo-cta {
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .os-promo-cta:hover {
+      background: #ffffff;
+      color: var(--os-blue);
+    }
+
+    .os-promo-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .os-promo-nav-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .os-promo-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .os-promo-dots {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0 2px;
+    }
+
+    .os-promo-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.4);
+      transition: width 0.22s ease, background 0.22s ease, border-radius 0.22s ease;
+    }
+
+    .os-promo-dot.active {
+      width: 16px;
+      border-radius: 9999px;
+      background: #ffffff;
+    }
+
+    .os-promote-here-btn {
+      padding: 5px 11px;
+      border-radius: var(--radius-xs);
+      background: var(--os-green);
+      color: #ffffff;
+      border: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      transition: background var(--transition);
+    }
+
+    .os-promote-here-btn:hover {
+      background: var(--os-green-hover);
     }
 
     header {
@@ -617,40 +815,18 @@
     .header-main {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 12px clamp(14px, 3vw, 32px);
+      padding: 11px clamp(14px, 3vw, 32px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       position: relative;
-    }
-
-    .logo, .header-logo {
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .logo-badge {
-      background: var(--os-green);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: var(--radius-xs);
-      letter-spacing: 0.4px;
     }
 
     .search-wrap {
       position: relative;
       flex: 1;
-      max-width: 680px;
+      max-width: 100%;
       min-width: 0;
     }
 
@@ -3140,7 +3316,7 @@
     }
 
     body.product-route #spa-route-host { display: block; }
-    body.product-route .os-topbar,
+    body.product-route .os-promo-topbar,
     body.product-route header,
     body.product-route .os-cat-strip,
     body.product-route > .hero,
@@ -4034,32 +4210,39 @@
     }
 
     @media (max-width: 800px) {
-      .os-topbar {
+      .os-promo-inner {
+        padding: 6px 12px;
+        gap: 8px;
+      }
+      .os-promo-viewport {
+        height: 34px;
+      }
+      .os-promo-text {
+        font-size: 12px;
+      }
+      .os-promo-dots,
+      .os-promo-nav-btn {
         display: none;
       }
-      .header-main {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        padding: 10px 14px;
+      .os-promote-here-btn {
+        padding: 4px 8px;
+        font-size: 10.5px;
       }
       .header-main {
-        padding-right: 62px;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
       }
       .nb-notif-wrap.mobile-pinned {
-        position: fixed;
-        top: 10px;
-        right: 12px;
-        z-index: 150;
+        position: static;
+        flex-shrink: 0;
       }
       .nb-notif-wrap.mobile-pinned .nb-notif-btn {
-        width: 38px;
-        height: 38px;
+        width: 40px;
+        height: 40px;
         background: rgba(255, 255, 255, 0.16);
         box-shadow: var(--shadow-sm);
-      }
-      .logo, .header-logo {
-        font-size: 20px;
       }
       .search-wrap {
         max-width: none;
@@ -4185,25 +4368,48 @@
     <div class="loader-text">Loading classifieds...</div>
   </div>
 
-  <!-- UTILITY TOP BAR -->
-  <div class="os-topbar">
-    <div class="os-topbar-inner">
-      <div>🇳🇵 Nepal's #1 Free Classifieds Marketplace — Faster. Easier. Free.</div>
-      <div class="os-topbar-links">
-        <a href="#categories">All Categories</a>
-        <a href="#products">Latest Ads</a>
-        <a href="#sell-section">Safety Tips</a>
+  <!-- TOP PROMOTION CAROUSEL BAR -->
+  <div class="os-promo-topbar" id="promo-topbar" role="region" aria-label="Featured Product Promotions">
+    <div class="os-promo-inner">
+      <div class="os-promo-viewport" id="promo-viewport">
+        <div class="os-promo-track" id="promo-carousel-track">
+          <!-- Default / Dynamic Promoted Product Slides -->
+          <div class="os-promo-slide">
+            <div class="os-promo-slide-info">
+              <span class="os-promo-tag">Sponsored</span>
+              <span class="os-promo-text"><strong>Promote Your Product Here!</strong> Reach thousands of buyers across Nepal right at the top.</span>
+            </div>
+            <button type="button" class="os-promo-cta" onclick="openPromoteModal()">Promote Now →</button>
+          </div>
+          <div class="os-promo-slide">
+            <div class="os-promo-slide-info">
+              <span class="os-promo-tag">Featured</span>
+              <span class="os-promo-text"><strong>Zero Commission Classifieds:</strong> Post mobiles, cars, bikes &amp; property in 60 seconds.</span>
+            </div>
+            <button type="button" class="os-promo-cta" onclick="openSell()">Post Free Ad</button>
+          </div>
+          <div class="os-promo-slide">
+            <div class="os-promo-slide-info">
+              <span class="os-promo-tag">Spotlight</span>
+              <span class="os-promo-text"><strong>Boost Your Sales Today!</strong> Pin your store or product banner in this top carousel.</span>
+            </div>
+            <button type="button" class="os-promo-cta" onclick="openPromoteModal()">Book Slot</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="os-promo-controls">
+        <button type="button" class="os-promo-nav-btn" id="promo-prev-btn" aria-label="Previous promotion">‹</button>
+        <div class="os-promo-dots" id="promo-dots"></div>
+        <button type="button" class="os-promo-nav-btn" id="promo-next-btn" aria-label="Next promotion">›</button>
+        <button type="button" class="os-promote-here-btn" onclick="openPromoteModal()">+ Promote</button>
       </div>
     </div>
   </div>
 
-  <!-- STICKY HEADER -->
+  <!-- STICKY HEADER (SEARCH BAR PLACED DIRECTLY BELOW PROMOTION BAR) -->
   <header>
     <div class="header-main">
-      <a class="logo header-logo" href="#home" aria-label="Nepal Bazaar home">
-        NepalBazaar <span class="logo-badge">FREE</span>
-      </a>
-
       <div class="search-wrap">
         <div class="search">
           <button type="button" id="filter-toggle" class="nb-filter-toggle" aria-expanded="false" aria-controls="filter-panel">
@@ -7225,6 +7431,9 @@
       }));
 
       renderListings(allListings);
+      if (typeof renderPromoCarousel === "function") {
+        renderPromoCarousel();
+      }
     }
 
     /* ==========================================================================
@@ -9250,6 +9459,230 @@
         await loadListings();
       });
     }
+
+    /* ==========================================================================
+       TOP PROMOTION CAROUSEL CONTROLLER (SMOOTH SLIDING + USER PROMOTIONS)
+       ========================================================================== */
+    const PROMO_STORAGE_KEY = "nb_custom_top_promotions_v1";
+    let promoSlidesData = [];
+    let currentPromoIndex = 0;
+    let promoAutoTimer = null;
+
+    function getSavedCustomPromotions() {
+      try {
+        const raw = localStorage.getItem(PROMO_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveCustomPromotion(promoObj) {
+      const existing = getSavedCustomPromotions();
+      existing.unshift(promoObj);
+      localStorage.setItem(PROMO_STORAGE_KEY, JSON.stringify(existing.slice(0, 10)));
+    }
+
+    function buildPromoSlidesData() {
+      const custom = getSavedCustomPromotions();
+      const featuredFromListings = (allListings || []).slice(0, 4).map(ad => ({
+        badge: "Promoted",
+        title: ad.title,
+        tagline: `${money(ad.price)} • ${ad.location || "Nepal"}`,
+        cta: "View Deal",
+        listingId: ad.id,
+        image: Array.isArray(ad.image_urls) && ad.image_urls[0] ? ad.image_urls[0] : ""
+      }));
+
+      const fallbackSlides = [
+        {
+          badge: "Sponsored",
+          title: "Promote Your Product Here!",
+          tagline: "Showcase your product or shop at the very top of Nepal Bazaar.",
+          cta: "Promote Now →",
+          action: "promote"
+        },
+        {
+          badge: "Free Ads",
+          title: "Sell Anything Fast in Nepal",
+          tagline: "Zero commission across all 77 districts — post in 60 seconds.",
+          cta: "Post Free Ad",
+          action: "sell"
+        }
+      ];
+
+      promoSlidesData = [...custom, ...featuredFromListings];
+      if (!promoSlidesData.length) {
+        promoSlidesData = fallbackSlides;
+      }
+    }
+
+    function renderPromoCarousel() {
+      const track = $("promo-carousel-track");
+      const dotsWrap = $("promo-dots");
+      if (!track || !dotsWrap) return;
+
+      buildPromoSlidesData();
+      if (currentPromoIndex >= promoSlidesData.length) {
+        currentPromoIndex = 0;
+      }
+
+      track.innerHTML = "";
+      dotsWrap.innerHTML = "";
+
+      promoSlidesData.forEach((item, idx) => {
+        const slide = document.createElement("div");
+        slide.className = "os-promo-slide";
+
+        const info = document.createElement("div");
+        info.className = "os-promo-slide-info";
+
+        const tag = document.createElement("span");
+        tag.className = "os-promo-tag";
+        tag.textContent = item.badge || "Sponsored";
+        info.appendChild(tag);
+
+        if (item.image) {
+          const thumb = document.createElement("img");
+          thumb.className = "os-promo-thumb";
+          thumb.src = item.image;
+          thumb.alt = item.title || "Promotion";
+          info.appendChild(thumb);
+        }
+
+        const text = document.createElement("span");
+        text.className = "os-promo-text";
+        text.innerHTML = `<strong>${escapeHtml(item.title || "")}:</strong> ${escapeHtml(item.tagline || "")}`;
+        info.appendChild(text);
+
+        const cta = document.createElement("button");
+        cta.type = "button";
+        cta.className = "os-promo-cta";
+        cta.textContent = item.cta || "View Offer";
+        cta.addEventListener("click", () => {
+          if (item.listingId) {
+            const target = allListings.find(l => String(l.id) === String(item.listingId));
+            if (target) {
+              showProductDetails(target);
+              return;
+            }
+          }
+          if (item.action === "sell") {
+            openSell();
+          } else {
+            openPromoteModal();
+          }
+        });
+
+        slide.append(info, cta);
+        track.appendChild(slide);
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "os-promo-dot" + (idx === currentPromoIndex ? " active" : "");
+        dot.setAttribute("aria-label", `Promotion ${idx + 1}`);
+        dot.addEventListener("click", () => goToPromoSlide(idx));
+        dotsWrap.appendChild(dot);
+      });
+
+      updatePromoSlidePosition(false);
+      restartPromoAutoplay();
+    }
+
+    function updatePromoSlidePosition(animate = true) {
+      const track = $("promo-carousel-track");
+      if (!track) return;
+      track.style.transition = animate ? "transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1)" : "none";
+      track.style.transform = `translate3d(-${currentPromoIndex * 100}%, 0, 0)`;
+
+      document.querySelectorAll(".os-promo-dot").forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentPromoIndex);
+      });
+    }
+
+    function goToPromoSlide(index) {
+      const total = promoSlidesData.length;
+      if (!total) return;
+      currentPromoIndex = ((index % total) + total) % total;
+      updatePromoSlidePosition(true);
+      restartPromoAutoplay();
+    }
+
+    function restartPromoAutoplay() {
+      if (promoAutoTimer) clearInterval(promoAutoTimer);
+      if (promoSlidesData.length <= 1) return;
+      promoAutoTimer = setInterval(() => {
+        goToPromoSlide(currentPromoIndex + 1);
+      }, 4200);
+    }
+
+    $("promo-prev-btn")?.addEventListener("click", () => goToPromoSlide(currentPromoIndex - 1));
+    $("promo-next-btn")?.addEventListener("click", () => goToPromoSlide(currentPromoIndex + 1));
+
+    const promoViewport = $("promo-viewport");
+    if (promoViewport) {
+      let promoTouchStartX = 0;
+      promoViewport.addEventListener("mouseenter", () => {
+        if (promoAutoTimer) clearInterval(promoAutoTimer);
+      });
+      promoViewport.addEventListener("mouseleave", restartPromoAutoplay);
+      promoViewport.addEventListener("pointerdown", e => {
+        promoTouchStartX = e.clientX;
+      });
+      promoViewport.addEventListener("pointerup", e => {
+        const diff = e.clientX - promoTouchStartX;
+        if (Math.abs(diff) > 40) {
+          goToPromoSlide(diff < 0 ? currentPromoIndex + 1 : currentPromoIndex - 1);
+        }
+      });
+    }
+
+    function openPromoteModal() {
+      const select = $("promo-listing-select");
+      if (select) {
+        select.innerHTML = '<option value="">-- General Brand / Product Promotion --</option>';
+        (allListings || []).forEach(ad => {
+          const opt = document.createElement("option");
+          opt.value = ad.id;
+          opt.textContent = `${ad.title} (${money(ad.price)})`;
+          select.appendChild(opt);
+        });
+      }
+      $("promote-message").textContent = "";
+      showModal("promote-modal");
+    }
+
+    $("promote-form")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const badge = $("promo-badge-input").value.trim() || "Sponsored";
+      const title = $("promo-title-input").value.trim();
+      const tagline = $("promo-tagline-input").value.trim();
+      const cta = $("promo-cta-input").value.trim() || "View Offer";
+      const listingId = $("promo-listing-select").value || "";
+
+      if (!title || !tagline) return;
+
+      const linkedAd = listingId
+        ? (allListings || []).find(l => String(l.id) === String(listingId))
+        : null;
+
+      saveCustomPromotion({
+        badge,
+        title,
+        tagline,
+        cta,
+        listingId,
+        image: linkedAd?.image_urls?.[0] || ""
+      });
+
+      $("promote-form").reset();
+      hideModal("promote-modal");
+      currentPromoIndex = 0;
+      renderPromoCarousel();
+    });
+
+    renderPromoCarousel();
 
     init();
 
