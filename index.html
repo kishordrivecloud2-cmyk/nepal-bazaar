@@ -12,7 +12,8 @@
   <script>
     document.addEventListener("DOMContentLoaded", function enableSearchBarScrollBehavior() {
       const searchSection = document.querySelector(".promo-search-section");
-      if (!searchSection) return;
+      const searchBox = searchSection && searchSection.querySelector(".search");
+      if (!searchSection || !searchBox) return;
 
       let previousY = window.scrollY;
       let ticking = false;
@@ -22,10 +23,10 @@
         const currentY = window.scrollY;
         const movingUp = currentY < previousY - threshold;
         const movingDown = currentY > previousY + threshold;
-        const sectionTop = searchSection.getBoundingClientRect().top;
+        const searchBoxTop = searchBox.getBoundingClientRect().top;
 
-        // Stick to the top once the original search-bar position has passed above the viewport.
-        if (movingUp && sectionTop <= 0) {
+        // Stick exactly when the search box itself reaches the top edge while scrolling upward.
+        if (movingUp && searchBoxTop <= 1) {
           searchSection.classList.add("search-stuck");
         } else if (movingDown) {
           searchSection.classList.remove("search-stuck");
@@ -4459,7 +4460,7 @@
       right: 0;
       width: min(100% - 48px, 1540px);
       margin: 0 auto;
-      padding: 10px 0;
+      padding: 0;
       z-index: 999;
       animation: nbSearchDrop .18s ease-out;
     }
@@ -4473,7 +4474,7 @@
     @media (max-width: 700px) {
       .promo-search-section.search-stuck {
         width: calc(100% - 24px);
-        padding: 6px 0;
+        padding: 0;
       }
     }
     @media (prefers-reduced-motion: reduce) {
