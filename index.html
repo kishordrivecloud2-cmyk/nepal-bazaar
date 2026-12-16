@@ -3140,11 +3140,135 @@
     }
 
     body.product-route #spa-route-host { display: block; }
+    body.product-route .os-topbar,
+    body.product-route header,
+    body.product-route .os-cat-strip,
     body.product-route > .hero,
     body.product-route > #categories,
     body.product-route > #products,
     body.product-route > #sell-section,
     body.product-route > footer { display: none !important; }
+
+    body.product-route {
+      padding-top: 0;
+    }
+
+    /* Full-screen Gallery View Mode */
+    .nb-gallery-view-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(9, 13, 22, 0.96);
+      backdrop-filter: blur(6px);
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      user-select: none;
+    }
+
+    .nb-gallery-view-modal.open {
+      display: flex;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .nb-gv-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      gap: 12px;
+    }
+
+    .nb-gv-counter {
+      font-size: 14px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px 12px;
+      border-radius: 9999px;
+    }
+
+    .nb-gv-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nb-gv-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px 52px;
+      touch-action: pan-y;
+    }
+
+    .nb-gv-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .nb-gv-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nb-gv-nav.prev { left: 14px; }
+    .nb-gv-nav.next { right: 14px; }
+
+    .nb-gv-thumbs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      overflow-x: auto;
+      padding: 12px 16px max(16px, env(safe-area-inset-bottom));
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .nb-gv-thumb {
+      width: 58px;
+      height: 58px;
+      flex: 0 0 58px;
+      padding: 2px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .nb-gv-thumb.active {
+      border-color: #3b82f6;
+    }
+
+    .nb-gv-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px;
+    }
 
     .spa-product-page {
       width: 100%;
@@ -6062,6 +6186,140 @@
       }
     });
 
+    /* ==========================================================================
+       PRODUCT PICTURE GALLERY VIEW MODE
+       ========================================================================== */
+    let galleryViewerState = {
+      images: [],
+      title: "",
+      index: 0,
+      onIndexChange: null,
+      startX: 0
+    };
+
+    function ensureGalleryViewerModal() {
+      let modal = $("nb-gallery-view-modal");
+      if (modal) return modal;
+
+      modal = document.createElement("div");
+      modal.id = "nb-gallery-view-modal";
+      modal.className = "nb-gallery-view-modal";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-label", "Product photo gallery viewer");
+
+      modal.innerHTML = `
+        <div class="nb-gv-topbar">
+          <span class="nb-gv-counter" id="nb-gv-counter">1 / 1</span>
+          <button type="button" class="nb-gv-close" id="nb-gv-close" aria-label="Close gallery view">✕</button>
+        </div>
+        <div class="nb-gv-stage" id="nb-gv-stage">
+          <button type="button" class="nb-gv-nav prev" id="nb-gv-prev" aria-label="Previous photo">‹</button>
+          <img id="nb-gv-img" src="" alt="">
+          <button type="button" class="nb-gv-nav next" id="nb-gv-next" aria-label="Next photo">›</button>
+        </div>
+        <div class="nb-gv-thumbs" id="nb-gv-thumbs"></div>
+      `;
+
+      document.body.appendChild(modal);
+
+      const closeViewer = () => {
+        modal.classList.remove("open");
+      };
+
+      const stepViewer = delta => {
+        const total = galleryViewerState.images.length;
+        if (!total) return;
+        const nextIdx = ((galleryViewerState.index + delta) % total + total) % total;
+        renderGalleryViewer(nextIdx);
+        if (typeof galleryViewerState.onIndexChange === "function") {
+          galleryViewerState.onIndexChange(nextIdx);
+        }
+      };
+
+      $("nb-gv-close").addEventListener("click", closeViewer);
+      $("nb-gv-prev").addEventListener("click", e => {
+        e.stopPropagation();
+        stepViewer(-1);
+      });
+      $("nb-gv-next").addEventListener("click", e => {
+        e.stopPropagation();
+        stepViewer(1);
+      });
+
+      modal.addEventListener("click", e => {
+        if (e.target === modal || e.target === $("nb-gv-stage")) {
+          closeViewer();
+        }
+      });
+
+      const stage = $("nb-gv-stage");
+      stage.addEventListener("pointerdown", e => {
+        galleryViewerState.startX = e.clientX;
+      });
+      stage.addEventListener("pointerup", e => {
+        const diff = e.clientX - galleryViewerState.startX;
+        if (Math.abs(diff) > 45) {
+          stepViewer(diff < 0 ? 1 : -1);
+        }
+      });
+
+      document.addEventListener("keydown", e => {
+        if (!modal.classList.contains("open")) return;
+        if (e.key === "Escape") closeViewer();
+        else if (e.key === "ArrowLeft") stepViewer(-1);
+        else if (e.key === "ArrowRight") stepViewer(1);
+      });
+
+      return modal;
+    }
+
+    function renderGalleryViewer(index) {
+      const { images, title } = galleryViewerState;
+      if (!images.length) return;
+      galleryViewerState.index = index;
+
+      $("nb-gv-counter").textContent = `${index + 1} / ${images.length}`;
+      const mainImg = $("nb-gv-img");
+      mainImg.src = images[index];
+      mainImg.alt = `${title} - photo ${index + 1}`;
+
+      const thumbsWrap = $("nb-gv-thumbs");
+      thumbsWrap.innerHTML = "";
+      const showNav = images.length > 1;
+      $("nb-gv-prev").style.display = showNav ? "inline-flex" : "none";
+      $("nb-gv-next").style.display = showNav ? "inline-flex" : "none";
+
+      images.forEach((url, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nb-gv-thumb" + (idx === index ? " active" : "");
+        btn.setAttribute("aria-label", `View photo ${idx + 1}`);
+        btn.innerHTML = `<img src="${escapeHtml(url)}" alt="">`;
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          renderGalleryViewer(idx);
+          if (typeof galleryViewerState.onIndexChange === "function") {
+            galleryViewerState.onIndexChange(idx);
+          }
+        });
+        thumbsWrap.appendChild(btn);
+      });
+    }
+
+    function openProductGalleryView(images, title, startIndex = 0, onIndexChange = null) {
+      ensureGalleryViewerModal();
+      galleryViewerState = {
+        images,
+        title,
+        index: startIndex,
+        onIndexChange,
+        startX: 0
+      };
+      renderGalleryViewer(startIndex);
+      $("nb-gallery-view-modal").classList.add("open");
+    }
+
     async function showProductDetails(item, options = {}) {
       if (!item) return;
       if (routeCloseTimer) {
@@ -6133,6 +6391,17 @@
         img.alt = `${item.title} - photo ${idx + 1}`;
         img.loading = idx === 0 ? "eager" : "lazy";
         slide.appendChild(img);
+
+        let slideTapStartX = 0;
+        slide.addEventListener("pointerdown", e => {
+          slideTapStartX = e.clientX;
+        });
+        slide.addEventListener("click", e => {
+          if (Math.abs(e.clientX - slideTapStartX) < 8) {
+            openProductGalleryView(images, item.title, activeSlideIndex, nextIdx => goToSlide(nextIdx));
+          }
+        });
+
         track.appendChild(slide);
       });
 
