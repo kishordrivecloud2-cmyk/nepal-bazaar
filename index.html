@@ -9,6 +9,48 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  <script>
+    (function enableSearchBarScrollBehavior() {
+      const searchSection = document.querySelector(".promo-search-section");
+      if (!searchSection) return;
+
+      let previousY = window.scrollY;
+      let ticking = false;
+      const threshold = 5;
+
+      function updateSearchPosition() {
+        const currentY = window.scrollY;
+        const movingUp = currentY < previousY - threshold;
+        const movingDown = currentY > previousY + threshold;
+        const sectionTop = searchSection.getBoundingClientRect().top;
+
+        // Pin the search bar when the user scrolls back up past its original position.
+        // Scrolling down removes the pin so the bar returns to its place under the banner.
+        if (movingUp && sectionTop <= 0) {
+          searchSection.classList.add("search-stuck");
+        } else if (movingDown) {
+          searchSection.classList.remove("search-stuck");
+        }
+
+        if (currentY <= 2) searchSection.classList.remove("search-stuck");
+        previousY = currentY;
+        ticking = false;
+      }
+
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateSearchPosition);
+          ticking = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        if (window.scrollY <= 2) searchSection.classList.remove("search-stuck");
+      }, { passive: true });
+    })();
+  </script>
+
+
 
 
   <script>
@@ -4409,6 +4451,36 @@
     @media (prefers-reduced-motion: reduce) {
       #promo-search-slot #search::placeholder { transition: none; }
     }
+
+    /* SEARCH BAR: STICKS TO TOP WHILE SCROLLING UP, RETURNS ON SCROLL DOWN */
+    .promo-search-section.search-stuck {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: min(100% - 48px, 1540px);
+      margin: 0 auto;
+      padding: 10px 0;
+      z-index: 999;
+      animation: nbSearchDrop .18s ease-out;
+    }
+    .promo-search-section.search-stuck .search {
+      box-shadow: 0 8px 26px rgba(20, 35, 65, .18);
+    }
+    @keyframes nbSearchDrop {
+      from { transform: translateY(-12px); opacity: .85; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @media (max-width: 700px) {
+      .promo-search-section.search-stuck {
+        width: calc(100% - 24px);
+        padding: 6px 0;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .promo-search-section.search-stuck { animation: none; }
+    }
+
 
   </style>
 </head>
