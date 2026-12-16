@@ -10,13 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <script>
-    (function enableSearchBarScrollBehavior() {
+    document.addEventListener("DOMContentLoaded", function enableSearchBarScrollBehavior() {
       const searchSection = document.querySelector(".promo-search-section");
       if (!searchSection) return;
 
       let previousY = window.scrollY;
       let ticking = false;
-      const threshold = 5;
+      const threshold = 3;
 
       function updateSearchPosition() {
         const currentY = window.scrollY;
@@ -24,8 +24,7 @@
         const movingDown = currentY > previousY + threshold;
         const sectionTop = searchSection.getBoundingClientRect().top;
 
-        // Pin the search bar when the user scrolls back up past its original position.
-        // Scrolling down removes the pin so the bar returns to its place under the banner.
+        // Stick to the top once the original search-bar position has passed above the viewport.
         if (movingUp && sectionTop <= 0) {
           searchSection.classList.add("search-stuck");
         } else if (movingDown) {
@@ -37,17 +36,17 @@
         ticking = false;
       }
 
-      window.addEventListener("scroll", () => {
+      window.addEventListener("scroll", function () {
         if (!ticking) {
           window.requestAnimationFrame(updateSearchPosition);
           ticking = true;
         }
       }, { passive: true });
 
-      window.addEventListener("resize", () => {
+      window.addEventListener("resize", function () {
         if (window.scrollY <= 2) searchSection.classList.remove("search-stuck");
       }, { passive: true });
-    })();
+    });
   </script>
 
 
