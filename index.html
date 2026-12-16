@@ -4255,7 +4255,7 @@
       position: relative;
     }
     #promo-search-slot .search {
-      height: 64px;
+      height: 58px;
       display: flex;
       align-items: center;
       gap: 0;
@@ -4317,9 +4317,9 @@
     }
     #promo-search-slot .search-icon {
       align-self: center;
-      flex: 0 0 66px;
-      width: 66px;
-      height: 66px;
+      flex: 0 0 58px;
+      width: 58px;
+      height: 58px;
       margin-left: 10px;
       border: 0;
       border-radius: 50%;
@@ -4336,8 +4336,8 @@
       height: 21px;
       border: 3px solid #fff;
       border-radius: 50%;
-      left: 20px;
-      top: 17px;
+      left: 17px;
+      top: 14px;
     }
     #promo-search-slot .search-icon::after {
       content: "";
@@ -4347,8 +4347,8 @@
       border-radius: 3px;
       background: #fff;
       transform: rotate(48deg);
-      left: 40px;
-      top: 42px;
+      left: 35px;
+      top: 36px;
     }
     #promo-search-slot .search-results {
       top: calc(100% + 10px);
@@ -4371,7 +4371,7 @@
         margin: 10px auto 18px;
       }
       #promo-search-slot .search {
-        height: 54px;
+        height: 50px;
         padding: 5px 6px 5px 10px;
       }
       #promo-search-slot .search::before {
@@ -4390,22 +4390,22 @@
         font-size: 29px;
       }
       #promo-search-slot .search-icon {
-        flex-basis: 44px;
-        width: 44px;
-        height: 44px;
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
         margin-left: 5px;
       }
       #promo-search-slot .search-icon::before {
         width: 17px;
         height: 17px;
-        left: 12px;
-        top: 10px;
+        left: 10px;
+        top: 8px;
         border-width: 2.5px;
       }
       #promo-search-slot .search-icon::after {
         width: 10px;
-        left: 27px;
-        top: 28px;
+        left: 24px;
+        top: 25px;
         height: 2.5px;
       }
     }
@@ -4424,6 +4424,11 @@
     }
     .promo-search-section .search {
       box-shadow: 0 8px 26px rgba(20, 35, 65, .18);
+    }
+
+    /* SEARCH BAR IS ONLY SHOWN ON THE HOME FEED, NOT PRODUCT DETAIL ROUTES */
+    body.product-route .promo-search-section {
+      display: none !important;
     }
 
 
