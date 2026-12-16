@@ -5750,6 +5750,13 @@
       $(id).classList.remove("open");
     }
 
+    // Consistent result popup for form submissions. The related section closes
+    // only after the user acknowledges the result.
+    function showSubmitResult(message, modalId) {
+      window.alert(message);
+      if (modalId) hideModal(modalId);
+    }
+
     /* PAGE LOADING EFFECT */
     function showPageLoader() {
       $("page-loader").classList.add("show");
@@ -6034,7 +6041,8 @@
         if(error) throw error;
         $("seller-promo-status").textContent="Request submitted. The admin will review your payment and banner.";
         $("seller-promo-form").reset();
-      } catch(err) { $("seller-promo-status").textContent="Could not submit: "+err.message; }
+        showSubmitResult("Promotion request submitted successfully. The admin will review your payment and banner.", "seller-promo-modal");
+      } catch(err) { $("seller-promo-status").textContent="Could not submit: "+err.message; showSubmitResult("Promotion request failed: "+err.message, "seller-promo-modal"); }
       finally { submit.disabled=false; submit.textContent="Submit Promotion Request"; }
     });
     async function loadAdminAdSettings() {
@@ -6062,7 +6070,7 @@
       });
     }
     $("admin-ads-button")?.addEventListener("click",async()=>{if(!(await isSiteAdmin()))return alert("Admin access required.");showModal("admin-ads-modal");await loadAdminAdSettings();await loadAdminAdRequests();});
-    $("admin-ads-save")?.addEventListener("click",async()=>{if(!(await isSiteAdmin()))return alert("Admin access required.");const {error}=await db.from("advertisement_settings").upsert({id:1,seller_ads_enabled:$("admin-ads-enabled").checked,price_npr:Number($("admin-ads-price").value),duration_days:Number($("admin-ads-days").value),payment_instructions:$("admin-ads-instructions").value.trim(),updated_at:new Date().toISOString()});$("admin-ads-settings-status").textContent=error?error.message:"Settings saved.";});
+    $("admin-ads-save")?.addEventListener("click",async()=>{if(!(await isSiteAdmin()))return alert("Admin access required.");const {error}=await db.from("advertisement_settings").upsert({id:1,seller_ads_enabled:$("admin-ads-enabled").checked,price_npr:Number($("admin-ads-price").value),duration_days:Number($("admin-ads-days").value),payment_instructions:$("admin-ads-instructions").value.trim(),updated_at:new Date().toISOString()});$("admin-ads-settings-status").textContent=error?error.message:"Settings saved.";showSubmitResult(error?"Saving advertisement settings failed: "+error.message:"Advertisement settings saved successfully.","admin-ads-modal");});
 
 
     // Paid seller promotions: settings and requests are protected by Supabase RLS.
@@ -6105,7 +6113,8 @@
         if(error) throw error;
         $("seller-promo-status").textContent="Request submitted. The admin will review your payment and banner.";
         $("seller-promo-form").reset();
-      } catch(err) { $("seller-promo-status").textContent="Could not submit: "+err.message; }
+        showSubmitResult("Promotion request submitted successfully. The admin will review your payment and banner.", "seller-promo-modal");
+      } catch(err) { $("seller-promo-status").textContent="Could not submit: "+err.message; showSubmitResult("Promotion request failed: "+err.message, "seller-promo-modal"); }
       finally { submit.disabled=false; submit.textContent="Submit Promotion Request"; }
     });
     async function loadAdminAdSettings() {
@@ -6138,7 +6147,7 @@
       });
     }
     $("admin-ads-button")?.addEventListener("click",async()=>{if(!(await isSiteAdmin()))return alert("Admin access required.");showModal("admin-ads-modal");await loadAdminAdSettings();await loadAdminAdRequests();});
-    $("admin-ads-save")?.addEventListener("click",async()=>{if(!(await isSiteAdmin()))return alert("Admin access required.");const {error}=await db.from("advertisement_settings").upsert({id:1,seller_ads_enabled:$("admin-ads-enabled").checked,price_npr:Number($("admin-ads-price").value),duration_days:Number($("admin-ads-days").value),payment_instructions:$("admin-ads-instructions").value.trim(),updated_at:new Date().toISOString()});$("admin-ads-settings-status").textContent=error?error.message:"Settings saved.";});
+    $("admin-ads-save")?.addEventListener("click",async()=>{if(!(await isSiteAdmin()))return alert("Admin access required.");const {error}=await db.from("advertisement_settings").upsert({id:1,seller_ads_enabled:$("admin-ads-enabled").checked,price_npr:Number($("admin-ads-price").value),duration_days:Number($("admin-ads-days").value),payment_instructions:$("admin-ads-instructions").value.trim(),updated_at:new Date().toISOString()});$("admin-ads-settings-status").textContent=error?error.message:"Settings saved.";showSubmitResult(error?"Saving advertisement settings failed: "+error.message:"Advertisement settings saved successfully.","admin-ads-modal");});
 
 
     function updateAccount() {
@@ -6400,6 +6409,7 @@
         $("edit-profile-message").textContent = error.message;
         button.disabled = false;
         button.textContent = "Save Changes";
+        showSubmitResult("Profile update failed: " + error.message, "edit-profile-modal");
         return;
       }
 
@@ -6435,7 +6445,7 @@
       button.disabled = false;
       button.textContent = "Save Changes";
 
-      hideModal("edit-profile-modal");
+      showSubmitResult("Profile updated successfully.", "edit-profile-modal");
       await openProfile();
     });
 
@@ -6513,12 +6523,13 @@
           if (data.session) {
             currentUser = data.user;
             updateAccount();
-            hideModal("auth-modal");
             await setupGlobalMessagesWatcher();
             await loadFavorites();
             await loadListings();
+            showSubmitResult("Registration successful. Your account is ready.", "auth-modal");
           } else {
             setMessage("auth-message", "Account created. Please check your email to confirm.", false);
+            showSubmitResult("Registration successful. Please check your email to confirm your account.", "auth-modal");
           }
         } else {
           const { data, error } = await db.auth.signInWithPassword({
@@ -6530,13 +6541,14 @@
 
           currentUser = data.user;
           updateAccount();
-          hideModal("auth-modal");
           await setupGlobalMessagesWatcher();
           await loadFavorites();
           await loadListings();
+          showSubmitResult("Login successful.", "auth-modal");
         }
       } catch (error) {
         setMessage("auth-message", error.message);
+        showSubmitResult((signupMode ? "Registration" : "Login") + " failed: " + error.message, "auth-modal");
       } finally {
         button.disabled = false;
         button.textContent = signupMode ? "Register Free" : "Login";
@@ -7512,9 +7524,11 @@
           formMessage.textContent = "Review saved!";
           await loadReviews();
           submit.textContent = "Update Review";
+          showSubmitResult("Review submitted successfully.", null);
         } catch (error) {
           formMessage.style.color = "#dc2626";
           formMessage.textContent = "Review error: " + error.message;
+          showSubmitResult("Review submission failed: " + error.message, null);
         } finally {
           submit.disabled = false;
         }
@@ -9350,10 +9364,11 @@
         if (error) throw error;
 
         editingListing = null;
-        hideModal("edit-modal");
+        showSubmitResult("Product updated successfully.", "edit-modal");
         await loadListings();
       } catch (error) {
         setMessage("edit-message", error.message);
+        showSubmitResult("Product update failed: " + error.message, "edit-modal");
       } finally {
         button.disabled = false;
         button.textContent = "Save Changes";
@@ -9403,10 +9418,11 @@
         selectedListingPhotos = [];
         syncListingInputFiles();
         renderListingPhotoPreviews();
-        hideModal("sell-modal");
+        showSubmitResult("Your product was posted successfully.", "sell-modal");
         await loadListings();
       } catch (error) {
         setMessage("listing-message", error.message);
+        showSubmitResult("Product posting failed: " + error.message, "sell-modal");
       } finally {
         button.disabled = false;
         button.textContent = "Publish Free Ad";
