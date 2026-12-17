@@ -2500,11 +2500,14 @@
     }
     .gem-inbox-action-btn {
       position:relative; display:inline-flex; align-items:center; justify-content:center; gap:5px;
-      min-height:34px; padding:0 9px; border:1px solid var(--border); border-radius:10px;
-      background:var(--surface-alt); color:var(--ink); font-size:12px; font-weight:750;
+      min-height:38px; min-width:38px; padding:0 9px; border:1px solid var(--border); border-radius:10px;
+      background:var(--surface-alt); color:#111111; font-size:12px; font-weight:750;
+      box-shadow:none !important; filter:none !important;
       cursor:pointer; transition:background .16s ease,border-color .16s ease,transform .16s ease;
     }
-    .gem-inbox-action-btn > span:first-child { font-size:17px; line-height:1; }
+    .gem-inbox-action-btn > span:first-child { display:inline-flex; align-items:center; justify-content:center; font-size:17px; line-height:1; color:#111111; }
+    .gem-inbox-action-btn svg { width:19px; height:19px; display:block; stroke:#111111; }
+    .gem-inbox-action-btn .gem-inbox-action-badge { color:#fff; }
     .gem-inbox-action-btn:hover { background:var(--surface); border-color:var(--border-strong); }
     .gem-inbox-action-btn:active { transform:scale(.97); }
     .gem-inbox-action-badge {
@@ -2558,12 +2561,13 @@
       gap: 5px;
     }
     .gem-thread-item {
-      min-height: 82px;
-      padding: 11px 10px;
-      gap: 11px;
+      min-height: 104px;
+      padding: 14px 12px;
+      gap: 12px;
       border: 1px solid transparent;
       border-radius: 14px;
       background: var(--surface);
+      box-shadow: 0 3px 7px -5px rgba(15,23,42,.34);
     }
     .gem-thread-item:hover {
       background: rgba(201,31,50,.045);
@@ -2594,14 +2598,14 @@
     .gem-thread-product-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       min-width: 0;
-      margin-top: 3px;
+      margin-top: 8px;
     }
     .gem-thread-product-thumb {
-      width: 23px;
-      height: 23px;
-      min-width: 23px;
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
       object-fit: cover;
       border-radius: 5px;
       background: var(--surface-alt);
@@ -5199,13 +5203,13 @@
           <div class="gem-inbox-actions">
             <span id="chat-inbox-unread-badge" class="gem-inbox-unread-badge" hidden>0</span>
             <button type="button" class="gem-inbox-action-btn" id="chat-call-btn" title="Call this contact" aria-label="Call this contact">
-              <span aria-hidden="true">☎</span>
+              <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.8c0-.9.7-1.6 1.6-1.6h2.2c.7 0 1.3.5 1.5 1.2l.8 3.1c.2.7-.1 1.4-.7 1.8l-1.5 1.1a14.2 14.2 0 0 0 5.5 5.5l1.1-1.5c.4-.6 1.1-.9 1.8-.7l3.1.8c.7.2 1.2.8 1.2 1.5v2.2c0 .9-.7 1.6-1.6 1.6C11.2 20.3 3.7 12.8 5 4.8Z"/></svg></span>
             </button>
             <button type="button" class="gem-inbox-action-btn gem-inbox-notif-btn" id="chat-notif-btn" title="Notifications" aria-label="Notifications" aria-expanded="false" aria-controls="notif-dropdown">
-              <span aria-hidden="true">🔔</span><span id="chat-notif-badge" class="gem-inbox-action-badge" hidden>0</span>
+              <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span id="chat-notif-badge" class="gem-inbox-action-badge" hidden>0</span>
             </button>
             <button type="button" class="gem-inbox-action-btn" id="chat-settings-btn" title="Manage conversations" aria-label="Manage conversations" aria-pressed="false">
-              <span aria-hidden="true">⚙</span>
+              <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.9-1.8 3.1-2.2-.5a8 8 0 0 1-1.7 1l-.7 2.1h-3.6l-.7-2.1a8 8 0 0 1-1.7-1l-2.2.5-1.8-3.1 1.1-1.9A8 8 0 0 1 5 13l-2-.9v-3.6l2-.9a8 8 0 0 1 .9-1.7L4.8 4l1.8-3.1 2.2.5a8 8 0 0 1 1.7-1l.7-2.1h3.6l.7 2.1a8 8 0 0 1 1.7 1l2.2-.5L21.2 4l-1.1 1.9A8 8 0 0 1 21 7.6l2 .9v3.6l-2 .9a8 8 0 0 1-.9 2Z" transform="translate(-1.5 1) scale(.96)"/></svg></span>
             </button>
           </div>
         </div>
@@ -8677,9 +8681,10 @@
 
         const timeEl = document.createElement("span");
         timeEl.className = "gem-thread-time";
-        timeEl.textContent = latestMessage?.created_at
-          ? formatChatTime(latestMessage.created_at)
-          : (convo.created_at ? formatChatTime(convo.created_at) : "");
+        const threadDate = latestMessage?.created_at || convo.created_at;
+        timeEl.textContent = threadDate
+          ? new Date(threadDate).toLocaleDateString(undefined, { day: "numeric", month: "short" })
+          : "";
         const starEl = document.createElement("span");
         starEl.className = "gem-thread-star" + (isImportant ? " is-important" : "");
         starEl.textContent = isImportant ? "★" : "☆";
@@ -8705,27 +8710,12 @@
         });
         top.append(nameEl, timeEl, starEl);
 
-        const productRow = document.createElement("div");
-        productRow.className = "gem-thread-product-row";
-        if (listing && Array.isArray(listing.image_urls) && listing.image_urls[0]) {
-          const productThumb = document.createElement("img");
-          productThumb.className = "gem-thread-product-thumb";
-          productThumb.src = listing.image_urls[0];
-          productThumb.alt = "";
-          productRow.appendChild(productThumb);
-        }
-
-        const listingEl = document.createElement("div");
-        listingEl.className = "gem-thread-listing";
-        listingEl.textContent = listing ? `${listing.title} · ${money(listing.price)}` : "Marketplace Inquiry";
-        productRow.appendChild(listingEl);
-
         const previewRow = document.createElement("div");
         previewRow.className = "gem-thread-preview-row";
         const previewEl = document.createElement("div");
         previewEl.className = "gem-thread-preview";
         if (!latestMessage) previewEl.textContent = "Start a conversation";
-        else if (latestMessage.body) previewEl.textContent = (latestMessage.sender_id === currentUser.id ? "You: " : "") + latestMessage.body;
+        else if (latestMessage.body) previewEl.textContent = latestMessage.body;
         else if (latestMessage.attachment_url) previewEl.textContent = "📎 Photo or attachment";
         else previewEl.textContent = "New message";
 
@@ -8735,7 +8725,21 @@
         unreadEl.hidden = unreadCount <= 0;
         previewRow.append(previewEl, unreadEl);
 
-        meta.append(top, productRow, previewRow);
+        const productRow = document.createElement("div");
+        productRow.className = "gem-thread-product-row";
+        if (listing && Array.isArray(listing.image_urls) && listing.image_urls[0]) {
+          const productThumb = document.createElement("img");
+          productThumb.className = "gem-thread-product-thumb";
+          productThumb.src = listing.image_urls[0];
+          productThumb.alt = listing.title || "Product image";
+          productRow.appendChild(productThumb);
+        }
+        const listingEl = document.createElement("div");
+        listingEl.className = "gem-thread-listing";
+        listingEl.textContent = listing ? listing.title : "Marketplace Inquiry";
+        productRow.appendChild(listingEl);
+
+        meta.append(top, previewRow, productRow);
         btn.append(avatar, meta);
         const selectRow = document.createElement("div");
         selectRow.className = "gem-thread-select-row";
