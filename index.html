@@ -262,10 +262,6 @@
       background: #161b22;
     }
 
-    html[data-theme="dark"] .gem-header {
-      border-bottom-color: var(--border);
-    }
-
     html[data-theme="dark"] .gem-icon-btn,
     html[data-theme="dark"] .gem-attach-btn {
       color: var(--ink-secondary);
@@ -2497,6 +2493,39 @@
       box-shadow: 0 2px 7px rgba(201,31,50,.22);
     }
     .gem-inbox-unread-badge[hidden] { display: none !important; }
+    .gem-inbox-toolbar {
+      display:flex; align-items:center; justify-content:flex-end; gap:7px;
+      padding:0 14px 11px; border-bottom:1px solid var(--border);
+      background:var(--surface); flex-wrap:wrap;
+    }
+    .gem-inbox-action-btn {
+      position:relative; display:inline-flex; align-items:center; justify-content:center; gap:5px;
+      min-height:34px; padding:0 9px; border:1px solid var(--border); border-radius:10px;
+      background:var(--surface-alt); color:var(--ink); font-size:12px; font-weight:750;
+      cursor:pointer; transition:background .16s ease,border-color .16s ease,transform .16s ease;
+    }
+    .gem-inbox-action-btn > span:first-child { font-size:17px; line-height:1; }
+    .gem-inbox-action-btn:hover { background:var(--surface); border-color:var(--border-strong); }
+    .gem-inbox-action-btn:active { transform:scale(.97); }
+    .gem-inbox-action-badge {
+      min-width:16px; height:16px; padding:0 4px; border-radius:999px;
+      display:inline-flex; align-items:center; justify-content:center;
+      background:#c91f32; color:#fff; font-size:10px; font-weight:800;
+    }
+    .gem-inbox-action-badge[hidden] { display:none !important; }
+    .gem-inbox-delete-btn {
+      min-height:34px; padding:0 11px; border:0; border-radius:10px;
+      background:#c91f32; color:#fff; font-size:11.5px; font-weight:800; cursor:pointer;
+    }
+    .gem-inbox-delete-btn:disabled { opacity:.45; cursor:not-allowed; }
+    .gem-thread-select-row { display:flex; align-items:center; gap:7px; min-width:0; }
+    .gem-thread-select-check { width:19px; height:19px; flex:0 0 19px; accent-color:#c91f32; cursor:pointer; }
+    .gem-thread-select-row .gem-thread-item { flex:1; min-width:0; }
+    .gem-msg-delete-btn {
+      display:inline-flex; align-items:center; border:0; background:transparent; color:var(--muted);
+      padding:3px 5px; margin-left:7px; border-radius:6px; font-size:10px; font-weight:700; cursor:pointer;
+    }
+    .gem-msg-delete-btn:hover { color:#c91f32; background:rgba(201,31,50,.08); }
     .gem-search-box { padding: 13px 14px 10px; }
     .gem-search-input {
       height: 43px;
@@ -2635,24 +2664,6 @@
       min-width: 0;
       background: #ffffff;
       position: relative;
-    }
-
-    .gem-header {
-      height: 64px;
-      padding: 0 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid #f0f4f9;
-      flex-shrink: 0;
-    }
-
-    .gem-header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
     }
 
     .gem-icon-btn {
@@ -4462,6 +4473,9 @@
     }
 
     @media (max-width: 380px) {
+      .gem-inbox-toolbar { justify-content:space-between; gap:5px; }
+      .gem-inbox-action-btn { flex:1; padding:0 5px; font-size:11px; }
+      .gem-inbox-action-label { font-size:10.5px; }
       .nb-filter-grid {
         grid-template-columns: 1fr;
       }
@@ -5167,6 +5181,18 @@
             <button type="button" class="gem-icon-btn" id="chat-close-sidebar" title="Close">✕</button>
           </div>
         </div>
+        <div class="gem-inbox-toolbar" role="toolbar" aria-label="Message actions">
+          <button type="button" class="gem-inbox-action-btn" id="chat-call-btn" title="Call this contact" aria-label="Call this contact">
+            <span aria-hidden="true">☎</span><span class="gem-inbox-action-label">Call</span>
+          </button>
+          <button type="button" class="gem-inbox-action-btn gem-inbox-notif-btn" id="chat-notif-btn" title="Notifications" aria-label="Notifications" aria-expanded="false" aria-controls="notif-dropdown">
+            <span aria-hidden="true">🔔</span><span class="gem-inbox-action-label">Notifications</span><span id="chat-notif-badge" class="gem-inbox-action-badge" hidden>0</span>
+          </button>
+          <button type="button" class="gem-inbox-action-btn" id="chat-settings-btn" title="Manage conversations" aria-label="Manage conversations" aria-pressed="false">
+            <span aria-hidden="true">⚙</span><span class="gem-inbox-action-label">Settings</span>
+          </button>
+          <button type="button" class="gem-inbox-delete-btn" id="chat-delete-selected-btn" hidden disabled>Delete Selected</button>
+        </div>
         <div class="gem-search-box">
           <input type="text" id="gem-thread-search" class="gem-search-input" placeholder="Search conversations...">
         </div>
@@ -5184,19 +5210,6 @@
       </aside>
 
       <section class="gem-main">
-        <header class="gem-header">
-          <div class="gem-header-left">
-            <button type="button" class="gem-icon-btn" id="gem-back-btn" title="All Chats">←</button>
-            <div class="gem-active-user" id="chat-heading">
-              <div>
-                <div class="gem-active-title">Messages</div>
-                <div class="gem-active-sub">Select a conversation to start chatting</div>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="gem-icon-btn" id="chat-close" title="Close Chat">✕</button>
-        </header>
-
         <div class="gem-product-context-bar" id="gem-product-context-bar" hidden>
           <div class="gem-product-context-info">
             <img id="gem-product-context-img" class="gem-product-context-thumb" src="" alt="">
@@ -8119,6 +8132,11 @@
         setMessage("auth-message", "Please log in to open your messages.");
         return;
       }
+      const chatModal = $("chat-modal");
+      if (!chatModal.classList.contains("open")) {
+        history.pushState({ ...(history.state || {}), nbChatModal: true }, "", window.location.href);
+        window.__nbChatHistoryOpen = true;
+      }
       showModal("chat-modal");
       $("gem-sidebar").classList.remove("hidden-mobile");
       refreshUnreadChatCount();
@@ -8131,21 +8149,150 @@
       openChat();
     };
 
-    function closeChatModal() {
+    function closeChatModal(options = {}) {
+      if (window.__nbChatHistoryOpen) {
+        window.__nbChatHistoryOpen = false;
+        if (!options.fromPopState) history.back();
+      }
       hideModal("chat-modal");
       $("gem-ai-drawer").hidden = true;
       $("gem-ai-toggle").classList.remove("active");
+      if ($("notif-dropdown") && !$("notif-dropdown").hidden) toggleNotifDropdown(false);
+      const notifPanel = $("notif-dropdown");
+      if (notifPanel) { notifPanel.style.zIndex = ""; notifPanel.style.top = ""; }
     }
 
-    $("chat-close").onclick = closeChatModal;
-    $("chat-close-sidebar").onclick = closeChatModal;
-
-    $("gem-back-btn").onclick = () => {
-      $("gem-sidebar").classList.remove("hidden-mobile");
-      $("gem-ai-drawer").hidden = true;
-    };
+    $("chat-close-sidebar").onclick = () => closeChatModal();
+    window.addEventListener("popstate", () => {
+      if (window.__nbChatHistoryOpen) closeChatModal({ fromPopState: true });
+    });
 
     let currentChatFilter = "all";
+    let chatSelectionMode = false;
+    const selectedChatIds = new Set();
+
+    function getChatLocalIds(kind) {
+      if (!currentUser?.id) return [];
+      try {
+        const parsed = JSON.parse(localStorage.getItem(`nb_chat_hidden_${kind}_${currentUser.id}`) || "[]");
+        return Array.isArray(parsed) ? parsed.map(String) : [];
+      } catch (_) { return []; }
+    }
+    function setChatLocalIds(kind, ids) {
+      if (!currentUser?.id) return;
+      localStorage.setItem(`nb_chat_hidden_${kind}_${currentUser.id}`, JSON.stringify([...new Set(ids.map(String))]));
+    }
+    function isChatMessageHiddenForMe(messageId) {
+      return getChatLocalIds("messages").includes(String(messageId));
+    }
+    function hideChatMessageForMe(messageId) {
+      const ids = getChatLocalIds("messages");
+      if (!ids.includes(String(messageId))) ids.push(String(messageId));
+      setChatLocalIds("messages", ids);
+    }
+    function setChatSelectionMode(enabled) {
+      chatSelectionMode = Boolean(enabled);
+      selectedChatIds.clear();
+      const settingsBtn = $("chat-settings-btn");
+      const deleteBtn = $("chat-delete-selected-btn");
+      if (settingsBtn) {
+        settingsBtn.setAttribute("aria-pressed", String(chatSelectionMode));
+        settingsBtn.innerHTML = chatSelectionMode
+          ? '<span aria-hidden="true">✓</span><span class="gem-inbox-action-label">Done</span>'
+          : '<span aria-hidden="true">⚙</span><span class="gem-inbox-action-label">Settings</span>';
+        settingsBtn.title = chatSelectionMode ? "Finish managing conversations" : "Manage conversations";
+      }
+      if (deleteBtn) {
+        deleteBtn.hidden = !chatSelectionMode;
+        deleteBtn.disabled = true;
+        deleteBtn.textContent = "Delete Selected";
+      }
+      loadChatThreads();
+    }
+    function updateChatSelectionUI() {
+      const deleteBtn = $("chat-delete-selected-btn");
+      if (deleteBtn) {
+        deleteBtn.disabled = selectedChatIds.size === 0;
+        deleteBtn.textContent = selectedChatIds.size ? `Delete Selected (${selectedChatIds.size})` : "Delete Selected";
+      }
+      document.querySelectorAll(".gem-thread-select-check").forEach(check => {
+        check.hidden = !chatSelectionMode;
+        check.checked = selectedChatIds.has(String(check.dataset.conversationId));
+      });
+    }
+    $("chat-settings-btn")?.addEventListener("click", () => setChatSelectionMode(!chatSelectionMode));
+
+    $("chat-delete-selected-btn")?.addEventListener("click", () => {
+      if (!selectedChatIds.size || !currentUser) return;
+      const count = selectedChatIds.size;
+      if (!confirm(`Delete ${count} selected conversation${count === 1 ? "" : "s"} from your side only? The other participants will keep their conversations.`)) return;
+      const hidden = getChatLocalIds("conversations");
+      setChatLocalIds("conversations", [...hidden, ...selectedChatIds]);
+      const removedCurrent = selectedChatIds.has(String(currentConversationId));
+      selectedChatIds.clear();
+      chatSelectionMode = false;
+      const settingsBtn = $("chat-settings-btn");
+      if (settingsBtn) {
+        settingsBtn.setAttribute("aria-pressed", "false");
+        settingsBtn.innerHTML = '<span aria-hidden="true">⚙</span><span class="gem-inbox-action-label">Settings</span>';
+      }
+      const deleteBtn = $("chat-delete-selected-btn");
+      if (deleteBtn) { deleteBtn.hidden = true; deleteBtn.disabled = true; }
+      if (removedCurrent) {
+        currentConversationId = null;
+        activeOtherUser = null;
+        activeChatListing = null;
+        if (chatSubscription && db) { db.removeChannel(chatSubscription); chatSubscription = null; }
+        $("gem-sidebar").classList.remove("hidden-mobile");
+        $("gem-chips").style.display = "none";
+        $("gem-composer-wrap").style.display = "none";
+        $("chat-body").innerHTML = `<div class="gem-welcome"><div class="gem-welcome-title">✦ Welcome to Bazaar Chat</div><p class="gem-welcome-sub">Select a conversation from the left to start chatting.</p></div>`;
+        syncChatProductContextBar(null);
+      }
+      loadChatThreads();
+    });
+
+    $("chat-call-btn")?.addEventListener("click", async () => {
+      if (!currentUser) { openAuth(); return; }
+      let contact = activeOtherUser;
+      if (!contact?.id && selectedChatIds.size === 1) {
+        const selectedId = [...selectedChatIds][0];
+        const threadButton = [...document.querySelectorAll(".gem-thread-item")]
+          .find(item => item.dataset.conversationId === selectedId);
+        if (threadButton?.dataset.contactId) {
+          contact = { id: threadButton.dataset.contactId, phone: threadButton.dataset.contactPhone || "" };
+        }
+      }
+      if (!contact?.id) {
+        alert("Open a conversation, or select one conversation in Settings, before calling.");
+        return;
+      }
+      let phone = String(contact.phone || "").trim();
+      if (!phone && db) {
+        const { data } = await db.from("profiles").select("phone").eq("id", contact.id).maybeSingle();
+        phone = String(data?.phone || "").trim();
+      }
+      if (phone) window.location.href = `tel:${phone.replace(/[^+\d]/g, "")}`;
+      else alert("This contact has not added a phone number yet.");
+    });
+
+    $("chat-notif-btn")?.addEventListener("click", event => {
+      event.stopPropagation();
+      if (!currentUser) {
+        openAuth();
+        setMessage("auth-message", "Please log in to view your follow notifications.");
+        return;
+      }
+      const panel = $("notif-dropdown");
+      if (panel && panel.parentElement !== document.body) document.body.appendChild(panel);
+      if (panel) {
+        const inChat = $("chat-modal")?.classList.contains("open");
+        panel.style.zIndex = inChat ? "10020" : "1200";
+        panel.style.top = inChat ? "14px" : "62px";
+      }
+      toggleNotifDropdown();
+    });
+
     function getImportantChatIds() {
       if (!currentUser?.id) return [];
       try { return JSON.parse(localStorage.getItem(`easydeal_important_chats_${currentUser.id}`) || "[]"); }
@@ -8165,7 +8312,10 @@
           (currentChatFilter === "buying" && btn.dataset.role === "buying") ||
           (currentChatFilter === "unread" && btn.dataset.unread === "true") ||
           (currentChatFilter === "important" && btn.dataset.important === "true");
-        btn.style.display = matchesSearch && matchesFilter ? "flex" : "none";
+        const isVisible = matchesSearch && matchesFilter;
+        const row = btn.closest(".gem-thread-select-row");
+        if (row) row.style.display = isVisible ? "flex" : "none";
+        else btn.style.display = isVisible ? "flex" : "none";
       });
     }
     document.querySelectorAll("[data-chat-filter]").forEach(chip => {
@@ -8400,56 +8550,7 @@
     }
 
     function updateChatHeader(otherUser, listing) {
-      const heading = $("chat-heading");
-      heading.innerHTML = "";
-
-      const avatarWrap = document.createElement("div");
-      avatarWrap.className = "gem-thread-avatar";
-      avatarWrap.style.cssText = "width:36px;height:36px;min-width:36px;font-size:14px;";
-
-      const displayName = otherUser?.full_name || otherUser?.username || "Nepal Bazaar User";
-      if (otherUser?.avatar_url) {
-        const img = document.createElement("img");
-        img.src = otherUser.avatar_url;
-        img.alt = displayName;
-        avatarWrap.appendChild(img);
-      } else {
-        avatarWrap.textContent = displayName.trim().charAt(0).toUpperCase() || "U";
-      }
-
-      const info = document.createElement("div");
-      info.style.minWidth = "0";
-
-      const titleRow = document.createElement("div");
-      titleRow.className = "gem-active-title";
-      titleRow.style.cssText = "display:flex;align-items:center;gap:6px;";
-      if (otherUser?.is_verified) {
-        titleRow.appendChild(createVerifiedUserElement(displayName));
-      } else {
-        titleRow.textContent = displayName;
-      }
-
-      const subRow = document.createElement("div");
-      subRow.className = "gem-active-sub";
-      subRow.textContent = listing
-        ? `📦 ${listing.title} • ${money(listing.price)}`
-        : "Direct Marketplace Chat";
-
-      info.append(titleRow, subRow);
-      heading.append(avatarWrap, info);
-
-      if (otherUser?.id) {
-        heading.style.cursor = "pointer";
-        heading.title = "View user profile & follow";
-        heading.onclick = () => {
-          closeChatModal();
-          openPublicUserProfile(otherUser.id, otherUser);
-        };
-      } else {
-        heading.style.cursor = "default";
-        heading.onclick = null;
-      }
-
+      // The old conversation header is intentionally removed; keep product context in sync.
       syncChatProductContextBar(listing);
     }
 
@@ -8468,18 +8569,20 @@
         return;
       }
 
-      if (!convos || !convos.length) {
+      const hiddenConversationIds = new Set(getChatLocalIds("conversations"));
+      const visibleConvos = (convos || []).filter(c => !hiddenConversationIds.has(String(c.id)));
+      if (!visibleConvos.length) {
         threadList.innerHTML = `<div style="padding:28px 16px;text-align:center;color:var(--muted);font-size:13px;background:var(--surface-alt);border:1px dashed var(--border);border-radius:14px;margin:8px 4px;">💬<br><strong style="display:block;margin:8px 0 4px;color:var(--ink);">No messages yet</strong>Tap <strong>Chat</strong> on any listing to start a conversation.</div>`;
         return;
       }
 
-      const conversationIds = convos.map(c => c.id);
+      const conversationIds = visibleConvos.map(c => c.id);
       const otherUserIds = [...new Set(convos.map(c => c.buyer_id === currentUser.id ? c.seller_id : c.buyer_id))];
       const listingIds = [...new Set(convos.map(c => c.listing_id).filter(Boolean))];
 
       const [profilesRes, listingsRes, messagesRes] = await Promise.all([
         otherUserIds.length
-          ? db.from("profiles").select("id,full_name,username,avatar_url,is_verified").in("id", otherUserIds)
+          ? db.from("profiles").select("id,full_name,username,avatar_url,is_verified,phone").in("id", otherUserIds)
           : { data: [] },
         listingIds.length
           ? db.from("listings").select("id,title,price,location,image_urls").in("id", listingIds)
@@ -8501,7 +8604,9 @@
         ? (localStorage.getItem(lastSeenKey) || new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString())
         : new Date(0).toISOString();
 
+      const hiddenMessageIds = new Set(getChatLocalIds("messages"));
       (messagesRes.data || []).forEach(msg => {
+        if (hiddenMessageIds.has(String(msg.id))) return;
         if (!latestMessageMap[msg.conversation_id]) latestMessageMap[msg.conversation_id] = msg;
         if (msg.sender_id !== currentUser.id && msg.created_at > lastSeenAt) {
           unreadCountMap[msg.conversation_id] = (unreadCountMap[msg.conversation_id] || 0) + 1;
@@ -8509,7 +8614,7 @@
       });
 
       threadList.innerHTML = "";
-      convos.forEach(convo => {
+      visibleConvos.forEach(convo => {
         const otherId = convo.buyer_id === currentUser.id ? convo.seller_id : convo.buyer_id;
         const otherUser = profileMap[otherId] || { id: otherId, full_name: "Nepal Bazaar User" };
         const listing = listingMap[convo.listing_id] || null;
@@ -8525,6 +8630,9 @@
         const importantIds = getImportantChatIds();
         const isImportant = importantIds.includes(convo.id);
         btn.dataset.verified = otherUser.is_verified ? "true" : "false";
+        btn.dataset.conversationId = String(convo.id);
+        btn.dataset.contactId = String(otherUser.id || "");
+        btn.dataset.contactPhone = String(otherUser.phone || "");
         btn.dataset.role = convo.seller_id === currentUser.id ? "selling" : "buying";
         btn.dataset.unread = unreadCount > 0 ? "true" : "false";
         btn.dataset.important = isImportant ? "true" : "false";
@@ -8611,10 +8719,34 @@
 
         meta.append(top, productRow, previewRow);
         btn.append(avatar, meta);
-        btn.addEventListener("click", () => openConversationThread(convo.id, otherUser, listing));
-        threadList.appendChild(btn);
+        const selectRow = document.createElement("div");
+        selectRow.className = "gem-thread-select-row";
+        const selectCheck = document.createElement("input");
+        selectCheck.type = "checkbox";
+        selectCheck.className = "gem-thread-select-check";
+        selectCheck.dataset.conversationId = String(convo.id);
+        selectCheck.setAttribute("aria-label", `Select conversation with ${displayName}`);
+        selectCheck.hidden = !chatSelectionMode;
+        selectCheck.checked = selectedChatIds.has(String(convo.id));
+        selectCheck.addEventListener("click", event => event.stopPropagation());
+        selectCheck.addEventListener("change", () => {
+          if (selectCheck.checked) selectedChatIds.add(String(convo.id));
+          else selectedChatIds.delete(String(convo.id));
+          updateChatSelectionUI();
+        });
+        btn.addEventListener("click", () => {
+          if (chatSelectionMode) {
+            selectCheck.checked = !selectCheck.checked;
+            selectCheck.dispatchEvent(new Event("change", { bubbles: true }));
+            return;
+          }
+          openConversationThread(convo.id, otherUser, listing);
+        });
+        selectRow.append(selectCheck, btn);
+        threadList.appendChild(selectRow);
       });
       applyChatThreadFilters();
+      updateChatSelectionUI();
     }
 
     async function openConversationThread(conversationId, otherUser, listing) {
@@ -8798,6 +8930,24 @@
       timeEl.textContent = formatChatTime(msg.created_at);
       bubble.appendChild(timeEl);
 
+      const deleteForMeBtn = document.createElement("button");
+      deleteForMeBtn.type = "button";
+      deleteForMeBtn.className = "gem-msg-delete-btn";
+      deleteForMeBtn.textContent = "Delete for me";
+      deleteForMeBtn.title = "Hide this message only from your account on this device";
+      deleteForMeBtn.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!confirm("Delete this message from your side only? The other participant will still see it.")) return;
+        hideChatMessageForMe(msg.id);
+        row.remove();
+        if (!$("chat-body").querySelector(".gem-msg-row")) {
+          $("chat-body").innerHTML = `<div class="gem-welcome"><div class="gem-welcome-title">✦ Say Hello</div><p class="gem-welcome-sub">Start the conversation below or tap <strong>Offer / AI</strong> to send a custom price offer.</p></div>`;
+        }
+        loadChatThreads();
+      });
+      bubble.appendChild(deleteForMeBtn);
+
       row.append(avatar, bubble);
       return row;
     }
@@ -8819,7 +8969,8 @@
 
       body.innerHTML = "";
 
-      if (!messages || !messages.length) {
+      const visibleMessages = (messages || []).filter(msg => !isChatMessageHiddenForMe(msg.id));
+      if (!visibleMessages.length) {
         body.innerHTML = `
           <div class="gem-welcome">
             <div class="gem-welcome-title">✦ Say Hello</div>
@@ -8829,7 +8980,7 @@
         return;
       }
 
-      messages.forEach(msg => {
+      visibleMessages.forEach(msg => {
         body.appendChild(renderMessageBubble(msg));
       });
 
@@ -8850,6 +9001,7 @@
           table: "messages",
           filter: "conversation_id=eq." + conversationId
         }, payload => {
+          if (isChatMessageHiddenForMe(payload.new.id)) return;
           const body = $("chat-body");
           const welcome = body.querySelector(".gem-welcome");
           if (welcome) welcome.remove();
@@ -8970,11 +9122,12 @@
     function setFollowNotifBadge(count) {
       const safe = Math.max(0, Number(count) || 0);
       const label = safe > 99 ? "99+" : String(safe);
-      ["notif-top-badge", "notif-mobile-badge"].forEach(id => {
+      ["notif-top-badge", "notif-mobile-badge", "chat-notif-badge"].forEach(id => {
         const el = $(id);
         if (!el) return;
         el.textContent = label;
-        el.classList.toggle("show", safe > 0);
+        if (id === "chat-notif-badge") el.hidden = safe <= 0;
+        else el.classList.toggle("show", safe > 0);
       });
     }
 
@@ -8983,7 +9136,7 @@
       if (!dd) return;
       const shouldOpen = forceOpen !== null ? forceOpen : dd.hidden;
       dd.hidden = !shouldOpen;
-      ["notif-top-btn", "notif-mobile-btn"].forEach(id => {
+      ["notif-top-btn", "notif-mobile-btn", "chat-notif-btn"].forEach(id => {
         const btn = $(id);
         if (btn) btn.setAttribute("aria-expanded", String(shouldOpen));
       });
@@ -9132,7 +9285,7 @@
     document.addEventListener("click", e => {
       const dd = $("notif-dropdown");
       if (!dd || dd.hidden) return;
-      if (!e.target.closest("#notif-dropdown") && !e.target.closest(".nb-notif-wrap")) {
+      if (!e.target.closest("#notif-dropdown") && !e.target.closest(".nb-notif-wrap") && !e.target.closest("#chat-notif-btn")) {
         toggleNotifDropdown(false);
       }
     });
