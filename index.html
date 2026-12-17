@@ -1703,7 +1703,7 @@
       border-radius: 50%;
       background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 48%, #B45309 100%);
       color: #1F1605;
-      font-size: 12px;
+      font-size: 10px;
       font-weight: 800;
       box-shadow: 0 0 0 1.5px rgba(253, 230, 138, 0.65);
       flex-shrink: 0;
@@ -2319,6 +2319,31 @@
       box-shadow: 0 1px 4px rgba(11, 87, 208, 0.12);
     }
 
+
+    /* Six-option horizontal inbox filter carousel */
+    .gem-filter-carousel {
+      display:flex; align-items:center; gap:8px; overflow-x:auto;
+      padding:2px 14px 11px; margin:0; white-space:nowrap;
+      scrollbar-width:none; -webkit-overflow-scrolling:touch;
+      overscroll-behavior-x:contain;
+    }
+    .gem-filter-carousel::-webkit-scrollbar { display:none; }
+    .gem-filter-chip {
+      flex:0 0 auto; border:1px solid var(--border); border-radius:999px;
+      background:var(--surface-alt); color:var(--ink); padding:8px 13px;
+      font:700 11.5px/1.2 inherit; cursor:pointer; min-height:34px;
+      transition:background .16s ease,color .16s ease,border-color .16s ease;
+    }
+    .gem-filter-chip.active { background:#2563eb; border-color:#2563eb; color:#fff; }
+    .gem-filter-chip:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
+    .gem-thread-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .gem-thread-star { flex:0 0 auto; color:#a1a1aa; font-size:17px; line-height:1;
+      cursor:pointer; padding:1px 3px; user-select:none; }
+    .gem-thread-star.is-important { color:#e5a000; }
+    .gem-thread-star:focus-visible { outline:2px solid #2563eb; border-radius:5px; }
+    html[data-theme="dark"] .gem-filter-chip { background:var(--surface-alt); color:var(--ink); }
+    html[data-theme="dark"] .gem-filter-chip.active { background:#2563eb; color:#fff; }
+
     .gem-thread-list {
       flex: 1;
       overflow-y: auto;
@@ -2399,7 +2424,7 @@
     }
 
     .gem-thread-listing {
-      font-size: 16px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #0b57d0;
       white-space: nowrap;
@@ -2430,7 +2455,7 @@
     .gem-inbox-heading { min-width: 0; }
     .gem-inbox-heading .gem-brand {
       color: var(--ink);
-      font-size: 26px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: -.45px;
       gap: 9px;
@@ -2448,7 +2473,7 @@
     .gem-inbox-subtitle {
       margin: 3px 0 0 43px;
       color: var(--muted);
-      font-size: 16px;
+      font-size: 11.5px;
       font-weight: 600;
     }
     .gem-inbox-actions {
@@ -2457,71 +2482,6 @@
       gap: 7px;
       flex-shrink: 0;
     }
-    .gem-inbox-toolbar {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 14px 0;
-      background: var(--surface);
-    }
-    .gem-inbox-tool-btn {
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--surface-alt);
-      color: var(--ink);
-      font-size: 19px;
-      cursor: pointer;
-      position: relative;
-      flex: 0 0 auto;
-    }
-    .gem-inbox-tool-btn:active { transform: scale(.96); }
-    .gem-inbox-tool-btn .gem-tool-badge {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      min-width: 17px;
-      height: 17px;
-      padding: 0 4px;
-      border-radius: 999px;
-      background: #c91f32;
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      line-height: 17px;
-      text-align: center;
-    }
-    .gem-inbox-tool-btn .gem-tool-badge[hidden] { display: none !important; }
-    .gem-selection-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 14px;
-      color: var(--ink);
-      font-size: 14px;
-    }
-    .gem-selection-bar.active { display: flex; }
-    .gem-selection-delete {
-      border: 0;
-      border-radius: 9px;
-      padding: 8px 12px;
-      background: #c91f32;
-      color: #fff;
-      font-weight: 750;
-    }
-    .gem-thread-select {
-      width: 18px;
-      height: 18px;
-      flex: 0 0 18px;
-      accent-color: #c91f32;
-    }
-    .gem-thread-item.select-mode { cursor: default; }
     .gem-inbox-unread-badge {
       min-width: 23px;
       height: 23px;
@@ -2532,7 +2492,7 @@
       border-radius: 999px;
       background: #c91f32;
       color: #fff;
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 800;
       box-shadow: 0 2px 7px rgba(201,31,50,.22);
     }
@@ -2545,7 +2505,6 @@
       background: var(--surface-alt);
       color: var(--ink);
       padding-left: 40px;
-      font-size: 17px;
       box-shadow: none;
     }
     .gem-search-box { position: relative; }
@@ -2573,10 +2532,9 @@
       min-height: 82px;
       padding: 11px 10px;
       gap: 11px;
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
       border-radius: 14px;
       background: var(--surface);
-      box-shadow: 0 3px 12px rgba(20, 30, 50, .075);
     }
     .gem-thread-item:hover {
       background: rgba(201,31,50,.045);
@@ -2596,12 +2554,12 @@
     }
     .gem-thread-name {
       color: var(--ink);
-      font-size: 18px;
+      font-size: 13.5px;
       font-weight: 800;
     }
     .gem-thread-time {
       color: var(--muted);
-      font-size: 14px;
+      font-size: 10.5px;
       white-space: nowrap;
     }
     .gem-thread-product-row {
@@ -2624,7 +2582,7 @@
       min-width: 0;
       margin-top: 0;
       color: #c91f32;
-      font-size: 16px;
+      font-size: 11px;
       font-weight: 750;
     }
     .gem-thread-preview-row {
@@ -2639,7 +2597,7 @@
       min-width: 0;
       margin-top: 0;
       color: var(--muted);
-      font-size: 16px;
+      font-size: 11.5px;
     }
     .gem-thread-item.has-unread .gem-thread-name,
     .gem-thread-item.has-unread .gem-thread-preview {
@@ -2657,7 +2615,7 @@
       border-radius: 999px;
       background: #c91f32;
       color: #fff;
-      font-size: 12px;
+      font-size: 10px;
       font-weight: 800;
     }
     .gem-thread-unread[hidden] { display: none !important; }
@@ -5209,20 +5167,19 @@
             <button type="button" class="gem-icon-btn" id="chat-close-sidebar" title="Close">✕</button>
           </div>
         </div>
-        <div class="gem-inbox-toolbar" aria-label="Chat actions">
-          <button type="button" class="gem-inbox-tool-btn" id="gem-inbox-call" title="Call" aria-label="Call">☎</button>
-          <button type="button" class="gem-inbox-tool-btn" id="gem-inbox-notifications" title="Notifications" aria-label="Notifications">🔔<span class="gem-tool-badge" id="gem-inbox-notif-badge" hidden>0</span></button>
-          <button type="button" class="gem-inbox-tool-btn" id="gem-inbox-settings" title="Manage chats" aria-label="Manage chats">⚙</button>
-        </div>
-        <div class="gem-selection-bar" id="gem-selection-bar">
-          <span id="gem-selection-count">0 selected</span>
-          <button type="button" class="gem-selection-delete" id="gem-delete-selected">Delete selected</button>
-        </div>
         <div class="gem-search-box">
           <input type="text" id="gem-thread-search" class="gem-search-input" placeholder="Search conversations...">
         </div>
+        <div class="gem-filter-carousel" id="gem-chat-filter-carousel" role="group" aria-label="Filter conversations">
+          <button type="button" class="gem-filter-chip active" data-chat-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="gem-filter-chip" data-chat-filter="verified" aria-pressed="false">Verified Account</button>
+          <button type="button" class="gem-filter-chip" data-chat-filter="selling" aria-pressed="false">Selling</button>
+          <button type="button" class="gem-filter-chip" data-chat-filter="buying" aria-pressed="false">Buying</button>
+          <button type="button" class="gem-filter-chip" data-chat-filter="unread" aria-pressed="false">Unread</button>
+          <button type="button" class="gem-filter-chip" data-chat-filter="important" aria-pressed="false">Important</button>
+        </div>
         <div class="gem-thread-list" id="gem-thread-list">
-          <div style="padding:20px;text-align:center;color:#5f6368;font-size:15px;">Loading chats...</div>
+          <div style="padding:20px;text-align:center;color:#5f6368;font-size:13px;">Loading chats...</div>
         </div>
       </aside>
 
@@ -8188,13 +8145,41 @@
       $("gem-ai-drawer").hidden = true;
     };
 
-    $("gem-thread-search").addEventListener("input", e => {
-      const q = e.target.value.trim().toLowerCase();
+    let currentChatFilter = "all";
+    function getImportantChatIds() {
+      if (!currentUser?.id) return [];
+      try { return JSON.parse(localStorage.getItem(`easydeal_important_chats_${currentUser.id}`) || "[]"); }
+      catch (_) { return []; }
+    }
+    function setImportantChatIds(ids) {
+      if (!currentUser?.id) return;
+      localStorage.setItem(`easydeal_important_chats_${currentUser.id}`, JSON.stringify([...new Set(ids)]));
+    }
+    function applyChatThreadFilters() {
+      const q = ($("gem-thread-search")?.value || "").trim().toLowerCase();
       document.querySelectorAll(".gem-thread-item").forEach(btn => {
-        const text = btn.textContent.toLowerCase();
-        btn.style.display = text.includes(q) ? "flex" : "none";
+        const matchesSearch = btn.textContent.toLowerCase().includes(q);
+        const matchesFilter = currentChatFilter === "all" ||
+          (currentChatFilter === "verified" && btn.dataset.verified === "true") ||
+          (currentChatFilter === "selling" && btn.dataset.role === "selling") ||
+          (currentChatFilter === "buying" && btn.dataset.role === "buying") ||
+          (currentChatFilter === "unread" && btn.dataset.unread === "true") ||
+          (currentChatFilter === "important" && btn.dataset.important === "true");
+        btn.style.display = matchesSearch && matchesFilter ? "flex" : "none";
+      });
+    }
+    document.querySelectorAll("[data-chat-filter]").forEach(chip => {
+      chip.addEventListener("click", () => {
+        currentChatFilter = chip.dataset.chatFilter;
+        document.querySelectorAll("[data-chat-filter]").forEach(item => {
+          const active = item === chip;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        applyChatThreadFilters();
       });
     });
+    $("gem-thread-search").addEventListener("input", applyChatThreadFilters);
 
     /* AI OFFER & SMART REPLY DRAWER LOGIC */
     function getBaseListingPrice() {
@@ -8468,41 +8453,6 @@
       syncChatProductContextBar(listing);
     }
 
-    let chatSelectionMode = false;
-    const selectedChatIds = new Set();
-    function updateChatSelectionBar() {
-      const bar = $("gem-selection-bar");
-      const count = $("gem-selection-count");
-      if (bar) bar.classList.toggle("active", chatSelectionMode);
-      if (count) count.textContent = `${selectedChatIds.size} selected`;
-    }
-    function setChatSelectionMode(enabled) {
-      chatSelectionMode = !!enabled;
-      if (!chatSelectionMode) selectedChatIds.clear();
-      updateChatSelectionBar();
-      loadChatThreads();
-    }
-    $("gem-inbox-settings")?.addEventListener("click", () => {
-      setChatSelectionMode(!chatSelectionMode);
-    });
-    $("gem-inbox-notifications")?.addEventListener("click", () => {
-      const existingNotificationButton = $("notif-mobile-btn") || $("notif-top-btn");
-      if (existingNotificationButton) existingNotificationButton.click();
-      else alert("Notifications are not available right now.");
-    });
-    $("gem-inbox-call")?.addEventListener("click", () => {
-      const phone = activeOtherUser?.phone || activeOtherUser?.phone_number || activeOtherUser?.mobile;
-      if (phone) window.location.href = "tel:" + String(phone).replace(/[^+0-9]/g, "");
-      else alert("A phone number is not available for this conversation yet.");
-    });
-    $("gem-delete-selected")?.addEventListener("click", () => {
-      if (!selectedChatIds.size) {
-        alert("Please select at least one conversation.");
-        return;
-      }
-      alert("Before deleting, please choose whether conversations should be removed only from your inbox or permanently for both participants. No conversations have been deleted.");
-    });
-
     async function loadChatThreads() {
       const threadList = $("gem-thread-list");
       if (!currentUser || !db) return;
@@ -8519,7 +8469,7 @@
       }
 
       if (!convos || !convos.length) {
-        threadList.innerHTML = `<div style="padding:28px 16px;text-align:center;color:var(--muted);font-size:15px;background:var(--surface-alt);border:1px dashed var(--border);border-radius:14px;margin:8px 4px;">💬<br><strong style="display:block;margin:8px 0 4px;color:var(--ink);">No messages yet</strong>Tap <strong>Chat</strong> on any listing to start a conversation.</div>`;
+        threadList.innerHTML = `<div style="padding:28px 16px;text-align:center;color:var(--muted);font-size:13px;background:var(--surface-alt);border:1px dashed var(--border);border-radius:14px;margin:8px 4px;">💬<br><strong style="display:block;margin:8px 0 4px;color:var(--ink);">No messages yet</strong>Tap <strong>Chat</strong> on any listing to start a conversation.</div>`;
         return;
       }
 
@@ -8572,6 +8522,12 @@
         btn.className = "gem-thread-item" +
           (convo.id === currentConversationId ? " active" : "") +
           (unreadCount > 0 ? " has-unread" : "");
+        const importantIds = getImportantChatIds();
+        const isImportant = importantIds.includes(convo.id);
+        btn.dataset.verified = otherUser.is_verified ? "true" : "false";
+        btn.dataset.role = convo.seller_id === currentUser.id ? "selling" : "buying";
+        btn.dataset.unread = unreadCount > 0 ? "true" : "false";
+        btn.dataset.important = isImportant ? "true" : "false";
 
         const avatar = document.createElement("div");
         avatar.className = "gem-thread-avatar";
@@ -8598,7 +8554,30 @@
         timeEl.textContent = latestMessage?.created_at
           ? formatChatTime(latestMessage.created_at)
           : (convo.created_at ? formatChatTime(convo.created_at) : "");
-        top.append(nameEl, timeEl);
+        const starEl = document.createElement("span");
+        starEl.className = "gem-thread-star" + (isImportant ? " is-important" : "");
+        starEl.textContent = isImportant ? "★" : "☆";
+        starEl.title = isImportant ? "Remove from Important" : "Mark as Important";
+        starEl.setAttribute("role", "button");
+        starEl.setAttribute("tabindex", "0");
+        starEl.setAttribute("aria-label", starEl.title);
+        const toggleImportant = event => {
+          event.preventDefault(); event.stopPropagation();
+          const ids = getImportantChatIds();
+          const nowImportant = !ids.includes(convo.id);
+          setImportantChatIds(nowImportant ? [...ids, convo.id] : ids.filter(id => id !== convo.id));
+          btn.dataset.important = nowImportant ? "true" : "false";
+          starEl.classList.toggle("is-important", nowImportant);
+          starEl.textContent = nowImportant ? "★" : "☆";
+          starEl.title = nowImportant ? "Remove from Important" : "Mark as Important";
+          starEl.setAttribute("aria-label", starEl.title);
+          applyChatThreadFilters();
+        };
+        starEl.addEventListener("click", toggleImportant);
+        starEl.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") toggleImportant(event);
+        });
+        top.append(nameEl, timeEl, starEl);
 
         const productRow = document.createElement("div");
         productRow.className = "gem-thread-product-row";
@@ -8631,31 +8610,11 @@
         previewRow.append(previewEl, unreadEl);
 
         meta.append(top, productRow, previewRow);
-        if (chatSelectionMode) {
-          btn.classList.add("select-mode");
-          const check = document.createElement("input");
-          check.type = "checkbox";
-          check.className = "gem-thread-select";
-          check.checked = selectedChatIds.has(convo.id);
-          check.setAttribute("aria-label", "Select conversation with " + displayName);
-          check.addEventListener("click", e => e.stopPropagation());
-          check.addEventListener("change", () => {
-            if (check.checked) selectedChatIds.add(convo.id);
-            else selectedChatIds.delete(convo.id);
-            updateChatSelectionBar();
-          });
-          btn.append(check, avatar, meta);
-          btn.addEventListener("click", e => {
-            e.preventDefault();
-            check.checked = !check.checked;
-            check.dispatchEvent(new Event("change"));
-          });
-        } else {
-          btn.append(avatar, meta);
-          btn.addEventListener("click", () => openConversationThread(convo.id, otherUser, listing));
-        }
+        btn.append(avatar, meta);
+        btn.addEventListener("click", () => openConversationThread(convo.id, otherUser, listing));
         threadList.appendChild(btn);
       });
+      applyChatThreadFilters();
     }
 
     async function openConversationThread(conversationId, otherUser, listing) {
@@ -9017,11 +8976,6 @@
         el.textContent = label;
         el.classList.toggle("show", safe > 0);
       });
-      const inboxBadge = $("gem-inbox-notif-badge");
-      if (inboxBadge) {
-        inboxBadge.textContent = label;
-        inboxBadge.hidden = safe <= 0;
-      }
     }
 
     function toggleNotifDropdown(forceOpen = null) {
