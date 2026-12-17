@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0165e1">
+  <meta name="theme-color" content="#c91f32">
   <title>Nepal Bazaar | Buy & Sell Anything in Nepal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2167,56 +2167,61 @@
     }
 
     .profile-hero-header {
-      background: linear-gradient(135deg, #0165e1 0%, #0047a3 100%);
+      background: linear-gradient(135deg, #c91f32 0%, #9f1024 100%);
       color: #ffffff;
-      padding: 24px 22px 28px;
+      padding: 20px 18px 24px;
+      border-radius: 0 0 24px 24px;
+      box-shadow: 0 8px 22px rgba(159,16,36,.18);
     }
 
-    .profile-body-content {
-      padding: 20px;
+    .profile-body-content { padding: 18px 16px 34px; }
+    .profile-body-content > h3 {
+      display:flex; align-items:center; gap:8px;
+      margin: 22px 0 11px !important; font-size:15px !important;
+      font-weight:800 !important; color:var(--ink);
     }
-
     .profile-stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px; margin-bottom:18px;
     }
-
     .profile-stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 16px;
-      border-radius: var(--radius-md);
+      position:relative; overflow:hidden; min-height:86px;
+      background:var(--surface); border:1px solid var(--border);
+      padding:13px 14px; border-radius:15px;
+      box-shadow:0 3px 12px rgba(15,23,42,.045);
     }
-
-    .profile-stat-card h2 {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--os-blue);
-      margin-bottom: 2px;
+    .profile-stat-card h2 { font-size:25px; line-height:1.1; font-weight:800; color:var(--os-red-price); margin:0 0 5px; }
+    .profile-stat-card p { margin:0; font-size:12px; color:var(--muted); font-weight:700; }
+    .profile-quick-grid {
+      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0 0 20px;
     }
-
-    .profile-menu-list {
-      display: grid;
-      gap: 8px;
+    .profile-quick-btn {
+      min-width:0; min-height:82px; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; gap:7px; padding:9px 4px;
+      border:1px solid var(--border); border-radius:14px; background:var(--surface);
+      color:var(--ink); font-size:11px; font-weight:750; cursor:pointer;
     }
-
+    .profile-quick-btn .quick-icon {
+      width:36px; height:36px; display:grid; place-items:center;
+      border-radius:11px; background:rgba(201,31,50,.09); color:#c91f32; font-size:19px;
+    }
+    .profile-section-label {
+      margin:20px 0 8px; color:var(--muted); font-size:11px;
+      font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+    }
+    .profile-menu-list { display:grid; gap:7px; }
     .profile-menu-btn {
-      width: 100%;
-      justify-content: flex-start;
-      padding: 14px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
+      width:100%; justify-content:flex-start; padding:13px 14px;
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:12px; font-size:13.5px; font-weight:700; color:var(--ink);
+      min-height:48px;
     }
-
-    .profile-menu-btn:hover {
-      border-color: var(--os-blue);
-      background: var(--os-blue-soft);
+    .profile-menu-btn:hover { border-color:#e6a0a8; background:var(--surface-alt); }
+    #profile-post { background:#c91f32 !important; border-color:#c91f32 !important; border-radius:13px !important; box-shadow:0 5px 14px rgba(201,31,50,.2); }
+    @media (max-width:380px) {
+      .profile-quick-grid { gap:5px; }
+      .profile-quick-btn { font-size:10px; }
+      .profile-body-content { padding-left:12px; padding-right:12px; }
     }
 
     /* ==========================================================================
@@ -5161,32 +5166,34 @@
         </div>
         <button class="btn primary" id="profile-post" style="width:100%;padding:13px;margin-bottom:20px;font-size:14.5px;">📷 Post a New Ad</button>
 
-        <h3 style="margin-bottom:10px;font-size:15px;font-weight:800;">My Ads Overview</h3>
+        <h3>📊 My Ads Overview</h3>
         <div class="profile-stats-grid">
-          <div class="profile-stat-card">
-            <h2 id="profile-active-count">0</h2>
-            <p style="font-size:12.5px;color:var(--muted);font-weight:700;">Active Ads</p>
-          </div>
-          <div class="profile-stat-card">
-            <h2 id="profile-pending-count" style="color:var(--os-orange);">0</h2>
-            <p style="font-size:12.5px;color:var(--muted);font-weight:700;">Pending Ads</p>
-          </div>
+          <div class="profile-stat-card"><h2 id="profile-active-count">0</h2><p>Active Ads</p></div>
+          <div class="profile-stat-card"><h2 id="profile-pending-count" style="color:var(--os-orange);">0</h2><p>Pending Ads</p></div>
+          <div class="profile-stat-card"><h2 id="profile-sold-count" style="color:var(--os-green);">0</h2><p>Sold Ads</p></div>
+          <div class="profile-stat-card"><h2 id="profile-rejected-count" style="color:#dc2626;">0</h2><p>Rejected Ads</p></div>
         </div>
 
-        <h3 style="margin-bottom:10px;font-size:15px;font-weight:800;">Account Menu</h3>
+        <h3>⚡ Quick Access</h3>
+        <div class="profile-quick-grid">
+          <button type="button" class="profile-quick-btn" id="profile-quick-ads"><span class="quick-icon">📦</span><span>My Ads</span></button>
+          <button type="button" class="profile-quick-btn" id="profile-quick-favorites"><span class="quick-icon">♥</span><span>Favorites</span></button>
+          <button type="button" class="profile-quick-btn" id="profile-quick-messages"><span class="quick-icon">💬</span><span>Messages</span></button>
+          <button type="button" class="profile-quick-btn" id="profile-quick-post"><span class="quick-icon">＋</span><span>Post Ad</span></button>
+        </div>
+
+        <h3>👤 Account &amp; Preferences</h3>
         <div class="profile-menu-list">
-          <button class="btn profile-menu-btn" id="seller-promo-button">📣 Promote My Product</button>
-          <button class="btn profile-menu-btn" id="seller-promo-button">📣 Promote My Product</button>
-          <button class="btn profile-menu-btn" id="profile-my-listings">📦 My Published Ads</button>
-          <button class="btn profile-menu-btn" id="profile-favorites">♥ Favorite Ads</button>
-          <button class="btn profile-menu-btn" id="profile-messages">💬 Messages</button>
           <button class="btn profile-menu-btn" id="profile-edit">✏️ Edit Profile</button>
           <button class="btn profile-menu-btn" id="profile-settings" style="justify-content:space-between;">
             <span>⚙️ Settings</span>
             <span id="profile-theme-pill" style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:9999px;background:var(--os-blue-soft);color:var(--os-blue);">☀️ White Theme</span>
           </button>
+          <button class="btn profile-menu-btn" id="seller-promo-button">📣 Promote My Product</button>
+          <button class="btn profile-menu-btn" id="profile-my-listings">📦 My Published Ads</button>
+          <button class="btn profile-menu-btn" id="profile-favorites">♥ Favorite Ads</button>
+          <button class="btn profile-menu-btn" id="profile-messages">💬 Messages</button>
           <button class="btn profile-menu-btn" id="admin-panel-button" style="display:none;border-color:var(--os-blue);color:var(--os-blue);background:var(--os-blue-soft);">🛡️ Seller Verification Admin</button>
-          <button class="btn profile-menu-btn" id="admin-ads-button" style="display:none;border-color:var(--os-blue);color:var(--os-blue);background:var(--os-blue-soft);">📣 Advertisement Manager</button>
           <button class="btn profile-menu-btn" id="admin-ads-button" style="display:none;border-color:var(--os-blue);color:var(--os-blue);background:var(--os-blue-soft);">📣 Advertisement Manager</button>
         </div>
 
@@ -6263,13 +6270,22 @@
       if (!error) {
         const active = (listings || []).filter(x => x.status === "active").length;
         const pending = (listings || []).filter(x => x.status === "pending").length;
+        const sold = (listings || []).filter(x => ["sold", "completed"].includes(String(x.status || "").toLowerCase())).length;
+        const rejected = (listings || []).filter(x => ["rejected", "declined"].includes(String(x.status || "").toLowerCase())).length;
         $("profile-active-count").textContent = active;
         $("profile-pending-count").textContent = pending;
+        $("profile-sold-count").textContent = sold;
+        $("profile-rejected-count").textContent = rejected;
       }
 
       $("my-follow-list-panel").classList.remove("open");
       await refreshMyProfileFollowStats(null);
     }
+
+    $("profile-quick-ads").onclick = () => $("profile-my-listings").click();
+    $("profile-quick-favorites").onclick = () => $("profile-favorites").click();
+    $("profile-quick-messages").onclick = () => $("profile-messages").click();
+    $("profile-quick-post").onclick = () => $("profile-post").click();
 
     $("profile-close").onclick = () => hideModal("profile-modal");
 
