@@ -2417,6 +2417,192 @@
       margin-top: 2px;
     }
 
+    /* EasyDeal Messages inbox refresh — conversation screen styles remain unchanged. */
+    .gem-sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+    }
+    .gem-sidebar-top {
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .gem-inbox-heading { min-width: 0; }
+    .gem-inbox-heading .gem-brand {
+      color: var(--ink);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -.45px;
+      gap: 9px;
+    }
+    .gem-inbox-brand-icon {
+      width: 34px;
+      height: 34px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 11px;
+      background: rgba(201,31,50,.10);
+      color: #c91f32;
+      font-size: 18px;
+    }
+    .gem-inbox-subtitle {
+      margin: 3px 0 0 43px;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .gem-inbox-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .gem-inbox-unread-badge {
+      min-width: 23px;
+      height: 23px;
+      padding: 0 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: #c91f32;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 2px 7px rgba(201,31,50,.22);
+    }
+    .gem-inbox-unread-badge[hidden] { display: none !important; }
+    .gem-search-box { padding: 13px 14px 10px; }
+    .gem-search-input {
+      height: 43px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      padding-left: 40px;
+      box-shadow: none;
+    }
+    .gem-search-box { position: relative; }
+    .gem-search-box::before {
+      content: "⌕";
+      position: absolute;
+      left: 28px;
+      top: 19px;
+      z-index: 1;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .gem-search-input:focus {
+      background: var(--surface);
+      border-color: #c91f32;
+      box-shadow: 0 0 0 3px rgba(201,31,50,.09);
+    }
+    .gem-thread-list {
+      padding: 5px 10px 18px;
+      gap: 5px;
+    }
+    .gem-thread-item {
+      min-height: 82px;
+      padding: 11px 10px;
+      gap: 11px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .gem-thread-item:hover {
+      background: rgba(201,31,50,.045);
+      border-color: rgba(201,31,50,.12);
+    }
+    .gem-thread-item.active {
+      background: rgba(201,31,50,.075);
+      border-color: rgba(201,31,50,.22);
+      color: var(--ink);
+    }
+    .gem-thread-avatar {
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      background: linear-gradient(135deg, #c91f32, #ed6574);
+      box-shadow: 0 2px 7px rgba(201,31,50,.15);
+    }
+    .gem-thread-name {
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .gem-thread-time {
+      color: var(--muted);
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+    .gem-thread-product-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      margin-top: 3px;
+    }
+    .gem-thread-product-thumb {
+      width: 23px;
+      height: 23px;
+      min-width: 23px;
+      object-fit: cover;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .gem-thread-listing {
+      min-width: 0;
+      margin-top: 0;
+      color: #c91f32;
+      font-size: 11px;
+      font-weight: 750;
+    }
+    .gem-thread-preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      margin-top: 3px;
+    }
+    .gem-thread-preview {
+      min-width: 0;
+      margin-top: 0;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+    .gem-thread-item.has-unread .gem-thread-name,
+    .gem-thread-item.has-unread .gem-thread-preview {
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .gem-thread-unread {
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: #c91f32;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .gem-thread-unread[hidden] { display: none !important; }
+    html[data-theme="dark"] .gem-sidebar-top,
+    html[data-theme="dark"] .gem-sidebar { background: var(--surface); }
+    html[data-theme="dark"] .gem-thread-item { background: transparent; }
+    html[data-theme="dark"] .gem-thread-item:hover,
+    html[data-theme="dark"] .gem-thread-item.active {
+      background: rgba(251,113,133,.12);
+      border-color: rgba(251,113,133,.28);
+    }
+
     .gem-main {
       flex: 1;
       display: flex;
@@ -4944,11 +5130,17 @@
     <div class="gem-chat-shell">
       <aside class="gem-sidebar" id="gem-sidebar">
         <div class="gem-sidebar-top">
-          <div class="gem-brand">
-            <span class="gem-sparkle">✦</span>
-            <span>Bazaar Chats</span>
+          <div class="gem-inbox-heading">
+            <div class="gem-brand">
+              <span class="gem-inbox-brand-icon">💬</span>
+              <span>Messages</span>
+            </div>
+            <div class="gem-inbox-subtitle">Your conversations</div>
           </div>
-          <button type="button" class="gem-icon-btn" id="chat-close-sidebar" title="Close">✕</button>
+          <div class="gem-inbox-actions">
+            <span id="chat-inbox-unread-badge" class="gem-inbox-unread-badge" hidden>0</span>
+            <button type="button" class="gem-icon-btn" id="chat-close-sidebar" title="Close">✕</button>
+          </div>
         </div>
         <div class="gem-search-box">
           <input type="text" id="gem-thread-search" class="gem-search-input" placeholder="Search conversations...">
@@ -5867,13 +6059,19 @@
       const safeCount = Math.max(0, Number(count) || 0);
       const desktopBadge = $("chat-unread");
       const mobileBadge = $("mobile-chat-badge");
+      const inboxBadge = $("chat-inbox-unread-badge");
 
       if (desktopBadge) {
-        desktopBadge.textContent = safeCount;
+        desktopBadge.textContent = safeCount > 99 ? "99+" : safeCount;
+        desktopBadge.style.display = safeCount > 0 ? "inline-flex" : "none";
       }
       if (mobileBadge) {
         mobileBadge.textContent = safeCount > 99 ? "99+" : safeCount;
         mobileBadge.style.display = safeCount > 0 ? "flex" : "none";
+      }
+      if (inboxBadge) {
+        inboxBadge.textContent = safeCount > 99 ? "99+" : safeCount;
+        inboxBadge.hidden = safeCount <= 0;
       }
     }
 
@@ -5955,8 +6153,9 @@
           const isViewingThisThread = isChatOpen && currentConversationId === msg.conversation_id;
 
           if (!isViewingThisThread) {
-            const currentCount = Number($("chat-unread")?.textContent || 0);
+            const currentCount = Number(String($("chat-unread")?.textContent || "0").replace("+", "")) || 0;
             setChatUnreadBadge(currentCount + 1);
+            if (isChatOpen) loadChatThreads();
           } else {
             markChatsAsSeen();
           }
@@ -7888,7 +8087,8 @@
         return;
       }
       showModal("chat-modal");
-      markChatsAsSeen();
+      $("gem-sidebar").classList.remove("hidden-mobile");
+      refreshUnreadChatCount();
       loadChatThreads();
     }
 
@@ -8208,39 +8408,59 @@
       }
 
       if (!convos || !convos.length) {
-        threadList.innerHTML = `<div style="padding:24px 14px;text-align:center;color:#5f6368;font-size:13px;">No conversations yet.<br>Tap <strong>Chat</strong> on any listing to start!</div>`;
+        threadList.innerHTML = `<div style="padding:28px 16px;text-align:center;color:var(--muted);font-size:13px;background:var(--surface-alt);border:1px dashed var(--border);border-radius:14px;margin:8px 4px;">💬<br><strong style="display:block;margin:8px 0 4px;color:var(--ink);">No messages yet</strong>Tap <strong>Chat</strong> on any listing to start a conversation.</div>`;
         return;
       }
 
+      const conversationIds = convos.map(c => c.id);
       const otherUserIds = [...new Set(convos.map(c => c.buyer_id === currentUser.id ? c.seller_id : c.buyer_id))];
       const listingIds = [...new Set(convos.map(c => c.listing_id).filter(Boolean))];
 
-      const [profilesRes, listingsRes] = await Promise.all([
+      const [profilesRes, listingsRes, messagesRes] = await Promise.all([
         otherUserIds.length
           ? db.from("profiles").select("id,full_name,username,avatar_url,is_verified").in("id", otherUserIds)
           : { data: [] },
         listingIds.length
           ? db.from("listings").select("id,title,price,location,image_urls").in("id", listingIds)
+          : { data: [] },
+        conversationIds.length
+          ? db.from("messages").select("id,conversation_id,sender_id,body,attachment_url,created_at").in("conversation_id", conversationIds).order("created_at", { ascending: false }).limit(500)
           : { data: [] }
       ]);
 
       const profileMap = {};
       (profilesRes.data || []).forEach(p => { profileMap[p.id] = p; });
-
       const listingMap = {};
       (listingsRes.data || []).forEach(l => { listingMap[l.id] = l; });
 
-      threadList.innerHTML = "";
+      const latestMessageMap = {};
+      const unreadCountMap = {};
+      const lastSeenKey = getLastChatSeenKey();
+      const lastSeenAt = lastSeenKey
+        ? (localStorage.getItem(lastSeenKey) || new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString())
+        : new Date(0).toISOString();
 
+      (messagesRes.data || []).forEach(msg => {
+        if (!latestMessageMap[msg.conversation_id]) latestMessageMap[msg.conversation_id] = msg;
+        if (msg.sender_id !== currentUser.id && msg.created_at > lastSeenAt) {
+          unreadCountMap[msg.conversation_id] = (unreadCountMap[msg.conversation_id] || 0) + 1;
+        }
+      });
+
+      threadList.innerHTML = "";
       convos.forEach(convo => {
         const otherId = convo.buyer_id === currentUser.id ? convo.seller_id : convo.buyer_id;
         const otherUser = profileMap[otherId] || { id: otherId, full_name: "Nepal Bazaar User" };
         const listing = listingMap[convo.listing_id] || null;
         const displayName = otherUser.full_name || otherUser.username || "User";
+        const latestMessage = latestMessageMap[convo.id];
+        const unreadCount = unreadCountMap[convo.id] || 0;
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "gem-thread-item" + (convo.id === currentConversationId ? " active" : "");
+        btn.className = "gem-thread-item" +
+          (convo.id === currentConversationId ? " active" : "") +
+          (unreadCount > 0 ? " has-unread" : "");
 
         const avatar = document.createElement("div");
         avatar.className = "gem-thread-avatar";
@@ -8255,7 +8475,6 @@
 
         const meta = document.createElement("div");
         meta.className = "gem-thread-meta";
-
         const top = document.createElement("div");
         top.className = "gem-thread-top";
 
@@ -8265,25 +8484,44 @@
 
         const timeEl = document.createElement("span");
         timeEl.className = "gem-thread-time";
-        timeEl.textContent = new Date(convo.created_at).toLocaleDateString([], { month: "short", day: "numeric" });
-
+        timeEl.textContent = latestMessage?.created_at
+          ? formatChatTime(latestMessage.created_at)
+          : (convo.created_at ? formatChatTime(convo.created_at) : "");
         top.append(nameEl, timeEl);
+
+        const productRow = document.createElement("div");
+        productRow.className = "gem-thread-product-row";
+        if (listing && Array.isArray(listing.image_urls) && listing.image_urls[0]) {
+          const productThumb = document.createElement("img");
+          productThumb.className = "gem-thread-product-thumb";
+          productThumb.src = listing.image_urls[0];
+          productThumb.alt = "";
+          productRow.appendChild(productThumb);
+        }
 
         const listingEl = document.createElement("div");
         listingEl.className = "gem-thread-listing";
-        listingEl.textContent = listing ? `${listing.title} (${money(listing.price)})` : "Marketplace Inquiry";
+        listingEl.textContent = listing ? `${listing.title} · ${money(listing.price)}` : "Marketplace Inquiry";
+        productRow.appendChild(listingEl);
 
+        const previewRow = document.createElement("div");
+        previewRow.className = "gem-thread-preview-row";
         const previewEl = document.createElement("div");
         previewEl.className = "gem-thread-preview";
-        previewEl.textContent = "Tap to view messages";
+        if (!latestMessage) previewEl.textContent = "Start a conversation";
+        else if (latestMessage.body) previewEl.textContent = (latestMessage.sender_id === currentUser.id ? "You: " : "") + latestMessage.body;
+        else if (latestMessage.attachment_url) previewEl.textContent = "📎 Photo or attachment";
+        else previewEl.textContent = "New message";
 
-        meta.append(top, listingEl, previewEl);
+        const unreadEl = document.createElement("span");
+        unreadEl.className = "gem-thread-unread";
+        unreadEl.textContent = unreadCount > 99 ? "99+" : String(unreadCount);
+        unreadEl.hidden = unreadCount <= 0;
+        previewRow.append(previewEl, unreadEl);
+
+        meta.append(top, productRow, previewRow);
         btn.append(avatar, meta);
-
-        btn.addEventListener("click", () => {
-          openConversationThread(convo.id, otherUser, listing);
-        });
-
+        btn.addEventListener("click", () => openConversationThread(convo.id, otherUser, listing));
         threadList.appendChild(btn);
       });
     }
