@@ -4764,6 +4764,29 @@
     .gem-inbox-unread-badge { font-size: 13px; }
     .gem-inbox-delete-btn { font-size: 13.5px; }
     .gem-msg-delete-btn { font-size: 12px; }
+
+    /* Chat action icon finish: flat buttons, 25px icons, 4px spacing. */
+    .gem-inbox-actions { gap: 4px !important; }
+    .gem-inbox-action-btn {
+      box-shadow: none !important;
+      filter: none !important;
+      background: transparent !important;
+      border-color: transparent !important;
+    }
+    .gem-inbox-action-btn:hover,
+    .gem-inbox-action-btn:focus-visible {
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+    .gem-inbox-action-btn > span:first-child { width: 25px; height: 25px; }
+    .gem-inbox-action-btn svg {
+      width: 25px !important;
+      height: 25px !important;
+      display: block;
+    }
+    .gem-inbox-notif-btn svg { fill: #000 !important; stroke: none !important; }
+    .gem-inbox-action-btn:not(.gem-inbox-notif-btn) svg { fill: none; }
+
 </style>
 </head>
 
@@ -5204,10 +5227,10 @@
           <div class="gem-inbox-actions">
             <span id="chat-inbox-unread-badge" class="gem-inbox-unread-badge" hidden>0</span>
             <button type="button" class="gem-inbox-action-btn gem-inbox-notif-btn" id="chat-notif-btn" title="Notifications" aria-label="Notifications" aria-expanded="false" aria-controls="notif-dropdown">
-              <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span id="chat-notif-badge" class="gem-inbox-action-badge" hidden>0</span>
+              <span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 2.25a1.6 1.6 0 0 0-1.6 1.6v.55A7.1 7.1 0 0 0 5 11.2v4.1c0 1.25-.48 2.2-1.45 3.12-.58.55-.19 1.53.61 1.53h15.68c.8 0 1.19-.98.61-1.53-.97-.92-1.45-1.87-1.45-3.12v-4.1a7.1 7.1 0 0 0-5.4-6.8v-.55a1.6 1.6 0 0 0-1.6-1.6ZM9.2 21.1a2.9 2.9 0 0 0 5.6 0H9.2Z"/></svg></span><span id="chat-notif-badge" class="gem-inbox-action-badge" hidden>0</span>
             </button>
             <button type="button" class="gem-inbox-action-btn" id="chat-settings-btn" title="Manage conversations" aria-label="Manage conversations" aria-pressed="false">
-              <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></span>
+              <span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.2A8.5 8.5 0 0 1 18.7 5l1.5 1.6M19.8 3.5v3.2h-3.2M19.8 15.8A8.5 8.5 0 0 1 5.3 19l-1.5-1.6M4.2 20.5v-3.2h3.2" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path fill="#000" fill-rule="evenodd" d="m12 7.1 1.25.55 1.35-.35.9 1.1 1.35.45.05 1.4.85 1.1-.7 1.2.05 1.4-1.25.65-.7 1.2-1.4-.1-1.2.7-1.2-.7-1.4.1-.7-1.2-1.25-.65.05-1.4-.7-1.2.85-1.1.05-1.4 1.35-.45.9-1.1 1.35.35L12 7.1Zm0 3.1a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Z"/></svg></span>
             </button>
           </div>
         </div>
@@ -8241,7 +8264,7 @@
         settingsBtn.setAttribute("aria-pressed", String(chatSelectionMode));
         settingsBtn.innerHTML = chatSelectionMode
           ? '<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>'
-          : '<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></span>';
+          : '<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.2A8.5 8.5 0 0 1 18.7 5l1.5 1.6M19.8 3.5v3.2h-3.2M19.8 15.8A8.5 8.5 0 0 1 5.3 19l-1.5-1.6M4.2 20.5v-3.2h3.2" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path fill="#000" fill-rule="evenodd" d="m12 7.1 1.25.55 1.35-.35.9 1.1 1.35.45.05 1.4.85 1.1-.7 1.2.05 1.4-1.25.65-.7 1.2-1.4-.1-1.2.7-1.2-.7-1.4.1-.7-1.2-1.25-.65.05-1.4-.7-1.2.85-1.1.05-1.4 1.35-.45.9-1.1 1.35.35L12 7.1Zm0 3.1a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Z"/></svg></span>';
         settingsBtn.title = chatSelectionMode ? "Finish managing conversations" : "Manage conversations";
       }
       if (deleteBtn) {
@@ -8276,7 +8299,7 @@
       const settingsBtn = $("chat-settings-btn");
       if (settingsBtn) {
         settingsBtn.setAttribute("aria-pressed", "false");
-        settingsBtn.innerHTML = '<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></span>';
+        settingsBtn.innerHTML = '<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.2A8.5 8.5 0 0 1 18.7 5l1.5 1.6M19.8 3.5v3.2h-3.2M19.8 15.8A8.5 8.5 0 0 1 5.3 19l-1.5-1.6M4.2 20.5v-3.2h3.2" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path fill="#000" fill-rule="evenodd" d="m12 7.1 1.25.55 1.35-.35.9 1.1 1.35.45.05 1.4.85 1.1-.7 1.2.05 1.4-1.25.65-.7 1.2-1.4-.1-1.2.7-1.2-.7-1.4.1-.7-1.2-1.25-.65.05-1.4-.7-1.2.85-1.1.05-1.4 1.35-.45.9-1.1 1.35.35L12 7.1Zm0 3.1a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Z"/></svg></span>';
       }
       const deleteBtn = $("chat-delete-selected-btn");
       if (deleteBtn) { deleteBtn.hidden = true; deleteBtn.disabled = true; }
