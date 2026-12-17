@@ -4512,60 +4512,57 @@
 
 
 
-    /* Reference-style floating mobile navigation: visual-only override.
-       All existing links, IDs, labels, click handlers and scroll logic stay unchanged. */
+    /* DESIGN 1: clean floating white pill with a gently raised red center action.
+       Existing navigation links, labels, IDs, click handlers and scroll behavior are preserved. */
     @media (max-width: 768px) {
       .mobile-nav {
         left: 12px;
         right: 12px;
         bottom: max(8px, env(safe-area-inset-bottom));
-        min-height: 66px;
+        min-height: 68px;
         padding: 5px 8px 7px;
         border: 1px solid #e7eaf0;
-        border-radius: 25px;
-        background: radial-gradient(circle 43px at 50% 0px,
-          transparent 0 39px, #ffffff 40px) #ffffff;
-        box-shadow: 0 7px 22px rgba(15, 23, 42, 0.18);
+        border-radius: 36px;
+        background: radial-gradient(circle 39px at 50% 0px,
+          transparent 0 34px, #ffffff 35px) #ffffff;
+        box-shadow: 0 9px 24px rgba(15, 23, 42, 0.20);
         justify-content: space-around;
         overflow: visible;
       }
 
-      /* Remove the old raised platform; the center button sits in the curved notch. */
-      .mobile-nav::before {
-        display: none;
-      }
+      .mobile-nav::before { display: none; }
 
       .mobile-nav-item {
         gap: 3px;
         font-size: 14px;
         font-weight: 800;
-        color: #111827;
+        color: #10213f;
       }
 
       .mobile-nav-item.active {
-        color: #e11d2e;
+        color: #f0142f;
       }
 
       .mobile-nav-item.sell-nav {
         flex: 0 0 76px;
-        transform: none;
+        transform: translateY(-20px);
         z-index: 3;
       }
 
       .mobile-nav-item.sell-nav .sell-icon {
-        width: 64px;
-        height: 64px;
-        margin-bottom: -20px;
-        transform: translateY(-20px);
+        width: 68px;
+        height: 68px;
+        margin-bottom: 0;
         border: 4px solid #ffffff;
         border-radius: 50%;
-        background: linear-gradient(145deg, #ff263d, #e90020);
-        box-shadow: 0 4px 12px rgba(225, 0, 32, 0.28);
+        background: #f0142f;
+        color: #ffffff;
+        box-shadow: 0 5px 13px rgba(15, 23, 42, 0.22);
       }
 
       .mobile-nav-item.sell-nav .sell-icon svg {
-        width: 30px;
-        height: 30px;
+        width: 34px;
+        height: 34px;
       }
 
       .mobile-nav-icon,
@@ -4575,8 +4572,8 @@
       }
 
       html[data-theme="dark"] .mobile-nav {
-        background: radial-gradient(circle 43px at 50% 0px,
-          transparent 0 39px, #161b22 40px) #161b22;
+        background: radial-gradient(circle 39px at 50% 0px,
+          transparent 0 34px, #161b22 35px) #161b22;
         border-color: #303946;
       }
 
@@ -4959,10 +4956,7 @@
     <a href="#" id="sell-mobile" class="mobile-nav-item sell-nav">
       <span class="sell-icon">
         <svg viewBox="0 0 28 28" aria-hidden="true">
-          <rect x="4" y="8" width="20" height="14" rx="3.2" fill="#ffffff"/>
-          <path d="M9.5 8l1.3-2.3h6.4L18.5 8H9.5z" fill="#ffffff"/>
-          <circle cx="14" cy="15" r="4.8" fill="#ee9d0a"/>
-          <path d="M14 12.6v4.8M11.6 15h4.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M14 5v18M5 14h18" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
         </svg>
       </span>
       <span>Add Listing</span>
