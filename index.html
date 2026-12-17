@@ -2327,7 +2327,7 @@
     .gem-filter-chip {
       flex:0 0 auto; border:1px solid var(--border); border-radius:999px;
       background:var(--surface-alt); color:var(--ink); padding:8px 13px;
-      font:700 11.5px/1.2 inherit; cursor:pointer; min-height:34px;
+      font-family:inherit; font-size:13.5px; font-weight:700; line-height:1.2; cursor:pointer; min-height:34px;
       transition:background .16s ease,color .16s ease,border-color .16s ease;
     }
     .gem-filter-chip.active { background:#2563eb; border-color:#2563eb; color:#fff; }
@@ -2475,7 +2475,7 @@
     .gem-inbox-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 10px;
       flex-shrink: 0;
     }
     .gem-inbox-unread-badge {
@@ -2505,8 +2505,8 @@
       box-shadow:none !important; filter:none !important;
       cursor:pointer; transition:background .16s ease,border-color .16s ease,transform .16s ease;
     }
-    .gem-inbox-action-btn > span:first-child { display:inline-flex; align-items:center; justify-content:center; font-size:17px; line-height:1; color:#111111; }
-    .gem-inbox-action-btn svg { width:19px; height:19px; display:block; stroke:#111111; }
+    .gem-inbox-action-btn > span:first-child { display:inline-flex; align-items:center; justify-content:center; font-size:20px; line-height:1; color:#000; font-weight:900; }
+    .gem-inbox-action-btn svg { width:22px; height:22px; display:block; stroke:#000; stroke-width:2.4; }
     .gem-inbox-action-btn .gem-inbox-action-badge { color:#fff; }
     .gem-inbox-action-btn:hover { background:var(--surface); border-color:var(--border-strong); }
     .gem-inbox-action-btn:active { transform:scale(.97); }
@@ -2561,13 +2561,13 @@
       gap: 5px;
     }
     .gem-thread-item {
-      min-height: 104px;
-      padding: 14px 12px;
+      min-height: 110px;
+      padding: 15px 12px;
       gap: 12px;
       border: 1px solid transparent;
       border-radius: 14px;
       background: var(--surface);
-      box-shadow: 0 3px 7px -5px rgba(15,23,42,.34);
+      box-shadow: 0 4px 9px -5px rgba(15,23,42,.38);
     }
     .gem-thread-item:hover {
       background: rgba(201,31,50,.045);
@@ -4478,7 +4478,8 @@
 
     @media (max-width: 380px) {
       .gem-inbox-toolbar { justify-content:space-between; gap:5px; }
-      .gem-inbox-action-btn { flex:1; padding:0 5px; font-size:11px; }
+      .gem-inbox-actions { gap:10px; }
+      .gem-inbox-action-btn { flex:0 0 40px; min-width:40px; padding:0; font-size:11px; }
       .gem-inbox-action-label { font-size:10.5px; }
       .nb-filter-grid {
         grid-template-columns: 1fr;
@@ -5202,14 +5203,11 @@
           </div>
           <div class="gem-inbox-actions">
             <span id="chat-inbox-unread-badge" class="gem-inbox-unread-badge" hidden>0</span>
-            <button type="button" class="gem-inbox-action-btn" id="chat-call-btn" title="Call this contact" aria-label="Call this contact">
-              <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.8c0-.9.7-1.6 1.6-1.6h2.2c.7 0 1.3.5 1.5 1.2l.8 3.1c.2.7-.1 1.4-.7 1.8l-1.5 1.1a14.2 14.2 0 0 0 5.5 5.5l1.1-1.5c.4-.6 1.1-.9 1.8-.7l3.1.8c.7.2 1.2.8 1.2 1.5v2.2c0 .9-.7 1.6-1.6 1.6C11.2 20.3 3.7 12.8 5 4.8Z"/></svg></span>
-            </button>
             <button type="button" class="gem-inbox-action-btn gem-inbox-notif-btn" id="chat-notif-btn" title="Notifications" aria-label="Notifications" aria-expanded="false" aria-controls="notif-dropdown">
               <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span id="chat-notif-badge" class="gem-inbox-action-badge" hidden>0</span>
             </button>
             <button type="button" class="gem-inbox-action-btn" id="chat-settings-btn" title="Manage conversations" aria-label="Manage conversations" aria-pressed="false">
-              <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.9-1.8 3.1-2.2-.5a8 8 0 0 1-1.7 1l-.7 2.1h-3.6l-.7-2.1a8 8 0 0 1-1.7-1l-2.2.5-1.8-3.1 1.1-1.9A8 8 0 0 1 5 13l-2-.9v-3.6l2-.9a8 8 0 0 1 .9-1.7L4.8 4l1.8-3.1 2.2.5a8 8 0 0 1 1.7-1l.7-2.1h3.6l.7 2.1a8 8 0 0 1 1.7 1l2.2-.5L21.2 4l-1.1 1.9A8 8 0 0 1 21 7.6l2 .9v3.6l-2 .9a8 8 0 0 1-.9 2Z" transform="translate(-1.5 1) scale(.96)"/></svg></span>
+              <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></span>
             </button>
           </div>
         </div>
@@ -8172,11 +8170,28 @@
       openChat();
     };
 
+    function returnToChatListFromConversation() {
+      currentConversationId = null;
+      activeOtherUser = null;
+      activeChatListing = null;
+      lastIncomingMessageText = "";
+      if (chatSubscription && db) { db.removeChannel(chatSubscription); chatSubscription = null; }
+      $("gem-sidebar").classList.remove("hidden-mobile");
+      $("gem-chips").style.display = "none";
+      $("gem-composer-wrap").style.display = "none";
+      $("gem-ai-drawer").hidden = true;
+      $("gem-ai-toggle").classList.remove("active");
+      $("chat-body").innerHTML = `<div class="gem-welcome"><div class="gem-welcome-title">✦ Welcome to Bazaar Chat</div><p class="gem-welcome-sub">Select a conversation from the left to start chatting.</p></div>`;
+      syncChatProductContextBar(null);
+      loadChatThreads();
+    }
+
     function closeChatModal(options = {}) {
-      if (window.__nbChatHistoryOpen) {
-        window.__nbChatHistoryOpen = false;
-        if (!options.fromPopState) history.back();
-      }
+      if (currentConversationId) returnToChatListFromConversation();
+      const stepsBack = (window.__nbChatConversationHistoryOpen ? 1 : 0) + (window.__nbChatHistoryOpen ? 1 : 0);
+      window.__nbChatConversationHistoryOpen = false;
+      window.__nbChatHistoryOpen = false;
+      if (!options.fromPopState && stepsBack) history.go(-stepsBack);
       hideModal("chat-modal");
       $("gem-ai-drawer").hidden = true;
       $("gem-ai-toggle").classList.remove("active");
@@ -8186,6 +8201,11 @@
     }
 
     window.addEventListener("popstate", () => {
+      if (window.__nbChatConversationHistoryOpen) {
+        window.__nbChatConversationHistoryOpen = false;
+        returnToChatListFromConversation();
+        return;
+      }
       if (window.__nbChatHistoryOpen) closeChatModal({ fromPopState: true });
     });
 
@@ -8220,8 +8240,8 @@
       if (settingsBtn) {
         settingsBtn.setAttribute("aria-pressed", String(chatSelectionMode));
         settingsBtn.innerHTML = chatSelectionMode
-          ? '<span aria-hidden="true">✓</span>'
-          : '<span aria-hidden="true">⚙</span>';
+          ? '<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>'
+          : '<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></span>';
         settingsBtn.title = chatSelectionMode ? "Finish managing conversations" : "Manage conversations";
       }
       if (deleteBtn) {
@@ -8256,7 +8276,7 @@
       const settingsBtn = $("chat-settings-btn");
       if (settingsBtn) {
         settingsBtn.setAttribute("aria-pressed", "false");
-        settingsBtn.innerHTML = '<span aria-hidden="true">⚙</span>';
+        settingsBtn.innerHTML = '<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg></span>';
       }
       const deleteBtn = $("chat-delete-selected-btn");
       if (deleteBtn) { deleteBtn.hidden = true; deleteBtn.disabled = true; }
@@ -8272,30 +8292,6 @@
         syncChatProductContextBar(null);
       }
       loadChatThreads();
-    });
-
-    $("chat-call-btn")?.addEventListener("click", async () => {
-      if (!currentUser) { openAuth(); return; }
-      let contact = activeOtherUser;
-      if (!contact?.id && selectedChatIds.size === 1) {
-        const selectedId = [...selectedChatIds][0];
-        const threadButton = [...document.querySelectorAll(".gem-thread-item")]
-          .find(item => item.dataset.conversationId === selectedId);
-        if (threadButton?.dataset.contactId) {
-          contact = { id: threadButton.dataset.contactId, phone: threadButton.dataset.contactPhone || "" };
-        }
-      }
-      if (!contact?.id) {
-        alert("Open a conversation, or select one conversation in Settings, before calling.");
-        return;
-      }
-      let phone = String(contact.phone || "").trim();
-      if (!phone && db) {
-        const { data } = await db.from("profiles").select("phone").eq("id", contact.id).maybeSingle();
-        phone = String(data?.phone || "").trim();
-      }
-      if (phone) window.location.href = `tel:${phone.replace(/[^+\d]/g, "")}`;
-      else alert("This contact has not added a phone number yet.");
     });
 
     $("chat-notif-btn")?.addEventListener("click", event => {
@@ -8715,7 +8711,7 @@
         const previewEl = document.createElement("div");
         previewEl.className = "gem-thread-preview";
         if (!latestMessage) previewEl.textContent = "Start a conversation";
-        else if (latestMessage.body) previewEl.textContent = latestMessage.body;
+        else if (latestMessage.body) previewEl.textContent = getChatMessagePreview(latestMessage.body);
         else if (latestMessage.attachment_url) previewEl.textContent = "📎 Photo or attachment";
         else previewEl.textContent = "New message";
 
@@ -8772,6 +8768,10 @@
     }
 
     async function openConversationThread(conversationId, otherUser, listing) {
+      if (!currentConversationId && $("chat-modal")?.classList.contains("open")) {
+        history.pushState({ ...(history.state || {}), nbChatConversation: true, conversationId: String(conversationId) }, "", window.location.href);
+        window.__nbChatConversationHistoryOpen = true;
+      }
       currentConversationId = conversationId;
       activeOtherUser = otherUser;
       activeChatListing = listing;
@@ -8836,10 +8836,46 @@
       await openConversationThread(convo.id, listing.seller, listing);
     }
 
+    function parseChatMessageBody(body) {
+      const raw = String(body ?? "");
+      if (!raw.trim()) return { kind: "empty", text: "", product: null, offer: null };
+      if (!raw.trimStart().startsWith("{")) return { kind: "text", text: raw, product: null, offer: null };
+      try {
+        const obj = JSON.parse(raw);
+        if (obj && obj.type === "offer" && Number.isFinite(Number(obj.amount))) {
+          return { kind: "offer", text: String(obj.note || obj.text || ""), product: null, offer: obj };
+        }
+        if (obj && obj.type === "product_message") {
+          const product = obj.product && typeof obj.product === "object" && !Array.isArray(obj.product) ? obj.product : null;
+          const hasProductInfo = !!product && [product.id, product.title, product.image, product.price].some(value => value !== undefined && value !== null && String(value).trim() !== "");
+          return { kind: "product_message", text: typeof obj.text === "string" ? obj.text : "", product: hasProductInfo ? product : null, offer: null };
+        }
+        if (obj && typeof obj.text === "string") return { kind: "text", text: obj.text, product: null, offer: null };
+        return { kind: "unsupported", text: "Message could not be displayed.", product: null, offer: null };
+      } catch (_err) {
+        const match = raw.match(/"text"\s*:\s*"((?:\\.|[^"\\])*)"/s);
+        if (match) {
+          let recovered = match[1];
+          try { recovered = JSON.parse('"' + match[1] + '"'); } catch (_) { recovered = recovered.replace(/\\n/g, " ").replace(/\\["\\]/g, ""); }
+          return { kind: "text", text: recovered, product: null, offer: null };
+        }
+        return { kind: "unsupported", text: "Message could not be displayed.", product: null, offer: null };
+      }
+    }
+
+    function getChatMessagePreview(body) {
+      const parsed = parseChatMessageBody(body);
+      if (parsed.kind === "offer") return `Price offer: ${money(parsed.offer.amount)}`;
+      if (parsed.text) return parsed.text;
+      if (parsed.product) return `📦 Product inquiry: ${parsed.product.title || "Listing"}`;
+      return parsed.kind === "empty" ? "New message" : parsed.text || "Message";
+    }
+
     function renderMessageBubble(msg) {
       const isMine = msg.sender_id === currentUser.id;
+      const parsedBody = parseChatMessageBody(msg.body);
       if (!isMine && msg.body) {
-        lastIncomingMessageText = msg.body;
+        lastIncomingMessageText = parsedBody.text || (parsedBody.kind === "offer" ? `Price offer: ${money(parsedBody.offer.amount)}` : parsedBody.kind === "product_message" ? `Product inquiry: ${parsedBody.product?.title || "Listing"}` : "");
       }
 
       const row = document.createElement("div");
@@ -8863,69 +8899,61 @@
       const bubble = document.createElement("div");
       bubble.className = "gem-msg-bubble";
 
-      let parsedOffer = null;
-      let parsedProductMessage = null;
-      if (msg.body && msg.body.startsWith("{")) {
-        try {
-          const obj = JSON.parse(msg.body);
-          if (obj && obj.type === "offer" && obj.amount) {
-            parsedOffer = obj;
-          } else if (obj && obj.type === "product_message" && obj.product) {
-            parsedProductMessage = obj;
-          }
-        } catch (_err) {
-          // Regular text message
-        }
-      }
-
-      if (parsedOffer) {
+      if (parsedBody.kind === "offer") {
+        const parsedOffer = parsedBody.offer;
         const offerCard = document.createElement("div");
         offerCard.className = "gem-offer-card";
-        const pctSaved = parsedOffer.originalPrice > parsedOffer.amount
-          ? ` (${Math.round(((parsedOffer.originalPrice - parsedOffer.amount) / parsedOffer.originalPrice) * 100)}% off asking price)`
+        const originalPrice = Number(parsedOffer.originalPrice);
+        const amount = Number(parsedOffer.amount);
+        const pctSaved = Number.isFinite(originalPrice) && originalPrice > amount
+          ? ` (${Math.round(((originalPrice - amount) / originalPrice) * 100)}% off asking price)`
           : "";
         offerCard.innerHTML = `
           <div class="gem-offer-badge">💰 Official Price Offer</div>
-          <div class="gem-offer-amount">${money(parsedOffer.amount)}</div>
+          <div class="gem-offer-amount">${money(amount)}</div>
           <div class="gem-offer-sub">${escapeHtml(parsedOffer.title || "Item")}${escapeHtml(pctSaved)}</div>
         `;
         bubble.appendChild(offerCard);
-
-        if (parsedOffer.note) {
+        if (parsedBody.text) {
           const noteDiv = document.createElement("div");
-          noteDiv.textContent = parsedOffer.note;
+          noteDiv.textContent = parsedBody.text;
           bubble.appendChild(noteDiv);
         }
-      } else if (parsedProductMessage) {
-        const prod = parsedProductMessage.product;
-        const prodCard = document.createElement("div");
-        prodCard.className = "gem-inline-product-card";
-        const imgUrl = prod.image || "https://placehold.co/120x120/eef5ff/0165e1?text=Ad";
-        prodCard.innerHTML = `
-          <img src="${escapeHtml(imgUrl)}" alt="">
-          <div style="min-width:0;flex:1;">
-            <span class="gem-inline-product-badge">📦 Product Inquiry</span>
-            <div class="gem-inline-product-title">${escapeHtml(prod.title || "Listing")}</div>
-            <div class="gem-inline-product-price">${prod.price !== undefined ? money(prod.price) : ""}</div>
-          </div>
-        `;
-        prodCard.addEventListener("click", () => {
-          const targetListing = allListings.find(item => String(item.id) === String(prod.id));
-          if (targetListing) {
-            closeChatModal();
-            showProductDetails(targetListing);
-          }
-        });
-        bubble.appendChild(prodCard);
-
-        if (parsedProductMessage.text) {
+      } else if (parsedBody.kind === "product_message") {
+        if (parsedBody.product) {
+          const prod = parsedBody.product;
+          const prodCard = document.createElement("div");
+          prodCard.className = "gem-inline-product-card";
+          const imgUrl = prod.image || "https://placehold.co/120x120/eef5ff/0165e1?text=Ad";
+          prodCard.innerHTML = `
+            <img src="${escapeHtml(imgUrl)}" alt="">
+            <div style="min-width:0;flex:1;">
+              <span class="gem-inline-product-badge">📦 Product Inquiry</span>
+              <div class="gem-inline-product-title">${escapeHtml(prod.title || "Listing")}</div>
+              <div class="gem-inline-product-price">${prod.price !== undefined && prod.price !== null ? money(prod.price) : ""}</div>
+            </div>
+          `;
+          prodCard.addEventListener("click", () => {
+            const targetListing = allListings.find(item => String(item.id) === String(prod.id));
+            if (targetListing) {
+              closeChatModal();
+              showProductDetails(targetListing);
+            }
+          });
+          bubble.appendChild(prodCard);
+        }
+        if (parsedBody.text) {
           const textDiv = document.createElement("div");
-          textDiv.textContent = parsedProductMessage.text;
+          textDiv.textContent = parsedBody.text;
+          bubble.appendChild(textDiv);
+        } else if (!parsedBody.product) {
+          const textDiv = document.createElement("div");
+          textDiv.textContent = "Product inquiry";
           bubble.appendChild(textDiv);
         }
-      } else if (msg.body) {
+      } else if (parsedBody.text) {
         const textDiv = document.createElement("div");
-        textDiv.textContent = msg.body;
+        textDiv.textContent = parsedBody.text;
         bubble.appendChild(textDiv);
       }
 
