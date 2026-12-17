@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0165e1">
+  <meta name="theme-color" content="#c91f32">
   <title>Nepal Bazaar | Buy & Sell Anything in Nepal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -163,11 +163,15 @@
     }
 
     html[data-theme="dark"] .mobile-nav-item {
-      color: var(--ink-secondary);
+      color: #ffffff;
     }
 
     html[data-theme="dark"] .mobile-nav-item.active {
       color: #60a5fa;
+    }
+
+    html[data-theme="dark"] .mobile-nav-item.sell-nav {
+      color: #ffffff;
     }
 
     html[data-theme="dark"] .mobile-nav-item:not(.active):not(.sell-nav) svg[fill="#111827"] {
@@ -1259,8 +1263,8 @@
     }
 
     .category span img {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       object-fit: contain;
     }
 
@@ -1699,7 +1703,7 @@
       border-radius: 50%;
       background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 48%, #B45309 100%);
       color: #1F1605;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       box-shadow: 0 0 0 1.5px rgba(253, 230, 138, 0.65);
       flex-shrink: 0;
@@ -2163,56 +2167,61 @@
     }
 
     .profile-hero-header {
-      background: linear-gradient(135deg, #0165e1 0%, #0047a3 100%);
+      background: linear-gradient(135deg, #c91f32 0%, #9f1024 100%);
       color: #ffffff;
-      padding: 24px 22px 28px;
+      padding: 20px 18px 24px;
+      border-radius: 0 0 24px 24px;
+      box-shadow: 0 8px 22px rgba(159,16,36,.18);
     }
 
-    .profile-body-content {
-      padding: 20px;
+    .profile-body-content { padding: 18px 16px 34px; }
+    .profile-body-content > h3 {
+      display:flex; align-items:center; gap:8px;
+      margin: 22px 0 11px !important; font-size:15px !important;
+      font-weight:800 !important; color:var(--ink);
     }
-
     .profile-stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px; margin-bottom:18px;
     }
-
     .profile-stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 16px;
-      border-radius: var(--radius-md);
+      position:relative; overflow:hidden; min-height:86px;
+      background:var(--surface); border:1px solid var(--border);
+      padding:13px 14px; border-radius:15px;
+      box-shadow:0 3px 12px rgba(15,23,42,.045);
     }
-
-    .profile-stat-card h2 {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--os-blue);
-      margin-bottom: 2px;
+    .profile-stat-card h2 { font-size:25px; line-height:1.1; font-weight:800; color:var(--os-red-price); margin:0 0 5px; }
+    .profile-stat-card p { margin:0; font-size:12px; color:var(--muted); font-weight:700; }
+    .profile-quick-grid {
+      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0 0 20px;
     }
-
-    .profile-menu-list {
-      display: grid;
-      gap: 8px;
+    .profile-quick-btn {
+      min-width:0; min-height:82px; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; gap:7px; padding:9px 4px;
+      border:1px solid var(--border); border-radius:14px; background:var(--surface);
+      color:var(--ink); font-size:11px; font-weight:750; cursor:pointer;
     }
-
+    .profile-quick-btn .quick-icon {
+      width:36px; height:36px; display:grid; place-items:center;
+      border-radius:11px; background:rgba(201,31,50,.09); color:#c91f32; font-size:19px;
+    }
+    .profile-section-label {
+      margin:20px 0 8px; color:var(--muted); font-size:11px;
+      font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+    }
+    .profile-menu-list { display:grid; gap:7px; }
     .profile-menu-btn {
-      width: 100%;
-      justify-content: flex-start;
-      padding: 14px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
+      width:100%; justify-content:flex-start; padding:13px 14px;
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:12px; font-size:13.5px; font-weight:700; color:var(--ink);
+      min-height:48px;
     }
-
-    .profile-menu-btn:hover {
-      border-color: var(--os-blue);
-      background: var(--os-blue-soft);
+    .profile-menu-btn:hover { border-color:#e6a0a8; background:var(--surface-alt); }
+    #profile-post { background:#c91f32 !important; border-color:#c91f32 !important; border-radius:13px !important; box-shadow:0 5px 14px rgba(201,31,50,.2); }
+    @media (max-width:380px) {
+      .profile-quick-grid { gap:5px; }
+      .profile-quick-btn { font-size:10px; }
+      .profile-body-content { padding-left:12px; padding-right:12px; }
     }
 
     /* ==========================================================================
@@ -2390,7 +2399,7 @@
     }
 
     .gem-thread-listing {
-      font-size: 11.5px;
+      font-size: 16px;
       font-weight: 600;
       color: #0b57d0;
       white-space: nowrap;
@@ -2406,6 +2415,259 @@
       overflow: hidden;
       text-overflow: ellipsis;
       margin-top: 2px;
+    }
+
+    /* EasyDeal Messages inbox refresh — conversation screen styles remain unchanged. */
+    .gem-sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+    }
+    .gem-sidebar-top {
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .gem-inbox-heading { min-width: 0; }
+    .gem-inbox-heading .gem-brand {
+      color: var(--ink);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -.45px;
+      gap: 9px;
+    }
+    .gem-inbox-brand-icon {
+      width: 34px;
+      height: 34px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 11px;
+      background: rgba(201,31,50,.10);
+      color: #c91f32;
+      font-size: 18px;
+    }
+    .gem-inbox-subtitle {
+      margin: 3px 0 0 43px;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .gem-inbox-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .gem-inbox-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px 0;
+      background: var(--surface);
+    }
+    .gem-inbox-tool-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 19px;
+      cursor: pointer;
+      position: relative;
+      flex: 0 0 auto;
+    }
+    .gem-inbox-tool-btn:active { transform: scale(.96); }
+    .gem-inbox-tool-btn .gem-tool-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #c91f32;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 17px;
+      text-align: center;
+    }
+    .gem-inbox-tool-btn .gem-tool-badge[hidden] { display: none !important; }
+    .gem-selection-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .gem-selection-bar.active { display: flex; }
+    .gem-selection-delete {
+      border: 0;
+      border-radius: 9px;
+      padding: 8px 12px;
+      background: #c91f32;
+      color: #fff;
+      font-weight: 750;
+    }
+    .gem-thread-select {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      accent-color: #c91f32;
+    }
+    .gem-thread-item.select-mode { cursor: default; }
+    .gem-inbox-unread-badge {
+      min-width: 23px;
+      height: 23px;
+      padding: 0 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: #c91f32;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 2px 7px rgba(201,31,50,.22);
+    }
+    .gem-inbox-unread-badge[hidden] { display: none !important; }
+    .gem-search-box { padding: 13px 14px 10px; }
+    .gem-search-input {
+      height: 43px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      padding-left: 40px;
+      font-size: 17px;
+      box-shadow: none;
+    }
+    .gem-search-box { position: relative; }
+    .gem-search-box::before {
+      content: "⌕";
+      position: absolute;
+      left: 28px;
+      top: 19px;
+      z-index: 1;
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .gem-search-input:focus {
+      background: var(--surface);
+      border-color: #c91f32;
+      box-shadow: 0 0 0 3px rgba(201,31,50,.09);
+    }
+    .gem-thread-list {
+      padding: 5px 10px 18px;
+      gap: 5px;
+    }
+    .gem-thread-item {
+      min-height: 82px;
+      padding: 11px 10px;
+      gap: 11px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: 0 3px 12px rgba(20, 30, 50, .075);
+    }
+    .gem-thread-item:hover {
+      background: rgba(201,31,50,.045);
+      border-color: rgba(201,31,50,.12);
+    }
+    .gem-thread-item.active {
+      background: rgba(201,31,50,.075);
+      border-color: rgba(201,31,50,.22);
+      color: var(--ink);
+    }
+    .gem-thread-avatar {
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      background: linear-gradient(135deg, #c91f32, #ed6574);
+      box-shadow: 0 2px 7px rgba(201,31,50,.15);
+    }
+    .gem-thread-name {
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .gem-thread-time {
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .gem-thread-product-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      margin-top: 3px;
+    }
+    .gem-thread-product-thumb {
+      width: 23px;
+      height: 23px;
+      min-width: 23px;
+      object-fit: cover;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .gem-thread-listing {
+      min-width: 0;
+      margin-top: 0;
+      color: #c91f32;
+      font-size: 16px;
+      font-weight: 750;
+    }
+    .gem-thread-preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      margin-top: 3px;
+    }
+    .gem-thread-preview {
+      min-width: 0;
+      margin-top: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .gem-thread-item.has-unread .gem-thread-name,
+    .gem-thread-item.has-unread .gem-thread-preview {
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .gem-thread-unread {
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: #c91f32;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .gem-thread-unread[hidden] { display: none !important; }
+    html[data-theme="dark"] .gem-sidebar-top,
+    html[data-theme="dark"] .gem-sidebar { background: var(--surface); }
+    html[data-theme="dark"] .gem-thread-item { background: transparent; }
+    html[data-theme="dark"] .gem-thread-item:hover,
+    html[data-theme="dark"] .gem-thread-item.active {
+      background: rgba(251,113,133,.12);
+      border-color: rgba(251,113,133,.28);
     }
 
     .gem-main {
@@ -3864,17 +4126,23 @@
     .mobile-nav {
       display: none;
       position: fixed;
-      bottom: 0;
+      bottom: 0 !important;
       left: 0;
       right: 0;
+      width: 100%;
+      box-sizing: border-box;
       z-index: 500;
-      min-height: 64px;
-      background: #ffffff;
-      border-top: 1px solid #e5e7eb;
+      min-height: 56px;
+      /* Slightly lower the left and right top edge; keep Sell cutout unchanged. */
+      background: radial-gradient(circle 39px at 50% 0, transparent 0 35px, #ffffff 36px);
+      border-top: 0;
+      border-radius: 17px 17px 0 0;
       justify-content: space-around;
       align-items: center;
-      padding: 4px 6px max(8px, env(safe-area-inset-bottom));
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+      padding: 1px 7px max(5px, env(safe-area-inset-bottom));
+      padding-bottom: max(5px, env(safe-area-inset-bottom));
+      box-shadow: 0 -3px 14px rgba(15, 23, 42, 0.13);
+      isolation: isolate;
       transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
@@ -3893,29 +4161,29 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      color: #1f2937;
-      font-size: 11.5px;
-      font-weight: 600;
-      line-height: 1.15;
+      color: #111827;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.12;
     }
 
     .mobile-nav-item.active {
-      color: #0165e1;
-      font-weight: 700;
+      color: #e11d2e;
+      font-weight: 900;
     }
 
     .mobile-nav-icon {
       position: relative;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
     .mobile-nav-icon svg {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       display: block;
     }
 
@@ -3940,17 +4208,18 @@
 
     .mobile-nav-item.sell-nav {
       flex: 0 0 88px;
-      color: #1f2937;
-      font-size: 11.5px;
-      font-weight: 600;
+      color: #e11d2e;
+      font-size: 14px;
+      font-weight: 900;
       transform: translateY(-13px);
+      z-index: 2;
     }
 
     .mobile-nav-item.sell-nav .sell-icon {
       width: 56px;
       height: 56px;
       border-radius: 50%;
-      background: #ee9d0a;
+      background: #f0142f;
       border: 4px solid #ffffff;
       color: #ffffff;
       display: flex;
@@ -3968,9 +4237,9 @@
 
     .post-ad-bar {
       position: fixed;
-      bottom: 14px;
+      bottom: max(14px, env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) scale(0.85);
+      transform: translateX(-50%) translateY(14px) scale(0.92);
       z-index: 490;
       display: none;
       opacity: 0;
@@ -3981,21 +4250,33 @@
     .post-ad-bar.show-post-ad {
       opacity: 1;
       visibility: visible;
-      transform: translateX(-50%) scale(1);
+      transform: translateX(-50%) translateY(0) scale(1);
     }
 
     .post-ad-bar button {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: #ee9d0a;
+      background: linear-gradient(135deg, #ff263f, #df001e);
       color: #ffffff;
-      border: none;
-      border-radius: var(--radius-full);
-      padding: 12px 22px;
-      font-size: 14px;
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 16px;
       font-weight: 800;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 8px 24px rgba(239, 20, 47, 0.42), 0 0 0 4px rgba(239, 20, 47, 0.10);
+      white-space: nowrap;
+    }
+
+    .post-ad-bar button svg {
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+    }
+    .post-ad-bar button .post-ad-label {
+      font-size: 16px;
+      font-weight: 850;
+      letter-spacing: 0.1px;
     }
 
     /* FLOATING PRODUCT PAGE ACTION BAR (LEFT: CHAT NOW, RIGHT: FOLLOW) */
@@ -4862,7 +5143,7 @@
           <path d="M14 12.6v4.8M11.6 15h4.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </span>
-      <span>Add Listing</span>
+      <span>Sell</span>
     </a>
 
     <a href="#products" id="listings-mobile" class="mobile-nav-item">
@@ -4890,12 +5171,13 @@
 
   <!-- FLOATING MOBILE POST AD PILL -->
   <div class="post-ad-bar" id="post-ad-bar">
-    <button type="button" onclick="openSell()">
-      <span>Add Listing</span>
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
-        <rect x="3" y="6" width="18" height="13" rx="2.5"/>
-        <circle cx="12" cy="12.5" r="3"/>
+    <button type="button" onclick="openSell()" aria-label="Post Your Ad">
+      <svg viewBox="0 0 28 28" width="25" height="25" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 9.2A2.7 2.7 0 0 1 7.2 6.5h3l1.7-2h4.2l1.7 2h3A2.7 2.7 0 0 1 23.5 9.2v10.1a2.7 2.7 0 0 1-2.7 2.7H7.2a2.7 2.7 0 0 1-2.7-2.7z"/>
+        <circle cx="14" cy="14" r="4.1"/>
+        <path d="M14 11.8v4.4M11.8 14h4.4" stroke-width="2.4"/>
       </svg>
+      <span class="post-ad-label">Post Your Ad</span>
     </button>
   </div>
 
@@ -4915,17 +5197,32 @@
     <div class="gem-chat-shell">
       <aside class="gem-sidebar" id="gem-sidebar">
         <div class="gem-sidebar-top">
-          <div class="gem-brand">
-            <span class="gem-sparkle">✦</span>
-            <span>Bazaar Chats</span>
+          <div class="gem-inbox-heading">
+            <div class="gem-brand">
+              <span class="gem-inbox-brand-icon">💬</span>
+              <span>Messages</span>
+            </div>
+            <div class="gem-inbox-subtitle">Your conversations</div>
           </div>
-          <button type="button" class="gem-icon-btn" id="chat-close-sidebar" title="Close">✕</button>
+          <div class="gem-inbox-actions">
+            <span id="chat-inbox-unread-badge" class="gem-inbox-unread-badge" hidden>0</span>
+            <button type="button" class="gem-icon-btn" id="chat-close-sidebar" title="Close">✕</button>
+          </div>
+        </div>
+        <div class="gem-inbox-toolbar" aria-label="Chat actions">
+          <button type="button" class="gem-inbox-tool-btn" id="gem-inbox-call" title="Call" aria-label="Call">☎</button>
+          <button type="button" class="gem-inbox-tool-btn" id="gem-inbox-notifications" title="Notifications" aria-label="Notifications">🔔<span class="gem-tool-badge" id="gem-inbox-notif-badge" hidden>0</span></button>
+          <button type="button" class="gem-inbox-tool-btn" id="gem-inbox-settings" title="Manage chats" aria-label="Manage chats">⚙</button>
+        </div>
+        <div class="gem-selection-bar" id="gem-selection-bar">
+          <span id="gem-selection-count">0 selected</span>
+          <button type="button" class="gem-selection-delete" id="gem-delete-selected">Delete selected</button>
         </div>
         <div class="gem-search-box">
           <input type="text" id="gem-thread-search" class="gem-search-input" placeholder="Search conversations...">
         </div>
         <div class="gem-thread-list" id="gem-thread-list">
-          <div style="padding:20px;text-align:center;color:#5f6368;font-size:13px;">Loading chats...</div>
+          <div style="padding:20px;text-align:center;color:#5f6368;font-size:15px;">Loading chats...</div>
         </div>
       </aside>
 
@@ -5137,32 +5434,34 @@
         </div>
         <button class="btn primary" id="profile-post" style="width:100%;padding:13px;margin-bottom:20px;font-size:14.5px;">📷 Post a New Ad</button>
 
-        <h3 style="margin-bottom:10px;font-size:15px;font-weight:800;">My Ads Overview</h3>
+        <h3>📊 My Ads Overview</h3>
         <div class="profile-stats-grid">
-          <div class="profile-stat-card">
-            <h2 id="profile-active-count">0</h2>
-            <p style="font-size:12.5px;color:var(--muted);font-weight:700;">Active Ads</p>
-          </div>
-          <div class="profile-stat-card">
-            <h2 id="profile-pending-count" style="color:var(--os-orange);">0</h2>
-            <p style="font-size:12.5px;color:var(--muted);font-weight:700;">Pending Ads</p>
-          </div>
+          <div class="profile-stat-card"><h2 id="profile-active-count">0</h2><p>Active Ads</p></div>
+          <div class="profile-stat-card"><h2 id="profile-pending-count" style="color:var(--os-orange);">0</h2><p>Pending Ads</p></div>
+          <div class="profile-stat-card"><h2 id="profile-sold-count" style="color:var(--os-green);">0</h2><p>Sold Ads</p></div>
+          <div class="profile-stat-card"><h2 id="profile-rejected-count" style="color:#dc2626;">0</h2><p>Rejected Ads</p></div>
         </div>
 
-        <h3 style="margin-bottom:10px;font-size:15px;font-weight:800;">Account Menu</h3>
+        <h3>⚡ Quick Access</h3>
+        <div class="profile-quick-grid">
+          <button type="button" class="profile-quick-btn" id="profile-quick-ads"><span class="quick-icon">📦</span><span>My Ads</span></button>
+          <button type="button" class="profile-quick-btn" id="profile-quick-favorites"><span class="quick-icon">♥</span><span>Favorites</span></button>
+          <button type="button" class="profile-quick-btn" id="profile-quick-messages"><span class="quick-icon">💬</span><span>Messages</span></button>
+          <button type="button" class="profile-quick-btn" id="profile-quick-post"><span class="quick-icon">＋</span><span>Post Ad</span></button>
+        </div>
+
+        <h3>👤 Account &amp; Preferences</h3>
         <div class="profile-menu-list">
-          <button class="btn profile-menu-btn" id="seller-promo-button">📣 Promote My Product</button>
-          <button class="btn profile-menu-btn" id="seller-promo-button">📣 Promote My Product</button>
-          <button class="btn profile-menu-btn" id="profile-my-listings">📦 My Published Ads</button>
-          <button class="btn profile-menu-btn" id="profile-favorites">♥ Favorite Ads</button>
-          <button class="btn profile-menu-btn" id="profile-messages">💬 Messages</button>
           <button class="btn profile-menu-btn" id="profile-edit">✏️ Edit Profile</button>
           <button class="btn profile-menu-btn" id="profile-settings" style="justify-content:space-between;">
             <span>⚙️ Settings</span>
             <span id="profile-theme-pill" style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:9999px;background:var(--os-blue-soft);color:var(--os-blue);">☀️ White Theme</span>
           </button>
+          <button class="btn profile-menu-btn" id="seller-promo-button">📣 Promote My Product</button>
+          <button class="btn profile-menu-btn" id="profile-my-listings">📦 My Published Ads</button>
+          <button class="btn profile-menu-btn" id="profile-favorites">♥ Favorite Ads</button>
+          <button class="btn profile-menu-btn" id="profile-messages">💬 Messages</button>
           <button class="btn profile-menu-btn" id="admin-panel-button" style="display:none;border-color:var(--os-blue);color:var(--os-blue);background:var(--os-blue-soft);">🛡️ Seller Verification Admin</button>
-          <button class="btn profile-menu-btn" id="admin-ads-button" style="display:none;border-color:var(--os-blue);color:var(--os-blue);background:var(--os-blue-soft);">📣 Advertisement Manager</button>
           <button class="btn profile-menu-btn" id="admin-ads-button" style="display:none;border-color:var(--os-blue);color:var(--os-blue);background:var(--os-blue-soft);">📣 Advertisement Manager</button>
         </div>
 
@@ -5776,60 +6075,13 @@
     setupEditLocations();
 
     /* MODALS */
-    // Keep browser history in sync with app overlays so Android's native
-    // Back button closes the top-most popup/chat before leaving the page.
-    const nbOverlayHistoryStack = [];
-    let nbIgnoreNextOverlayPopstate = false;
-
     function showModal(id) {
-      const modal = $(id);
-      if (!modal) return;
-      modal.classList.add("open");
-
-      // Do not create duplicate history entries when an already-open modal
-      // is shown again (for example, after refreshing its content).
-      if (nbOverlayHistoryStack.some(entry => entry.id === id)) return;
-      nbOverlayHistoryStack.push({ id });
-      const nextState = Object.assign({}, history.state || {}, {
-        nbOverlay: true,
-        nbOverlayId: id
-      });
-      history.pushState(nextState, "", window.location.href);
+      $(id).classList.add("open");
     }
 
     function hideModal(id) {
-      const modal = $(id);
-      if (modal) modal.classList.remove("open");
-
-      const stackIndex = nbOverlayHistoryStack.map(entry => entry.id).lastIndexOf(id);
-      if (stackIndex === -1) return;
-      nbOverlayHistoryStack.splice(stackIndex, 1);
-
-      // If this is the current history-backed overlay, remove its entry too.
-      // Suppress our own pop handler because the close was already performed.
-      if (history.state?.nbOverlay && history.state?.nbOverlayId === id) {
-        nbIgnoreNextOverlayPopstate = true;
-        history.back();
-      }
+      $(id).classList.remove("open");
     }
-
-    window.addEventListener("popstate", () => {
-      if (nbIgnoreNextOverlayPopstate) {
-        nbIgnoreNextOverlayPopstate = false;
-        return;
-      }
-
-      const topOverlay = nbOverlayHistoryStack.pop();
-      if (!topOverlay) return;
-      const overlay = $(topOverlay.id);
-      if (overlay) overlay.classList.remove("open");
-
-      // Chat-specific cleanup mirrors its existing close button behavior.
-      if (topOverlay.id === "chat-modal") {
-        if ($("gem-ai-drawer")) $("gem-ai-drawer").hidden = true;
-        if ($("gem-ai-toggle")) $("gem-ai-toggle").classList.remove("active");
-      }
-    });
 
     // Consistent result popup for form submissions. The related section closes
     // only after the user acknowledges the result.
@@ -5883,13 +6135,19 @@
       const safeCount = Math.max(0, Number(count) || 0);
       const desktopBadge = $("chat-unread");
       const mobileBadge = $("mobile-chat-badge");
+      const inboxBadge = $("chat-inbox-unread-badge");
 
       if (desktopBadge) {
-        desktopBadge.textContent = safeCount;
+        desktopBadge.textContent = safeCount > 99 ? "99+" : safeCount;
+        desktopBadge.style.display = safeCount > 0 ? "inline-flex" : "none";
       }
       if (mobileBadge) {
         mobileBadge.textContent = safeCount > 99 ? "99+" : safeCount;
         mobileBadge.style.display = safeCount > 0 ? "flex" : "none";
+      }
+      if (inboxBadge) {
+        inboxBadge.textContent = safeCount > 99 ? "99+" : safeCount;
+        inboxBadge.hidden = safeCount <= 0;
       }
     }
 
@@ -5971,8 +6229,9 @@
           const isViewingThisThread = isChatOpen && currentConversationId === msg.conversation_id;
 
           if (!isViewingThisThread) {
-            const currentCount = Number($("chat-unread")?.textContent || 0);
+            const currentCount = Number(String($("chat-unread")?.textContent || "0").replace("+", "")) || 0;
             setChatUnreadBadge(currentCount + 1);
+            if (isChatOpen) loadChatThreads();
           } else {
             markChatsAsSeen();
           }
@@ -6286,13 +6545,22 @@
       if (!error) {
         const active = (listings || []).filter(x => x.status === "active").length;
         const pending = (listings || []).filter(x => x.status === "pending").length;
+        const sold = (listings || []).filter(x => ["sold", "completed"].includes(String(x.status || "").toLowerCase())).length;
+        const rejected = (listings || []).filter(x => ["rejected", "declined"].includes(String(x.status || "").toLowerCase())).length;
         $("profile-active-count").textContent = active;
         $("profile-pending-count").textContent = pending;
+        $("profile-sold-count").textContent = sold;
+        $("profile-rejected-count").textContent = rejected;
       }
 
       $("my-follow-list-panel").classList.remove("open");
       await refreshMyProfileFollowStats(null);
     }
+
+    $("profile-quick-ads").onclick = () => $("profile-my-listings").click();
+    $("profile-quick-favorites").onclick = () => $("profile-favorites").click();
+    $("profile-quick-messages").onclick = () => $("profile-messages").click();
+    $("profile-quick-post").onclick = () => $("profile-post").click();
 
     $("profile-close").onclick = () => hideModal("profile-modal");
 
@@ -7895,7 +8163,8 @@
         return;
       }
       showModal("chat-modal");
-      markChatsAsSeen();
+      $("gem-sidebar").classList.remove("hidden-mobile");
+      refreshUnreadChatCount();
       loadChatThreads();
     }
 
@@ -8199,6 +8468,41 @@
       syncChatProductContextBar(listing);
     }
 
+    let chatSelectionMode = false;
+    const selectedChatIds = new Set();
+    function updateChatSelectionBar() {
+      const bar = $("gem-selection-bar");
+      const count = $("gem-selection-count");
+      if (bar) bar.classList.toggle("active", chatSelectionMode);
+      if (count) count.textContent = `${selectedChatIds.size} selected`;
+    }
+    function setChatSelectionMode(enabled) {
+      chatSelectionMode = !!enabled;
+      if (!chatSelectionMode) selectedChatIds.clear();
+      updateChatSelectionBar();
+      loadChatThreads();
+    }
+    $("gem-inbox-settings")?.addEventListener("click", () => {
+      setChatSelectionMode(!chatSelectionMode);
+    });
+    $("gem-inbox-notifications")?.addEventListener("click", () => {
+      const existingNotificationButton = $("notif-mobile-btn") || $("notif-top-btn");
+      if (existingNotificationButton) existingNotificationButton.click();
+      else alert("Notifications are not available right now.");
+    });
+    $("gem-inbox-call")?.addEventListener("click", () => {
+      const phone = activeOtherUser?.phone || activeOtherUser?.phone_number || activeOtherUser?.mobile;
+      if (phone) window.location.href = "tel:" + String(phone).replace(/[^+0-9]/g, "");
+      else alert("A phone number is not available for this conversation yet.");
+    });
+    $("gem-delete-selected")?.addEventListener("click", () => {
+      if (!selectedChatIds.size) {
+        alert("Please select at least one conversation.");
+        return;
+      }
+      alert("Before deleting, please choose whether conversations should be removed only from your inbox or permanently for both participants. No conversations have been deleted.");
+    });
+
     async function loadChatThreads() {
       const threadList = $("gem-thread-list");
       if (!currentUser || !db) return;
@@ -8215,39 +8519,59 @@
       }
 
       if (!convos || !convos.length) {
-        threadList.innerHTML = `<div style="padding:24px 14px;text-align:center;color:#5f6368;font-size:13px;">No conversations yet.<br>Tap <strong>Chat</strong> on any listing to start!</div>`;
+        threadList.innerHTML = `<div style="padding:28px 16px;text-align:center;color:var(--muted);font-size:15px;background:var(--surface-alt);border:1px dashed var(--border);border-radius:14px;margin:8px 4px;">💬<br><strong style="display:block;margin:8px 0 4px;color:var(--ink);">No messages yet</strong>Tap <strong>Chat</strong> on any listing to start a conversation.</div>`;
         return;
       }
 
+      const conversationIds = convos.map(c => c.id);
       const otherUserIds = [...new Set(convos.map(c => c.buyer_id === currentUser.id ? c.seller_id : c.buyer_id))];
       const listingIds = [...new Set(convos.map(c => c.listing_id).filter(Boolean))];
 
-      const [profilesRes, listingsRes] = await Promise.all([
+      const [profilesRes, listingsRes, messagesRes] = await Promise.all([
         otherUserIds.length
           ? db.from("profiles").select("id,full_name,username,avatar_url,is_verified").in("id", otherUserIds)
           : { data: [] },
         listingIds.length
           ? db.from("listings").select("id,title,price,location,image_urls").in("id", listingIds)
+          : { data: [] },
+        conversationIds.length
+          ? db.from("messages").select("id,conversation_id,sender_id,body,attachment_url,created_at").in("conversation_id", conversationIds).order("created_at", { ascending: false }).limit(500)
           : { data: [] }
       ]);
 
       const profileMap = {};
       (profilesRes.data || []).forEach(p => { profileMap[p.id] = p; });
-
       const listingMap = {};
       (listingsRes.data || []).forEach(l => { listingMap[l.id] = l; });
 
-      threadList.innerHTML = "";
+      const latestMessageMap = {};
+      const unreadCountMap = {};
+      const lastSeenKey = getLastChatSeenKey();
+      const lastSeenAt = lastSeenKey
+        ? (localStorage.getItem(lastSeenKey) || new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString())
+        : new Date(0).toISOString();
 
+      (messagesRes.data || []).forEach(msg => {
+        if (!latestMessageMap[msg.conversation_id]) latestMessageMap[msg.conversation_id] = msg;
+        if (msg.sender_id !== currentUser.id && msg.created_at > lastSeenAt) {
+          unreadCountMap[msg.conversation_id] = (unreadCountMap[msg.conversation_id] || 0) + 1;
+        }
+      });
+
+      threadList.innerHTML = "";
       convos.forEach(convo => {
         const otherId = convo.buyer_id === currentUser.id ? convo.seller_id : convo.buyer_id;
         const otherUser = profileMap[otherId] || { id: otherId, full_name: "Nepal Bazaar User" };
         const listing = listingMap[convo.listing_id] || null;
         const displayName = otherUser.full_name || otherUser.username || "User";
+        const latestMessage = latestMessageMap[convo.id];
+        const unreadCount = unreadCountMap[convo.id] || 0;
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "gem-thread-item" + (convo.id === currentConversationId ? " active" : "");
+        btn.className = "gem-thread-item" +
+          (convo.id === currentConversationId ? " active" : "") +
+          (unreadCount > 0 ? " has-unread" : "");
 
         const avatar = document.createElement("div");
         avatar.className = "gem-thread-avatar";
@@ -8262,7 +8586,6 @@
 
         const meta = document.createElement("div");
         meta.className = "gem-thread-meta";
-
         const top = document.createElement("div");
         top.className = "gem-thread-top";
 
@@ -8272,25 +8595,65 @@
 
         const timeEl = document.createElement("span");
         timeEl.className = "gem-thread-time";
-        timeEl.textContent = new Date(convo.created_at).toLocaleDateString([], { month: "short", day: "numeric" });
-
+        timeEl.textContent = latestMessage?.created_at
+          ? formatChatTime(latestMessage.created_at)
+          : (convo.created_at ? formatChatTime(convo.created_at) : "");
         top.append(nameEl, timeEl);
+
+        const productRow = document.createElement("div");
+        productRow.className = "gem-thread-product-row";
+        if (listing && Array.isArray(listing.image_urls) && listing.image_urls[0]) {
+          const productThumb = document.createElement("img");
+          productThumb.className = "gem-thread-product-thumb";
+          productThumb.src = listing.image_urls[0];
+          productThumb.alt = "";
+          productRow.appendChild(productThumb);
+        }
 
         const listingEl = document.createElement("div");
         listingEl.className = "gem-thread-listing";
-        listingEl.textContent = listing ? `${listing.title} (${money(listing.price)})` : "Marketplace Inquiry";
+        listingEl.textContent = listing ? `${listing.title} · ${money(listing.price)}` : "Marketplace Inquiry";
+        productRow.appendChild(listingEl);
 
+        const previewRow = document.createElement("div");
+        previewRow.className = "gem-thread-preview-row";
         const previewEl = document.createElement("div");
         previewEl.className = "gem-thread-preview";
-        previewEl.textContent = "Tap to view messages";
+        if (!latestMessage) previewEl.textContent = "Start a conversation";
+        else if (latestMessage.body) previewEl.textContent = (latestMessage.sender_id === currentUser.id ? "You: " : "") + latestMessage.body;
+        else if (latestMessage.attachment_url) previewEl.textContent = "📎 Photo or attachment";
+        else previewEl.textContent = "New message";
 
-        meta.append(top, listingEl, previewEl);
-        btn.append(avatar, meta);
+        const unreadEl = document.createElement("span");
+        unreadEl.className = "gem-thread-unread";
+        unreadEl.textContent = unreadCount > 99 ? "99+" : String(unreadCount);
+        unreadEl.hidden = unreadCount <= 0;
+        previewRow.append(previewEl, unreadEl);
 
-        btn.addEventListener("click", () => {
-          openConversationThread(convo.id, otherUser, listing);
-        });
-
+        meta.append(top, productRow, previewRow);
+        if (chatSelectionMode) {
+          btn.classList.add("select-mode");
+          const check = document.createElement("input");
+          check.type = "checkbox";
+          check.className = "gem-thread-select";
+          check.checked = selectedChatIds.has(convo.id);
+          check.setAttribute("aria-label", "Select conversation with " + displayName);
+          check.addEventListener("click", e => e.stopPropagation());
+          check.addEventListener("change", () => {
+            if (check.checked) selectedChatIds.add(convo.id);
+            else selectedChatIds.delete(convo.id);
+            updateChatSelectionBar();
+          });
+          btn.append(check, avatar, meta);
+          btn.addEventListener("click", e => {
+            e.preventDefault();
+            check.checked = !check.checked;
+            check.dispatchEvent(new Event("change"));
+          });
+        } else {
+          btn.append(avatar, meta);
+          btn.addEventListener("click", () => openConversationThread(convo.id, otherUser, listing));
+        }
         threadList.appendChild(btn);
       });
     }
@@ -8654,6 +9017,11 @@
         el.textContent = label;
         el.classList.toggle("show", safe > 0);
       });
+      const inboxBadge = $("gem-inbox-notif-badge");
+      if (inboxBadge) {
+        inboxBadge.textContent = label;
+        inboxBadge.hidden = safe <= 0;
+      }
     }
 
     function toggleNotifDropdown(forceOpen = null) {
@@ -9904,46 +10272,59 @@
 
     init();
 
-    /* SMART SCROLL-HIDE NAVIGATION + FLOATING POST AD PILL + PRODUCT FLOAT BAR */
+    /* STABLE DIRECTION-BASED NAVIGATION + FLOATING ADD LISTING PILL */
     let lastScrollY = window.scrollY;
+    let scrollDirectionDistance = 0;
     let isScrollingTicking = false;
     const mobileNav = document.querySelector(".mobile-nav");
     const postAdBar = $("post-ad-bar");
 
     window.addEventListener("scroll", () => {
-      if (!isScrollingTicking) {
-        window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
-          const scrollDelta = currentScrollY - lastScrollY;
-          const isProductPage = document.body.classList.contains("product-route");
+      if (isScrollingTicking) return;
+      isScrollingTicking = true;
+      window.requestAnimationFrame(() => {
+        const currentScrollY = window.scrollY;
+        const delta = currentScrollY - lastScrollY;
+        const isProductPage = document.body.classList.contains("product-route");
 
-          if (isProductPage) {
-            if (currentScrollY > 220) {
-              document.body.classList.add("product-float-visible");
-            } else {
-              document.body.classList.remove("product-float-visible");
-            }
-            lastScrollY = currentScrollY;
-            isScrollingTicking = false;
-            return;
+        if (isProductPage) {
+          document.body.classList.toggle("product-float-visible", currentScrollY > 220);
+          lastScrollY = currentScrollY;
+          scrollDirectionDistance = 0;
+          isScrollingTicking = false;
+          return;
+        }
+
+        // Always restore the navigation at the top of the home page.
+        if (currentScrollY <= 45) {
+          mobileNav?.classList.remove("nav-hidden");
+          postAdBar?.classList.remove("show-post-ad");
+          scrollDirectionDistance = 0;
+        } else if (Math.abs(delta) >= 1) {
+          // Accumulate movement in one direction so tiny touch/scroll jitter near sections
+          // cannot accidentally hide the bar while the user is scrolling down.
+          if (scrollDirectionDistance === 0 || Math.sign(delta) === Math.sign(scrollDirectionDistance)) {
+            scrollDirectionDistance += delta;
+          } else {
+            scrollDirectionDistance = delta;
           }
 
-          if (currentScrollY <= 60) {
-            mobileNav?.classList.remove("nav-hidden");
-            postAdBar?.classList.remove("show-post-ad");
-          } else if (scrollDelta > 8) {
+          if (scrollDirectionDistance >= 12) {
+            // Scrolling down: hide the bottom navigation and show the floating Post Your Ad button.
             mobileNav?.classList.add("nav-hidden");
             postAdBar?.classList.add("show-post-ad");
-          } else if (scrollDelta < -8) {
+            scrollDirectionDistance = 0;
+          } else if (scrollDirectionDistance <= -12) {
+            // Scrolling up: restore the bottom navigation and hide the floating button.
             mobileNav?.classList.remove("nav-hidden");
             postAdBar?.classList.remove("show-post-ad");
+            scrollDirectionDistance = 0;
           }
+        }
 
-          lastScrollY = currentScrollY;
-          isScrollingTicking = false;
-        });
-        isScrollingTicking = true;
-      }
+        lastScrollY = currentScrollY;
+        isScrollingTicking = false;
+      });
     }, { passive: true });
 
     /* PROMOTION MANAGER: add, remove or edit seller banners in this array.
