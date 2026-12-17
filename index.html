@@ -4510,6 +4510,80 @@
     }
 
 
+
+
+    /* Reference-style floating mobile navigation: visual-only override.
+       All existing links, IDs, labels, click handlers and scroll logic stay unchanged. */
+    @media (max-width: 768px) {
+      .mobile-nav {
+        left: 12px;
+        right: 12px;
+        bottom: max(8px, env(safe-area-inset-bottom));
+        min-height: 66px;
+        padding: 5px 8px 7px;
+        border: 1px solid #e7eaf0;
+        border-radius: 25px;
+        background: radial-gradient(circle 43px at 50% 0px,
+          transparent 0 39px, #ffffff 40px) #ffffff;
+        box-shadow: 0 7px 22px rgba(15, 23, 42, 0.18);
+        justify-content: space-around;
+        overflow: visible;
+      }
+
+      /* Remove the old raised platform; the center button sits in the curved notch. */
+      .mobile-nav::before {
+        display: none;
+      }
+
+      .mobile-nav-item {
+        gap: 3px;
+        font-size: 14px;
+        font-weight: 800;
+        color: #111827;
+      }
+
+      .mobile-nav-item.active {
+        color: #e11d2e;
+      }
+
+      .mobile-nav-item.sell-nav {
+        flex: 0 0 76px;
+        transform: translateY(-16px);
+        z-index: 3;
+      }
+
+      .mobile-nav-item.sell-nav .sell-icon {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 0;
+        border: 4px solid #ffffff;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #ff263d, #e90020);
+        box-shadow: 0 4px 12px rgba(225, 0, 32, 0.28);
+      }
+
+      .mobile-nav-item.sell-nav .sell-icon svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .mobile-nav-icon,
+      .mobile-nav-icon svg {
+        width: 29px;
+        height: 29px;
+      }
+
+      html[data-theme="dark"] .mobile-nav {
+        background: radial-gradient(circle 43px at 50% 0px,
+          transparent 0 39px, #161b22 40px) #161b22;
+        border-color: #303946;
+      }
+
+      html[data-theme="dark"] .mobile-nav-item.sell-nav .sell-icon {
+        border-color: #161b22;
+      }
+    }
+
   </style>
 </head>
 
