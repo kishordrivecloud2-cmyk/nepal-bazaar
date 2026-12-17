@@ -1965,8 +1965,10 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(4px);
+      /* Internal screens must fully cover the home page while active. */
+      background: var(--bg, #f7f9fc);
+      backdrop-filter: none;
+      overscroll-behavior: contain;
       z-index: 1100;
       align-items: center;
       justify-content: center;
@@ -1978,7 +1980,14 @@
       animation: fadeIn 0.15s ease;
     }
 
+    /* Stop scroll gestures on an internal screen from moving the home page. */
+    body.modal-open {
+      overflow: hidden !important;
+      overscroll-behavior: none;
+    }
+
     .dialog {
+      overscroll-behavior: contain;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -2227,8 +2236,10 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(6px);
+      /* Keep the underlying home feed from showing through the chat screen. */
+      background: var(--bg, #f7f9fc);
+      backdrop-filter: none;
+      overscroll-behavior: contain;
       z-index: 10000;
       align-items: center;
       justify-content: center;
@@ -2241,6 +2252,7 @@
     }
 
     .gem-chat-shell {
+      overscroll-behavior: contain;
       width: 100%;
       max-width: 1060px;
       height: min(88dvh, 830px);
@@ -6089,12 +6101,23 @@
     setupEditLocations();
 
     /* MODALS */
+    function syncModalScrollLock() {
+      const hasOpenModal = !!document.querySelector(".modal.open, .chat-modal.open");
+      document.body.classList.toggle("modal-open", hasOpenModal);
+    }
+
     function showModal(id) {
-      $(id).classList.add("open");
+      const modal = $(id);
+      if (!modal) return;
+      modal.classList.add("open");
+      syncModalScrollLock();
     }
 
     function hideModal(id) {
-      $(id).classList.remove("open");
+      const modal = $(id);
+      if (!modal) return;
+      modal.classList.remove("open");
+      syncModalScrollLock();
     }
 
     // Consistent result popup for form submissions. The related section closes
