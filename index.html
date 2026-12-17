@@ -4735,7 +4735,31 @@
     }
 
 
-  </style>
+  
+    /* Chat inbox refinement: compact top-right icon actions and +2px readable text. */
+    .gem-inbox-actions { gap: 6px; }
+    .gem-inbox-action-btn {
+      width: 38px; min-width: 38px; height: 38px; min-height: 38px;
+      padding: 0; border-radius: 11px; gap: 0;
+    }
+    .gem-inbox-action-btn > span:first-child { font-size: 19px; }
+    .gem-inbox-action-btn .gem-inbox-action-badge {
+      position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px;
+      font-size: 12px;
+    }
+    .gem-inbox-toolbar { min-height: 0; padding: 0; border: 0; }
+    .gem-inbox-toolbar:has(#chat-delete-selected-btn:not([hidden])) { padding: 0 14px 11px; border-bottom: 1px solid var(--border); }
+    .gem-inbox-heading .gem-brand { font-size: 23px; }
+    .gem-search-input { font-size: 15px; }
+    .gem-filter-chip { font-size: 13.5px; }
+    .gem-thread-name { font-size: 15.5px; }
+    .gem-thread-time { font-size: 12.5px; }
+    .gem-thread-listing { font-size: 13px; }
+    .gem-thread-preview { font-size: 14px; }
+    .gem-inbox-unread-badge { font-size: 13px; }
+    .gem-inbox-delete-btn { font-size: 13.5px; }
+    .gem-msg-delete-btn { font-size: 12px; }
+</style>
 </head>
 
 <body class="home-page">
@@ -5170,27 +5194,22 @@
       <aside class="gem-sidebar" id="gem-sidebar">
         <div class="gem-sidebar-top">
           <div class="gem-inbox-heading">
-            <div class="gem-brand">
-              <span class="gem-inbox-brand-icon">💬</span>
-              <span>Messages</span>
-            </div>
-            <div class="gem-inbox-subtitle">Your conversations</div>
+            <div class="gem-brand"><span>Chats</span></div>
           </div>
           <div class="gem-inbox-actions">
             <span id="chat-inbox-unread-badge" class="gem-inbox-unread-badge" hidden>0</span>
-            <button type="button" class="gem-icon-btn" id="chat-close-sidebar" title="Close">✕</button>
+            <button type="button" class="gem-inbox-action-btn" id="chat-call-btn" title="Call this contact" aria-label="Call this contact">
+              <span aria-hidden="true">☎</span>
+            </button>
+            <button type="button" class="gem-inbox-action-btn gem-inbox-notif-btn" id="chat-notif-btn" title="Notifications" aria-label="Notifications" aria-expanded="false" aria-controls="notif-dropdown">
+              <span aria-hidden="true">🔔</span><span id="chat-notif-badge" class="gem-inbox-action-badge" hidden>0</span>
+            </button>
+            <button type="button" class="gem-inbox-action-btn" id="chat-settings-btn" title="Manage conversations" aria-label="Manage conversations" aria-pressed="false">
+              <span aria-hidden="true">⚙</span>
+            </button>
           </div>
         </div>
         <div class="gem-inbox-toolbar" role="toolbar" aria-label="Message actions">
-          <button type="button" class="gem-inbox-action-btn" id="chat-call-btn" title="Call this contact" aria-label="Call this contact">
-            <span aria-hidden="true">☎</span><span class="gem-inbox-action-label">Call</span>
-          </button>
-          <button type="button" class="gem-inbox-action-btn gem-inbox-notif-btn" id="chat-notif-btn" title="Notifications" aria-label="Notifications" aria-expanded="false" aria-controls="notif-dropdown">
-            <span aria-hidden="true">🔔</span><span class="gem-inbox-action-label">Notifications</span><span id="chat-notif-badge" class="gem-inbox-action-badge" hidden>0</span>
-          </button>
-          <button type="button" class="gem-inbox-action-btn" id="chat-settings-btn" title="Manage conversations" aria-label="Manage conversations" aria-pressed="false">
-            <span aria-hidden="true">⚙</span><span class="gem-inbox-action-label">Settings</span>
-          </button>
           <button type="button" class="gem-inbox-delete-btn" id="chat-delete-selected-btn" hidden disabled>Delete Selected</button>
         </div>
         <div class="gem-search-box">
@@ -8162,7 +8181,6 @@
       if (notifPanel) { notifPanel.style.zIndex = ""; notifPanel.style.top = ""; }
     }
 
-    $("chat-close-sidebar").onclick = () => closeChatModal();
     window.addEventListener("popstate", () => {
       if (window.__nbChatHistoryOpen) closeChatModal({ fromPopState: true });
     });
@@ -8198,8 +8216,8 @@
       if (settingsBtn) {
         settingsBtn.setAttribute("aria-pressed", String(chatSelectionMode));
         settingsBtn.innerHTML = chatSelectionMode
-          ? '<span aria-hidden="true">✓</span><span class="gem-inbox-action-label">Done</span>'
-          : '<span aria-hidden="true">⚙</span><span class="gem-inbox-action-label">Settings</span>';
+          ? '<span aria-hidden="true">✓</span>'
+          : '<span aria-hidden="true">⚙</span>';
         settingsBtn.title = chatSelectionMode ? "Finish managing conversations" : "Manage conversations";
       }
       if (deleteBtn) {
@@ -8234,7 +8252,7 @@
       const settingsBtn = $("chat-settings-btn");
       if (settingsBtn) {
         settingsBtn.setAttribute("aria-pressed", "false");
-        settingsBtn.innerHTML = '<span aria-hidden="true">⚙</span><span class="gem-inbox-action-label">Settings</span>';
+        settingsBtn.innerHTML = '<span aria-hidden="true">⚙</span>';
       }
       const deleteBtn = $("chat-delete-selected-btn");
       if (deleteBtn) { deleteBtn.hidden = true; deleteBtn.disabled = true; }
