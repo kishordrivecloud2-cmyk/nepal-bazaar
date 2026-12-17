@@ -3874,14 +3874,14 @@
       width: 100%;
       box-sizing: border-box;
       z-index: 500;
-      min-height: 60px;
-      /* The transparent circular area cuts only the bar's top edge around Sell. */
+      min-height: 56px;
+      /* Slightly lower the left and right top edge; keep Sell cutout unchanged. */
       background: radial-gradient(circle 39px at 50% 0, transparent 0 35px, #ffffff 36px);
       border-top: 0;
-      border-radius: 22px 22px 0 0;
+      border-radius: 17px 17px 0 0;
       justify-content: space-around;
       align-items: center;
-      padding: 2px 7px max(5px, env(safe-area-inset-bottom));
+      padding: 1px 7px max(5px, env(safe-area-inset-bottom));
       padding-bottom: max(5px, env(safe-area-inset-bottom));
       box-shadow: 0 -3px 14px rgba(15, 23, 42, 0.13);
       isolation: isolate;
@@ -9918,15 +9918,15 @@
             scrollDirectionDistance = delta;
           }
 
-          if (scrollDirectionDistance >= 22) {
-            // Scrolling down: keep the bottom navigation visible.
-            mobileNav?.classList.remove("nav-hidden");
-            postAdBar?.classList.remove("show-post-ad");
-            scrollDirectionDistance = 0;
-          } else if (scrollDirectionDistance <= -26) {
-            // Scrolling up: hide the navigation and reveal the red floating Add Listing pill.
+          if (scrollDirectionDistance >= 12) {
+            // Scrolling down: hide the bottom navigation and show the floating Post Your Ad button.
             mobileNav?.classList.add("nav-hidden");
             postAdBar?.classList.add("show-post-ad");
+            scrollDirectionDistance = 0;
+          } else if (scrollDirectionDistance <= -12) {
+            // Scrolling up: restore the bottom navigation and hide the floating button.
+            mobileNav?.classList.remove("nav-hidden");
+            postAdBar?.classList.remove("show-post-ad");
             scrollDirectionDistance = 0;
           }
         }
