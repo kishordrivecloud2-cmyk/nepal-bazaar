@@ -3884,17 +3884,17 @@
       transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
-    /* Raised center platform creates the W-shaped top contour around Sell. */
+    /* Raised center platform creates the M-shaped top contour around Sell. */
     .mobile-nav::before {
       content: "";
       position: absolute;
       z-index: -1;
-      top: -17px;
-      left: calc(50% - 54px);
-      width: 108px;
-      height: 36px;
+      top: -21px;
+      left: calc(50% - 58px);
+      width: 116px;
+      height: 43px;
       background: inherit;
-      border-radius: 0 0 54px 54px;
+      border-radius: 58px 58px 0 0;
       pointer-events: none;
     }
 
@@ -4021,9 +4021,14 @@
     }
 
     .post-ad-bar button svg {
-      width: 22px;
-      height: 22px;
-      flex: 0 0 22px;
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+    }
+    .post-ad-bar button .post-ad-label {
+      font-size: 16px;
+      font-weight: 850;
+      letter-spacing: 0.1px;
     }
 
     /* FLOATING PRODUCT PAGE ACTION BAR (LEFT: CHAT NOW, RIGHT: FOLLOW) */
@@ -4918,11 +4923,13 @@
 
   <!-- FLOATING MOBILE POST AD PILL -->
   <div class="post-ad-bar" id="post-ad-bar">
-    <button type="button" onclick="openSell()">
-      <span>Add Listing</span>
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" aria-hidden="true">
-        <path d="M12 5v14M5 12h14"/>
+    <button type="button" onclick="openSell()" aria-label="Post Your Ad">
+      <svg viewBox="0 0 28 28" width="25" height="25" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 9.2A2.7 2.7 0 0 1 7.2 6.5h3l1.7-2h4.2l1.7 2h3A2.7 2.7 0 0 1 23.5 9.2v10.1a2.7 2.7 0 0 1-2.7 2.7H7.2a2.7 2.7 0 0 1-2.7-2.7z"/>
+        <circle cx="14" cy="14" r="4.1"/>
+        <path d="M14 11.8v4.4M11.8 14h4.4" stroke-width="2.4"/>
       </svg>
+      <span class="post-ad-label">Post Your Ad</span>
     </button>
   </div>
 
