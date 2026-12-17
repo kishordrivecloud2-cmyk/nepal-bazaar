@@ -2009,6 +2009,25 @@
     .field {
       margin: 12px 0;
     }
+    /* Nepal Bazaar multi-step listing flow */
+    #listing-form .listing-step { display:none; }
+    #listing-form .listing-step.is-active { display:block; }
+    .listing-progress { height:5px; border-radius:99px; background:var(--border); overflow:hidden; margin:0 0 18px; }
+    .listing-progress-fill { height:100%; width:0; background:var(--os-blue); transition:width .2s ease; }
+    .listing-step-count { color:var(--muted); font-size:12px; font-weight:700; margin:-5px 0 14px; }
+    .listing-step-title { font-size:22px; font-weight:800; line-height:1.25; margin:0 0 8px; color:var(--ink); }
+    .listing-step-help { color:var(--muted); font-size:14px; line-height:1.5; margin:0 0 18px; }
+    .listing-wizard-actions { display:flex; gap:10px; margin-top:22px; position:sticky; bottom:-24px; padding:14px 0 2px; background:var(--surface); }
+    .listing-wizard-actions button { flex:1; min-height:48px; }
+    .listing-review-card { border:1px solid var(--border); border-radius:13px; padding:13px 14px; margin:10px 0; background:var(--surface); box-shadow:0 2px 7px rgba(0,0,0,.06); }
+    .listing-review-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:7px; }
+    .listing-review-head strong { font-size:14px; }
+    .listing-review-edit { border:0; background:transparent; color:var(--os-blue); font-weight:800; cursor:pointer; padding:5px 2px; }
+    .listing-review-value { color:var(--ink-secondary); font-size:13px; line-height:1.55; overflow-wrap:anywhere; white-space:pre-wrap; }
+    .listing-review-photos { display:flex; gap:7px; flex-wrap:wrap; margin-top:8px; }
+    .listing-review-photos img { width:62px; height:62px; border-radius:8px; object-fit:cover; border:1px solid var(--border); }
+    @media(max-width:600px){ .modal#sell-modal{padding:0;align-items:stretch;} #sell-modal .dialog{max-width:none;max-height:100dvh;height:100dvh;border:0;border-radius:0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));} .listing-wizard-actions{bottom:-18px;} }
+
 
     .field label {
       display: block;
@@ -5693,7 +5712,7 @@
           </select>
         </div>
         <div class="field">
-          <label>Photos <span class="field-hint">(up to 8 images, max 5 MB each)</span></label>
+          <label>Photos <span class="field-hint">(up to 6 pictures, max 5 MB each)</span></label>
           <div class="photo-picker-card">
             <div class="photo-picker-icon">📷</div>
             <div>
@@ -6950,6 +6969,7 @@
       }
 
       $("listing-message").textContent = "";
+      showListingStep(0);
       showModal("sell-modal");
     }
 
@@ -9717,7 +9737,7 @@
     });
 
     /* LISTING CREATION WITH PHOTO UPLOAD */
-    const MAX_PHOTOS = 8;
+    const MAX_PHOTOS = 6;
     const MAX_PHOTO_SIZE = 5 * 1024 * 1024;
     let selectedListingPhotos = [];
 
@@ -9956,6 +9976,133 @@
       renderSpecificationInputs(e.target.value, $("edit-specifications"));
     });
 
+    /* Build the guided Add Listing flow around the site's existing fields and data.
+       No new brand/model/currency/location values are fabricated here. */
+    const listingForm = $("listing-form");
+    const listingDialogTitle = $("sell-modal").querySelector(".dialog > h2");
+    const listingMessage = $("listing-message");
+    const listingPublishButton = $("publish-button");
+    const listingFields = {
+      category: $("listing-category").closest(".field"),
+      photos: $("listing-image").closest(".field"),
+      specs: specsField,
+      condition: $("listing-condition").closest(".field"),
+      title: $("listing-title").closest(".field"),
+      description: $("listing-description").closest(".field"),
+      price: $("listing-price").closest(".field"),
+      province: $("listing-province").closest(".field"),
+      district: $("listing-district").closest(".field")
+    };
+    const listingStepDefinitions = [
+      {key:"category", title:"Choose a category", help:"Choose the appropriate section for your listing.", fields:["category"]},
+      {key:"photos", title:"Add pictures to your listing", help:"You can add up to 6 pictures. Clear pictures help buyers understand your item. The first picture will be the cover.", fields:["photos"]},
+      {key:"product", title:"Product details", help:"Add the details available for this category and choose the product condition.", fields:["specs","condition"]},
+      {key:"details", title:"What are the ad details?", help:"Add a clear title and a helpful description so buyers can find the right listing.", fields:["title","description"]},
+      {key:"price", title:"What is the price?", help:"Enter the full realistic price. The website's existing price format is retained.", fields:["price"]},
+      {key:"province", title:"Select Province", help:"Choose the province where the product or service is located.", fields:["province"]},
+      {key:"district", title:"Select District", help:"Choose a district from the selected province.", fields:["district"]},
+      {key:"review", title:"Review your listing", help:"Check every detail before saving and publishing your ad.", fields:[]}
+    ];
+    const listingStepPanels = [];
+    const progress = document.createElement("div");
+    progress.className = "listing-progress";
+    progress.innerHTML = '<div class="listing-progress-fill"></div>';
+    const progressCount = document.createElement("div");
+    progressCount.className = "listing-step-count";
+    const intro = document.createElement("div");
+    intro.className = "listing-step-intro";
+    listingForm.prepend(progressCount);
+    listingForm.prepend(progress);
+    listingForm.prepend(intro);
+
+    listingStepDefinitions.forEach((step, index) => {
+      const panel = document.createElement("section");
+      panel.className = "listing-step";
+      panel.dataset.step = step.key;
+      if (step.key !== "review") {
+        const h = document.createElement("h3"); h.className = "listing-step-title"; h.textContent = step.title; panel.appendChild(h);
+        const help = document.createElement("p"); help.className = "listing-step-help"; help.textContent = step.help; panel.appendChild(help);
+        step.fields.forEach(key => panel.appendChild(listingFields[key]));
+      } else {
+        const h = document.createElement("h3"); h.className = "listing-step-title"; h.textContent = step.title; panel.appendChild(h);
+        const help = document.createElement("p"); help.className = "listing-step-help"; help.textContent = step.help; panel.appendChild(help);
+        const review = document.createElement("div"); review.id = "listing-review-content"; panel.appendChild(review);
+      }
+      listingForm.insertBefore(panel, listingPublishButton);
+      listingStepPanels.push(panel);
+    });
+
+    const wizardActions = document.createElement("div");
+    wizardActions.className = "listing-wizard-actions";
+    const backStepButton = document.createElement("button");
+    backStepButton.type = "button"; backStepButton.className = "btn light"; backStepButton.textContent = "Back";
+    const nextStepButton = document.createElement("button");
+    nextStepButton.type = "button"; nextStepButton.className = "btn primary"; nextStepButton.textContent = "Next";
+    wizardActions.append(backStepButton,nextStepButton);
+    listingForm.insertBefore(wizardActions, listingPublishButton);
+    listingPublishButton.textContent = "Save and Publish Ad";
+    listingPublishButton.style.display = "none";
+    let activeListingStep = 0;
+
+    function listingFieldValue(id, fallback="Not provided") {
+      const el = $(id); if (!el) return fallback;
+      if (el.tagName === "SELECT") return el.selectedOptions[0]?.textContent || fallback;
+      return el.value.trim() || fallback;
+    }
+    function buildListingReview() {
+      const target = $("listing-review-content"); target.innerHTML = "";
+      const addCard = (heading, value, stepIndex, photos=false) => {
+        const card = document.createElement("div"); card.className = "listing-review-card";
+        const head = document.createElement("div"); head.className = "listing-review-head";
+        const strong = document.createElement("strong"); strong.textContent = heading;
+        const edit = document.createElement("button"); edit.type = "button"; edit.className = "listing-review-edit"; edit.textContent = "Edit";
+        edit.addEventListener("click", () => showListingStep(stepIndex));
+        head.append(strong,edit); card.appendChild(head);
+        if (photos) {
+          const photoWrap = document.createElement("div"); photoWrap.className = "listing-review-photos";
+          selectedListingPhotos.forEach(file => { const img=document.createElement("img"); img.src=URL.createObjectURL(file); img.alt=file.name; img.onload=()=>URL.revokeObjectURL(img.src); photoWrap.appendChild(img); });
+          if (!selectedListingPhotos.length) { const empty=document.createElement("div"); empty.className="listing-review-value"; empty.textContent="No pictures added"; photoWrap.appendChild(empty); }
+          card.appendChild(photoWrap);
+        } else { const val=document.createElement("div"); val.className="listing-review-value"; val.textContent=value; card.appendChild(val); }
+        target.appendChild(card);
+      };
+      addCard("Category",listingFieldValue("listing-category"),0);
+      addCard("Pictures","",1,true);
+      const specs=readSpecificationInputs($("listing-specifications"));
+      const specText=Object.entries(specs).map(([k,v])=>k+": "+v).join(" · ");
+      addCard("Product details",[specText,listingFieldValue("listing-condition")].filter(Boolean).join("\n") || "No additional specifications",2);
+      addCard("Ad details", "Title: "+listingFieldValue("listing-title")+"\n\nDescription: "+listingFieldValue("listing-description"),3);
+      addCard("Price", "NPR "+listingFieldValue("listing-price"),4);
+      addCard("Province",listingFieldValue("listing-province"),5);
+      addCard("District",listingFieldValue("listing-district"),6);
+    }
+    function showListingStep(index) {
+      activeListingStep=Math.max(0,Math.min(index,listingStepPanels.length-1));
+      listingStepPanels.forEach((panel,i)=>panel.classList.toggle("is-active",i===activeListingStep));
+      const step=listingStepDefinitions[activeListingStep];
+      listingDialogTitle.textContent=step.key==="review"?"Review your Ad":"Post a Free Ad";
+      intro.textContent="";
+      progress.style.display=step.key==="review"?"none":"block";
+      progress.querySelector(".listing-progress-fill").style.width=((activeListingStep+1)/listingStepDefinitions.length*100)+"%";
+      progressCount.textContent=step.key==="review"?"Final check before publishing":"Step "+(activeListingStep+1)+" of "+listingStepDefinitions.length;
+      backStepButton.style.display=activeListingStep===0?"none":"block";
+      nextStepButton.style.display=step.key==="review"?"none":"block";
+      listingPublishButton.style.display=step.key==="review"?"block":"none";
+      if(step.key==="review") buildListingReview();
+      listingMessage.textContent="";
+      const dialog=$("sell-modal").querySelector(".dialog"); if(dialog) dialog.scrollTop=0;
+    }
+    function validateListingStep() {
+      const panel=listingStepPanels[activeListingStep];
+      const invalid=Array.from(panel.querySelectorAll("input,select,textarea")).find(el=>!el.checkValidity());
+      if(invalid){invalid.reportValidity();return false;}
+      if(activeListingStep===1 && selectedListingPhotos.length>MAX_PHOTOS){setMessage("listing-message","Please choose up to 6 pictures.");return false;}
+      return true;
+    }
+    nextStepButton.addEventListener("click",()=>{if(!validateListingStep())return;showListingStep(activeListingStep+1);});
+    backStepButton.addEventListener("click",()=>showListingStep(activeListingStep-1));
+    showListingStep(0);
+
     function openEdit(item) {
       if (!currentUser || item.user_id !== currentUser.id) return;
 
@@ -10007,7 +10154,7 @@
           : [];
 
         if (existingUrls.length + files.length > 8) {
-          throw new Error("You can have at most 8 photos per ad.");
+          throw new Error("You can have at most 6 photos per ad.");
         }
 
         const newUrls = files.length ? await uploadImages(files) : [];
@@ -10043,6 +10190,11 @@
 
     $("listing-form").addEventListener("submit", async e => {
       e.preventDefault();
+      if (activeListingStep !== listingStepDefinitions.length - 1) {
+        if (validateListingStep()) showListingStep(activeListingStep + 1);
+        return;
+      }
+      if (!listingForm.reportValidity()) return;
       if (!currentUser) {
         openAuth();
         return;
@@ -10080,6 +10232,7 @@
         if (error) throw error;
 
         $("listing-form").reset();
+        showListingStep(0);
         $("listing-specifications").innerHTML = '<p style="font-size:12px;color:var(--muted);">Select a category first to enter item specifications.</p>';
         selectedListingPhotos = [];
         syncListingInputFiles();
@@ -10091,7 +10244,7 @@
         showSubmitResult("Product posting failed: " + error.message, "sell-modal");
       } finally {
         button.disabled = false;
-        button.textContent = "Publish Free Ad";
+        button.textContent = "Save and Publish Ad";
       }
     });
 
