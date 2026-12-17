@@ -163,11 +163,15 @@
     }
 
     html[data-theme="dark"] .mobile-nav-item {
-      color: var(--ink-secondary);
+      color: #ffffff;
     }
 
     html[data-theme="dark"] .mobile-nav-item.active {
       color: #60a5fa;
+    }
+
+    html[data-theme="dark"] .mobile-nav-item.sell-nav {
+      color: #ffffff;
     }
 
     html[data-theme="dark"] .mobile-nav-item:not(.active):not(.sell-nav) svg[fill="#111827"] {
@@ -3893,9 +3897,9 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      color: #1f2937;
-      font-size: 11.5px;
-      font-weight: 600;
+      color: #111827;
+      font-size: 13.5px;
+      font-weight: 800;
       line-height: 1.15;
     }
 
@@ -3906,16 +3910,16 @@
 
     .mobile-nav-icon {
       position: relative;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
     .mobile-nav-icon svg {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       display: block;
     }
 
@@ -3940,9 +3944,9 @@
 
     .mobile-nav-item.sell-nav {
       flex: 0 0 88px;
-      color: #1f2937;
-      font-size: 11.5px;
-      font-weight: 600;
+      color: #111827;
+      font-size: 13.5px;
+      font-weight: 800;
       transform: translateY(-13px);
     }
 
@@ -3950,7 +3954,7 @@
       width: 56px;
       height: 56px;
       border-radius: 50%;
-      background: #ee9d0a;
+      background: #e11d48;
       border: 4px solid #ffffff;
       color: #ffffff;
       display: flex;
@@ -3988,7 +3992,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: #ee9d0a;
+      background: #e11d48;
       color: #ffffff;
       border: none;
       border-radius: var(--radius-full);
@@ -9884,10 +9888,12 @@
           if (currentScrollY <= 60) {
             mobileNav?.classList.remove("nav-hidden");
             postAdBar?.classList.remove("show-post-ad");
-          } else if (scrollDelta > 8) {
+          } else if (scrollDelta < -8) {
+            // Scrolling upward: hide the navigation and reveal the floating Add Listing button.
             mobileNav?.classList.add("nav-hidden");
             postAdBar?.classList.add("show-post-ad");
-          } else if (scrollDelta < -8) {
+          } else if (scrollDelta > 8) {
+            // Scrolling downward: restore navigation and hide the floating button.
             mobileNav?.classList.remove("nav-hidden");
             postAdBar?.classList.remove("show-post-ad");
           }
