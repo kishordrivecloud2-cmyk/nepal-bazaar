@@ -5581,38 +5581,7 @@
       <div class="field"><label>Banner image</label><input id="seller-promo-banner" type="file" accept="image/*" required></div>
       <div class="field"><label>Banner title</label><input id="seller-promo-title" maxlength="100" required placeholder="Promotion title"></div>
       <div class="field"><label>Description</label><textarea id="seller-promo-description" maxlength="240" rows="3" placeholder="Short promotion details"></textarea></div>
-      <div class="field"><label>Button text</label><input id="seller-promo-button" maxlength="30" value="View Product"></div>
-      <div class="field"><label>Payment screenshot</label><input id="seller-promo-proof" type="file" accept="image/*" required></div>
-      <p style="font-size:12px;color:var(--muted);">Your request will remain pending until the admin checks your payment and approves it.</p>
-      <button class="btn btn-blue" id="seller-promo-submit" type="submit" style="width:100%;">Submit Promotion Request</button>
-    </form><div id="seller-promo-status" style="margin-top:12px;"></div>
-    <button class="btn light" data-close="seller-promo-modal" style="width:100%;margin-top:12px;">Close</button>
-  </div></div>
-
-  <!-- ADMIN ADVERTISEMENT MANAGER -->
-  <div class="modal" id="admin-ads-modal"><div class="dialog" style="max-width:760px;max-height:92vh;overflow:auto;">
-    <h2 style="color:var(--os-blue);">📣 Advertisement Manager</h2>
-    <div style="padding:14px;border:1px solid var(--border);border-radius:10px;margin:12px 0;">
-      <label style="display:flex;gap:9px;align-items:center;font-weight:700;"><input type="checkbox" id="admin-ads-enabled"> Allow sellers to request paid promotions</label>
-      <div class="field" style="margin-top:12px;"><label>Promotion price (NPR)</label><input type="number" id="admin-ads-price" min="0" step="1" value="500"></div>
-      <div class="field"><label>Promotion duration (days)</label><input type="number" id="admin-ads-days" min="1" max="365" value="7"></div>
-      <div class="field"><label>Payment instructions (shown to sellers)</label><textarea id="admin-ads-instructions" rows="4" placeholder="Bank / eSewa / Khalti account details and payment instructions"></textarea></div>
-      <button class="btn btn-blue" id="admin-ads-save" type="button">Save Advertisement Settings</button>
-      <span id="admin-ads-settings-status" style="font-size:12px;margin-left:8px;"></span>
-    </div>
-    <h3>Seller promotion requests</h3><div id="admin-ads-requests">Loading...</div>
-    <button class="btn light" data-close="admin-ads-modal" style="width:100%;margin-top:16px;">Close</button>
-  </div></div>
-
-  <!-- SELLER PROMOTION REQUEST -->
-  <div class="modal" id="seller-promo-modal"><div class="dialog" style="max-width:560px;max-height:90vh;overflow:auto;">
-    <h2>📣 Promote Your Product</h2><p id="seller-promo-terms" style="color:var(--muted);font-size:13px;">Loading promotion terms...</p>
-    <form id="seller-promo-form">
-      <div class="field"><label>Select your active product</label><select id="seller-promo-listing" required><option value="">Choose product</option></select></div>
-      <div class="field"><label>Banner image</label><input id="seller-promo-banner" type="file" accept="image/*" required></div>
-      <div class="field"><label>Banner title</label><input id="seller-promo-title" maxlength="100" required placeholder="Promotion title"></div>
-      <div class="field"><label>Description</label><textarea id="seller-promo-description" maxlength="240" rows="3" placeholder="Short promotion details"></textarea></div>
-      <div class="field"><label>Button text</label><input id="seller-promo-button" maxlength="30" value="View Product"></div>
+      <div class="field"><label>Button text</label><input id="seller-promo-button-text" maxlength="30" value="View Product"></div>
       <div class="field"><label>Payment screenshot</label><input id="seller-promo-proof" type="file" accept="image/*" required></div>
       <p style="font-size:12px;color:var(--muted);">Your request will remain pending until the admin checks your payment and approves it.</p>
       <button class="btn btn-blue" id="seller-promo-submit" type="submit" style="width:100%;">Submit Promotion Request</button>
@@ -5892,9 +5861,19 @@
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
 
+    // HTML escaping alone does not make a URL safe to navigate.
+    function safeHttpUrl(value, fallback = "") {
+      try {
+        const url = new URL(String(value ?? ""));
+        return ["https:", "http:"].includes(url.protocol) ? url.href : fallback;
+      } catch (_) { return fallback; }
+    }
+
     const money = value => "रु " + Number(value).toLocaleString("en-IN");
 
+    let verifiedBadgeSequence = 0;
     function createGoldVerifiedBadgeSVG() {
+      const badgeId = ++verifiedBadgeSequence;
       const span = document.createElement("span");
       span.className = "verified-badge";
       span.setAttribute("title", "Verified Seller");
@@ -5902,19 +5881,19 @@
       span.innerHTML = `
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            <linearGradient id="nbGoldSealGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <linearGradient id="nbGoldSealGrad${badgeId}" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#FDE68A"/>
               <stop offset="42%" stop-color="#F59E0B"/>
               <stop offset="76%" stop-color="#D97706"/>
               <stop offset="100%" stop-color="#B45309"/>
             </linearGradient>
-            <linearGradient id="nbGoldInnerRing" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+            <linearGradient id="nbGoldInnerRing${badgeId}" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.9"/>
               <stop offset="100%" stop-color="#92400E" stop-opacity="0.45"/>
             </linearGradient>
           </defs>
-          <path d="M12 1.5L14.2 3.1L16.9 2.7L18.1 5.1L20.7 6L20.7 8.7L22.5 10.7L21.3 13.1L22.1 15.7L19.9 17.3L19.5 20L16.8 20.4L15.2 22.6L12.7 21.7L10.3 22.9L8.4 20.9L5.7 20.9L4.9 18.3L2.5 17L3.1 14.3L1.5 12L3.1 9.7L2.5 7L4.9 5.7L5.7 3.1L8.4 3.1L10.3 1.1L12 1.5Z" fill="url(#nbGoldSealGrad)"/>
-          <circle cx="12" cy="12" r="7.2" stroke="url(#nbGoldInnerRing)" stroke-width="1"/>
+          <path d="M12 1.5L14.2 3.1L16.9 2.7L18.1 5.1L20.7 6L20.7 8.7L22.5 10.7L21.3 13.1L22.1 15.7L19.9 17.3L19.5 20L16.8 20.4L15.2 22.6L12.7 21.7L10.3 22.9L8.4 20.9L5.7 20.9L4.9 18.3L2.5 17L3.1 14.3L1.5 12L3.1 9.7L2.5 7L4.9 5.7L5.7 3.1L8.4 3.1L10.3 1.1L12 1.5Z" fill="url(#nbGoldSealGrad${badgeId})"/>
+          <circle cx="12" cy="12" r="7.2" stroke="url(#nbGoldInnerRing${badgeId})" stroke-width="1"/>
           <path d="M8.6 12.2L10.9 14.5L15.6 9.6" stroke="#1F1605" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       `;
@@ -6274,7 +6253,7 @@
           table: "messages"
         }, async payload => {
           const msg = payload.new;
-          if (!msg || msg.sender_id === currentUser.id) return;
+          if (!msg || !currentUser || msg.sender_id === currentUser.id) return;
 
           if (!userConversationIds.has(msg.conversation_id)) {
             await refreshUnreadChatCount();
@@ -6306,7 +6285,9 @@
       if (!button) return;
 
       button.style.display = "none";
-      if (!currentUser || !db) return;
+      if ($("admin-ads-button")) $("admin-ads-button").style.display = "none";
+      const userId = currentUser?.id;
+      if (!userId || !db) return;
 
       const { data, error } = await db
         .from("site_admins")
@@ -6314,6 +6295,7 @@
         .eq("user_id", currentUser.id)
         .maybeSingle();
 
+      if (currentUser?.id !== userId) return;
       if (!error && data) {
         button.style.display = "flex";
         if ($("admin-ads-button")) $("admin-ads-button").style.display = "flex";
@@ -6392,6 +6374,7 @@
     }
 
     $("admin-panel-button").addEventListener("click", async () => {
+      if (!(await isSiteAdmin())) return alert("Admin access required.");
       showModal("admin-panel-modal");
       await loadAdminSellers();
     });
@@ -6406,9 +6389,14 @@
     }
     async function loadSellerPromoForm() {
       $("seller-promo-status").textContent = "";
+      $("seller-promo-terms").textContent = "Loading promotion terms...";
+      $("seller-promo-form").style.display = "none";
+      $("seller-promo-submit").disabled = true;
+      $("seller-promo-listing").innerHTML = '<option value="">Choose product</option>';
+      if (!currentUser || !db) return;
       const { data: settings, error } = await db.from("advertisement_settings").select("*").eq("id", 1).maybeSingle();
       if (error || !settings || !settings.seller_ads_enabled) {
-        $("seller-promo-terms").textContent = "Seller promotions are currently closed by the admin.";
+        $("seller-promo-terms").textContent = error ? "Could not load promotion settings. Please close and retry." : "Seller promotions are currently closed by the admin.";
         $("seller-promo-form").style.display = "none"; return;
       }
       $("seller-promo-form").style.display = "block";
@@ -6419,6 +6407,7 @@
       if (listError) { $("seller-promo-status").textContent = listError.message; return; }
       (listings || []).forEach(item => { const option=document.createElement("option"); option.value=item.id; option.textContent=`${item.title} — ${money(item.price)}`; select.appendChild(option); });
       if (!(listings || []).length) $("seller-promo-status").textContent = "You need an active product listing before requesting promotion.";
+      else $("seller-promo-submit").disabled = false;
     }
     $("seller-promo-button")?.addEventListener("click", async () => {
       if (!currentUser) { openAuth(); return; }
@@ -6426,92 +6415,61 @@
     });
     $("seller-promo-form")?.addEventListener("submit", async e => {
       e.preventDefault();
-      const submit=$("seller-promo-submit"); submit.disabled=true; submit.textContent="Uploading...";
+      const submit = $("seller-promo-submit");
+      if (submit.disabled || !currentUser || !db || !e.currentTarget.reportValidity()) return;
+      const userId = currentUser.id;
+      const listingId = $("seller-promo-listing").value;
+      const title = $("seller-promo-title").value.trim();
+      const description = $("seller-promo-description").value.trim();
+      const buttonText = $("seller-promo-button-text").value.trim() || "View Product";
+      const uploaded = [];
+      let insertAttempted = false;
+      submit.disabled = true; submit.textContent = "Uploading...";
       try {
-        const banner=$("seller-promo-banner").files[0], proof=$("seller-promo-proof").files[0];
+        const banner = $("seller-promo-banner").files[0], proof = $("seller-promo-proof").files[0];
+        if (!listingId || !title) throw new Error("Please choose a product and enter a title.");
         if (!banner || !proof) throw new Error("Please select both banner image and payment screenshot.");
         if (banner.size > 5*1024*1024 || proof.size > 5*1024*1024) throw new Error("Each image must be smaller than 5 MB.");
-        const upload = async (file, folder) => { const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").toLowerCase(); const path=`${currentUser.id}/${folder}_${Date.now()}.${ext}`; const {error}=await db.storage.from("advertisement-assets").upload(path,file,{upsert:false}); if(error) throw error; const {data}=db.storage.from("advertisement-assets").getPublicUrl(path); return data.publicUrl; };
-        const bannerUrl=await upload(banner,"banner"), proofUrl=await upload(proof,"payment");
-        const {error}=await db.from("advertisement_requests").insert({seller_id:currentUser.id,listing_id:$("seller-promo-listing").value,banner_url:bannerUrl,payment_proof_url:proofUrl,title:$("seller-promo-title").value.trim(),description:$("seller-promo-description").value.trim(),button_text:$("seller-promo-button").value.trim()||"View Product",status:"pending"});
-        if(error) throw error;
-        $("seller-promo-status").textContent="Request submitted. The admin will review your payment and banner.";
+        const rasterTypes = {"image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "image/gif":"gif"};
+        if (!rasterTypes[banner.type] || !rasterTypes[proof.type]) throw new Error("Use JPG, PNG, WebP or GIF images.");
+        const {data:terms,error:termsError} = await db.from("advertisement_settings").select("seller_ads_enabled,price_npr").eq("id",1).single();
+        if (termsError) throw termsError;
+        if (!terms?.seller_ads_enabled) throw new Error("Seller promotions are currently closed.");
+        if (!Number.isFinite(Number(terms.price_npr)) || Number(terms.price_npr)<0) throw new Error("Invalid promotion price.");
+        const {data:listing,error:listingError} = await db.from("listings").select("id").eq("id",listingId).eq("user_id",userId).eq("status","active").maybeSingle();
+        if (listingError) throw listingError;
+        if (!listing || currentUser?.id !== userId) throw new Error("Please select an active listing from your account.");
+        const upload = async (file,bucket,folder,isPublic) => {
+          const path = `${userId}/${folder}_${Date.now()}_${Math.random().toString(36).slice(2)}.${rasterTypes[file.type]}`;
+          const storage = db.storage.from(bucket);
+          const {error} = await storage.upload(path,file,{contentType:file.type,upsert:false});
+          if (error) throw error;
+          uploaded.push({bucket,path});
+          if (!isPublic) return path;
+          const url = safeHttpUrl(storage.getPublicUrl(path).data?.publicUrl);
+          if (!url) throw new Error("Could not create banner URL.");
+          return url;
+        };
+        const bannerUrl = await upload(banner,"advertisement-banners","banner",true);
+        const proofPath = await upload(proof,"advertisement-payment-proofs","payment",false);
+        if (currentUser?.id !== userId) throw new Error("Your session changed. Please sign in again.");
+        insertAttempted = true;
+        const {error} = await db.from("advertisement_requests").insert({
+          seller_id:userId, listing_id:listingId, banner_url:bannerUrl,
+          payment_proof_path:proofPath, price_npr:Number(terms.price_npr), title,
+          description, button_text:buttonText, status:"pending"
+        });
+        if (error) throw error;
+        $("seller-promo-status").textContent = "Request submitted. The admin will review your payment and banner.";
         $("seller-promo-form").reset();
-        showSubmitResult("Promotion request submitted successfully. The admin will review your payment and banner.", "seller-promo-modal");
-      } catch(err) { $("seller-promo-status").textContent="Could not submit: "+err.message; showSubmitResult("Promotion request failed: "+err.message, "seller-promo-modal"); }
-      finally { submit.disabled=false; submit.textContent="Submit Promotion Request"; }
-    });
-    async function loadAdminAdSettings() {
-      const {data,error}=await db.from("advertisement_settings").select("*").eq("id",1).maybeSingle();
-      if(error){$("admin-ads-settings-status").textContent=error.message;return;}
-      if(data){$("admin-ads-enabled").checked=!!data.seller_ads_enabled;$("admin-ads-price").value=data.price_npr;$("admin-ads-days").value=data.duration_days;$("admin-ads-instructions").value=data.payment_instructions||"";}
-    }
-    async function loadAdminAdRequests() {
-      const host=$("admin-ads-requests"); host.textContent="Loading requests...";
-      const {data,error}=await db.from("advertisement_requests").select("*, profiles: seller_id(full_name,username), listings: listing_id(title)").order("created_at",{ascending:false});
-      if(error){host.textContent="Could not load requests: "+error.message;return;}
-      host.innerHTML="";
-      if(!data?.length){host.textContent="No seller promotion requests yet.";return;}
-      data.forEach(async req=>{
-        const card=document.createElement("div");card.style.cssText="border:1px solid var(--border);border-radius:10px;padding:12px;margin:10px 0;";
-        const seller=req.profiles?.full_name||req.profiles?.username||req.seller_id;
-        card.innerHTML=`<strong>${escapeHtml(req.title)}</strong><p style="font-size:12px;color:var(--muted);">${escapeHtml(seller)} · ${escapeHtml(req.listings?.title||"Product")} · ${escapeHtml(req.status)}</p><p>${escapeHtml(req.description||"")}</p><div style="display:flex;gap:10px;flex-wrap:wrap;"><a href="${escapeHtml(req.banner_url)}" target="_blank" rel="noopener">View banner</a><a href="${escapeHtml(req.payment_proof_url)}" target="_blank" rel="noopener">View payment proof</a></div>`;
-        const actions=document.createElement("div");actions.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;";
-        if(req.status==="pending"){
-          const approve=document.createElement("button");approve.className="btn btn-blue";approve.textContent="Approve & Publish";
-          approve.onclick=async()=>{approve.disabled=true;const {data:cfg}=await db.from("advertisement_settings").select("duration_days").eq("id",1).single();const start=new Date();const end=new Date(start.getTime()+Number(cfg?.duration_days||7)*86400000);const {error}=await db.from("advertisement_requests").update({status:"approved",starts_at:start.toISOString(),ends_at:end.toISOString(),reviewed_at:new Date().toISOString()}).eq("id",req.id);if(error)alert(error.message);else{await loadAdminAdRequests();await refreshApprovedPromotions();}};
-          const reject=document.createElement("button");reject.className="btn light";reject.textContent="Reject";reject.onclick=async()=>{const {error}=await db.from("advertisement_requests").update({status:"rejected",reviewed_at:new Date().toISOString()}).eq("id",req.id);if(error)alert(error.message);else loadAdminAdRequests();};actions.append(approve,reject);
-        } else if(req.status==="approved") { const stop=document.createElement("button");stop.className="btn light";stop.textContent="Stop promotion";stop.onclick=async()=>{const {error}=await db.from("advertisement_requests").update({status:"rejected"}).eq("id",req.id);if(error)alert(error.message);else{await loadAdminAdRequests();await refreshApprovedPromotions();}};actions.append(stop); }
-        card.appendChild(actions);host.appendChild(card);
-      });
-    }
-    $("admin-ads-button")?.addEventListener("click",async()=>{if(!(await isSiteAdmin()))return alert("Admin access required.");showModal("admin-ads-modal");await loadAdminAdSettings();await loadAdminAdRequests();});
-    $("admin-ads-save")?.addEventListener("click",async()=>{if(!(await isSiteAdmin()))return alert("Admin access required.");const {error}=await db.from("advertisement_settings").upsert({id:1,seller_ads_enabled:$("admin-ads-enabled").checked,price_npr:Number($("admin-ads-price").value),duration_days:Number($("admin-ads-days").value),payment_instructions:$("admin-ads-instructions").value.trim(),updated_at:new Date().toISOString()});$("admin-ads-settings-status").textContent=error?error.message:"Settings saved.";showSubmitResult(error?"Saving advertisement settings failed: "+error.message:"Advertisement settings saved successfully.","admin-ads-modal");});
-
-
-    // Paid seller promotions: settings and requests are protected by Supabase RLS.
-    async function isSiteAdmin() {
-      if (!currentUser || !db) return false;
-      const { data } = await db.from("site_admins").select("user_id").eq("user_id", currentUser.id).maybeSingle();
-      return !!data;
-    }
-    async function loadSellerPromoForm() {
-      $("seller-promo-status").textContent = "";
-      const { data: settings, error } = await db.from("advertisement_settings").select("*").eq("id", 1).maybeSingle();
-      if (error || !settings || !settings.seller_ads_enabled) {
-        $("seller-promo-terms").textContent = "Seller promotions are currently closed by the admin.";
-        $("seller-promo-form").style.display = "none"; return;
-      }
-      $("seller-promo-form").style.display = "block";
-      $("seller-promo-terms").textContent = `Price: ${money(settings.price_npr)} for ${settings.duration_days} days. Payment instructions: ${settings.payment_instructions || "Please contact the admin."}`;
-      const { data: listings, error: listError } = await db.from("listings").select("id,title,price").eq("user_id", currentUser.id).eq("status", "active").order("created_at", {ascending:false});
-      const select = $("seller-promo-listing");
-      select.innerHTML = '<option value="">Choose product</option>';
-      if (listError) { $("seller-promo-status").textContent = listError.message; return; }
-      (listings || []).forEach(item => { const option=document.createElement("option"); option.value=item.id; option.textContent=`${item.title} — ${money(item.price)}`; select.appendChild(option); });
-      if (!(listings || []).length) $("seller-promo-status").textContent = "You need an active product listing before requesting promotion.";
-    }
-    $("seller-promo-button")?.addEventListener("click", async () => {
-      if (!currentUser) { openAuth(); return; }
-      showModal("seller-promo-modal"); await loadSellerPromoForm();
-    });
-    $("seller-promo-form")?.addEventListener("submit", async e => {
-      e.preventDefault();
-      const submit=$("seller-promo-submit"); submit.disabled=true; submit.textContent="Uploading...";
-      try {
-        const banner=$("seller-promo-banner").files[0], proof=$("seller-promo-proof").files[0];
-        if (!banner || !proof) throw new Error("Please select both banner image and payment screenshot.");
-        if (banner.size > 5*1024*1024 || proof.size > 5*1024*1024) throw new Error("Each image must be smaller than 5 MB.");
-        const upload = async (file, bucket, folder, isPublic) => { const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").toLowerCase(); const path=`${currentUser.id}/${folder}_${Date.now()}.${ext}`; const {error}=await db.storage.from(bucket).upload(path,file,{upsert:false}); if(error) throw error; if(!isPublic) return path; const {data}=db.storage.from(bucket).getPublicUrl(path); return data.publicUrl; };
-        const bannerUrl=await upload(banner,"advertisement-banners","banner",true), proofPath=await upload(proof,"advertisement-payment-proofs","payment",false);
-        const {data:terms}=await db.from("advertisement_settings").select("price_npr").eq("id",1).single();
-        const {error}=await db.from("advertisement_requests").insert({seller_id:currentUser.id,listing_id:$("seller-promo-listing").value,banner_url:bannerUrl,payment_proof_path:proofPath,price_npr:terms?.price_npr||0,title:$("seller-promo-title").value.trim(),description:$("seller-promo-description").value.trim(),button_text:$("seller-promo-button").value.trim()||"View Product",status:"pending"});
-        if(error) throw error;
-        $("seller-promo-status").textContent="Request submitted. The admin will review your payment and banner.";
-        $("seller-promo-form").reset();
-        showSubmitResult("Promotion request submitted successfully. The admin will review your payment and banner.", "seller-promo-modal");
-      } catch(err) { $("seller-promo-status").textContent="Could not submit: "+err.message; showSubmitResult("Promotion request failed: "+err.message, "seller-promo-modal"); }
-      finally { submit.disabled=false; submit.textContent="Submit Promotion Request"; }
+        showSubmitResult("Promotion request submitted successfully. The admin will review your payment and banner.","seller-promo-modal");
+      } catch(err) {
+        // Keep the form open so the seller can correct normal validation errors.
+        $("seller-promo-status").textContent = "Could not submit: " + (err?.message || "Unknown error.");
+        if (!insertAttempted) for (const asset of uploaded) {
+          try { await db.storage.from(asset.bucket).remove([asset.path]); } catch (_) {}
+        }
+      } finally { submit.disabled = false; submit.textContent = "Submit Promotion Request"; }
     });
     async function loadAdminAdSettings() {
       const {data,error}=await db.from("advertisement_settings").select("*").eq("id",1).maybeSingle();
@@ -6524,7 +6482,7 @@
       if(error){host.textContent="Could not load requests: "+error.message;return;}
       host.innerHTML="";
       if(!data?.length){host.textContent="No seller promotion requests yet.";return;}
-      data.forEach(async req=>{
+      for (const req of data) {
         const card=document.createElement("div");card.style.cssText="border:1px solid var(--border);border-radius:10px;padding:12px;margin:10px 0;";
         const [{data:profile},{data:listing},{data:proofLink}]=await Promise.all([
           db.from("profiles").select("full_name,username").eq("id",req.seller_id).maybeSingle(),
@@ -6532,19 +6490,49 @@
           db.storage.from("advertisement-payment-proofs").createSignedUrl(req.payment_proof_path,300)
         ]);
         const seller=profile?.full_name||profile?.username||req.seller_id;
-        card.innerHTML=`<strong>${escapeHtml(req.title)}</strong><p style="font-size:12px;color:var(--muted);">Seller: ${escapeHtml(seller)} · Product: ${escapeHtml(listing?.title||"Unknown")} · ${escapeHtml(req.status)} · ${money(req.price_npr||0)}</p><p>${escapeHtml(req.description||"")}</p><div style="display:flex;gap:10px;flex-wrap:wrap;"><a href="${escapeHtml(req.banner_url)}" target="_blank" rel="noopener">View banner</a>${proofLink?.signedUrl?`<a href="${escapeHtml(proofLink.signedUrl)}" target="_blank" rel="noopener">View payment proof</a>`:"Payment proof unavailable"}</div>`;
+        card.innerHTML=`<strong>${escapeHtml(req.title)}</strong><p style="font-size:12px;color:var(--muted);">Seller: ${escapeHtml(seller)} · Product: ${escapeHtml(listing?.title||"Unknown")} · ${escapeHtml(req.status)} · ${money(req.price_npr||0)}</p><p>${escapeHtml(req.description||"")}</p><div style="display:flex;gap:10px;flex-wrap:wrap;"><a href="${escapeHtml(safeHttpUrl(req.banner_url,"#"))}" target="_blank" rel="noopener">View banner</a>${proofLink?.signedUrl?`<a href="${escapeHtml(safeHttpUrl(proofLink.signedUrl,"#"))}" target="_blank" rel="noopener">View payment proof</a>`:"Payment proof unavailable"}</div>`;
         const actions=document.createElement("div");actions.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;";
         if(req.status==="pending"){
           const approve=document.createElement("button");approve.className="btn btn-blue";approve.textContent="Approve & Publish";
-          approve.onclick=async()=>{approve.disabled=true;const {data:cfg}=await db.from("advertisement_settings").select("duration_days").eq("id",1).single();const start=new Date();const end=new Date(start.getTime()+Number(cfg?.duration_days||7)*86400000);const {error}=await db.from("advertisement_requests").update({status:"approved",starts_at:start.toISOString(),ends_at:end.toISOString(),reviewed_at:new Date().toISOString()}).eq("id",req.id);if(error)alert(error.message);else{await loadAdminAdRequests();await refreshApprovedPromotions();}};
+          approve.onclick=async()=>{
+            if (approve.disabled) return;
+            approve.disabled=true;
+            try {
+              if (!(await isSiteAdmin())) throw new Error("Admin access required.");
+              const {data:cfg,error:cfgError}=await db.from("advertisement_settings").select("duration_days").eq("id",1).single();
+              if (cfgError) throw cfgError;
+              const days=Number(cfg?.duration_days);
+              if (!Number.isInteger(days)||days<1||days>365) throw new Error("Invalid promotion duration.");
+              const start=new Date(), end=new Date(start.getTime()+days*86400000);
+              const {error}=await db.from("advertisement_requests").update({status:"approved",starts_at:start.toISOString(),ends_at:end.toISOString(),reviewed_at:start.toISOString()}).eq("id",req.id).eq("status","pending");
+              if(error) throw error;
+              await loadAdminAdRequests(); await refreshApprovedPromotions();
+            } catch (error) { alert(error.message || "Approval failed."); }
+            finally { approve.disabled=false; }
+          };
           const reject=document.createElement("button");reject.className="btn light";reject.textContent="Reject";reject.onclick=async()=>{const {error}=await db.from("advertisement_requests").update({status:"rejected",reviewed_at:new Date().toISOString()}).eq("id",req.id);if(error)alert(error.message);else loadAdminAdRequests();};actions.append(approve,reject);
         } else if(req.status==="approved") { const stop=document.createElement("button");stop.className="btn light";stop.textContent="Stop promotion";stop.onclick=async()=>{const {error}=await db.from("advertisement_requests").update({status:"rejected"}).eq("id",req.id);if(error)alert(error.message);else{await loadAdminAdRequests();await refreshApprovedPromotions();}};actions.append(stop); }
         card.appendChild(actions);host.appendChild(card);
-      });
+      }
     }
     $("admin-ads-button")?.addEventListener("click",async()=>{if(!(await isSiteAdmin()))return alert("Admin access required.");showModal("admin-ads-modal");await loadAdminAdSettings();await loadAdminAdRequests();});
-    $("admin-ads-save")?.addEventListener("click",async()=>{if(!(await isSiteAdmin()))return alert("Admin access required.");const {error}=await db.from("advertisement_settings").upsert({id:1,seller_ads_enabled:$("admin-ads-enabled").checked,price_npr:Number($("admin-ads-price").value),duration_days:Number($("admin-ads-days").value),payment_instructions:$("admin-ads-instructions").value.trim(),updated_at:new Date().toISOString()});$("admin-ads-settings-status").textContent=error?error.message:"Settings saved.";showSubmitResult(error?"Saving advertisement settings failed: "+error.message:"Advertisement settings saved successfully.","admin-ads-modal");});
-
+    $("admin-ads-save")?.addEventListener("click",async()=>{
+      const save=$("admin-ads-save");
+      if(save.disabled) return;
+      save.disabled=true;
+      try {
+        if(!(await isSiteAdmin())) throw new Error("Admin access required.");
+        const priceInput=$("admin-ads-price"), daysInput=$("admin-ads-days");
+        const price=Number(priceInput.value), days=Number(daysInput.value);
+        if(!priceInput.value.trim() || !Number.isSafeInteger(price) || price<0) throw new Error("Enter a non-negative whole-number price.");
+        if(!daysInput.value.trim() || !Number.isInteger(days) || days<1 || days>365) throw new Error("Enter a duration between 1 and 365 days.");
+        const {error}=await db.from("advertisement_settings").upsert({id:1,seller_ads_enabled:$("admin-ads-enabled").checked,price_npr:price,duration_days:days,payment_instructions:$("admin-ads-instructions").value.trim(),updated_at:new Date().toISOString()});
+        if(error) throw error;
+        $("admin-ads-settings-status").textContent="Settings saved.";
+        showSubmitResult("Advertisement settings saved successfully.","admin-ads-modal");
+      } catch(error) { $("admin-ads-settings-status").textContent=error.message || "Could not save settings."; }
+      finally { save.disabled=false; }
+    });
 
     function updateAccount() {
       $("account-top").textContent = currentUser ? "My Account" : "Login / Register";
@@ -6905,7 +6893,7 @@
 
     $("auth-form").addEventListener("submit", async e => {
       e.preventDefault();
-      if (!db) return;
+      if (!db) { setMessage("auth-message", "The connection is unavailable. Please reload and try again."); return; }
 
       const email = $("email").value.trim();
       const password = $("password").value;
@@ -8198,7 +8186,7 @@
         seller: sellerMap[item.user_id] || null
       }));
 
-      renderListings(allListings);
+      applyAllFilters();
     }
 
     /* ==========================================================================
@@ -8854,7 +8842,7 @@
       loadChatThreads();
 
       await loadMessages(conversationId);
-      subscribeToConversation(conversationId);
+      if (String(currentConversationId)===String(conversationId) && currentUser) subscribeToConversation(conversationId);
     }
 
     async function startConversation(listing) {
@@ -8937,6 +8925,50 @@
       return parsed.kind === "empty" ? "New message" : parsed.text || "Message";
     }
 
+    // Store object paths, not bearer URLs. Legacy URLs from the same bucket
+    // are accepted as locators, but never used directly for viewing.
+    function getChatAttachmentPath(value, conversationId) {
+      let path = String(value || "");
+      if (/^https?:\/\//i.test(path)) {
+        try {
+          const url = new URL(path);
+          if (url.origin !== new URL(SUPABASE_URL).origin) return "";
+          const match = url.pathname.match(/^\/storage\/v1\/object\/(?:public|sign|authenticated)\/chat-attachments\/(.+)$/);
+          if (!match) return "";
+          path = decodeURIComponent(match[1]);
+        } catch (_) { return ""; }
+      }
+      const parts=path.split("/");
+      if (parts.length!==2 || parts[0]!==String(conversationId) || !/^[A-Za-z0-9_.-]+$/.test(parts[1]) || parts[1]===".." || parts[1]===".") return "";
+      return path;
+    }
+
+    async function loadChatAttachment(msg, host) {
+      const path=getChatAttachmentPath(msg.attachment_url,msg.conversation_id);
+      if (!path || !currentUser || !db) { host.textContent="Attachment unavailable"; return; }
+      const requestingUser=currentUser.id;
+      try {
+        const {data,error}=await db.storage.from("chat-attachments").createSignedUrl(path,900);
+        if(currentUser?.id!==requestingUser) return;
+        const url=safeHttpUrl(data?.signedUrl);
+        if(error||!url) throw error||new Error("Attachment unavailable");
+        host.textContent="";
+        if (/\.(jpg|jpeg|png|gif|webp)$/i.test(path)) {
+          const img=document.createElement("img");
+          img.src=url; img.alt="Attachment"; img.loading="lazy"; img.referrerPolicy="no-referrer";
+          img.style.cssText="max-width:min(240px,100%);border-radius:12px;";
+          img.onerror=()=>{host.textContent="Attachment unavailable — reopen the conversation to retry.";};
+          host.appendChild(img);
+        } else {
+          const link=document.createElement("a");
+          link.href=url; link.target="_blank"; link.rel="noopener noreferrer";
+          link.textContent="📎 Open Attached File";
+          link.style.cssText="display:inline-block;color:#0b57d0;font-weight:700;text-decoration:underline;";
+          host.appendChild(link);
+        }
+      } catch (_) { host.textContent="Attachment unavailable"; }
+    }
+
     function renderMessageBubble(msg) {
       const isMine = msg.sender_id === currentUser.id;
       const parsedBody = parseChatMessageBody(msg.body);
@@ -8946,6 +8978,7 @@
 
       const row = document.createElement("div");
       row.className = "gem-msg-row" + (isMine ? " mine" : "");
+      row.dataset.messageId=String(msg.id);
 
       const avatar = document.createElement("div");
       avatar.className = "gem-msg-avatar";
@@ -9024,21 +9057,11 @@
       }
 
       if (msg.attachment_url) {
-        if (/\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(msg.attachment_url)) {
-          const img = document.createElement("img");
-          img.src = msg.attachment_url;
-          img.alt = "Attachment";
-          img.style.cssText = "max-width:240px;border-radius:12px;margin-top:6px;";
-          bubble.appendChild(img);
-        } else {
-          const link = document.createElement("a");
-          link.href = msg.attachment_url;
-          link.target = "_blank";
-          link.rel = "noopener";
-          link.textContent = "📎 Open Attached File";
-          link.style.cssText = "display:inline-block;margin-top:6px;color:#0b57d0;font-weight:700;text-decoration:underline;";
-          bubble.appendChild(link);
-        }
+        const attachment = document.createElement("div");
+        attachment.style.marginTop = "6px";
+        attachment.textContent = "Loading attachment...";
+        bubble.appendChild(attachment);
+        loadChatAttachment(msg, attachment);
       }
 
       const timeEl = document.createElement("span");
@@ -9078,6 +9101,7 @@
         .eq("conversation_id", conversationId)
         .order("created_at", { ascending: true });
 
+      if (String(currentConversationId)!==String(conversationId) || !currentUser) return;
       if (error) {
         body.innerHTML = `<div style="margin:auto;color:#dc2626;font-size:13.5px;">${escapeHtml(error.message)}</div>`;
         return;
@@ -9117,7 +9141,8 @@
           table: "messages",
           filter: "conversation_id=eq." + conversationId
         }, payload => {
-          if (isChatMessageHiddenForMe(payload.new.id)) return;
+          if (!currentUser || String(currentConversationId)!==String(conversationId) || isChatMessageHiddenForMe(payload.new.id)) return;
+          if (Array.from($("chat-body").querySelectorAll("[data-message-id]")).some(row=>row.dataset.messageId===String(payload.new.id))) return;
           const body = $("chat-body");
           const welcome = body.querySelector(".gem-welcome");
           if (welcome) welcome.remove();
@@ -9163,8 +9188,11 @@
       const text = input.value.trim();
       const file = fileInput.files[0];
 
-      if (!text && !file) return;
-
+      if ((!text && !file) || sendBtn.disabled) return;
+      const sendingConversation = currentConversationId;
+      const sendingUser = currentUser.id;
+      const sendingListing = activeChatListing;
+      const sendingProductCard = attachProductCardOnNextSend;
       sendBtn.disabled = true;
 
       try {
@@ -9175,7 +9203,8 @@
             throw new Error("File must be smaller than 10 MB.");
           }
           const ext = file.name.split(".").pop().toLowerCase();
-          const path = `${currentConversationId}/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
+          if (!["jpg","jpeg","png","gif","webp","pdf","doc","docx","txt"].includes(ext)) throw new Error("Unsupported attachment type.");
+          const path = `${sendingConversation}/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
 
           const { error: upErr } = await db.storage
             .from("chat-attachments")
@@ -9183,38 +9212,44 @@
 
           if (upErr) throw upErr;
 
-          const { data: pub } = db.storage.from("chat-attachments").getPublicUrl(path);
-          attachmentUrl = pub.publicUrl;
+          attachmentUrl = path;
         }
 
         let messageBodyToSend = text;
-        if (attachProductCardOnNextSend && activeChatListing) {
+        if (sendingProductCard && sendingListing) {
           messageBodyToSend = JSON.stringify({
             type: "product_message",
             text,
             product: {
-              id: activeChatListing.id,
-              title: activeChatListing.title || "Listing",
-              price: activeChatListing.price,
-              image: Array.isArray(activeChatListing.image_urls) ? activeChatListing.image_urls[0] || "" : ""
+              id: sendingListing.id,
+              title: sendingListing.title || "Listing",
+              price: sendingListing.price,
+              image: Array.isArray(sendingListing.image_urls) ? sendingListing.image_urls[0] || "" : ""
             }
           });
-          attachProductCardOnNextSend = false;
-          syncChatProductContextBar(activeChatListing);
         }
 
+        if (currentUser?.id !== sendingUser) throw new Error("Your session changed. Please sign in again.");
         const { error: msgErr } = await db.from("messages").insert({
-          conversation_id: currentConversationId,
-          sender_id: currentUser.id,
+          conversation_id: sendingConversation,
+          sender_id: sendingUser,
           body: messageBodyToSend,
           attachment_url: attachmentUrl
         });
 
         if (msgErr) throw msgErr;
 
-        input.value = "";
-        fileInput.value = "";
-        $("gem-file-preview").innerHTML = "";
+        if (currentConversationId === sendingConversation && currentUser?.id === sendingUser) {
+          if (sendingProductCard) {
+            attachProductCardOnNextSend=false;
+            syncChatProductContextBar(activeChatListing);
+          }
+          if (input.value.trim() === text) input.value="";
+          if (fileInput.files[0] === file) {
+            fileInput.value="";
+            $("gem-file-preview").innerHTML="";
+          }
+        }
         loadChatThreads();
       } catch (err) {
         alert("Message failed: " + err.message);
@@ -10374,10 +10409,19 @@
       }
       if (query) headingParts.push(`"${$("search").value.trim()}"`);
 
+      const latestMode=$("latest-tab").classList.contains("active");
       $("product-heading").textContent = headingParts.length
         ? headingParts.join(" • ")
-        : "Featured & Fresh Ads";
+        : latestMode ? "Latest Ads" : "Featured & Fresh Ads";
 
+      results.sort((a,b)=>{
+        if(!latestMode){
+          const aScore=(a.seller?.is_verified?2:0)+(a.image_urls?.length?1:0);
+          const bScore=(b.seller?.is_verified?2:0)+(b.image_urls?.length?1:0);
+          if(aScore!==bScore) return bScore-aScore;
+        }
+        return new Date(b.created_at)-new Date(a.created_at);
+      });
       renderListings(results);
     }
 
@@ -10567,28 +10611,12 @@
     function showTrendingProducts() {
       $("trending-tab").classList.add("active");
       $("latest-tab").classList.remove("active");
-      $("product-heading").textContent = "Featured & Fresh Ads";
-
-      const trending = [...allListings].sort((a, b) => {
-        const aScore = (a.seller?.is_verified ? 2 : 0) + (a.image_urls?.length ? 1 : 0);
-        const bScore = (b.seller?.is_verified ? 2 : 0) + (b.image_urls?.length ? 1 : 0);
-        if (bScore !== aScore) return bScore - aScore;
-        return new Date(b.created_at) - new Date(a.created_at);
-      });
-
-      renderListings(trending);
+      applyAllFilters();
     }
-
     function showLatestProducts() {
       $("latest-tab").classList.add("active");
       $("trending-tab").classList.remove("active");
-      $("product-heading").textContent = "Latest Ads";
-
-      const latest = [...allListings].sort((a, b) =>
-        new Date(b.created_at) - new Date(a.created_at)
-      );
-
-      renderListings(latest);
+      applyAllFilters();
     }
 
     $("trending-tab").onclick = showTrendingProducts;
@@ -10599,7 +10627,8 @@
     async function init() {
       db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-      const { data: { session } } = await db.auth.getSession();
+      const { data: { session }, error: sessionError } = await db.auth.getSession();
+      if(sessionError) throw sessionError;
       currentUser = session?.user || null;
 
       updateAccount();
@@ -10616,17 +10645,42 @@
         }
       }
 
-      db.auth.onAuthStateChange(async (_event, newSession) => {
-        currentUser = newSession?.user || null;
-        updateAccount();
-        await setupGlobalMessagesWatcher();
-        await setupFollowNotificationWatcher();
-        await loadFavorites();
-        await loadListings();
+      let previousAuthUserId=currentUser?.id || null;
+      db.auth.onAuthStateChange((_event,newSession)=>{
+        const nextUser=newSession?.user||null;
+        const changed=(nextUser?.id||null)!==previousAuthUserId;
+        previousAuthUserId=nextUser?.id||null;
+        currentUser=nextUser;
+        if(!changed) return;
+        // Run database work outside the auth callback to avoid lock contention.
+        setTimeout(async()=>{
+          if ((currentUser?.id||null)!==(nextUser?.id||null)) return;
+          try {
+            updateAccount();
+            if(changed) {
+              if ($("chat-modal").classList.contains("open")) closeChatModal({fromPopState:true});
+              $("chat-body").textContent="";
+              $("chat-input").value="";
+              $("chat-file").value="";
+              $("gem-file-preview").textContent="";
+              $("admin-ads-requests").textContent="";
+              $("admin-seller-results").textContent="";
+              hideModal("admin-ads-modal"); hideModal("admin-panel-modal"); hideModal("seller-promo-modal");
+              followNotificationsCache=[]; setFollowNotifBadge(0); renderFollowNotifications();
+            }
+            await setupGlobalMessagesWatcher();
+            await setupFollowNotificationWatcher();
+            await loadFavorites();
+            await loadListings();
+          } catch(error) { console.warn("Account refresh failed:",error.message); }
+        },0);
       });
     }
 
-    init();
+    init().catch(error=>{
+      console.error("Nepal Bazaar could not connect:",error);
+      $("product-list").innerHTML='<div class="empty">Could not connect to Nepal Bazaar. Please check your connection and reload the page.</div>';
+    });
 
     /* STABLE DIRECTION-BASED NAVIGATION + FLOATING ADD LISTING PILL */
     let lastScrollY = window.scrollY;
@@ -10685,30 +10739,48 @@
 
     /* PROMOTION MANAGER: add, remove or edit seller banners in this array.
        image may be a public image URL; link should point to the seller's listing/page. */
-    let NB_PROMOTIONS = [
+    const NB_DEFAULT_PROMOTIONS = [
       { kicker: "Featured promotion", title: "Promote your products on Nepal Bazaar", description: "Give your products the spotlight. Add a seller banner here and let more buyers discover your offer.", icon: "🛍️", image: "", button: "Browse Now", link: "#products", accent: "#d11f45", background: "linear-gradient(110deg,#f8fafc 0%,#e8edf5 100%)" },
       { kicker: "Vehicles & mobility", title: "Your next great deal starts here", description: "Showcase cars, bikes and scooters to shoppers across Nepal.", icon: "🏍️", image: "", button: "Browse Now", link: "#products", accent: "#1764c0", background: "linear-gradient(110deg,#f3f7fb 0%,#dce8f4 100%)" },
       { kicker: "Seller spotlight", title: "Make your business stand out", description: "Feature a product, special offer or new arrival in this premium banner space.", icon: "📦", image: "", button: "Browse Now", link: "#products", accent: "#087f5b", background: "linear-gradient(110deg,#f5faf7 0%,#dcefe6 100%)" }
     ];
 
+    let NB_PROMOTIONS = [...NB_DEFAULT_PROMOTIONS];
+    let promoRefreshSequence = 0;
+    let promoExpiryTimer = null;
     async function refreshApprovedPromotions() {
       if (!db) return;
-      const {data,error}=await db.from("advertisement_requests").select("id,title,description,button_text,banner_url,listing_id,ends_at").eq("status","approved").gt("ends_at",new Date().toISOString()).order("created_at",{ascending:false});
-      if(error){console.warn("Could not load paid promotions:",error.message);return;}
-      const paid=(data||[]).map(item=>({kicker:"Sponsored seller promotion",title:item.title,description:item.description||"Discover this promoted product on Nepal Bazaar.",image:item.banner_url,button:item.button_text||"View Product",link:`?listing=${encodeURIComponent(item.listing_id)}`,accent:"#d11f45",background:"linear-gradient(110deg,#fff7ed 0%,#ffedd5 100%)"}));
-      if(paid.length) NB_PROMOTIONS=paid;
-      const slides=document.getElementById("promo-slides");
-      if(slides && typeof window.nbRenderPromoCarousel==="function") window.nbRenderPromoCarousel();
-    }
-
-    async function refreshApprovedPromotions() {
-      if (!db) return;
-      const {data,error}=await db.from("advertisement_requests").select("id,title,description,button_text,banner_url,listing_id,ends_at").eq("status","approved").gt("ends_at",new Date().toISOString()).order("created_at",{ascending:false});
-      if(error){console.warn("Could not load paid promotions:",error.message);return;}
-      const paid=(data||[]).map(item=>({kicker:"Sponsored seller promotion",title:item.title,description:item.description||"Discover this promoted product on Nepal Bazaar.",image:item.banner_url,button:item.button_text||"View Product",link:`?listing=${encodeURIComponent(item.listing_id)}`,accent:"#d11f45",background:"linear-gradient(110deg,#fff7ed 0%,#ffedd5 100%)"}));
-      if(paid.length) NB_PROMOTIONS=paid;
-      const slides=document.getElementById("promo-slides");
-      if(slides && typeof window.nbRenderPromoCarousel==="function") window.nbRenderPromoCarousel();
+      const sequence=++promoRefreshSequence;
+      const now=new Date().toISOString();
+      const {data,error}=await db.from("advertisement_requests")
+        .select("id,title,description,button_text,banner_url,listing_id,ends_at")
+        .eq("status","approved").lte("starts_at",now).gt("ends_at",now)
+        .order("created_at",{ascending:false});
+      if(sequence!==promoRefreshSequence) return;
+      if(error) console.warn("Could not load paid promotions:",error.message);
+      const paid=error ? NB_PROMOTIONS.filter(item=>item.endsAt && Date.parse(item.endsAt)>Date.now()) :
+        (data||[]).filter(item=>Date.parse(item.ends_at)>Date.now()).map(item=>({
+          kicker:"Sponsored seller promotion",title:item.title,
+          description:item.description||"Discover this promoted product on Nepal Bazaar.",
+          image:safeHttpUrl(item.banner_url),button:item.button_text||"View Product",
+          link:`?listing=${encodeURIComponent(item.listing_id)}`,endsAt:item.ends_at,
+          accent:"#d11f45",background:"linear-gradient(110deg,#fff7ed 0%,#ffedd5 100%)"
+        }));
+      const next=paid.length?paid:[...NB_DEFAULT_PROMOTIONS];
+      if(JSON.stringify(next)!==JSON.stringify(NB_PROMOTIONS)){
+        NB_PROMOTIONS=next;
+        window.nbRenderPromoCarousel?.();
+      }
+      clearTimeout(promoExpiryTimer);
+      if(paid.length){
+        const expiry=Math.min(...paid.map(item=>Date.parse(item.endsAt)));
+        promoExpiryTimer=setTimeout(()=>{
+          NB_PROMOTIONS=NB_PROMOTIONS.filter(item=>Date.parse(item.endsAt)>Date.now());
+          if(!NB_PROMOTIONS.length) NB_PROMOTIONS=[...NB_DEFAULT_PROMOTIONS];
+          window.nbRenderPromoCarousel?.();
+          refreshApprovedPromotions().catch(console.warn);
+        },Math.max(0,Math.min(expiry-Date.now()+50,2147483647)));
+      }
     }
 
     (function initPromotionCarousel() {
@@ -10734,7 +10806,9 @@
       carousel?.addEventListener("touchend",event=>{const delta=event.changedTouches[0].clientX-touchStart;if(Math.abs(delta)>45)show(active+(delta<0?1:-1));play();},{passive:true});
       document.addEventListener("visibilitychange",()=>document.hidden?stop():play());
       render();
-      setTimeout(()=>refreshApprovedPromotions(),1200);
+      setTimeout(()=>refreshApprovedPromotions().catch(console.warn),1200);
+      setInterval(()=>{ if(!document.hidden) refreshApprovedPromotions().catch(console.warn); },60000);
+      document.addEventListener("visibilitychange",()=>{ if(!document.hidden) refreshApprovedPromotions().catch(console.warn); });
     })();
   </script>
 
