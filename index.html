@@ -9883,8 +9883,8 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
         img.src="https://cdn.simpleicons.org/"+slug+"/283343";el.append(img);
       }else el.textContent=name;return el;
     }
-    const nb5Fresh=()=>({path:[],answers:{},photos:[],title:"",description:"",price:"",province:"",district:"",voiceLang:"en-NP",edit:null,dirty:false,owner:null});
-    let nb5State=nb5Fresh(),nb5Key="category:0",nb5ReturnReview=false,nb5Info=null,nb5Busy=false,nb5Result=null,nb5Custom=null,nb5PendingInput=null,nb5Speech=null,nb5ObjectUrls=[],nb5PhotoReplace=-1,nb5Drag=-1;
+    const nb5Fresh=()=>({path:[],answers:{},photos:[],title:"",description:"",price:"",province:"",district:"",voiceLang:"en-US",edit:null,dirty:false,owner:null});
+    let nb5State=nb5Fresh(),nb5Key="category:0",nb5ReturnReview=false,nb5Info=null,nb5Busy=false,nb5Result=null,nb5Custom=null,nb5PendingInput=null,nb5Speech=null,nb5SpeechButton=null,nb5ObjectUrls=[],nb5PhotoReplace=-1,nb5Drag=-1;
     const nb5Body=$("nb5-body"),nb5Footer=$("nb5-footer"),nb5Next=$("nb5-next"),nb5Skip=$("nb5-skip"),nb5Publish=$("publish-button");
     function nb5Leaf(path=nb5State.path){
       let nodes=NB5_ROOT,node=null;
@@ -9919,8 +9919,13 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       return safeHttpUrl(photo.url);
     }
     function nb5CleanupUrls(){nb5ObjectUrls.forEach(u=>URL.revokeObjectURL(u));nb5ObjectUrls=[];}
+    function nb5VoiceResetButton(){
+      const button=nb5SpeechButton;nb5SpeechButton=null;
+      if(button){button.classList.remove("listening");button.setAttribute("aria-pressed","false");}
+    }
     function nb5StopVoice(){
-      if(nb5Speech){const old=nb5Speech;nb5Speech=null;try{old.abort();}catch(_){}}
+      const old=nb5Speech;nb5Speech=null;nb5VoiceResetButton();
+      if(old){try{old.abort();}catch(_){}}
     }
     function nb5RenderHeader(title="",back=true,help=true){
       $("nb5-header-title").textContent=title;
@@ -10198,23 +10203,88 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       const suffix=leaf?.kind==="job"?" vacancy":leaf?.kind==="service"?" service":a["Listing Type"]==="For Rent"?" for rent":" for sale";
       return (base+suffix).trim().slice(0,100);
     }
+    /* Native browser dictation: keep microphone access user-initiated.
+       Browser support and recognition languages are determined by the device. */
+    function nb5VoiceError(code,lang){
+      const keyboard=" Tap the text field and use your keyboard microphone instead, if available.";
+      switch(code){
+        case "not-allowed":case "NotAllowedError":case "SecurityError":
+          return "Microphone access was blocked. Allow microphone access for this site and your browser in Android settings, then try again."+keyboard;
+        case "service-not-allowed":
+          return "Your browser blocked the speech recognition service (service-not-allowed). Open the website in Chrome and try again."+keyboard;
+        case "network":
+          return "The speech service could not connect (network). Check your internet connection, then try again."+keyboard;
+        case "audio-capture":case "NotFoundError":case "NotReadableError":
+          return "The microphone could not be opened. Check microphone access and close other apps using it, then retry."+keyboard;
+        case "language-not-supported":
+          return lang==="ne-NP"?"Nepali voice recognition is unavailable in this browser. Try Nepali voice typing on your phone keyboard.":"This voice language is not supported. Select English (US) and try again."+keyboard;
+        case "no-speech":
+          return "No speech was detected. Speak clearly near the microphone and try again.";
+        case "aborted":
+          return "Voice typing stopped. Tap the microphone to try again.";
+        case "not-supported":case "NotSupportedError":
+          return "This browser does not support website voice typing. Open the website in Chrome, or use your keyboard microphone.";
+        case "InvalidStateError":
+          return "Voice typing is already starting. Wait a moment, then try again."+keyboard;
+        default:
+          return "Voice typing could not start"+(typeof code==="string"&&/^[a-zA-Z0-9-]{1,40}$/.test(code)?" ("+code+")":"")+". Try again."+keyboard;
+      }
+    }
     function nb5Voice(input,button,onInput){
-      if(nb5Speech){try{nb5Speech.stop();}catch(_){}return;}
+      if(nb5Speech){
+        if(nb5SpeechButton!==button){
+          nb5Message("Stop the current recording before using the other microphone.");
+          return;
+        }
+        try{nb5Speech.stop();}catch(_){nb5StopVoice();nb5Message("Voice typing stopped.");}
+        return;
+      }
+      nb5Message("");
       const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-      if(!SR){nb5Message("Voice typing is not supported by this browser. You can use your keyboard microphone or type normally.");return;}
+      if(!window.isSecureContext){
+        nb5Message("Website voice typing requires a secure HTTPS page. Open the published website, or use your keyboard microphone.");
+        input.focus();return;
+      }
+      if(!SR){nb5Message(nb5VoiceError("not-supported"));input.focus();return;}
+      const lang=nb5State.voiceLang||"en-US";
+      let speech;
       try{
-        const speech=new SR();nb5Speech=speech;speech.lang=nb5State.voiceLang;speech.interimResults=false;speech.continuous=false;
-        const finish=()=>{if(nb5Speech===speech){nb5Speech=null;button.classList.remove("listening");button.setAttribute("aria-pressed","false");}};
-        speech.onstart=()=>{if(nb5Speech!==speech)return;button.classList.add("listening");button.setAttribute("aria-pressed","true");nb5Message("Listening… tap the microphone again to stop.");};
+        speech=new SR();
+        nb5Speech=speech;nb5SpeechButton=button;
+        speech.lang=lang;speech.interimResults=false;speech.continuous=false;
+        button.setAttribute("aria-pressed","true");
+        nb5Message("Starting microphone…");
+        const finish=()=>{if(nb5Speech===speech){nb5Speech=null;nb5VoiceResetButton();}};
+        speech.onstart=()=>{
+          if(nb5Speech!==speech)return;
+          button.classList.add("listening");nb5Message("Listening… tap the microphone again to stop.");
+        };
         speech.onresult=e=>{
           if(nb5Speech!==speech||!input.isConnected)return;
           let words="";for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)words+=e.results[i][0].transcript+" ";
-          if(words.trim()){input.value=(input.value.trimEnd()+(input.value.trim()?" ":"")+words.trim()).slice(0,input.maxLength);onInput();nb5Message("");}
+          if(words.trim()){
+            input.value=(input.value.trimEnd()+(input.value.trim()?" ":"")+words.trim()).slice(0,input.maxLength);
+            onInput();nb5Message("");
+          }
         };
-        speech.onerror=e=>{if(nb5Speech!==speech)return;nb5Message(e.error==="not-allowed"?"Microphone permission was denied. Allow microphone access or type normally.":"Voice typing is unavailable right now. You can still type normally.");finish();};
-        speech.onend=()=>{if(nb5Speech!==speech)return;if($("listing-message").textContent.startsWith("Listening"))nb5Message("");finish();};
+        speech.onerror=e=>{
+          if(nb5Speech!==speech)return;
+          // Log only the browser error code, never dictated text or recorded audio.
+          console.warn("Listing voice typing:",e.error,lang);
+          finish();nb5Message(nb5VoiceError(e.error,lang));
+        };
+        speech.onend=()=>{
+          if(nb5Speech!==speech)return;
+          const status=$("listing-message").textContent;
+          if(status.startsWith("Listening")||status.startsWith("Starting microphone"))nb5Message("");
+          finish();
+        };
         speech.start();
-      }catch(_){nb5Speech=null;nb5Message("Voice typing could not start. Check microphone permissions or type normally.");}
+      }catch(error){
+        if(nb5Speech===speech)nb5StopVoice();
+        console.warn("Listing voice typing:",error?.name||"start-error",lang);
+        nb5Message(nb5VoiceError(error?.name,lang));
+      }
     }
     function nb5RenderDetails(){
       nb5Heading("What are the ad details?");
@@ -10222,7 +10292,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       nb5CheckLine("Helpful details make it easier for buyers to find the right listing.");
       const language=nb5El("div","nb5-voice-settings");language.append(nb5El("span","","Voice typing language"));
       const sel=nb5El("select");sel.setAttribute("aria-label","Voice typing language");
-      [["en-NP","English (Nepal)"],["ne-NP","नेपाली"],["en-US","English (US)"]].forEach(([v,t])=>{const op=nb5El("option","",t);op.value=v;sel.append(op);});sel.value=nb5State.voiceLang;sel.onchange=()=>{nb5StopVoice();nb5State.voiceLang=sel.value;nb5Render();};language.append(sel);nb5Body.append(language);
+      [["en-US","English (US)"],["ne-NP","नेपाली"],["en-NP","English (Nepal)"]].forEach(([v,t])=>{const op=nb5El("option","",t);op.value=v;sel.append(op);});sel.value=nb5State.voiceLang;sel.onchange=()=>{nb5StopVoice();nb5State.voiceLang=sel.value;nb5Render();};language.append(sel);nb5Body.append(language);
       const create=(key,label,max,placeholder,multi)=>{
         const wrap=nb5El("div","nb5-input-wrap");const lab=nb5El("label","",label);lab.htmlFor="nb5-"+key;
         const input=nb5El(multi?"textarea":"input",(multi?"nb5-textarea":"nb5-input")+" nb5-with-voice");input.id="nb5-"+key;input.maxLength=max;input.placeholder=placeholder;input.value=nb5State[key];
@@ -10237,7 +10307,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       const title=create("title","Listing title",100,nb5Suggestion()||"Enter listing title",false);
       if(nb5Suggestion()){const b=nb5Button("Use suggested title","nb5-suggestion",()=>{title.value=nb5Suggestion();title.dispatchEvent(new Event("input"));});nb5Body.append(b);}
       create("description","Description",4096,"Add more information about your listing",true);
-      if(!(window.SpeechRecognition||window.webkitSpeechRecognition))nb5Body.append(nb5El("p","nb5-optional","Browser voice recognition may be unavailable. You can always use standard typing."));
+      if(!(window.SpeechRecognition||window.webkitSpeechRecognition))nb5Body.append(nb5El("p","nb5-optional","For voice typing, tap a text field and use your keyboard microphone if available."));
       nb5SetFooter("Next");
     }
     function nb5PriceFormat(raw){return raw===""?"":Number(raw).toLocaleString("en-IN");}
