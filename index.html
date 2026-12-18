@@ -4402,9 +4402,19 @@
     @media(prefers-reduced-motion:reduce){#sell-modal *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
 
 /* Nepal Bazaar V5 — continuous listing detail and universal dialogs */
-#spa-route-host{display:none;position:fixed;inset:0;z-index:900;background:var(--surface,#fff)}
+/* Keep the product route above all home-feed sticky elements, but below modal layers.
+   Hidden home sections retain their dimensions so Back restores the prior feed position. */
+#spa-route-host{display:none;position:fixed;inset:0;z-index:10000;isolation:isolate;background:var(--surface,#fff)}
 body.product-route #spa-route-host{display:block}
+html:has(body.product-route){overflow:hidden;overscroll-behavior:none}
 body.product-route{overflow:hidden}
+body.product-route > #home,
+body.product-route > .promo-search-section,
+body.product-route > #categories,
+body.product-route > #products,
+body.product-route > #sell-section,
+body.product-route > footer{visibility:hidden;pointer-events:none}
+body.product-route .products-sticky-head{visibility:hidden;pointer-events:none}
 body.product-route .mobile-nav,body.product-route .post-ad-bar{display:none!important}
 .nbp-page{position:absolute;inset:0;background:var(--surface,#fff);color:var(--ink,#171b24);font-family:inherit}
 .nbp-scroll{height:100%;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin}
