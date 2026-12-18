@@ -4704,6 +4704,18 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
 #edit-profile-message{font-size:13px;line-height:1.4;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.nb-edit-collapse,.nb-edit-accordion.is-open .nb-edit-collapse,.nb-edit-chevron,.nb-account-tile{transition:none}}
 
+/* Contact sheet: animate the overlay immediately and reserve a small status row
+   while the seller's WhatsApp opt-in is checked. */
+.nb-contact-sheet.open{animation:nbContactBackdrop .18s ease-out}
+@keyframes nbContactBackdrop{from{background-color:transparent}to{background-color:rgba(15,23,42,.5)}}
+.nb-contact-extra[hidden]{display:none!important}
+.nb-contact-progress{display:flex;align-items:center;gap:9px;min-height:68px;padding:8px 10px;margin-top:10px;color:var(--muted,#64748b);font-size:13px;line-height:1.4}
+.nb-contact-spinner{width:17px;height:17px;border:2px solid var(--border,#e1e5ec);border-top-color:#1766d9;border-radius:50%;flex:none;animation:nbContactSpin .75s linear infinite}
+@keyframes nbContactSpin{to{transform:rotate(360deg)}}
+.nb-contact-unavailable{justify-content:space-between;flex-wrap:wrap}
+.nb-contact-panel .nb-contact-retry{padding:6px 12px;border-radius:8px;border:1px solid var(--border,#e1e5ec);background:var(--surface-alt,#f1f4f8);font-size:13px;color:var(--os-blue);font-weight:700}
+@media(prefers-reduced-motion:reduce){.nb-contact-sheet.open,.nb-contact-spinner{animation:none}}
+
 </style>
 </head>
 
@@ -7191,6 +7203,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       button.disabled=true;button.textContent="Saving…";message.textContent="";
       try{
         const {error}=await db.from("profiles").upsert({id:uid,...changes},{onConflict:"id"});if(error)throw error;
+        nbpContactCache.clear();
         if(currentUser?.id!==uid)return;
         // The public profile is authoritative; metadata is just a convenience.
         try{await db.auth.updateUser({data:{full_name:fullName,phone,phone_country:phone?nbWaDetectCountry(phone,nbCallCountry.iso).iso:null}});}catch(_){}
@@ -7457,18 +7470,104 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
     }
     function nbpWhatsAppUrl(item,number){const d=nbCanonicalInternational(number);if(!d)return "";return "https://wa.me/"+d+"?text="+encodeURIComponent("Hi, I'm interested in your Easydeal Nepal listing: "+(item.title||"Listing")+"\n"+nbpShareUrl(item));}
     function nbpSiteChat(item){if(currentUser?.id===item.user_id)return openEdit(item);if(!currentUser){openAuth(()=>startConversation(item));return;}return startConversation(item);}
-    function nbpContactChooser(item,number){
-      if(!number)return nbpSiteChat(item);
+    /* Fetch contact eligibility once per seller/viewer and reuse only a fresh,
+       in-memory result. Never use an old listing's WhatsApp flag or phone as consent. */
+    const nbpContactCache=new Map(),NBP_CONTACT_TTL=15000;
+    const nbpContactScope=()=>String(currentUser?.id||"guest");
+    const nbpContactKey=id=>JSON.stringify([nbpContactScope(),String(id)]);
+    const nbpContactUnavailable=()=>({available:false,number:"",phone:""});
+    function nbpPeekContact(id){
+      const entry=nbpContactCache.get(nbpContactKey(id));
+      return entry?.result&&entry.expiresAt>Date.now()?entry.result:null;
+    }
+    function nbpReadContact(id,force=false){
+      if(!db||!id)return Promise.resolve(nbpContactUnavailable());
+      const key=nbpContactKey(id),existing=nbpContactCache.get(key);
+      if(existing?.pending)return existing.pending;
+      if(!force&&existing?.result&&existing.expiresAt>Date.now())return Promise.resolve(existing.result);
+      const entry={pending:null,result:null,expiresAt:0};
+      nbpContactCache.set(key,entry);
+      // Bound memory use without interrupting a request shared by an open sheet.
+      if(nbpContactCache.size>64){
+        for(const [k,v] of nbpContactCache){if(k!==key&&!v.pending){nbpContactCache.delete(k);if(nbpContactCache.size<=64)break;}}
+      }
+      entry.pending=(async()=>{
+        // Ensure even synchronous client failures clear the shared pending state.
+        await Promise.resolve();
+        let timer,answer=nbpContactUnavailable();
+        try{
+          const request=db.from("profiles").select("phone,whatsapp_enabled,whatsapp_number").eq("id",id).maybeSingle();
+          const timeout=new Promise(resolve=>{timer=setTimeout(()=>resolve(null),5000);});
+          const res=await Promise.race([request,timeout]);
+          if(res&&!res.error&&res.data)answer={available:true,number:nbpWhatsapp(res.data),phone:nbpPhone(res.data.phone)};
+        }catch(_){}finally{clearTimeout(timer);}
+        if(nbpContactCache.get(key)!==entry||nbpContactKey(id)!==key)return nbpContactUnavailable();
+        entry.result=answer;
+        entry.expiresAt=Date.now()+(answer.available?NBP_CONTACT_TTL:2000);
+        entry.pending=null;
+        return answer;
+      })();
+      return entry.pending;
+    }
+    function nbpContactChooser(item,onContact=()=>{}){
       let modal=$("nb-contact-sheet");
+      if(modal?.classList.contains("open"))return;
       if(!modal){modal=nbpEl("div","nb-contact-sheet");modal.id="nb-contact-sheet";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-label","Send a message");document.body.append(modal);}
       modal.replaceChildren();
-      const sheet=nbpEl("section","nb-contact-panel"),head=nbpEl("div","nb-contact-head");
+      const scope=nbpContactScope(),sheet=nbpEl("section","nb-contact-panel"),head=nbpEl("div","nb-contact-head");
+      let alive=true,requestId=0;
       const close=()=>nbNavRemoveNode("sheet","nb-contact-sheet");
+      const current=()=>alive&&sheet.isConnected&&modal.classList.contains("open")&&nbNavTop()?.kind==="sheet"&&nbNavTop()?.id===modal.id&&String(window.__nbActiveProductItem?.id)===String(item.id)&&nbpContactScope()===scope;
       head.append(nbpEl("h2","","Send a message"),nbpBtn("","nb-contact-close",close,"close","Close message options"));
       const choice=(icon,title,detail,action)=>{const b=nbpBtn("","nb-contact-option",action);const glyph=nbpEl("span","nb-contact-glyph");glyph.innerHTML=nbpIcon(icon);const content=nbpEl("span","nb-contact-label");content.append(nbpEl("strong","",title),nbpEl("small","",detail));const arrow=nbpEl("span","nb-contact-arrow");arrow.innerHTML=nbpIcon("next");b.append(glyph,content,arrow);return b;};
-      sheet.append(head,choice("chat","Easydeal Nepal Chat","Message the seller here",()=>{close();nbpSiteChat(item);}),choice("whatsapp","WhatsApp","Open WhatsApp with this listing",()=>{const url=nbpWhatsAppUrl(item,number);if(url){window.open(url,"_blank","noopener,noreferrer");close();}}));
+      // The website chat option is ready before any network request.
+      const siteChat=choice("chat","Easydeal Nepal Chat","Message the seller here",()=>{if(!current())return;close();nbpSiteChat(item);});
+      const slot=nbpEl("div","nb-contact-extra");slot.setAttribute("aria-live","polite");
+      sheet.append(head,siteChat,slot);
       modal.append(sheet);modal.onclick=e=>{if(e.target===modal)close();};modal.classList.add("open");
-      nbNavPush({kind:"sheet",id:modal.id,close:()=>{modal.classList.remove("open");modal.replaceChildren();}});sheet.querySelector("button")?.focus({preventScroll:true});
+      nbNavPush({kind:"sheet",id:modal.id,close:()=>{alive=false;requestId++;modal.classList.remove("open");modal.replaceChildren();}});
+      // Updating the lower row never replaces the sheet, restarts the entrance
+      // animation, or disables the already-usable in-site Chat button.
+      function loading(){
+        slot.hidden=false;slot.replaceChildren();
+        const status=nbpEl("div","nb-contact-progress");
+        const spinner=nbpEl("span","nb-contact-spinner");spinner.setAttribute("aria-hidden","true");
+        status.append(spinner,nbpEl("span","","Checking seller contact options…"));slot.append(status);
+      }
+      function paint(result){
+        if(!current())return;
+        slot.replaceChildren();slot.hidden=false;
+        if(result.available&&result.number){
+          const whatsapp=choice("whatsapp","WhatsApp","Open WhatsApp with this listing",()=>{
+            if(!current())return;
+            // A link opened in a real click is not blocked as an unsolicited popup.
+            // Expired or changed consent must be checked again before exposing a number.
+            const fresh=nbpPeekContact(item.user_id);
+            if(!fresh?.available||fresh.number!==result.number){refresh(true);return;}
+            const url=nbpWhatsAppUrl(item,fresh.number);
+            if(url){window.open(url,"_blank","noopener,noreferrer");close();}
+          });
+          slot.append(whatsapp);
+        }else if(result.available){
+          slot.hidden=true; // Seller has not enabled WhatsApp or has no valid number.
+        }else{
+          const status=nbpEl("div","nb-contact-progress nb-contact-unavailable");
+          status.append(nbpEl("span","","Could not check WhatsApp."),nbpBtn("Retry","nb-contact-retry",()=>refresh(true)));
+          slot.append(status);
+        }
+      }
+      function refresh(force=false){
+        if(!current())return;
+        loading();const stamp=++requestId;
+        nbpReadContact(item.user_id,force).then(result=>{
+          onContact(result);
+          if(stamp===requestId)paint(result);
+        });
+      }
+      const cached=nbpPeekContact(item.user_id);
+      if(cached){onContact(cached);paint(cached);}
+      else refresh();
+      head.querySelector("button")?.focus({preventScroll:true});
     }
     const NBP_EMPTY_ART="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480"><rect width="100%" height="100%" fill="#e9edf3"/><text x="50%" y="50%" fill="#657589" font-size="26" font-family="sans-serif" text-anchor="middle">No photo</text></svg>');
     function nbpPhotos(item){return (Array.isArray(item.image_urls)?item.image_urls:[]).map(u=>safeHttpUrl(u)).filter(Boolean);}
@@ -7666,29 +7765,27 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       const notify=nbpBtn(localStorage.getItem(alertKey)?"✓ Price alert set":"Notify me if price drops","nbp-text-link",()=>{if(localStorage.getItem(alertKey)){localStorage.removeItem(alertKey);notify.textContent="Notify me if price drops";}else{localStorage.setItem(alertKey,String(item.price));notify.textContent="✓ Price alert set";nbAlert("Price tracking is enabled in this browser. You will see a notice here when the listing price drops.","info","Price tracking");}});
       priceRow.append(notify);summary.append(priceRow,nbpEl("h1","nbp-title",item.title||"Listing"));
       if(nb5ConditionApplies(item)&&item.condition){const c=nbpEl("div","nbp-condition");c.innerHTML=nbpIcon("box");c.append(document.createTextNode(item.condition));summary.append(c);}
-      let phone=nbpPhone(item.seller?.phone||item.phone||""),contactProfile={...(item.seller||{})},callButtons=[],chatButtons=[],favButtons=[];
+      let phone=nbpPhone(item.seller?.phone||item.phone||""),callButtons=[],chatButtons=[],favButtons=[];
       const isOwn=()=>String(currentUser?.id)===String(item.user_id);
       const callText=()=>isOwn()?"Edit listing":phone?nbpMask("+"+phone):"Call Seller";
       function refreshCall(){callButtons.forEach(b=>{b.innerHTML=nbpIcon("phone");b.append(document.createTextNode(callText()));});}
-      function refreshChat(){chatButtons.forEach(b=>{b.innerHTML=nbpIcon(!isOwn()&&nbpWhatsapp(contactProfile)?"chat-combo":"chat");b.append(document.createTextNode("Chat"));});}
+      function refreshChat(){chatButtons.forEach(b=>{b.innerHTML=nbpIcon(!isOwn()&&nbpPeekContact(item.user_id)?.number?"chat-combo":"chat");b.append(document.createTextNode("Chat"));});}
       const call=async()=>{
         if(isOwn())return openEdit(item);
         if(!phone&&db){try{const {data}=await db.from("profiles").select("phone").eq("id",item.user_id).maybeSingle();phone=nbpPhone(data?.phone);refreshCall();}catch(_){}}
         if(phone)window.location.href="tel:+"+phone;else await nbAlert("The seller has not added a phone number. You can contact them using Chat.","info");
       };
-      let checkingContact=false;
-      const chat=async()=>{
-        if(isOwn())return openEdit(item);if(checkingContact)return;checkingContact=true;
-        const origin=nbNavTop();
-        try{
-          if(db){const [result,base]=await Promise.all([nbReadWhatsApp(item.user_id),db.from("profiles").select("phone").eq("id",item.user_id).maybeSingle()]);
-            contactProfile={...contactProfile,phone:base.error?"":base.data?.phone||"",whatsapp_enabled:false,whatsapp_number:null,...(result.profile||{})};refreshChat();}
-          if(nbNavTop()!==origin||String(window.__nbActiveProductItem?.id)!==String(item.id))return;
-          nbpContactChooser(item,nbpWhatsapp(contactProfile));
-        }catch(_){if(nbNavTop()===origin)nbpSiteChat(item);}finally{checkingContact=false;}
+      const contactViewer=nbpContactScope();
+      function refreshContact(result){
+        if(!page.isConnected||String(window.__nbActiveProductItem?.id)!==String(item.id)||contactViewer!==nbpContactScope())return;
+        refreshChat();
+      }
+      const chat=()=>{
+        if(isOwn())return openEdit(item);
+        nbpContactChooser(item,refreshContact);
       };
       function callBtn(cls){if(page.isConnected)callButtons=callButtons.filter(b=>b.isConnected);const b=nbpBtn(callText(),cls,call,"phone",isOwn()?"Edit listing":"Call seller");callButtons.push(b);return b;}
-      function chatBtn(cls){if(page.isConnected)chatButtons=chatButtons.filter(b=>b.isConnected);const b=nbpBtn("Chat",cls,chat,!isOwn()&&nbpWhatsapp(contactProfile)?"chat-combo":"chat");chatButtons.push(b);return b;}
+      function chatBtn(cls){if(page.isConnected)chatButtons=chatButtons.filter(b=>b.isConnected);const b=nbpBtn("Chat",cls,chat,!isOwn()&&nbpPeekContact(item.user_id)?.number?"chat-combo":"chat");chatButtons.push(b);return b;}
       function refreshFav(){favButtons.forEach(b=>{b.classList.toggle("selected",favoriteIds.has(item.id));b.setAttribute("aria-pressed",String(favoriteIds.has(item.id)));});}
       async function favorite(){if(!currentUser){openAuth(favorite);return;}if(favButtons.some(b=>b.disabled))return;favButtons.forEach(b=>b.disabled=true);const dummy=nbpEl("button");try{await toggleFavorite(item,dummy);refreshFav();}finally{favButtons.forEach(b=>b.disabled=false);}}
       function favBtn(cls,text){if(page.isConnected)favButtons=favButtons.filter(b=>b.isConnected);const b=nbpBtn(text,cls,favorite,"heart","Favourite");favButtons.push(b);refreshFav();return b;}
@@ -7733,9 +7830,9 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       if(!db)ratingButton.textContent="Not available";
       if(db){
         const jobs=[
-          (async()=>{try{let {data}=await db.from("profiles").select("id,full_name,username,avatar_url,location,is_verified,phone,created_at").eq("id",item.user_id).maybeSingle();if(!data){const r=await db.from("profiles").select("id,full_name,username,avatar_url,location,is_verified,phone").eq("id",item.user_id).maybeSingle();data=r.data;}if(data){profile={...profile,...data};sellerIdentity();sinceValue.textContent=nbpDate(profile.created_at)||"Not available";phone=nbpPhone(profile.phone??phone);contactProfile={...contactProfile,...data};refreshCall();refreshChat();}}catch(_){} })(),
+          (async()=>{try{let {data}=await db.from("profiles").select("id,full_name,username,avatar_url,location,is_verified,phone,created_at").eq("id",item.user_id).maybeSingle();if(!data){const r=await db.from("profiles").select("id,full_name,username,avatar_url,location,is_verified,phone").eq("id",item.user_id).maybeSingle();data=r.data;}if(data){profile={...profile,...data};sellerIdentity();sinceValue.textContent=nbpDate(profile.created_at)||"Not available";phone=nbpPhone(profile.phone??phone);refreshCall();}}catch(_){} })(),
           (async()=>{if(currentUser&&currentUser.id!==item.user_id){const {data}=await db.from("user_follows").select("follower_id").eq("follower_id",currentUser.id).eq("following_id",item.user_id).maybeSingle();follow.textContent=data?"✓ Following":"+ Follow";}})(),
-          (async()=>{const result=await nbReadWhatsApp(item.user_id);contactProfile={...contactProfile,whatsapp_enabled:false,whatsapp_number:null,...(result.profile||{})};refreshChat();})(),
+          (!isOwn()?nbpReadContact(item.user_id).then(refreshContact):Promise.resolve()),
           loadNBReviews()
         ];Promise.allSettled(jobs);
       }
@@ -11118,6 +11215,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
         previousAuthUserId=nextUser?.id||null;
         currentUser=nextUser;
         if(!changed) return;
+        nbpContactCache.clear();
         if(!nb5Busy){nbWizardDrafts.clear();nb5StopVoice();nb5CleanupUrls();nb5State=nb5Fresh();nb5Key="category:0";nb5Result=null;nb5Info=null;hideModal("sell-modal");}
         // Run database work outside the auth callback to avoid lock contention.
         setTimeout(async()=>{
@@ -11125,6 +11223,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
           try {
             updateAccount();
             if(changed) {
+              if(nbNavTop()?.kind==="sheet"&&nbNavTop()?.id==="nb-contact-sheet")nbNavRemoveNode("sheet","nb-contact-sheet");
               if ($("chat-modal").classList.contains("open")) closeChatModal({fromPopState:true});
               $("chat-body").textContent="";
               chatInboxOwner=null;
