@@ -4796,27 +4796,302 @@
     .gem-inbox-delete-btn { font-size: 13.5px; }
     .gem-msg-delete-btn { font-size: 12px; }
 
-    /* Chat action icon finish: flat buttons, 25px icons, 4px spacing. */
-    .gem-inbox-actions { gap: 4px !important; }
-    .gem-inbox-action-btn {
-      box-shadow: none !important;
-      filter: none !important;
-      background: transparent !important;
-      border-color: transparent !important;
+
+    /* NEPAL BAZAAR — soft chat inbox, V3. All selectors are scoped to the inbox. */
+    #gem-sidebar {
+      --inbox-bg: #f4f7fb;
+      --inbox-card: #fff;
+      --inbox-tint: #f1f5fa;
+      --inbox-text: #152238;
+      --inbox-muted: #596b80;
+      --inbox-line: #e1e8f0;
+      --inbox-accent: #0165e1;
+      --inbox-active: #eaf3ff;
+      --inbox-shadow: 0 3px 12px rgba(32,58,88,.055);
+      background:var(--inbox-bg);
+      border-right:1px solid var(--inbox-line);
+      min-height:0;
+      min-width:0;
+      width:360px;
+      max-width:44%;
     }
-    .gem-inbox-action-btn:hover,
-    .gem-inbox-action-btn:focus-visible {
-      box-shadow: none !important;
-      background: transparent !important;
+    html[data-theme="dark"] #gem-sidebar {
+      --inbox-bg:#111720;
+      --inbox-card:#1b2430;
+      --inbox-tint:#24303d;
+      --inbox-text:#eef3fa;
+      --inbox-muted:#b0becf;
+      --inbox-line:#2e3b4b;
+      --inbox-accent:#82baff;
+      --inbox-active:#1e3859;
+      --inbox-shadow:0 3px 12px rgba(0,0,0,.18);
+      background:var(--inbox-bg);
     }
-    .gem-inbox-action-btn > span:first-child { width: 25px; height: 25px; }
-    .gem-inbox-action-btn svg {
-      width: 25px !important;
-      height: 25px !important;
-      display: block;
+    #gem-sidebar .gem-sidebar-top {
+      background:var(--inbox-bg);
+      border:0;
+      padding:16px 15px 7px 20px;
+      flex-shrink:0;
+      min-height:62px;
     }
-    .gem-inbox-notif-btn svg { fill: #000 !important; stroke: none !important; }
-    .gem-inbox-action-btn:not(.gem-inbox-notif-btn) svg { fill: none; }
+    #gem-sidebar .gem-inbox-heading .gem-brand {
+      font-size:26px; font-weight:800; letter-spacing:-.8px; color:var(--inbox-text);
+      line-height:1.15;
+    }
+    #gem-sidebar .gem-inbox-actions {
+      gap:0 !important; align-items:center; flex-shrink:0;
+    }
+    #gem-sidebar .gem-inbox-action-btn {
+      width:44px; height:44px; min-width:44px; min-height:44px; flex:0 0 44px;
+      padding:0; border:0; border-radius:50%; color:#111827;
+      background:transparent !important;
+      transition:transform .16s ease, opacity .16s ease;
+      position:relative;
+      -webkit-tap-highlight-color:transparent;
+    }
+    html[data-theme="dark"] #gem-sidebar .gem-inbox-action-btn { color:#f7f9fc; }
+    #gem-sidebar .gem-inbox-action-btn > .gem-inbox-glyph {
+      display:inline-flex; align-items:center; justify-content:center;
+      color:inherit; width:23px; height:23px; line-height:1;
+    }
+    #gem-sidebar .gem-inbox-action-btn svg {
+      width:23px !important; height:23px !important;
+      stroke:none !important; fill:currentColor !important;
+    }
+    #gem-sidebar .gem-inbox-action-btn .gem-inbox-done { display:none; }
+    #gem-sidebar #chat-settings-btn[aria-pressed="true"] .gem-inbox-gear { display:none; }
+    #gem-sidebar #chat-settings-btn[aria-pressed="true"] .gem-inbox-done { display:inline-flex; color:var(--inbox-accent); }
+    #gem-sidebar #chat-settings-btn[aria-pressed="true"] .gem-inbox-done svg {
+      fill:none !important; stroke:currentColor !important; stroke-width:2.6;
+    }
+    #gem-sidebar .gem-inbox-action-btn:active { transform:scale(.9); opacity:.72; }
+    #gem-sidebar .gem-inbox-action-btn:focus-visible,
+    #gem-sidebar .gem-filter-chip:focus-visible,
+    #gem-sidebar .gem-thread-item:focus-visible,
+    #gem-sidebar .gem-thread-star:focus-visible,
+    #gem-sidebar .gem-inbox-nav button:focus-visible,
+    #gem-sidebar .gem-verification-card summary:focus-visible {
+      outline:2px solid var(--inbox-accent); outline-offset:2px;
+    }
+    #gem-sidebar #chat-notif-badge {
+      min-width:18px; height:18px; padding:0 4px; top:2px; right:0;
+      background:#dc3545; font-size:10px; line-height:1;
+      color:white; border:2px solid var(--inbox-bg); box-sizing:content-box;
+      pointer-events:none;
+    }
+    #gem-sidebar .gem-inbox-unread-badge {
+      margin-right:4px; min-width:22px; height:22px; padding:0 6px;
+      background:var(--inbox-active); color:var(--inbox-accent); box-shadow:none;
+      font-size:11px;
+    }
+    #gem-sidebar .gem-inbox-toolbar { flex-shrink:0; background:var(--inbox-bg); }
+    #gem-sidebar .gem-inbox-toolbar:has(#chat-delete-selected-btn:not([hidden])) {
+      border:0; padding:2px 18px 5px;
+    }
+    #gem-sidebar .gem-inbox-delete-btn { border-radius:12px; min-height:38px; }
+    #gem-sidebar .gem-search-box {
+      flex-shrink:0; padding:6px 18px 11px; background:var(--inbox-bg); position:relative;
+    }
+    #gem-sidebar .gem-search-box::before { display:none; content:none; }
+    #gem-sidebar .gem-inbox-search-icon {
+      position:absolute; left:33px; top:20px; width:18px; height:18px;
+      color:var(--inbox-muted); pointer-events:none;
+    }
+    #gem-sidebar .gem-search-input {
+      width:100%; height:46px; padding:0 16px 0 43px; border-radius:999px;
+      border:1px solid var(--inbox-line); background:var(--inbox-card);
+      color:var(--inbox-text); font-size:16px; box-shadow:none;
+      transition:border-color .18s ease, box-shadow .18s ease;
+    }
+    #gem-sidebar .gem-search-input::placeholder { color:var(--inbox-muted); opacity:1; }
+    #gem-sidebar .gem-search-input:focus {
+      border-color:var(--inbox-accent); background:var(--inbox-card);
+      box-shadow:0 0 0 3px var(--inbox-active);
+    }
+    #gem-sidebar .gem-filter-carousel {
+      flex-shrink:0; padding:3px 18px 13px; gap:7px; width:100%;
+      overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain;
+      scroll-behavior:smooth; scroll-padding-inline:18px;
+      -webkit-overflow-scrolling:touch;
+    }
+    #gem-sidebar .gem-filter-chip {
+      border:1px solid var(--inbox-line); background:var(--inbox-card);
+      color:var(--inbox-text); font-size:13px; font-weight:650;
+      min-height:38px; padding:8px 13px;
+      transition:background .16s ease, color .16s ease, border-color .16s ease, transform .16s ease;
+      -webkit-tap-highlight-color:transparent;
+    }
+    #gem-sidebar .gem-filter-chip:active { transform:scale(.96); }
+    #gem-sidebar .gem-filter-chip.active { background:#0165e1; border-color:#0165e1; color:#fff; }
+    html[data-theme="dark"] #gem-sidebar .gem-filter-chip.active { background:#2563eb; border-color:#2563eb; color:#fff; }
+    #gem-sidebar .gem-inbox-scroll {
+      flex:1; min-height:0; overflow-y:auto; overflow-x:hidden;
+      padding:0 14px 15px; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+      scrollbar-width:thin; scrollbar-color:var(--inbox-line) transparent;
+    }
+    #gem-sidebar .gem-verification-card {
+      display:grid; grid-template-columns:47px minmax(0,1fr); gap:12px;
+      align-items:start; margin:2px 0 14px; padding:14px 13px;
+      color:#594019; background:linear-gradient(112deg,#fff8e6,#fff0d4);
+      border:1px solid #efdcb4; border-radius:18px;
+    }
+    #gem-sidebar .gem-verification-card[hidden] { display:none !important; }
+    html[data-theme="dark"] #gem-sidebar .gem-verification-card {
+      background:#302719; color:#f7e7c3; border-color:#59472c;
+    }
+    #gem-sidebar .gem-verify-symbol {
+      width:47px; height:47px; align-self:start; border-radius:16px; display:grid;
+      place-items:center; color:#9b640e; background:#ffe5a8;
+    }
+    html[data-theme="dark"] #gem-sidebar .gem-verify-symbol { color:#ffdb87; background:#543b1c; }
+    #gem-sidebar .gem-verify-symbol svg { width:27px; height:27px; }
+    #gem-sidebar .gem-verify-copy { min-width:0; }
+    #gem-sidebar .gem-verify-title { font-size:14px; font-weight:780; color:inherit; line-height:1.35; margin:0 0 4px; }
+    #gem-sidebar .gem-verify-copy p { font-size:12.5px; line-height:1.4; margin:0; color:inherit; opacity:.88; }
+    #gem-sidebar .gem-verification-card details { margin-top:8px; }
+    #gem-sidebar .gem-verification-card summary {
+      color:#005bc8; font-size:12.5px; font-weight:750; cursor:pointer;
+      width:fit-content; max-width:100%; border-radius:5px;
+    }
+    html[data-theme="dark"] #gem-sidebar .gem-verification-card summary { color:#92c4ff; }
+    #gem-sidebar .gem-verify-info {
+      font-size:12px; line-height:1.55; padding:9px 0 0; color:inherit;
+    }
+    #gem-sidebar .gem-thread-list {
+      display:flex; flex-direction:column; flex:none; overflow:visible;
+      padding:0; gap:11px; min-width:0;
+    }
+    #gem-sidebar .gem-thread-select-row { gap:7px; min-width:0; }
+    #gem-sidebar .gem-thread-select-check { flex-shrink:0; width:19px; height:19px; accent-color:#0165e1; }
+    #gem-sidebar .gem-thread-select-check[hidden] { display:none !important; }
+    #gem-sidebar .gem-thread-card { position:relative; flex:1; min-width:0; }
+    #gem-sidebar .gem-thread-item {
+      flex:initial; display:flex; flex-direction:column; align-items:stretch;
+      gap:12px; padding:13px; min-height:0; width:100%; min-width:0;
+      border:1px solid var(--inbox-line); border-radius:18px;
+      background:var(--inbox-card); color:var(--inbox-text);
+      box-shadow:var(--inbox-shadow); text-align:start; font-family:inherit;
+      cursor:pointer;
+      transition:background .16s ease,border-color .16s ease,transform .16s ease;
+      -webkit-tap-highlight-color:transparent;
+    }
+    #gem-sidebar .gem-thread-item.has-unread { border-color:#bdD7f9; }
+    html[data-theme="dark"] #gem-sidebar .gem-thread-item.has-unread { border-color:#355986; }
+    #gem-sidebar .gem-thread-item:hover { border-color:var(--os-blue-border); background:var(--inbox-card); }
+    #gem-sidebar .gem-thread-item.active { background:var(--inbox-active); border-color:var(--os-blue-border); }
+    #gem-sidebar .gem-thread-item:active { transform:scale(.988); }
+    #gem-sidebar .gem-thread-person-row { display:flex; align-items:flex-start; gap:10px; min-width:0; }
+    #gem-sidebar .gem-thread-avatar {
+      width:46px; height:46px; min-width:46px; flex-shrink:0; border-radius:50%;
+      color:#1559a5; background:#e1edff; font-size:17px; font-weight:750;
+      box-shadow:none;
+    }
+    html[data-theme="dark"] #gem-sidebar .gem-thread-avatar { color:#b4d6ff; background:#29476a; }
+    #gem-sidebar .gem-thread-avatar img { object-fit:cover; width:100%; height:100%; }
+    #gem-sidebar .gem-thread-meta { flex:1; min-width:0; }
+    #gem-sidebar .gem-thread-top {
+      display:flex; align-items:center; justify-content:space-between;
+      gap:6px; padding-right:28px; min-width:0; min-height:22px;
+    }
+    #gem-sidebar .gem-thread-identity { display:flex; flex:1; align-items:center; gap:4px; min-width:0; }
+    #gem-sidebar .gem-thread-name {
+      min-width:0; color:var(--inbox-text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+      font-size:14.5px; font-weight:750; line-height:1.4;
+    }
+    #gem-sidebar .gem-thread-identity .verified-badge { width:15px; height:15px; flex:0 0 15px; margin:0; }
+    #gem-sidebar .gem-thread-time { font-size:10.5px; color:var(--inbox-muted); flex-shrink:0; white-space:nowrap; }
+    #gem-sidebar .gem-thread-preview-row {
+      display:flex; gap:8px; align-items:flex-start; margin-top:5px; min-width:0;
+    }
+    #gem-sidebar .gem-thread-preview {
+      color:var(--inbox-muted); flex:1; min-width:0; font-size:13px; line-height:1.45;
+      white-space:normal; overflow:hidden; overflow-wrap:anywhere;
+      display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+    }
+    #gem-sidebar .gem-thread-item.has-unread .gem-thread-preview { color:var(--inbox-text); font-weight:650; }
+    #gem-sidebar .gem-thread-star {
+      position:absolute; top:8px; right:6px; width:34px; height:34px; border:0;
+      display:grid; place-items:center; padding:0; border-radius:10px;
+      color:var(--inbox-muted); background:transparent; cursor:pointer;
+      font-size:23px; font-family:inherit; line-height:1; font-weight:500;
+      z-index:1; transition:color .16s ease,background .16s ease,transform .16s ease;
+    }
+    #gem-sidebar .gem-thread-star.is-important { color:#c88800; }
+    html[data-theme="dark"] #gem-sidebar .gem-thread-star.is-important { color:#ffc34d; }
+    #gem-sidebar .gem-thread-star:hover { background:var(--inbox-tint); }
+    #gem-sidebar .gem-thread-star:active { transform:scale(.9); }
+    #gem-sidebar .gem-thread-unread { background:#0165e1; color:#fff; min-width:19px; height:19px; font-size:10px; }
+    #gem-sidebar .gem-thread-product-row {
+      margin:0; display:flex; align-items:center; gap:10px; min-width:0;
+      padding:8px; border-radius:12px; background:var(--inbox-tint);
+    }
+    #gem-sidebar .gem-thread-product-thumb {
+      width:43px; height:43px; min-width:43px; flex-shrink:0;
+      border:0; border-radius:9px; object-fit:cover; background:var(--inbox-card);
+    }
+    #gem-sidebar .gem-thread-product-placeholder {
+      display:grid; place-items:center; color:var(--inbox-muted); font-size:20px;
+    }
+    #gem-sidebar .gem-thread-product-copy { flex:1; min-width:0; }
+    #gem-sidebar .gem-thread-listing {
+      font-size:12.5px; font-weight:650; margin:0; line-height:1.4;
+      color:var(--inbox-text); overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+    }
+    #gem-sidebar .gem-thread-price { color:var(--inbox-accent); font-size:12px; font-weight:700; margin-top:2px; }
+    #gem-sidebar .gem-inbox-empty {
+      margin:6px 0; padding:24px 16px; color:var(--inbox-muted); text-align:center;
+      font-size:13px; line-height:1.5; border:1px dashed var(--inbox-line);
+      background:var(--inbox-card); border-radius:18px;
+    }
+    #gem-sidebar .gem-inbox-empty strong { display:block; color:var(--inbox-text); margin-bottom:4px; }
+    #gem-sidebar .gem-inbox-empty[hidden] { display:none !important; }
+    #gem-sidebar .gem-inbox-nav { display:none; }
+    @media(max-width:800px) {
+      #gem-sidebar { width:100%; max-width:none; border-right:0; }
+      #gem-sidebar .gem-inbox-scroll { padding-inline:16px; }
+      #gem-sidebar .gem-thread-time { font-size:11px; }
+      #gem-sidebar .gem-thread-name { font-size:15px; }
+      #gem-sidebar .gem-inbox-nav {
+        display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); flex-shrink:0;
+        align-items:end; gap:0; background:var(--inbox-card); border-top:1px solid var(--inbox-line);
+        padding:7px 3px max(8px,env(safe-area-inset-bottom)); box-shadow:0 -4px 18px rgba(32,58,88,.045);
+      }
+      #gem-sidebar .gem-inbox-nav button {
+        border:0; background:transparent; color:var(--inbox-text); position:relative;
+        display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+        gap:3px; min-width:0; min-height:49px; font-family:inherit; font-size:10.5px;
+        font-weight:700; padding:2px 0; cursor:pointer; -webkit-tap-highlight-color:transparent;
+      }
+      #gem-sidebar .gem-inbox-nav button[aria-current="page"] { color:var(--inbox-accent); }
+      #gem-sidebar .gem-inbox-nav svg { width:23px; height:23px; display:block; }
+      #gem-sidebar .gem-inbox-nav .gem-nav-glyph { width:33px; height:31px; display:grid; place-items:center; border-radius:11px; }
+      #gem-sidebar .gem-inbox-nav button[aria-current="page"] .gem-nav-glyph { background:var(--inbox-active); }
+      #gem-sidebar .gem-inbox-nav button[data-inbox-nav="sell"] .gem-nav-glyph {
+        width:42px; height:42px; border-radius:15px; background:#ee9d0a; color:#fff;
+      }
+      #gem-sidebar .gem-inbox-nav button:active .gem-nav-glyph { transform:scale(.92); }
+      #gem-sidebar .gem-inbox-nav .gem-nav-glyph { transition:transform .16s ease; }
+    }
+    @media(max-width:360px) {
+      #gem-sidebar .gem-sidebar-top { padding-left:15px; padding-right:10px; }
+      #gem-sidebar .gem-search-box { padding-inline:13px; }
+      #gem-sidebar .gem-inbox-search-icon { left:28px; }
+      #gem-sidebar .gem-filter-carousel { padding-inline:13px; }
+      #gem-sidebar .gem-inbox-scroll { padding-inline:11px; }
+      #gem-sidebar .gem-thread-item { padding:11px; gap:10px; }
+      #gem-sidebar .gem-thread-avatar { width:40px; height:40px; min-width:40px; }
+      #gem-sidebar .gem-thread-name { font-size:14px; }
+      #gem-sidebar .gem-thread-time { font-size:10px; }
+    }
+    @media(max-width:320px) {
+      #gem-sidebar .gem-thread-top { flex-wrap:wrap; gap:1px 6px; }
+      #gem-sidebar .gem-thread-identity { flex:1 0 100%; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #gem-sidebar *, #gem-sidebar *::before, #gem-sidebar *::after {
+        transition:none !important; scroll-behavior:auto !important;
+      }
+    }
 
 </style>
 </head>
@@ -5257,11 +5532,11 @@
           </div>
           <div class="gem-inbox-actions">
             <span id="chat-inbox-unread-badge" class="gem-inbox-unread-badge" hidden>0</span>
-            <button type="button" class="gem-inbox-action-btn gem-inbox-notif-btn" id="chat-notif-btn" title="Notifications" aria-label="Notifications" aria-expanded="false" aria-controls="notif-dropdown">
-              <span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 2.25a1.6 1.6 0 0 0-1.6 1.6v.55A7.1 7.1 0 0 0 5 11.2v4.1c0 1.25-.48 2.2-1.45 3.12-.58.55-.19 1.53.61 1.53h15.68c.8 0 1.19-.98.61-1.53-.97-.92-1.45-1.87-1.45-3.12v-4.1a7.1 7.1 0 0 0-5.4-6.8v-.55a1.6 1.6 0 0 0-1.6-1.6ZM9.2 21.1a2.9 2.9 0 0 0 5.6 0H9.2Z"/></svg></span><span id="chat-notif-badge" class="gem-inbox-action-badge" hidden>0</span>
-            </button>
             <button type="button" class="gem-inbox-action-btn" id="chat-settings-btn" title="Manage conversations" aria-label="Manage conversations" aria-pressed="false">
-              <span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.2A8.5 8.5 0 0 1 18.7 5l1.5 1.6M19.8 3.5v3.2h-3.2M19.8 15.8A8.5 8.5 0 0 1 5.3 19l-1.5-1.6M4.2 20.5v-3.2h3.2" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path fill="#000" fill-rule="evenodd" d="m12 7.1 1.25.55 1.35-.35.9 1.1 1.35.45.05 1.4.85 1.1-.7 1.2.05 1.4-1.25.65-.7 1.2-1.4-.1-1.2.7-1.2-.7-1.4.1-.7-1.2-1.25-.65.05-1.4-.7-1.2.85-1.1.05-1.4 1.35-.45.9-1.1 1.35.35L12 7.1Zm0 3.1a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Z"/></svg></span>
+              <span class="gem-inbox-glyph gem-inbox-gear" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8.79,4.24L10.04,3.83L9.98,1.59L14.02,1.59L13.96,3.83L15.21,4.24L16.39,4.84L17.93,3.21L20.79,6.07L19.16,7.61L19.76,8.79L20.17,10.04L22.41,9.98L22.41,14.02L20.17,13.96L19.76,15.21L19.16,16.39L20.79,17.93L17.93,20.79L16.39,19.16L15.21,19.76L13.96,20.17L14.02,22.41L9.98,22.41L10.04,20.17L8.79,19.76L7.61,19.16L6.07,20.79L3.21,17.93L4.84,16.39L4.24,15.21L3.83,13.96L1.59,14.02L1.59,9.98L3.83,10.04L4.24,8.79L4.84,7.61L3.21,6.07L6.07,3.21L7.61,4.84L8.79,4.24Z M12,8.5a3.5,3.5 0 1,0 0,7a3.5,3.5 0 1,0 0,-7Z"/></svg></span><span class="gem-inbox-glyph gem-inbox-done" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+            </button>
+            <button type="button" class="gem-inbox-action-btn gem-inbox-notif-btn" id="chat-notif-btn" title="Notifications" aria-label="Notifications" aria-expanded="false" aria-controls="notif-dropdown">
+              <span class="gem-inbox-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.8a1.65 1.65 0 0 0-1.65 1.65v.48C7.1 4.7 5 7.5 5 11v3.15c0 1.6-.55 2.46-1.68 3.55a1.2 1.2 0 0 0 .83 2.06h15.7a1.2 1.2 0 0 0 .83-2.06C19.55 16.6 19 15.75 19 14.15V11c0-3.5-2.1-6.3-5.35-7.07v-.48A1.65 1.65 0 0 0 12 1.8ZM9.15 21h5.7a3 3 0 0 1-5.7 0Z"/></svg></span><span id="chat-notif-badge" class="gem-inbox-action-badge" hidden>0</span>
             </button>
           </div>
         </div>
@@ -5269,7 +5544,8 @@
           <button type="button" class="gem-inbox-delete-btn" id="chat-delete-selected-btn" hidden disabled>Delete Selected</button>
         </div>
         <div class="gem-search-box">
-          <input type="text" id="gem-thread-search" class="gem-search-input" placeholder="Search conversations...">
+          <svg class="gem-inbox-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
+          <input type="search" id="gem-thread-search" class="gem-search-input" placeholder="Search chats" aria-label="Search chats" autocomplete="off">
         </div>
         <div class="gem-filter-carousel" id="gem-chat-filter-carousel" role="group" aria-label="Filter conversations">
           <button type="button" class="gem-filter-chip active" data-chat-filter="all" aria-pressed="true">All</button>
@@ -5279,9 +5555,30 @@
           <button type="button" class="gem-filter-chip" data-chat-filter="unread" aria-pressed="false">Unread</button>
           <button type="button" class="gem-filter-chip" data-chat-filter="important" aria-pressed="false">Important</button>
         </div>
-        <div class="gem-thread-list" id="gem-thread-list">
-          <div style="padding:20px;text-align:center;color:#5f6368;font-size:13px;">Loading chats...</div>
+        <div class="gem-inbox-scroll" id="gem-inbox-scroll">
+          <section class="gem-verification-card" id="gem-verification-card" hidden aria-label="Seller verification">
+            <div class="gem-verify-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.8 20 6v6c0 4.5-3.4 7.3-8 9.2-4.6-1.9-8-4.7-8-9.2V6z"/><path d="m8.2 12 2.5 2.5 5.2-5.2"/></svg></div>
+            <div class="gem-verify-copy">
+              <h3 class="gem-verify-title">Become a verified seller</h3>
+              <p>Build trust and stand out on Nepal Bazaar.</p>
+              <details id="gem-verification-details">
+                <summary>How to get verified</summary>
+                <div class="gem-verify-info">Verified badges are issued by Nepal Bazaar administrators. Contact the site administrator to enquire about a verification review.</div>
+              </details>
+            </div>
+          </section>
+          <div class="gem-thread-list" id="gem-thread-list">
+            <div class="gem-inbox-empty">Loading chats...</div>
+          </div>
+          <div class="gem-inbox-empty" id="gem-no-filter-matches" hidden role="status"><strong>No matching chats</strong>Try another filter or search term.</div>
         </div>
+        <nav class="gem-inbox-nav" aria-label="Marketplace navigation from chat inbox">
+          <button type="button" data-inbox-nav="home"><span class="gem-nav-glyph"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2.7 11.1a.7.7 0 0 0 .5 1.2H5V21h5v-6h4v6h5v-8.7h1.8a.7.7 0 0 0 .5-1.2z"/></svg></span><span>Home</span></button>
+          <button type="button" data-inbox-nav="chats" aria-current="page"><span class="gem-nav-glyph"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9l-5 4v-4a3 3 0 0 1-2-3V7a3 3 0 0 1 2-3Z"/><path d="M21 9a4 4 0 0 1 2 3v6l-4-2h-1a4 4 0 0 0 3-4z"/></svg></span><span>Chats</span></button>
+          <button type="button" data-inbox-nav="sell"><span class="gem-nav-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/><path d="M12 11v4M10 13h4"/></svg></span><span>Sell</span></button>
+          <button type="button" data-inbox-nav="listings"><span class="gem-nav-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span><span>Listings</span></button>
+          <button type="button" data-inbox-nav="account"><span class="gem-nav-glyph"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4.5 20c0-4 3.3-6.5 7.5-6.5s7.5 2.5 7.5 6.5c0 1-3.4 1.7-7.5 1.7S4.5 21 4.5 20Z"/></svg></span><span>Account</span></button>
+        </nav>
       </aside>
 
       <section class="gem-main">
@@ -8201,6 +8498,7 @@
       return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
 
+    let chatInboxOwner = null;
     function openChat() {
       if (!currentUser) {
         openAuth();
@@ -8208,15 +8506,73 @@
         return;
       }
       const chatModal = $("chat-modal");
+      if(chatInboxOwner!==currentUser.id){
+        chatInboxOwner=currentUser.id;
+        $("gem-thread-list").innerHTML='<div class="gem-inbox-empty">Loading chats...</div>';
+        $("gem-no-filter-matches").hidden=true;
+        $("gem-inbox-scroll").scrollTop=0;
+        $("gem-verification-card").hidden=true;
+      }
       if (!chatModal.classList.contains("open")) {
         history.pushState({ ...(history.state || {}), nbChatModal: true }, "", window.location.href);
         window.__nbChatHistoryOpen = true;
       }
       showModal("chat-modal");
       $("gem-sidebar").classList.remove("hidden-mobile");
+      refreshChatVerificationBanner();
       refreshUnreadChatCount();
       loadChatThreads();
     }
+
+    async function refreshChatVerificationBanner() {
+      const banner=$("gem-verification-card");
+      if(!banner) return;
+      banner.hidden=true;
+      if($("gem-verification-details")) $("gem-verification-details").open=false;
+      const userId=currentUser?.id;
+      if(!userId || !db) return;
+      try {
+        const {data,error}=await db.from("profiles").select("is_verified").eq("id",userId).maybeSingle();
+        if(currentUser?.id===userId && !error) banner.hidden=Boolean(data?.is_verified);
+      } catch (_) { /* A failed lookup should not display incorrect verification status. */ }
+    }
+
+    // The mobile inbox dock uses the original marketplace actions only after leaving chat.
+    function leaveInboxThen(action) {
+      const traversesHistory=!!(window.__nbChatHistoryOpen || window.__nbChatConversationHistoryOpen);
+      let completed=false, timer;
+      const finish=()=>{
+        if(completed) return;
+        completed=true;
+        clearTimeout(timer);
+        window.removeEventListener("popstate",finish);
+        requestAnimationFrame(action);
+      };
+      if(traversesHistory){
+        window.addEventListener("popstate",finish,{once:true});
+        timer=setTimeout(finish,400);
+      }
+      closeChatModal();
+      if(!traversesHistory) finish();
+    }
+    document.querySelectorAll("#gem-sidebar [data-inbox-nav]").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const action=btn.dataset.inboxNav;
+        if(action==="chats"){
+          $("gem-inbox-scroll").scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+          return;
+        }
+        leaveInboxThen(()=>{
+          if(action==="home") $("nav-home-mobile").click();
+          else if(action==="sell") $("sell-mobile").click();
+          else if(action==="account") $("account-mobile").click();
+          else if(action==="listings"){
+            if(document.body.classList.contains("product-route")) closeProductRoute({immediate:true,replaceUrl:true});
+            requestAnimationFrame(()=>$("products")?.scrollIntoView({behavior:"smooth"}));
+          }
+        });
+      });
+    });
 
     $("chat-top").onclick = openChat;
     $("chat-mobile").onclick = e => {
@@ -8293,10 +8649,8 @@
       const deleteBtn = $("chat-delete-selected-btn");
       if (settingsBtn) {
         settingsBtn.setAttribute("aria-pressed", String(chatSelectionMode));
-        settingsBtn.innerHTML = chatSelectionMode
-          ? '<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>'
-          : '<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.2A8.5 8.5 0 0 1 18.7 5l1.5 1.6M19.8 3.5v3.2h-3.2M19.8 15.8A8.5 8.5 0 0 1 5.3 19l-1.5-1.6M4.2 20.5v-3.2h3.2" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path fill="#000" fill-rule="evenodd" d="m12 7.1 1.25.55 1.35-.35.9 1.1 1.35.45.05 1.4.85 1.1-.7 1.2.05 1.4-1.25.65-.7 1.2-1.4-.1-1.2.7-1.2-.7-1.4.1-.7-1.2-1.25-.65.05-1.4-.7-1.2.85-1.1.05-1.4 1.35-.45.9-1.1 1.35.35L12 7.1Zm0 3.1a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Z"/></svg></span>';
         settingsBtn.title = chatSelectionMode ? "Finish managing conversations" : "Manage conversations";
+        settingsBtn.setAttribute("aria-label", settingsBtn.title);
       }
       if (deleteBtn) {
         deleteBtn.hidden = !chatSelectionMode;
@@ -8330,7 +8684,8 @@
       const settingsBtn = $("chat-settings-btn");
       if (settingsBtn) {
         settingsBtn.setAttribute("aria-pressed", "false");
-        settingsBtn.innerHTML = '<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.2A8.5 8.5 0 0 1 18.7 5l1.5 1.6M19.8 3.5v3.2h-3.2M19.8 15.8A8.5 8.5 0 0 1 5.3 19l-1.5-1.6M4.2 20.5v-3.2h3.2" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path fill="#000" fill-rule="evenodd" d="m12 7.1 1.25.55 1.35-.35.9 1.1 1.35.45.05 1.4.85 1.1-.7 1.2.05 1.4-1.25.65-.7 1.2-1.4-.1-1.2.7-1.2-.7-1.4.1-.7-1.2-1.25-.65.05-1.4-.7-1.2.85-1.1.05-1.4 1.35-.45.9-1.1 1.35.35L12 7.1Zm0 3.1a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Z"/></svg></span>';
+        settingsBtn.title = "Manage conversations";
+        settingsBtn.setAttribute("aria-label", "Manage conversations");
       }
       const deleteBtn = $("chat-delete-selected-btn");
       if (deleteBtn) { deleteBtn.hidden = true; deleteBtn.disabled = true; }
@@ -8367,8 +8722,10 @@
 
     function getImportantChatIds() {
       if (!currentUser?.id) return [];
-      try { return JSON.parse(localStorage.getItem(`easydeal_important_chats_${currentUser.id}`) || "[]"); }
-      catch (_) { return []; }
+      try {
+        const ids=JSON.parse(localStorage.getItem(`easydeal_important_chats_${currentUser.id}`) || "[]");
+        return Array.isArray(ids)?ids.map(String):[];
+      } catch (_) { return []; }
     }
     function setImportantChatIds(ids) {
       if (!currentUser?.id) return;
@@ -8376,7 +8733,9 @@
     }
     function applyChatThreadFilters() {
       const q = ($("gem-thread-search")?.value || "").trim().toLowerCase();
-      document.querySelectorAll(".gem-thread-item").forEach(btn => {
+      const items=document.querySelectorAll("#gem-thread-list .gem-thread-item");
+      let visibleCount=0;
+      items.forEach(btn => {
         const matchesSearch = btn.textContent.toLowerCase().includes(q);
         const matchesFilter = currentChatFilter === "all" ||
           (currentChatFilter === "verified" && btn.dataset.verified === "true") ||
@@ -8385,10 +8744,13 @@
           (currentChatFilter === "unread" && btn.dataset.unread === "true") ||
           (currentChatFilter === "important" && btn.dataset.important === "true");
         const isVisible = matchesSearch && matchesFilter;
+        if(isVisible) visibleCount++;
         const row = btn.closest(".gem-thread-select-row");
         if (row) row.style.display = isVisible ? "flex" : "none";
         else btn.style.display = isVisible ? "flex" : "none";
       });
+      const empty=$("gem-no-filter-matches");
+      if(empty) empty.hidden=!(items.length && visibleCount===0);
     }
     document.querySelectorAll("[data-chat-filter]").forEach(chip => {
       chip.addEventListener("click", () => {
@@ -8399,6 +8761,13 @@
           item.setAttribute("aria-pressed", active ? "true" : "false");
         });
         applyChatThreadFilters();
+        // Keep the active filter fully visible without scrolling the entire page.
+        const carousel=$("gem-chat-filter-carousel");
+        const delta=chip.getBoundingClientRect().left-carousel.getBoundingClientRect().left;
+        const right=delta+chip.offsetWidth;
+        if(delta<10 || right>carousel.clientWidth-10){
+          carousel.scrollBy({left:delta-carousel.clientWidth/2+chip.offsetWidth/2,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+        }
       });
     });
     $("gem-thread-search").addEventListener("input", applyChatThreadFilters);
@@ -8626,9 +8995,13 @@
       syncChatProductContextBar(listing);
     }
 
+    let chatThreadLoadSequence=0;
     async function loadChatThreads() {
       const threadList = $("gem-thread-list");
       if (!currentUser || !db) return;
+      const requestingUser=currentUser.id;
+      const loadSequence=++chatThreadLoadSequence;
+      const isCurrentLoad=()=>loadSequence===chatThreadLoadSequence && currentUser?.id===requestingUser;
 
       const { data: convos, error } = await db
         .from("conversations")
@@ -8636,15 +9009,18 @@
         .or(`buyer_id.eq.${currentUser.id},seller_id.eq.${currentUser.id}`)
         .order("created_at", { ascending: false });
 
+      if (!isCurrentLoad()) return;
       if (error) {
-        threadList.innerHTML = `<div style="padding:16px;color:#dc2626;font-size:13px;">${escapeHtml(error.message)}</div>`;
+        $("gem-no-filter-matches").hidden=true;
+        threadList.innerHTML = `<div class="gem-inbox-empty"><strong>Could not load chats</strong>${escapeHtml(error.message)}</div>`;
         return;
       }
 
       const hiddenConversationIds = new Set(getChatLocalIds("conversations"));
       const visibleConvos = (convos || []).filter(c => !hiddenConversationIds.has(String(c.id)));
       if (!visibleConvos.length) {
-        threadList.innerHTML = `<div style="padding:28px 16px;text-align:center;color:var(--muted);font-size:13px;background:var(--surface-alt);border:1px dashed var(--border);border-radius:14px;margin:8px 4px;">💬<br><strong style="display:block;margin:8px 0 4px;color:var(--ink);">No messages yet</strong>Tap <strong>Chat</strong> on any listing to start a conversation.</div>`;
+        $("gem-no-filter-matches").hidden=true;
+        threadList.innerHTML = '<div class="gem-inbox-empty"><strong>No messages yet</strong>Tap Chat on a listing to start a conversation.</div>';
         return;
       }
 
@@ -8664,6 +9040,7 @@
           : { data: [] }
       ]);
 
+      if(!isCurrentLoad()) return;
       const profileMap = {};
       (profilesRes.data || []).forEach(p => { profileMap[p.id] = p; });
       const listingMap = {};
@@ -8685,7 +9062,7 @@
         }
       });
 
-      threadList.innerHTML = "";
+      const fragment=document.createDocumentFragment();
       visibleConvos.forEach(convo => {
         const otherId = convo.buyer_id === currentUser.id ? convo.seller_id : convo.buyer_id;
         const otherUser = profileMap[otherId] || { id: otherId, full_name: "Nepal Bazaar User" };
@@ -8699,8 +9076,8 @@
         btn.className = "gem-thread-item" +
           (convo.id === currentConversationId ? " active" : "") +
           (unreadCount > 0 ? " has-unread" : "");
-        const importantIds = getImportantChatIds();
-        const isImportant = importantIds.includes(convo.id);
+        const importantIds = getImportantChatIds().map(String);
+        const isImportant = importantIds.includes(String(convo.id));
         btn.dataset.verified = otherUser.is_verified ? "true" : "false";
         btn.dataset.conversationId = String(convo.id);
         btn.dataset.contactId = String(otherUser.id || "");
@@ -8715,6 +9092,8 @@
           const img = document.createElement("img");
           img.src = otherUser.avatar_url;
           img.alt = displayName;
+          img.loading="lazy";
+          img.decoding="async";
           avatar.appendChild(img);
         } else {
           avatar.textContent = displayName.trim().charAt(0).toUpperCase() || "U";
@@ -8727,26 +9106,40 @@
 
         const nameEl = document.createElement("span");
         nameEl.className = "gem-thread-name";
-        nameEl.textContent = displayName + (otherUser.is_verified ? " ✓" : "");
+        nameEl.textContent = displayName;
+        nameEl.title=displayName;
+        const identity=document.createElement("div");
+        identity.className="gem-thread-identity";
+        identity.appendChild(nameEl);
+        if(otherUser.is_verified) identity.appendChild(createGoldVerifiedBadgeSVG());
 
         const timeEl = document.createElement("span");
         timeEl.className = "gem-thread-time";
         const threadDate = latestMessage?.created_at || convo.created_at;
-        timeEl.textContent = threadDate
-          ? new Date(threadDate).toLocaleDateString(undefined, { day: "numeric", month: "short" })
-          : "";
-        const starEl = document.createElement("span");
+        timeEl.textContent = "";
+        if(threadDate){
+          const d=new Date(threadDate),now=new Date();
+          if(Number.isFinite(d.getTime())){
+            timeEl.textContent=d.toDateString()===now.toDateString()
+              ? d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})
+              : d.toLocaleDateString(undefined,{day:"numeric",month:"short",...(d.getFullYear()!==now.getFullYear()?{year:"2-digit"}:{})});
+            timeEl.title=d.toLocaleString();
+          }
+        }
+        const starEl = document.createElement("button");
+        starEl.type="button";
         starEl.className = "gem-thread-star" + (isImportant ? " is-important" : "");
         starEl.textContent = isImportant ? "★" : "☆";
         starEl.title = isImportant ? "Remove from Important" : "Mark as Important";
-        starEl.setAttribute("role", "button");
-        starEl.setAttribute("tabindex", "0");
+        starEl.setAttribute("aria-pressed",String(isImportant));
         starEl.setAttribute("aria-label", starEl.title);
         const toggleImportant = event => {
           event.preventDefault(); event.stopPropagation();
-          const ids = getImportantChatIds();
-          const nowImportant = !ids.includes(convo.id);
-          setImportantChatIds(nowImportant ? [...ids, convo.id] : ids.filter(id => id !== convo.id));
+          const ids = getImportantChatIds().map(String);
+          const conversationKey=String(convo.id);
+          const nowImportant = !ids.includes(conversationKey);
+          setImportantChatIds(nowImportant ? [...ids, conversationKey] : ids.filter(id => id !== conversationKey));
+          starEl.setAttribute("aria-pressed",String(nowImportant));
           btn.dataset.important = nowImportant ? "true" : "false";
           starEl.classList.toggle("is-important", nowImportant);
           starEl.textContent = nowImportant ? "★" : "☆";
@@ -8755,10 +9148,7 @@
           applyChatThreadFilters();
         };
         starEl.addEventListener("click", toggleImportant);
-        starEl.addEventListener("keydown", event => {
-          if (event.key === "Enter" || event.key === " ") toggleImportant(event);
-        });
-        top.append(nameEl, timeEl, starEl);
+        top.append(identity, timeEl);
 
         const previewRow = document.createElement("div");
         previewRow.className = "gem-thread-preview-row";
@@ -8782,15 +9172,35 @@
           productThumb.className = "gem-thread-product-thumb";
           productThumb.src = listing.image_urls[0];
           productThumb.alt = listing.title || "Product image";
+          productThumb.loading="lazy";
+          productThumb.decoding="async";
           productRow.appendChild(productThumb);
+        } else {
+          const placeholder=document.createElement("span");
+          placeholder.className="gem-thread-product-thumb gem-thread-product-placeholder";
+          placeholder.textContent="▤";
+          placeholder.setAttribute("aria-hidden","true");
+          productRow.appendChild(placeholder);
         }
         const listingEl = document.createElement("div");
         listingEl.className = "gem-thread-listing";
         listingEl.textContent = listing ? listing.title : "Marketplace Inquiry";
-        productRow.appendChild(listingEl);
+        const productCopy=document.createElement("div");
+        productCopy.className="gem-thread-product-copy";
+        productCopy.appendChild(listingEl);
+        if(listing?.price!=null && Number.isFinite(Number(listing.price))){
+          const price=document.createElement("div");
+          price.className="gem-thread-price";
+          price.textContent=money(listing.price);
+          productCopy.appendChild(price);
+        }
+        productRow.appendChild(productCopy);
 
-        meta.append(top, previewRow, productRow);
-        btn.append(avatar, meta);
+        meta.append(top, previewRow);
+        const personRow=document.createElement("div");
+        personRow.className="gem-thread-person-row";
+        personRow.append(avatar,meta);
+        btn.append(personRow,productRow);
         const selectRow = document.createElement("div");
         selectRow.className = "gem-thread-select-row";
         const selectCheck = document.createElement("input");
@@ -8814,9 +9224,14 @@
           }
           openConversationThread(convo.id, otherUser, listing);
         });
-        selectRow.append(selectCheck, btn);
-        threadList.appendChild(selectRow);
+        const card=document.createElement("div");
+        card.className="gem-thread-card";
+        card.append(btn,starEl);
+        selectRow.append(selectCheck,card);
+        fragment.appendChild(selectRow);
       });
+      if(!isCurrentLoad()) return;
+      threadList.replaceChildren(fragment);
       applyChatThreadFilters();
       updateChatSelectionUI();
     }
@@ -10660,6 +11075,10 @@
             if(changed) {
               if ($("chat-modal").classList.contains("open")) closeChatModal({fromPopState:true});
               $("chat-body").textContent="";
+              chatInboxOwner=null;
+              $("gem-thread-list").innerHTML='<div class="gem-inbox-empty">Loading chats...</div>';
+              $("gem-no-filter-matches").hidden=true;
+              $("gem-verification-card").hidden=true;
               $("chat-input").value="";
               $("chat-file").value="";
               $("gem-file-preview").textContent="";
