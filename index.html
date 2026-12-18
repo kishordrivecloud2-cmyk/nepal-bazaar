@@ -4467,6 +4467,97 @@ body.product-route .mobile-nav,body.product-route .post-ad-bar{display:none!impo
 .nbp-share-icons{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
 .nbp-page .nbp-social.fb{background:#eaf2ff;color:#2164c7}.nbp-page .nbp-social.x{background:#f1f1f3;color:#15151a}.nbp-page .nbp-social.wa{background:#e4faed;color:#128547}.nbp-page .nbp-social.sms{background:#fff0e6;color:#bb6616}.nbp-page .nbp-social.mail{background:#f3eaff;color:#7838ac}.nbp-page .nbp-social.copy{background:#eeedf7;color:#59459b}
 html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
+/* V5 approved refinements: glass gallery, consistent contacts, compact grouped details, profile. */
+.nb-chat-glyph{color:inherit;vertical-align:middle;--nb-chat-cut:var(--surface,#fff)}
+#chat-top .nb-chat-glyph,.profile-quick-btn .nb-chat-glyph,.profile-menu-btn .nb-chat-glyph,.os-quick-chat .nb-chat-glyph{width:20px;height:20px;color:#1766d9}
+#chat-top .nb-chat-glyph{color:#fff;--nb-chat-cut:#ad252d}
+#chat-top,.os-quick-chat{display:inline-flex;align-items:center;gap:5px}
+#chat-mobile .nb-chat-glyph{color:inherit;--nb-chat-cut:var(--surface,#fff)}
+.nbp-cover{background:#e9edf2;border-radius:0 0 18px 18px}
+.nbp-page .nbp-slide{background:#e9edf2}
+html[data-theme=dark] .nbp-cover,html[data-theme=dark] .nbp-page .nbp-slide{background:#171e29}
+.nbp-slide img{object-fit:contain;width:100%;height:100%}
+.nbp-page .nbp-cover-back,.nbp-page .nbp-cover-zoom,.nbp-photo-count,.nbp-dots{border:1px solid #ffffff38;background:#17212d70;color:white;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 3px 12px #0002}
+.nbp-page .nbp-cover-back,.nbp-page .nbp-cover-zoom{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;position:absolute;top:12px}
+.nbp-page .nbp-cover-back{left:12px}.nbp-page .nbp-cover-zoom{right:12px}
+.nbp-photo-count{border-radius:12px}.nbp-dots{border-radius:20px}
+.nbp-page .nbp-call,.nb-gv-actions .nbp-call{height:48px;background:#1766d9;color:#fff;border:0!important;border-radius:9px;position:relative;overflow:hidden;isolation:isolate;font-weight:760;min-width:0;white-space:nowrap}
+.nbp-page .nbp-call::after,.nb-gv-actions .nbp-call::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.17) 50%,transparent 80%);width:65%;animation:nbContactShine 2.8s linear infinite;transform:translateX(-120%)}
+@keyframes nbContactShine{0%{transform:translateX(-120%)}100%{transform:translateX(180%)}}
+.nbp-page .nbp-chat,.nbp-page .nbp-outline,.nb-gv-actions .nbp-chat,.nb-gv-actions .nbp-outline{height:48px;border:1.5px solid #a3a9b2;background:var(--surface,#fff);border-radius:9px;color:var(--ink,#151923);font-weight:760}
+.nbp-page .nbp-chat .nbp-icon,.nb-gv-actions .nbp-chat .nbp-icon{color:#1766d9;width:25px;height:25px}
+.nbp-page .nbp-share-action .nbp-icon,.nbp-mini-icon[aria-label="Share"] .nbp-icon{color:#626b77}
+.nbp-card.nbp-specs{margin:14px 8px;padding:10px;background:var(--surface,#fff)}
+.nbp-specs h3{margin:5px 6px 11px;font-size:19px}
+.nbp-spec-group{border:1px solid var(--border,#e5e9f0);border-radius:12px;overflow:hidden;margin-bottom:9px}
+.nbp-spec-group:last-child{margin-bottom:0}
+.nbp-spec-group h4{font-size:13.5px;font-weight:750;letter-spacing:.01em;margin:0;background:#eaf2ff;color:#24599d;padding:10px 12px}
+.nbp-spec-group .nbp-spec-row{min-height:41px;padding:9px 11px;gap:9px;border-radius:0;font-size:15px;line-height:1.32;grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr)}
+.nbp-spec-group .nbp-spec-row+.nbp-spec-row{border-top:1px solid var(--border,#edf0f5)}
+.nbp-spec-group .nbp-spec-row span{color:var(--muted,#64748b)}
+.nbp-spec-group .nbp-spec-row strong{color:var(--ink,#172337)}
+html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
+.nb-gallery-view-modal{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:#101116;overscroll-behavior:contain}
+.nb-gv-topbar{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;padding:9px 13px;background:#242832;flex:none}
+.nb-gv-topbar button{border-radius:50%;width:42px;height:42px;background:#ffffff12}
+.nb-gv-heading{display:grid;text-align:center;gap:3px;line-height:1.15}.nb-gv-heading strong{font-size:17px;font-weight:700}.nb-gv-heading small{font-size:12px;color:#bdc6d4}
+.nb-gv-scroll{position:relative;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.nb-gv-photo{position:relative;overflow:hidden;background:#13151a;display:flex;align-items:center;justify-content:center;margin-bottom:8px;line-height:0;min-height:36px}
+.nb-gv-photo:last-child{margin-bottom:0}.nb-gv-photo img{display:block;width:100%;height:auto;max-height:max(180px,calc(100dvh - 160px));object-fit:contain;transform-origin:center;user-select:none;-webkit-user-drag:none}
+.nb-gv-photo.zoomed{cursor:grab;touch-action:none}
+.nb-gv-bottom{flex:none;background:#242832;padding:5px 10px 10px;display:grid;gap:7px}
+.nb-gv-zoom{display:flex;justify-content:center;align-items:center;gap:8px}
+.nb-gv-zoom button{min-width:34px;height:30px;padding:3px 7px;background:#ffffff13;border-radius:8px;font-size:12px}
+.nb-gv-zoom .nbp-icon{width:17px;height:17px}
+.nb-gv-actions{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1.05fr) minmax(45px,.62fr);gap:7px}
+.nb-gv-actions button{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 5px;min-width:0;white-space:nowrap;font-size:14px}
+.nb-gv-actions .nbp-icon{width:21px;height:21px}.nb-gv-actions .nbp-outline .nbp-icon{color:#cf4450}.nb-gv-actions .selected .nbp-icon{fill:#cf4450;color:#cf4450}
+.nb-gv-actions .nbp-chat,.nb-gv-actions .nbp-outline{--nb-chat-cut:#fff;background:#fff;color:#151923}
+@media(max-width:330px){.nb-gv-actions button{gap:3px;font-size:12px}.nb-gv-actions .nbp-icon{width:16px;height:16px}.nb-gv-actions .nbp-chat .nbp-icon{width:21px;height:21px}}
+@media(min-width:800px){.nb-gv-scroll .nb-gv-photo{max-width:790px;margin-inline:auto}.nb-gv-bottom{padding-inline:max(16px,calc((100vw - 760px)/2))}}
+.nb-contact-sheet{display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);align-items:flex-end;justify-content:center;overscroll-behavior:contain}
+.nb-contact-sheet.open{display:flex}
+.nb-contact-panel{width:100%;max-width:580px;background:var(--surface,#fff);color:var(--ink,#152033);border-radius:24px 24px 0 0;padding:21px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 50px #0002;animation:nbSheetIn .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes nbSheetIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.nb-contact-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 20px}
+.nb-contact-head h2{font-size:22px;font-weight:800;margin:0}
+.nb-contact-panel button{font:inherit;color:inherit;cursor:pointer}
+.nb-contact-panel .nb-contact-close{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--surface-alt,#f1f4f8);border:0}
+.nb-contact-option{display:flex;align-items:center;width:100%;text-align:left;gap:12px;padding:13px 12px;margin:10px 0 0;border:1px solid var(--border,#e1e5ec);background:var(--surface,#fff);border-radius:13px;box-shadow:0 3px 8px #1018280d;min-height:68px}
+.nb-contact-glyph{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#edf4ff;color:#1766d9;--nb-chat-cut:#edf4ff;flex:none}
+.nb-contact-glyph:has(.nb-wa-glyph){background:#e7f7ef}
+.nb-contact-glyph .nbp-icon{width:26px;height:26px}.nb-contact-label{display:grid;gap:4px;flex:1;min-width:0}.nb-contact-label strong{font-size:16px}.nb-contact-label small{font-size:12px;color:var(--muted,#64748b)}.nb-contact-arrow{color:var(--muted,#64748b)}
+#edit-profile-modal{padding:0;background:var(--bg,#f4f7fb)}
+#edit-profile-modal .dialog.nb-edit-profile{width:100%;max-width:620px;max-height:none;height:100%;height:100dvh;display:flex;flex-direction:column;padding:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;background:var(--bg,#f4f7fb)}
+.nb-edit-head{background:var(--surface,#fff);padding:calc(12px + env(safe-area-inset-top)) 15px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border,#e4e9ef);flex:none}
+.nb-edit-head h2{margin:0;font-size:21px;line-height:1.2}.nb-edit-back{color:var(--ink,#192537);width:38px;height:38px;background:var(--surface-alt,#edf1f7);border:0;border-radius:11px;display:grid;place-items:center;cursor:pointer}
+#edit-profile-form{display:flex;flex-direction:column;flex:1;min-height:0}
+.nb-edit-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:13px 13px 18px}
+.nb-edit-avatar-card,.nb-edit-card{background:var(--surface,#fff);border:1px solid var(--border,#e5eaf1);border-radius:16px;box-shadow:0 3px 12px #17233a08;padding:16px;margin-bottom:13px}
+.nb-edit-avatar-card{display:grid;justify-items:center;gap:8px}
+.nb-edit-avatar{width:82px;height:82px;display:grid;place-items:center;border-radius:50%;overflow:hidden;border:3px solid #dbeafe;background:#eaf2ff;color:#1766d9;font-size:29px;font-weight:800}
+.nb-edit-avatar img{width:100%;height:100%;object-fit:cover}.nb-edit-avatar-card strong{font-size:18px}
+.nb-edit-photo{background:#eaf2ff;color:#1766d9;border:0;border-radius:10px;font:inherit;font-size:13px;font-weight:700;padding:8px 16px;cursor:pointer}
+.nb-edit-card h3{font-size:16px;margin:0 0 13px;font-weight:800;color:var(--ink,#192537)}
+.nb-edit-card .field{margin:13px 0 0}
+.nb-edit-card .field input{min-height:46px;border-radius:10px;background:var(--surface-alt,#f6f8fb);padding:11px 12px}
+.nb-edit-wa{margin-top:16px;padding-top:15px;border-top:1px solid var(--border,#e5eaf1)}
+.nb-wa-switch{display:flex;align-items:center;gap:10px;position:relative;cursor:pointer}
+.nb-wa-info{flex:1;display:grid;gap:4px}.nb-wa-info strong{font-size:14px}.nb-wa-info small{font-size:12px;color:var(--muted,#68778b)}
+.nb-wa-switch input{position:absolute;width:46px!important;height:27px;right:0;opacity:0;cursor:pointer;margin:0;z-index:1}
+.nb-wa-switch-track{width:46px;height:27px;flex:none;background:#aab4c1;border-radius:20px;position:relative;transition:background .2s}
+.nb-wa-switch-track:after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002;transition:transform .2s}
+.nb-wa-switch input:checked+.nb-wa-switch-track{background:#24a95d}.nb-wa-switch input:checked+.nb-wa-switch-track:after{transform:translateX(19px)}
+.nb-wa-switch input:focus-visible+.nb-wa-switch-track{outline:2px solid #1766d9;outline-offset:3px}
+.nb-wa-switch input:disabled+.nb-wa-switch-track{opacity:.5}
+#edit-whatsapp-options{margin-top:14px}.nb-wa-same{display:flex;align-items:center;gap:8px;font-size:14px}.nb-wa-same input{width:17px!important;height:17px;accent-color:#1766d9}
+.nb-wa-consent{font-size:12px;color:var(--muted,#64748b);line-height:1.5;background:var(--surface-alt,#f1f5fa);padding:10px;border-radius:9px;margin:12px 0 0}
+#edit-whatsapp-status:empty{display:none}
+.nb-edit-profile [hidden]{display:none!important}
+.nb-edit-footer{flex:none;background:var(--surface,#fff);padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--border,#e3e8ef)}
+.nb-edit-footer .btn{width:100%;min-height:48px;border-radius:11px;background:#1766d9;color:white;font-weight:750}
+@media(prefers-reduced-motion:reduce){.nbp-page .nbp-call::after,.nb-gv-actions .nbp-call::after,.nb-contact-panel{animation:none}.nb-wa-switch-track,.nb-wa-switch-track:after{transition:none}}
+
 </style>
 </head>
 
@@ -4574,7 +4665,7 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
 
       <!-- DESKTOP NAV -->
       <nav class="desktop-nav">
-        <button class="chat-button" id="chat-top">💬 Chats <span id="chat-unread">0</span></button>
+        <button class="chat-button" id="chat-top"><svg class="nbp-icon nb-chat-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M13.3 8.1c5.1 0 9 3 9 7.1 0 1.8-.8 3.4-2.1 4.6l.6 3-3.9-2.1a10 10 0 0 1-3.6.6c-5.1 0-9.1-3-9.1-7.1s4-6.1 9.1-6.1Z"/><path fill="currentColor" stroke="var(--nb-chat-cut,#fff)" stroke-width="1.55" d="M10.2 1.5C5.1 1.5 1 4.7 1 8.9c0 1.9.9 3.7 2.4 5L2.6 17l4.2-2.3c1.1.4 2.2.6 3.4.6 5.1 0 9.2-3.2 9.2-7.4s-4.1-6.4-9.2-6.4Z"/></svg> Chats <span id="chat-unread">0</span></button>
         <div class="nb-notif-wrap" id="desktop-notif-wrap">
           <button type="button" class="nb-notif-btn" id="notif-top-btn" title="Follow Notifications" aria-label="Follow Notifications" aria-expanded="false" aria-controls="notif-dropdown">
             <span>🔔</span>
@@ -4829,10 +4920,7 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
 
     <a href="#" id="chat-mobile" class="mobile-nav-item">
       <span class="mobile-nav-icon">
-        <svg viewBox="0 0 24 24" fill="#111827" aria-hidden="true">
-          <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2h11A2.5 2.5 0 0 1 20 4.5v8A2.5 2.5 0 0 1 17.5 15H9.2l-3.7 3.1c-.48.4-1.2.06-1.2-.57V4.5z"/>
-          <path d="M8.5 17.2h9.5a2.5 2.5 0 0 0 2.5-2.5V8.5l1.7 1.4a1.2 1.2 0 0 1 .42.92v7.68c0 .63-.72.97-1.2.57L17.7 16.5H9.4l-.9.7z" opacity="0.92"/>
-        </svg>
+        <svg class="nbp-icon nb-chat-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M13.3 8.1c5.1 0 9 3 9 7.1 0 1.8-.8 3.4-2.1 4.6l.6 3-3.9-2.1a10 10 0 0 1-3.6.6c-5.1 0-9.1-3-9.1-7.1s4-6.1 9.1-6.1Z"/><path fill="currentColor" stroke="var(--nb-chat-cut,#fff)" stroke-width="1.55" d="M10.2 1.5C5.1 1.5 1 4.7 1 8.9c0 1.9.9 3.7 2.4 5L2.6 17l4.2-2.3c1.1.4 2.2.6 3.4.6 5.1 0 9.2-3.2 9.2-7.4s-4.1-6.4-9.2-6.4Z"/></svg>
         <span class="mobile-badge" id="mobile-chat-badge">0</span>
       </span>
       <span>Chats</span>
@@ -5069,29 +5157,40 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
 
   <!-- EDIT PROFILE MODAL -->
   <div class="modal" id="edit-profile-modal">
-    <div class="dialog">
-      <h2>Edit Profile</h2>
+    <div class="dialog nb-edit-profile">
+      <header class="nb-edit-head">
+        <button class="nb-edit-back" type="button" id="edit-profile-close" aria-label="Back to account"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+        <h2>Edit Profile</h2>
+      </header>
       <form id="edit-profile-form">
-        <div class="field">
-          <label>Full Name</label>
-          <input id="edit-full-name" type="text" placeholder="Your full name">
+        <div class="nb-edit-scroll">
+          <section class="nb-edit-avatar-card">
+            <div class="nb-edit-avatar"><img id="edit-profile-avatar" alt="Your profile picture" hidden><span id="edit-profile-initial"></span></div>
+            <strong id="edit-profile-display">Your profile</strong>
+            <button type="button" id="edit-profile-photo" class="nb-edit-photo">Change photo</button>
+          </section>
+          <section class="nb-edit-card">
+            <h3>Personal information</h3>
+            <div class="field"><label for="edit-full-name">Full name</label><input id="edit-full-name" type="text" autocomplete="name" placeholder="Your full name" required></div>
+            <div class="field"><label for="edit-username">Username</label><input id="edit-username" type="text" autocomplete="username" placeholder="Your username" required></div>
+            <div class="field"><label for="edit-location">Location</label><input id="edit-location" type="text" placeholder="Your city or location"></div>
+          </section>
+          <section class="nb-edit-card">
+            <h3>Contact information</h3>
+            <div class="field"><label for="edit-phone">Phone number</label><input id="edit-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+977 98XXXXXXXX"><span class="field-hint">Buyers can call this number from your listings.</span></div>
+            <div class="nb-edit-wa">
+              <label class="nb-wa-switch"><span class="nb-wa-info"><strong>Allow WhatsApp messages</strong><small>Buyers can contact you on WhatsApp.</small></span><input id="edit-whatsapp-enabled" type="checkbox" role="switch" disabled><span class="nb-wa-switch-track" aria-hidden="true"></span></label>
+              <div id="edit-whatsapp-options" hidden>
+                <label class="nb-wa-same"><input id="edit-whatsapp-same" type="checkbox" checked> Use my phone number</label>
+                <div class="field" id="edit-whatsapp-alt" hidden><label for="edit-whatsapp-number">WhatsApp number</label><input id="edit-whatsapp-number" type="tel" inputmode="tel" placeholder="+977 98XXXXXXXX"><span class="field-hint">Include the country code for international numbers.</span></div>
+                <p class="nb-wa-consent">Only enable this if this is your active WhatsApp number. Buyers who choose WhatsApp will be able to see the number and open a chat.</p>
+              </div>
+              <p class="field-hint" id="edit-whatsapp-status" aria-live="polite"></p>
+            </div>
+          </section>
+          <p class="message" id="edit-profile-message" role="status"></p>
         </div>
-        <div class="field">
-          <label>Username</label>
-          <input id="edit-username" type="text" placeholder="Your username">
-        </div>
-        <div class="field">
-          <label>Phone Number (Direct Call on Your Ads)</label>
-          <input id="edit-phone" type="tel" inputmode="tel" placeholder="e.g. +977 98XXXXXXXX">
-          <span class="field-hint">Buyers can call this number directly from your product page.</span>
-        </div>
-        <div class="field">
-          <label>Location</label>
-          <input id="edit-location" type="text" placeholder="Your city or location">
-        </div>
-        <button class="btn btn-blue" type="submit" style="width:100%;">Save Changes</button>
-        <p class="message" id="edit-profile-message"></p>
-        <button class="btn light" type="button" id="edit-profile-close" style="width:100%;margin-top:8px;">Cancel</button>
+        <div class="nb-edit-footer"><button class="btn btn-blue" id="edit-profile-save" type="submit">Save Changes</button></div>
       </form>
     </div>
   </div>
@@ -5152,7 +5251,7 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
         <div class="profile-quick-grid">
           <button type="button" class="profile-quick-btn" id="profile-quick-ads"><span class="quick-icon">📦</span><span>My Ads</span></button>
           <button type="button" class="profile-quick-btn" id="profile-quick-favorites"><span class="quick-icon">♥</span><span>Favorites</span></button>
-          <button type="button" class="profile-quick-btn" id="profile-quick-messages"><span class="quick-icon">💬</span><span>Messages</span></button>
+          <button type="button" class="profile-quick-btn" id="profile-quick-messages"><span class="quick-icon"><svg class="nbp-icon nb-chat-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M13.3 8.1c5.1 0 9 3 9 7.1 0 1.8-.8 3.4-2.1 4.6l.6 3-3.9-2.1a10 10 0 0 1-3.6.6c-5.1 0-9.1-3-9.1-7.1s4-6.1 9.1-6.1Z"/><path fill="currentColor" stroke="var(--nb-chat-cut,#fff)" stroke-width="1.55" d="M10.2 1.5C5.1 1.5 1 4.7 1 8.9c0 1.9.9 3.7 2.4 5L2.6 17l4.2-2.3c1.1.4 2.2.6 3.4.6 5.1 0 9.2-3.2 9.2-7.4s-4.1-6.4-9.2-6.4Z"/></svg></span><span>Messages</span></button>
           <button type="button" class="profile-quick-btn" id="profile-quick-post"><span class="quick-icon">＋</span><span>Post Ad</span></button>
         </div>
 
@@ -5166,7 +5265,7 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
           <button class="btn profile-menu-btn" id="seller-promo-button">📣 Promote My Product</button>
           <button class="btn profile-menu-btn" id="profile-my-listings">📦 My Published Ads</button>
           <button class="btn profile-menu-btn" id="profile-favorites">♥ Favorite Ads</button>
-          <button class="btn profile-menu-btn" id="profile-messages">💬 Messages</button>
+          <button class="btn profile-menu-btn" id="profile-messages"><svg class="nbp-icon nb-chat-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M13.3 8.1c5.1 0 9 3 9 7.1 0 1.8-.8 3.4-2.1 4.6l.6 3-3.9-2.1a10 10 0 0 1-3.6.6c-5.1 0-9.1-3-9.1-7.1s4-6.1 9.1-6.1Z"/><path fill="currentColor" stroke="var(--nb-chat-cut,#fff)" stroke-width="1.55" d="M10.2 1.5C5.1 1.5 1 4.7 1 8.9c0 1.9.9 3.7 2.4 5L2.6 17l4.2-2.3c1.1.4 2.2.6 3.4.6 5.1 0 9.2-3.2 9.2-7.4s-4.1-6.4-9.2-6.4Z"/></svg> Messages</button>
           <button class="btn profile-menu-btn" id="admin-panel-button" style="display:none;border-color:var(--os-blue);color:var(--os-blue);background:var(--os-blue-soft);">🛡️ Seller Verification Admin</button>
           <button class="btn profile-menu-btn" id="admin-ads-button" style="display:none;border-color:var(--os-blue);color:var(--os-blue);background:var(--os-blue-soft);">📣 Advertisement Manager</button>
         </div>
@@ -5766,8 +5865,8 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
     function nbNavTop(){return nbNavStack.at(-1);}
     function nbNavLayers(){
       let lastProduct=nbNavStack.findLastIndex(n=>n.kind==="product");
-      for(const [i,n] of nbNavStack.entries())if(n.kind==="modal"){
-        const m=$(n.id);if(m){m.classList.toggle("open",i>lastProduct);m.style.zIndex=String(10500+i*8);}
+      for(const [i,n] of nbNavStack.entries())if(["modal","gallery","sheet"].includes(n.kind)){
+        const m=$(n.kind==="gallery"?"nb-gallery-view-modal":n.id);if(m){m.classList.toggle("open",i>lastProduct);m.style.zIndex=String(10500+i*8);}
       }
       syncModalScrollLock();
     }
@@ -5827,12 +5926,12 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
       if(top?.kind==="wizard"&&!nbNavStack.slice(0,depth).some(n=>n.kind==="wizard")){const i=nbNavStack.findLastIndex(n=>n.kind==="modal"&&n.id==="sell-modal");nbNavDropAt(i>=0?i:depth,true);}else nbNavDropAt(depth,true);
     });
     function syncModalScrollLock(){
-      document.body.classList.toggle("modal-open",!!document.querySelector(".modal.open, .chat-modal.open, .nb-gallery-view-modal.open, #nb-premium-dialog.open"));
+      document.body.classList.toggle("modal-open",!!document.querySelector(".modal.open, .chat-modal.open, .nb-gallery-view-modal.open, .nb-contact-sheet.open, #nb-premium-dialog.open"));
     }
     function showModal(id){
       const m=$(id);if(!m)return;
       m.classList.add("open");
-      if(!nbNavApplying&&nbNavStack.findLastIndex(n=>n.kind==="modal"&&n.id===id)<=nbNavStack.findLastIndex(n=>n.kind==="product")){
+      if(!nbNavApplying&&nbNavStack.findLastIndex(n=>n.kind==="modal"&&n.id===id)<=nbNavStack.findLastIndex(n=>["product","gallery","sheet"].includes(n.kind))){
         nbNavPush({kind:"modal",id,close:()=>{m.classList.remove("open");m.style.zIndex="";if(id==="chat-modal")nbChatCleanup();if(id==="auth-modal")nbAuthResume=null;}});
       }
       nbNavLayers();
@@ -6534,6 +6633,7 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
         $("profile-avatar").style.display = "block";
         $("profile-avatar-placeholder").style.display = "none";
 
+        nbEditAvatar($("edit-full-name").value||$("profile-name").textContent,photoUrl);
         nbAlert("Profile picture updated successfully!");
       } catch (error) {
         nbAlert("Photo upload failed: " + error.message);
@@ -6542,99 +6642,71 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
       e.target.value = "";
     });
 
-    /* EDIT PROFILE (WITH CUSTOM PHONE NUMBER FIELD) */
-    $("profile-edit").onclick = async () => {
-      if (!currentUser) return;
-
-      const { data: profile } = await db
-        .from("profiles")
-        .select("full_name,username,phone,location")
-        .eq("id", currentUser.id)
-        .maybeSingle();
-
-      $("edit-full-name").value =
-        profile?.full_name || currentUser.user_metadata?.full_name || "";
-      $("edit-username").value = profile?.username || "";
-      $("edit-phone").value =
-        profile?.phone || currentUser.user_metadata?.phone || "";
-      $("edit-location").value = profile?.location || "";
-      $("edit-profile-message").textContent = "";
-
-      showModal("edit-profile-modal");
+    /* Premium profile form with optional WhatsApp contact consent. */
+    let nbWhatsAppSettingsAvailable=false;
+    function nbEditAvatar(name,url){
+      const img=$("edit-profile-avatar"),initial=$("edit-profile-initial");
+      const safe=safeHttpUrl(url);img.hidden=!safe;initial.hidden=!!safe;if(safe)img.src=safe;else img.removeAttribute("src");
+      initial.textContent=String(name||"?").trim().charAt(0).toUpperCase();$("edit-profile-display").textContent=name||"Your profile";
+    }
+    function nbEditWhatsAppUI(){
+      const enabled=nbWhatsAppSettingsAvailable&&$("edit-whatsapp-enabled").checked,same=$("edit-whatsapp-same").checked;
+      $("edit-whatsapp-enabled").disabled=!nbWhatsAppSettingsAvailable;
+      $("edit-whatsapp-options").hidden=!enabled;$("edit-whatsapp-alt").hidden=!enabled||same;
+      $("edit-whatsapp-number").disabled=!enabled||same;
+      $("edit-whatsapp-status").textContent=nbWhatsAppSettingsAvailable?"":"WhatsApp settings are not available yet. You can still save your other profile details.";
+    }
+    $("edit-profile-photo").onclick=()=>$("profile-photo-input").click();
+    $("edit-whatsapp-enabled").onchange=nbEditWhatsAppUI;
+    $("edit-whatsapp-same").onchange=nbEditWhatsAppUI;
+    $("edit-full-name").addEventListener("input",()=>{$("edit-profile-display").textContent=$("edit-full-name").value.trim()||"Your profile";$("edit-profile-initial").textContent=($("edit-full-name").value.trim()||"?").charAt(0).toUpperCase();});
+    $("profile-edit").onclick=async()=>{
+      if(!currentUser||!db)return;
+      const uid=currentUser.id,origin=nbNavTop();
+      const button=$("profile-edit");button.disabled=true;
+      try{
+        const [base,wa]=await Promise.all([db.from("profiles").select("full_name,username,phone,location,avatar_url").eq("id",uid).maybeSingle(),nbReadWhatsApp(uid)]);
+        if(currentUser?.id!==uid||nbNavTop()!==origin)return;
+        if(base.error)throw base.error;
+        const profile=base.data||{};
+        $("edit-full-name").value=profile.full_name||currentUser.user_metadata?.full_name||"";
+        $("edit-username").value=profile.username||"";
+        $("edit-phone").value=profile.phone||currentUser.user_metadata?.phone||"";
+        $("edit-location").value=profile.location||"";
+        nbWhatsAppSettingsAvailable=wa.available;
+        $("edit-whatsapp-enabled").checked=wa.profile?.whatsapp_enabled===true;
+        $("edit-whatsapp-same").checked=!wa.profile?.whatsapp_number;
+        $("edit-whatsapp-number").value=wa.profile?.whatsapp_number?"+"+wa.profile.whatsapp_number:"";
+        $("edit-profile-message").textContent="";
+        nbEditAvatar($("edit-full-name").value,profile.avatar_url);nbEditWhatsAppUI();
+        showModal("edit-profile-modal");
+      }catch(e){await nbAlert("Could not load profile: "+(e.message||"Try again."),"error");}
+      finally{button.disabled=false;}
     };
-
-    $("edit-profile-close").onclick = () => hideModal("edit-profile-modal");
-
-    $("edit-profile-form").addEventListener("submit", async e => {
-      e.preventDefault();
-      if (!currentUser || !db) return;
-
-      const fullName = $("edit-full-name").value.trim();
-      const username = $("edit-username").value.trim();
-      const phone = $("edit-phone").value.trim();
-      const location = $("edit-location").value.trim();
-
-      if (!fullName || !username) {
-        $("edit-profile-message").textContent = "Please enter your name and username.";
-        return;
+    $("edit-profile-close").onclick=()=>hideModal("edit-profile-modal");
+    $("edit-profile-form").addEventListener("submit",async e=>{
+      e.preventDefault();if(!currentUser||!db)return;
+      const button=$("edit-profile-save");if(button.disabled)return;
+      const fullName=$("edit-full-name").value.trim(),username=$("edit-username").value.trim(),phone=$("edit-phone").value.trim(),location=$("edit-location").value.trim(),uid=currentUser.id;
+      const message=$("edit-profile-message");
+      if(!fullName||!username){message.textContent="Please enter your name and username.";return;}
+      const changes={full_name:fullName,username,phone,location};
+      if(nbWhatsAppSettingsAvailable){
+        const enabled=$("edit-whatsapp-enabled").checked,same=$("edit-whatsapp-same").checked,number=nbpPhone(same?phone:$("edit-whatsapp-number").value);
+        if(enabled&&!number){message.textContent="Enter a valid WhatsApp phone number with its country code (Nepal mobile numbers can be entered without +977).";return;}
+        changes.whatsapp_enabled=enabled;changes.whatsapp_number=enabled&&!same?number:null;
       }
-
-      const button = e.submitter;
-      button.disabled = true;
-      button.textContent = "Saving...";
-
-      const { error } = await db
-        .from("profiles")
-        .upsert({
-          id: currentUser.id,
-          full_name: fullName,
-          username: username,
-          phone: phone,
-          location: location
-        }, { onConflict: "id" });
-
-      if (error) {
-        $("edit-profile-message").textContent = error.message;
-        button.disabled = false;
-        button.textContent = "Save Changes";
-        await showSubmitResult("Profile update failed: " + error.message, "edit-profile-modal");
-        return;
-      }
-
-      await db.auth.updateUser({
-        data: { full_name: fullName, phone: phone }
-      });
-
-      // Keep local listing seller objects synchronized with the updated phone & profile
-      allListings = allListings.map(listing => {
-        if (listing.user_id !== currentUser.id) return listing;
-        return {
-          ...listing,
-          seller: {
-            ...(listing.seller || { id: currentUser.id }),
-            full_name: fullName,
-            username: username,
-            phone: phone,
-            location: location
-          }
-        };
-      });
-
-      if (window.__nbActiveProductItem?.user_id === currentUser.id) {
-        window.__nbActiveProductItem.seller = {
-          ...(window.__nbActiveProductItem.seller || { id: currentUser.id }),
-          full_name: fullName,
-          username: username,
-          phone: phone,
-          location: location
-        };
-      }
-
-      button.disabled = false;
-      button.textContent = "Save Changes";
-
-      await showSubmitResult("Profile updated successfully.", "edit-profile-modal");
-      await openProfile();
+      button.disabled=true;button.textContent="Saving…";message.textContent="";
+      try{
+        const {error}=await db.from("profiles").upsert({id:uid,...changes},{onConflict:"id"});if(error)throw error;
+        if(currentUser?.id!==uid)return;
+        // The public profile is authoritative; metadata is just a convenience.
+        try{await db.auth.updateUser({data:{full_name:fullName,phone}});}catch(_){}
+        allListings=allListings.map(l=>l.user_id===uid?{...l,seller:{...(l.seller||{id:uid}),...changes}}:l);
+        if(window.__nbActiveProductItem?.user_id===uid)window.__nbActiveProductItem.seller={...(window.__nbActiveProductItem.seller||{id:uid}),...changes};
+        await showSubmitResult("Profile updated successfully.","edit-profile-modal");await openProfile();
+      }catch(error){message.textContent=error.message||"Could not save your profile.";await nbAlert("Profile update failed: "+message.textContent,"error");}
+      finally{button.disabled=false;button.textContent="Save Changes";}
     });
 
     async function logout() {
@@ -6835,7 +6907,6 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
     const NBP_ICON={
       back:"M19 12H5m7-7-7 7 7 7",close:"M6 6l12 12M18 6 6 18",next:"m9 18 6-6-6-6",left:"m15 18-6-6 6-6",down:"m6 9 6 6 6-6",
       phone:"<path d='M22 16.8v2.9a2 2 0 0 1-2.2 2A20 20 0 0 1 2.3 4.2 2 2 0 0 1 4.3 2h2.9a2 2 0 0 1 2 1.7l.6 3a2 2 0 0 1-.6 2l-1.3 1.2a13 13 0 0 0 6.2 6.2l1.2-1.3a2 2 0 0 1 2-.6l3 .6a2 2 0 0 1 1.7 2Z'/>",
-      chat:"<path d='M21 11.5a8 8 0 0 1-8.5 8 10 10 0 0 1-3.5-.7L4 21l1.6-4A8 8 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z'/>",
       heart:"<path d='M20.8 8.3c0 4-8.8 9.8-8.8 9.8S3.2 12.3 3.2 8.3a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z'/>",
       share:"M12 15V3m-5 5 5-5 5 5M6 12H4v9h16v-9h-2",camera:"<path d='M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11H2V8a2 2 0 0 1 2-2Z'/><circle cx='12' cy='13' r='4'/>",
       truck:"<path d='M2 5h13v12H2zM15 9h4l3 4v4h-7'/><circle cx='6' cy='18' r='2'/><circle cx='18' cy='18' r='2'/>",
@@ -6848,7 +6919,7 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
       user:"<circle cx='12' cy='8' r='4'/><path d='M4 21c0-4 3.5-7 8-7s8 3 8 7'/>",box:"M3 6h18v14H3zm0 0 9 4 9-4M12 10v10",
       sms:"<rect x='3' y='4' width='18' height='14' rx='2'/><path d='m7 18-3 3v-3'/>"
     };
-    function nbpIcon(name){const p=NBP_ICON[name]||NBP_ICON.info;return '<svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p.startsWith("<")?p:'<path d="'+p+'"/>')+'</svg>';}
+    function nbpIcon(name){if(name==="chat")return '<svg class="nbp-icon nb-chat-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M13.3 8.1c5.1 0 9 3 9 7.1 0 1.8-.8 3.4-2.1 4.6l.6 3-3.9-2.1a10 10 0 0 1-3.6.6c-5.1 0-9.1-3-9.1-7.1s4-6.1 9.1-6.1Z"/><path fill="currentColor" stroke="var(--nb-chat-cut,#fff)" stroke-width="1.55" d="M10.2 1.5C5.1 1.5 1 4.7 1 8.9c0 1.9.9 3.7 2.4 5L2.6 17l4.2-2.3c1.1.4 2.2.6 3.4.6 5.1 0 9.2-3.2 9.2-7.4s-4.1-6.4-9.2-6.4Z"/></svg>';if(name==="chat-combo")return '<svg class="nbp-icon nb-chat-glyph nb-chat-combo" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#1766d9" d="M13.3 7.5c5.1 0 9 3 9 7.1 0 1.8-.8 3.4-2.1 4.6l.6 3-3.9-2.1a10 10 0 0 1-3.6.6c-5.1 0-9.1-3-9.1-7.1s4-6.1 9.1-6.1Z"/><path fill="#24b963" stroke="var(--nb-chat-cut,#fff)" stroke-width="1.4" d="M10.1 1.4a8.7 8.7 0 0 0-7.7 13l-.8 3.2 3.6-1A8.7 8.7 0 1 0 10.1 1.4Z"/><path fill="white" d="m6.4 5.7 1.3-.2c.3 0 .5.1.7.4l.9 2c.1.3 0 .5-.2.7l-.7.8a8.2 8.2 0 0 0 3.4 3.2l.8-.9c.2-.2.4-.3.7-.2l2.1.9c.3.2.4.3.3.7l-.4 1.2c-.3.7-1.1 1-2 .8-4.3-.8-7.6-4.6-8-7.9-.1-.7.4-1.3 1.1-1.5Z" transform="translate(.3 -.7) scale(.95)"/></svg>';if(name==="whatsapp")return '<svg class="nbp-icon nb-wa-glyph" viewBox="0 0 24 24" aria-hidden="true"><path fill="#24b963" d="M12 1.5A10.4 10.4 0 0 0 3 17.1l-1.3 5.4 5.4-1.4A10.4 10.4 0 1 0 12 1.5Z"/><path fill="white" d="m7.6 5.7 1.5-.2c.4 0 .6.1.8.5l1 2.4c.2.3 0 .5-.2.8l-.8 1a9.4 9.4 0 0 0 4 3.8l.9-1c.2-.3.5-.4.8-.3l2.5 1.1c.3.2.4.4.3.8l-.5 1.4c-.3.8-1.3 1.2-2.3 1-5-.9-8.8-5.4-9.3-9.3-.1-.8.5-1.5 1.3-1.8Z"/></svg>';const p=NBP_ICON[name]||NBP_ICON.info;return '<svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p.startsWith("<")?p:'<path d="'+p+'"/>')+'</svg>';}
     function nbpEl(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
     function nbpBtn(text,cls,fn,icon,label){const e=nbpEl("button",cls);e.type="button";if(icon)e.innerHTML=nbpIcon(icon);if(text)e.append(document.createTextNode(text));if(label)e.setAttribute("aria-label",label);e.onclick=fn;return e;}
     function getListingIdFromUrl(){return new URLSearchParams(window.location.search).get("listing");}
@@ -6879,8 +6950,34 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
     function nbpPath(item){return String(item.specifications?.["Category Path"]||"").split(" / ").filter(Boolean);}
     function nbpDelivery(item){return String(item.specifications?.Delivery||"").trim().toLowerCase()==="yes";}
     function nbpDate(value){const date=new Date(value);return value&&!Number.isNaN(date.valueOf())?date.toLocaleDateString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric"}).replaceAll("/","-"):"";}
-    function nbpPhone(value){return String(value||"").replace(/[^+\d]/g,"");}
-    function nbpMask(value){const phone=nbpPhone(value);return phone.length>=6?phone.slice(0,4)+"X".repeat(Math.max(2,phone.length-6))+phone.slice(-2):phone;}
+    function nbpPhone(value){
+      const raw=String(value||"").trim();if(!raw||!/^[+\d\s().-]+$/.test(raw))return "";
+      let digits=raw.replace(/\D/g,"");if(digits.startsWith("00"))digits=digits.slice(2);
+      if(!raw.startsWith("+")&&!raw.startsWith("00")){if(/^9\d{9}$/.test(digits))digits="977"+digits;else if(/^0[1-9]\d{6,8}$/.test(digits))digits="977"+digits.slice(1);}
+      return /^[1-9]\d{7,14}$/.test(digits)?digits:"";
+    }
+    function nbpMask(value){const d=nbpPhone(value);return d?d.slice(0,5)+"XXX":"";}
+    function nbpWhatsapp(profile){return profile?.whatsapp_enabled===true?nbpPhone(profile.whatsapp_number||profile.phone):"";}
+    async function nbReadWhatsApp(id){
+      if(!db||!id)return {available:false,profile:null};
+      try{const {data,error}=await db.from("profiles").select("whatsapp_enabled,whatsapp_number").eq("id",id).maybeSingle();return {available:!error,profile:error?null:data};}
+      catch(_){return {available:false,profile:null};}
+    }
+    function nbpWhatsAppUrl(item,number){const d=nbpPhone(number);if(!d)return "";return "https://wa.me/"+d+"?text="+encodeURIComponent("Hi, I'm interested in your Nepal Bazaar listing: "+(item.title||"Listing")+"\n"+nbpShareUrl(item));}
+    function nbpSiteChat(item){if(currentUser?.id===item.user_id)return openEdit(item);if(!currentUser){openAuth(()=>startConversation(item));return;}return startConversation(item);}
+    function nbpContactChooser(item,number){
+      if(!number)return nbpSiteChat(item);
+      let modal=$("nb-contact-sheet");
+      if(!modal){modal=nbpEl("div","nb-contact-sheet");modal.id="nb-contact-sheet";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-label","Send a message");document.body.append(modal);}
+      modal.replaceChildren();
+      const sheet=nbpEl("section","nb-contact-panel"),head=nbpEl("div","nb-contact-head");
+      const close=()=>nbNavRemoveNode("sheet","nb-contact-sheet");
+      head.append(nbpEl("h2","","Send a message"),nbpBtn("","nb-contact-close",close,"close","Close message options"));
+      const choice=(icon,title,detail,action)=>{const b=nbpBtn("","nb-contact-option",action);const glyph=nbpEl("span","nb-contact-glyph");glyph.innerHTML=nbpIcon(icon);const content=nbpEl("span","nb-contact-label");content.append(nbpEl("strong","",title),nbpEl("small","",detail));const arrow=nbpEl("span","nb-contact-arrow");arrow.innerHTML=nbpIcon("next");b.append(glyph,content,arrow);return b;};
+      sheet.append(head,choice("chat","Nepal Bazaar Chat","Message the seller here",()=>{close();nbpSiteChat(item);}),choice("whatsapp","WhatsApp","Open WhatsApp with this listing",()=>{const url=nbpWhatsAppUrl(item,number);if(url){window.open(url,"_blank","noopener,noreferrer");close();}}));
+      modal.append(sheet);modal.onclick=e=>{if(e.target===modal)close();};modal.classList.add("open");
+      nbNavPush({kind:"sheet",id:modal.id,close:()=>{modal.classList.remove("open");modal.replaceChildren();}});sheet.querySelector("button")?.focus({preventScroll:true});
+    }
     const NBP_EMPTY_ART="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480"><rect width="100%" height="100%" fill="#e9edf3"/><text x="50%" y="50%" fill="#657589" font-size="26" font-family="sans-serif" text-anchor="middle">No photo</text></svg>');
     function nbpPhotos(item){return (Array.isArray(item.image_urls)?item.image_urls:[]).map(u=>safeHttpUrl(u)).filter(Boolean);}
     function nbpShareUrl(item){const url=new URL(window.location.href);url.searchParams.set("listing",item.id);url.hash="";return url.href;}
@@ -6899,21 +6996,22 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
     function nbpSharePanel(item){
       const card=nbpEl("section","nbp-card nbp-share");card.append(nbpEl("h3","","Share"));
       const row=nbpEl("div","nbp-share-icons"),url=nbpShareUrl(item),encoded=encodeURIComponent(url),title=encodeURIComponent(item.title||"Listing");
-      const opts=[["Facebook","f","fb",()=>window.open("https://www.facebook.com/sharer/sharer.php?u="+encoded,"_blank","noopener,noreferrer")],["X","𝕏","x",()=>window.open("https://twitter.com/intent/tweet?url="+encoded+"&text="+title,"_blank","noopener,noreferrer")],["WhatsApp","","wa",()=>window.open("https://wa.me/?text="+title+"%20"+encoded,"_blank","noopener,noreferrer"),"chat"],["SMS","","sms",()=>{window.location.href="sms:?body="+title+"%20"+encoded;},"sms"],["Email","","mail",()=>{window.location.href="mailto:?subject="+title+"&body="+encoded;},"mail"],["Copy link","","copy",()=>nbpCopyLink(item),"link"]];
+      const opts=[["Facebook","f","fb",()=>window.open("https://www.facebook.com/sharer/sharer.php?u="+encoded,"_blank","noopener,noreferrer")],["X","𝕏","x",()=>window.open("https://twitter.com/intent/tweet?url="+encoded+"&text="+title,"_blank","noopener,noreferrer")],["WhatsApp","","wa",()=>window.open("https://wa.me/?text="+title+"%20"+encoded,"_blank","noopener,noreferrer"),"whatsapp"],["SMS","","sms",()=>{window.location.href="sms:?body="+title+"%20"+encoded;},"sms"],["Email","","mail",()=>{window.location.href="mailto:?subject="+title+"&body="+encoded;},"mail"],["Copy link","","copy",()=>nbpCopyLink(item),"link"]];
       opts.forEach(([label,text,cls,act,icon])=>{const b=nbpBtn(text,"nbp-social "+cls,act,icon,label);b.title=label;row.append(b);});card.append(row);return card;
     }
-    function nbpSpecRows(item){
-      const data=item.specifications||{},path=nbpPath(item),[district,province]=String(item.location||"").split(",").map(s=>s.trim()),rows=[];
-      const put=(k,v)=>{if(v!==undefined&&v!==null&&String(v).trim()!=="")rows.push([k,String(v)]);};
-      if(data.Delivery!==undefined&&data.Delivery!==null)put("Do you provide delivery?",data.Delivery);
-      if(nb5ConditionApplies(item))put("Condition",item.condition);
-      put("Listing ID",item.id);put("Published Date",nbpDate(item.created_at));
-      put("Category",path.length>1&&path[0]==="Everything Else"?path[1]:path[0]||item.category);
-      if(path.length>1)put("Subcategory",path.slice(path[0]==="Everything Else"?2:1).join(" / "));
-      Object.entries(data).filter(([k])=>!["Delivery","Category Path","Condition"].includes(k)).forEach(([k,v])=>put(k,v));
-      if(province){put("District",district);put("Province",province);}else put("Location",district);
-      return rows;
+    function nbpSpecGroups(item){
+      const data=item.specifications||{},path=nbpPath(item),[district,...otherLocation]=String(item.location||"").split(",").map(v=>v.trim()),province=otherLocation.join(", ");
+      const groups=[["Product information",[]],["Delivery & location",[]],["Listing information",[]]];
+      const put=(group,k,v)=>{if(v!==undefined&&v!==null&&String(v).trim()!=="")groups[group][1].push([k,String(v)]);};
+      if(nb5ConditionApplies(item))put(0,"Condition",item.condition);
+      Object.entries(data).filter(([k])=>!["delivery","category path","condition","listing id","public_listing_id","published date","category","subcategory","sub category","province","district","location"].includes(k.toLowerCase())).forEach(([k,v])=>put(0,k,v));
+      put(1,"Delivery",data.Delivery);if(province){put(1,"District",district);put(1,"Province",province);}else put(1,"Location",district);
+      const publicId=String(item.public_listing_id??"").trim();if(/^\d+$/.test(publicId))put(2,"Listing ID",publicId);
+      put(2,"Published Date",nbpDate(item.created_at));put(2,"Category",path.length>1&&path[0]==="Everything Else"?path[1]:path[0]||item.category);
+      if(path.length>1)put(2,"Subcategory",path.slice(path[0]==="Everything Else"?2:1).join(" / "));
+      return groups.filter(g=>g[1].length);
     }
+    function nbpSpecRows(item){return nbpSpecGroups(item).flatMap(g=>g[1]);}
     function nbpSimilar(item){
       const a=nbpPath(item),spec=item.specifications||{};
       return allListings.filter(x=>String(x.id)!==String(item.id)&&(!x.status||x.status==="active")).map(x=>{
@@ -6933,60 +7031,87 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
       const build=entries=>{strip.replaceChildren();entries.forEach(ad=>{
         const card=nbpEl("article","nbp-related-card"),picture=nbpBtn("","nbp-related-picture",()=>showProductDetails(ad));const image=nbpEl("img");image.src=nbpPhotos(ad)[0]||NBP_EMPTY_ART;image.loading="lazy";image.alt=ad.title||"Listing";picture.append(image);
         const fav=nbpBtn("","nbp-related-fav",async()=>{if(!currentUser){openAuth(()=>fav.click());return;}await toggleFavorite(ad,fav);fav.innerHTML=nbpIcon("heart");fav.classList.toggle("selected",favoriteIds.has(ad.id));},"heart","Favourite "+ad.title);fav.classList.toggle("selected",favoriteIds.has(ad.id));
-        const meta=nbpBtn("","nbp-related-meta",()=>showProductDetails(ad));meta.append(nbpEl("strong","nbp-related-price",nbpMoney(ad.price)),nbpEl("span","nbp-related-title",ad.title||"Listing"),nbpEl("small","",ad.location||"Nepal"));card.append(picture,fav,meta);strip.append(card);});};
+        const meta=nbpBtn("","nbp-related-meta",()=>showProductDetails(ad));meta.append(nbpEl("strong","nbp-related-price",nbpMoney(ad.price)),nbpEl("span","nbp-related-title",ad.title||"Listing"));card.append(picture,fav,meta);strip.append(card);});};
       if(list.length>10)title.append(nbpBtn("See All","nbp-text-link",()=>{build(list);title.querySelector("button")?.remove();}));
       section.append(title);if(list.length){build(list.slice(0,10));section.append(strip);}else section.append(nbpEl("p","nbp-muted","No similar active listings yet."));
       return section;
     }
-    // Fullscreen photo viewer with pinch, double-tap, pan, buttons and keyboard.
-    let nbGallery={images:[],index:0,scale:1,x:0,y:0,pointers:new Map(),gesture:null,lastTap:0};
-    function nbGalleryClamp(){
-      const stage=$("nb-gv-stage"),img=$("nb-gv-img");if(!stage||!img)return;
-      const maxX=Math.max(0,(img.clientWidth*nbGallery.scale-stage.clientWidth)/2),maxY=Math.max(0,(img.clientHeight*nbGallery.scale-stage.clientHeight)/2);
-      nbGallery.x=Math.max(-maxX,Math.min(maxX,nbGallery.x));nbGallery.y=Math.max(-maxY,Math.min(maxY,nbGallery.y));
+    // Continuous vertical viewer. Native scroll at 1x; independent zoom & pan on each photo.
+    let nbGallery={images:[],index:0,actions:null,photos:[]};
+    function nbGalleryZoom(photo,scale,x=photo.x,y=photo.y){
+      photo.scale=Math.max(1,Math.min(4,scale));
+      const maxX=photo.img.clientWidth*(photo.scale-1)/2,maxY=photo.img.clientHeight*(photo.scale-1)/2;
+      photo.x=photo.scale===1?0:Math.max(-maxX,Math.min(maxX,x));
+      photo.y=photo.scale===1?0:Math.max(-maxY,Math.min(maxY,y));
+      photo.img.style.transform="translate("+photo.x+"px,"+photo.y+"px) scale("+photo.scale+")";
+      photo.el.classList.toggle("zoomed",photo.scale>1);
+      if(nbGallery.photos[nbGallery.index]===photo)$("nb-gv-zoom-label").textContent=Math.round(photo.scale*100)+"%";
     }
-    function nbGalleryPaint(){nbGalleryClamp();$("nb-gv-img").style.transform="translate("+nbGallery.x+"px,"+nbGallery.y+"px) scale("+nbGallery.scale+")";$("nb-gv-zoom-label").textContent=Math.round(nbGallery.scale*100)+"%";}
-    function nbGalleryZoom(scale){nbGallery.scale=Math.max(1,Math.min(4,scale));if(nbGallery.scale===1)nbGallery.x=nbGallery.y=0;nbGalleryPaint();}
-    function nbGalleryStep(delta){const n=nbGallery.images.length;if(!n)return;nbGallery.index=(nbGallery.index+delta+n)%n;nbGallery.scale=1;nbGallery.x=nbGallery.y=0;nbGallery.pointers.clear();nbGallery.gesture=null;renderGalleryViewer(nbGallery.index);nbGallery.onIndexChange?.(nbGallery.index);}
-    function renderGalleryViewer(index){
-      nbGallery.index=index;nbGallery.scale=1;nbGallery.x=nbGallery.y=0;nbGallery.lastTap=0;
-      $("nb-gv-counter").textContent=(index+1)+" / "+nbGallery.images.length;$("nb-gv-img").src=nbGallery.images[index];$("nb-gv-img").alt=(nbGallery.title||"Product")+" photo "+(index+1);
-      $("nb-gv-prev").hidden=nbGallery.images.length<2;$("nb-gv-next").hidden=nbGallery.images.length<2;
-      $("nb-gv-thumbs").replaceChildren();nbGallery.images.forEach((url,i)=>{const b=nbpBtn("","nb-gv-thumb"+(i===index?" active":""),()=>{renderGalleryViewer(i);nbGallery.onIndexChange?.(i);},null,"Photo "+(i+1)),im=nbpEl("img");im.src=url;im.alt="";b.append(im);$("nb-gv-thumbs").append(b);});nbGalleryPaint();
+    function nbGallerySelect(index){
+      const photo=nbGallery.photos[index];if(!photo)return;
+      if(index!==nbGallery.index){const prev=nbGallery.photos[nbGallery.index];if(prev)nbGalleryZoom(prev,1);nbGallery.index=index;nbGallery.onIndexChange?.(index);}
+      $("nb-gv-progress").textContent=(index+1)+" / "+nbGallery.images.length;
+      $("nb-gv-zoom-label").textContent=Math.round(photo.scale*100)+"%";
+    }
+    function nbGalleryPhoto(url,i){
+      const el=nbpEl("div","nb-gv-photo"),img=nbpEl("img");img.alt=(nbGallery.title||"Product")+" photo "+(i+1);img.src=url;img.draggable=false;el.append(img);
+      const photo={el,img,scale:1,x:0,y:0,lastTap:0,gesture:null};let mouse=null;
+      const distance=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+      const touchStart=e=>{
+        const t=e.touches;
+        if(t.length>=2){e.preventDefault();nbGallerySelect(i);photo.gesture={pinch:true,dist:Math.max(1,distance(t[0],t[1])),scale:photo.scale,x:photo.x,y:photo.y,cx:(t[0].clientX+t[1].clientX)/2,cy:(t[0].clientY+t[1].clientY)/2};}
+        else if(t.length===1){photo.gesture={pinch:false,sx:t[0].clientX,sy:t[0].clientY,x:photo.x,y:photo.y,moved:false};if(photo.scale>1)e.preventDefault();}
+      };
+      el.addEventListener("touchstart",touchStart,{passive:false});
+      el.addEventListener("touchmove",e=>{
+        const g=photo.gesture,t=e.touches;if(!g)return;
+        if(t.length>=2){e.preventDefault();if(!g.pinch){touchStart(e);return;}nbGalleryZoom(photo,g.scale*distance(t[0],t[1])/g.dist,g.x+(t[0].clientX+t[1].clientX)/2-g.cx,g.y+(t[0].clientY+t[1].clientY)/2-g.cy);}
+        else if(t.length===1&&!g.pinch){const dx=t[0].clientX-g.sx,dy=t[0].clientY-g.sy;if(Math.hypot(dx,dy)>8)g.moved=true;if(photo.scale>1){e.preventDefault();nbGalleryZoom(photo,photo.scale,g.x+dx,g.y+dy);}}
+      },{passive:false});
+      el.addEventListener("touchend",e=>{
+        const g=photo.gesture;
+        if(e.touches.length){const t=e.touches[0];photo.gesture={pinch:false,sx:t.clientX,sy:t.clientY,x:photo.x,y:photo.y,moved:true};return;}
+        if(g&&!g.pinch&&!g.moved){const now=Date.now();if(now-photo.lastTap<325){if(e.cancelable)e.preventDefault();nbGallerySelect(i);nbGalleryZoom(photo,photo.scale>1?1:2.5);photo.lastTap=0;}else photo.lastTap=now;}
+        photo.gesture=null;
+      },{passive:false});
+      el.addEventListener("touchcancel",()=>{photo.gesture=null;});
+      el.addEventListener("dblclick",e=>{if(e.sourceCapabilities?.firesTouchEvents)return;nbGallerySelect(i);nbGalleryZoom(photo,photo.scale>1?1:2.5);});
+      el.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&photo.scale>1){e.preventDefault();mouse={x:e.clientX,y:e.clientY,ox:photo.x,oy:photo.y};el.setPointerCapture?.(e.pointerId);}});
+      el.addEventListener("pointermove",e=>{if(mouse)nbGalleryZoom(photo,photo.scale,mouse.ox+e.clientX-mouse.x,mouse.oy+e.clientY-mouse.y);});
+      el.addEventListener("pointerup",()=>{mouse=null;});el.addEventListener("pointercancel",()=>{mouse=null;});
+      el.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();nbGallerySelect(i);nbGalleryZoom(photo,photo.scale*(e.deltaY<0?1.15:.87));}},{passive:false});
+      return photo;
     }
     function ensureGalleryViewerModal(){
       if($("nb-gallery-view-modal"))return;
-      const modal=nbpEl("div","nb-gallery-view-modal");modal.id="nb-gallery-view-modal";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");
-      modal.innerHTML='<div class="nb-gv-topbar"><span id="nb-gv-counter" class="nb-gv-counter"></span><button id="nb-gv-close" class="nb-gv-close" aria-label="Close gallery">'+nbpIcon("close")+'</button></div><div class="nb-gv-stage" id="nb-gv-stage"><img id="nb-gv-img" alt="" draggable="false"><button class="nb-gv-nav prev" id="nb-gv-prev" aria-label="Previous">'+nbpIcon("left")+'</button><button class="nb-gv-nav next" id="nb-gv-next" aria-label="Next">'+nbpIcon("next")+'</button></div><div class="nbp-zoom-controls"><button id="nb-gv-minus" aria-label="Zoom out">'+nbpIcon("zoomout")+'</button><button id="nb-gv-zoom-label" aria-label="Reset zoom">100%</button><button id="nb-gv-plus" aria-label="Zoom in">'+nbpIcon("zoomin")+'</button></div><div id="nb-gv-thumbs" class="nb-gv-thumbs"></div>';
-      document.body.append(modal);$("nb-gv-close").onclick=()=>nbNavRemoveNode("gallery","gallery");$("nb-gv-prev").onclick=()=>nbGalleryStep(-1);$("nb-gv-next").onclick=()=>nbGalleryStep(1);
-      $("nb-gv-minus").onclick=()=>nbGalleryZoom(nbGallery.scale/1.3);$("nb-gv-plus").onclick=()=>nbGalleryZoom(nbGallery.scale*1.3);$("nb-gv-zoom-label").onclick=()=>nbGalleryZoom(1);
-      const stage=$("nb-gv-stage"),points=()=>[...nbGallery.pointers.values()],distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-      stage.onpointerdown=e=>{
-        if(e.target.closest("button"))return;e.preventDefault();stage.setPointerCapture?.(e.pointerId);nbGallery.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});const p=points();
-        if(p.length===2)nbGallery.gesture={pinch:true,dist:Math.max(1,distance(p[0],p[1])),scale:nbGallery.scale,cx:(p[0].x+p[1].x)/2,cy:(p[0].y+p[1].y)/2,x:nbGallery.x,y:nbGallery.y};
-        else if(p.length===1)nbGallery.gesture={pinch:false,startX:e.clientX,startY:e.clientY,x:nbGallery.x,y:nbGallery.y,moved:false};
-      };
-      stage.onpointermove=e=>{
-        if(!nbGallery.pointers.has(e.pointerId))return;nbGallery.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});const p=points(),g=nbGallery.gesture;if(!g)return;
-        if(p.length>=2&&g.pinch){nbGallery.scale=Math.max(1,Math.min(4,g.scale*distance(p[0],p[1])/g.dist));nbGallery.x=g.x+(p[0].x+p[1].x)/2-g.cx;nbGallery.y=g.y+(p[0].y+p[1].y)/2-g.cy;nbGalleryPaint();}
-        else if(p.length===1&&!g.pinch){const dx=e.clientX-g.startX,dy=e.clientY-g.startY;if(Math.hypot(dx,dy)>8)g.moved=true;if(nbGallery.scale>1){nbGallery.x=g.x+dx;nbGallery.y=g.y+dy;nbGalleryPaint();}}
-      };
-      const end=e=>{
-        const g=nbGallery.gesture;if(!nbGallery.pointers.has(e.pointerId))return;nbGallery.pointers.delete(e.pointerId);
-        if(nbGallery.pointers.size){const p=points()[0];nbGallery.gesture={pinch:false,startX:p.x,startY:p.y,x:nbGallery.x,y:nbGallery.y,moved:true};return;}
-        if(g&&!g.pinch&&e.type!=="pointercancel"){
-          const dx=e.clientX-g.startX,dy=e.clientY-g.startY;
-          if(nbGallery.scale===1&&Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy))nbGalleryStep(dx<0?1:-1);
-          else if(!g.moved&&Math.hypot(dx,dy)<10){const t=Date.now();if(t-nbGallery.lastTap<330){nbGalleryZoom(nbGallery.scale>1?1:2.5);nbGallery.lastTap=0;}else nbGallery.lastTap=t;}
-        }nbGallery.gesture=null;
-      };
-      stage.onpointerup=end;stage.onpointercancel=end;stage.onwheel=e=>{e.preventDefault();nbGalleryZoom(nbGallery.scale*(e.deltaY<0?1.12:.89));};
-      $("nb-gv-img").onload=nbGalleryPaint;
-      document.addEventListener("keydown",e=>{if(!modal.classList.contains("open"))return;if(e.key==="Escape"){e.preventDefault();nbNavRemoveNode("gallery","gallery");}else if(e.key==="ArrowLeft"&&nbGallery.scale===1)nbGalleryStep(-1);else if(e.key==="ArrowRight"&&nbGallery.scale===1)nbGalleryStep(1);});
+      const modal=nbpEl("div","nb-gallery-view-modal");modal.id="nb-gallery-view-modal";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-label","Product photographs");
+      modal.innerHTML='<div class="nb-gv-topbar"><button id="nb-gv-close" class="nb-gv-close" aria-label="Close gallery">'+nbpIcon("close")+'</button><div class="nb-gv-heading"><strong id="nb-gv-counter"></strong><small id="nb-gv-progress"></small></div><button id="nb-gv-share" aria-label="Share listing">'+nbpIcon("share")+'</button></div><div class="nb-gv-scroll" id="nb-gv-scroll"></div><div class="nb-gv-bottom"><div class="nb-gv-zoom"><button id="nb-gv-minus" aria-label="Zoom out">'+nbpIcon("zoomout")+'</button><button id="nb-gv-zoom-label" aria-label="Reset zoom">100%</button><button id="nb-gv-plus" aria-label="Zoom in">'+nbpIcon("zoomin")+'</button></div><div class="nb-gv-actions" id="nb-gv-actions"></div></div>';
+      document.body.append(modal);
+      $("nb-gv-close").onclick=()=>nbNavRemoveNode("gallery","gallery");
+      $("nb-gv-share").onclick=()=>nbGallery.actions?.share();
+      const zoom=(factor)=>{const photo=nbGallery.photos[nbGallery.index];if(photo)nbGalleryZoom(photo,factor===0?1:photo.scale*factor);};
+      $("nb-gv-minus").onclick=()=>zoom(1/1.3);$("nb-gv-plus").onclick=()=>zoom(1.3);$("nb-gv-zoom-label").onclick=()=>zoom(0);
+      const scroller=$("nb-gv-scroll");
+      scroller.addEventListener("scroll",()=>{if(!modal.classList.contains("open"))return;const viewport=scroller.getBoundingClientRect();let best=nbGallery.index,visible=-1;nbGallery.photos.forEach((p,i)=>{const r=p.el.getBoundingClientRect();const amount=Math.min(r.bottom,viewport.bottom)-Math.max(r.top,viewport.top);if(amount>visible){visible=amount;best=i;}});nbGallerySelect(best);},{passive:true});
+      document.addEventListener("keydown",e=>{if(nbNavTop()?.kind!=="gallery")return;if(e.key==="Escape"){e.preventDefault();nbNavRemoveNode("gallery","gallery");}else if(e.key==="+"||e.key==="="){e.preventDefault();zoom(1.3);}else if(e.key==="-"){e.preventDefault();zoom(1/1.3);}});
     }
-    function openProductGalleryView(images,title,startIndex=0,onIndexChange=null){
-      if(!images.length)return;ensureGalleryViewerModal();nbGallery={images,title,index:startIndex,onIndexChange,scale:1,x:0,y:0,pointers:new Map(),gesture:null,lastTap:0};renderGalleryViewer(startIndex);$("nb-gallery-view-modal").classList.add("open");
-      nbNavPush({kind:"gallery",id:"gallery",close:()=>{$("nb-gallery-view-modal").classList.remove("open");nbGallery.pointers.clear();syncModalScrollLock();}});syncModalScrollLock();
+    function openProductGalleryView(images,title,startIndex=0,onIndexChange=null,actions=null){
+      if(!images.length)return;ensureGalleryViewerModal();
+      nbGallery={images,title,index:startIndex,onIndexChange,actions,photos:[]};
+      const scroller=$("nb-gv-scroll"),modal=$("nb-gallery-view-modal");
+      scroller.replaceChildren();nbGallery.photos=images.map((url,i)=>nbGalleryPhoto(url,i));nbGallery.photos.forEach(p=>scroller.append(p.el));
+      $("nb-gv-counter").textContent=images.length+(images.length===1?" Image":" Images");
+      $("nb-gv-actions").replaceChildren();if(actions)$("nb-gv-actions").append(actions.call(),actions.chat(),actions.fav());
+      $("nb-gv-share").hidden=!actions;modal.classList.add("open");
+      nbNavPush({kind:"gallery",id:"gallery",close:()=>{modal.classList.remove("open");scroller.replaceChildren();$("nb-gv-actions").replaceChildren();nbGallery={images:[],index:0,actions:null,photos:[]};syncModalScrollLock();}});
+      nbGallerySelect(startIndex);
+      // Load the target and the preceding images before aligning; intrinsic sizes
+      // then preserve the initial scroll position, even for mixed photo ratios.
+      const session=nbGallery;
+      const align=()=>{if(nbGallery===session&&modal.classList.contains("open")){const p=session.photos[startIndex];if(p){scroller.scrollTop+=p.el.getBoundingClientRect().top-scroller.getBoundingClientRect().top;nbGallerySelect(startIndex);}}};
+      requestAnimationFrame(align);
+      Promise.all(session.photos.slice(0,startIndex+1).map(p=>p.img.complete?Promise.resolve():new Promise(resolve=>{p.img.addEventListener("load",resolve,{once:true});p.img.addEventListener("error",resolve,{once:true});}))).then(()=>{if(nbGallery===session&&!session.userScrolled)align();});
+      scroller.onpointerdown=()=>{session.userScrolled=true;};scroller.ontouchstart=()=>{session.userScrolled=true;};scroller.onwheel=()=>{session.userScrolled=true;};
     }
     async function nbpSendInquiry(item,text){
       if(!currentUser||!db||String(currentUser.id)===String(item.user_id))throw Error("Sign in with a buyer account to send a message.");
@@ -7032,7 +7157,7 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
       const page=nbpEl("div","nbp-page"),scroll=nbpEl("div","nbp-scroll");scroll.id="nbp-scroll";
       const panel=nbpEl("div","nbp-panel"),cover=nbpEl("div","nbp-cover");
       const images=nbpPhotos(item),photoList=images.length?images:[NBP_EMPTY_ART];let slide=0,downX=0;
-      const track=nbpEl("div","nbp-track");photoList.forEach((url,i)=>{const button=nbpBtn("","nbp-slide",()=>{if(images.length&&Math.abs(lastDelta)<12)openProductGalleryView(images,item.title,slide,showSlide);});const img=nbpEl("img");img.src=url;img.alt=item.title||"Listing photo";img.loading=i?"lazy":"eager";button.append(img);track.append(button);});
+      const track=nbpEl("div","nbp-track");photoList.forEach((url,i)=>{const button=nbpBtn("","nbp-slide",()=>{if(images.length&&Math.abs(lastDelta)<12)openProductGalleryView(images,item.title,slide,showSlide,galleryActions);});const img=nbpEl("img");img.src=url;img.alt=item.title||"Listing photo";img.loading=i?"lazy":"eager";button.append(img);track.append(button);});
       const viewport=nbpEl("div","nbp-viewport");viewport.append(track);cover.append(viewport);
       const back=nbpBtn("","nbp-cover-back",()=>nbNavBack(),"back","Back");cover.append(back);
       const photoCount=nbpEl("span","nbp-photo-count");photoCount.innerHTML=nbpIcon("camera");const countLabel=nbpEl("span","",""+images.length);photoCount.append(countLabel);cover.append(photoCount);
@@ -7043,30 +7168,44 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
       viewport.addEventListener("pointerdown",e=>{downX=e.clientX;startY=e.clientY;lastDelta=0;});
       viewport.addEventListener("pointerup",e=>{lastDelta=e.clientX-downX;if(Math.abs(lastDelta)>45&&Math.abs(lastDelta)>Math.abs(e.clientY-startY))showSlide(slide+(lastDelta<0?1:-1));});
       viewport.addEventListener("pointercancel",()=>{lastDelta=0;});showSlide(0);
-      if(images.length>1){cover.append(nbpBtn("","nbp-cover-prev",()=>showSlide(slide-1),"left","Previous photo"),nbpBtn("","nbp-cover-next",()=>showSlide(slide+1),"next","Next photo"));}
+      if(images.length)cover.append(nbpBtn("","nbp-cover-zoom",()=>openProductGalleryView(images,item.title,slide,showSlide,galleryActions),"zoomin","Open full screen photos"));
       const summary=nbpEl("section","nbp-summary"),priceRow=nbpEl("div","nbp-price-row");priceRow.append(nbpEl("strong","nbp-price",nbpMoney(item.price)));
       const alertKey="nb_price_alert_"+item.id;
       const notify=nbpBtn(localStorage.getItem(alertKey)?"✓ Price alert set":"Notify me if price drops","nbp-text-link",()=>{if(localStorage.getItem(alertKey)){localStorage.removeItem(alertKey);notify.textContent="Notify me if price drops";}else{localStorage.setItem(alertKey,String(item.price));notify.textContent="✓ Price alert set";nbAlert("Price tracking is enabled in this browser. You will see a notice here when the listing price drops.","info","Price tracking");}});
       priceRow.append(notify);summary.append(priceRow,nbpEl("h1","nbp-title",item.title||"Listing"));
       if(nb5ConditionApplies(item)&&item.condition){const c=nbpEl("div","nbp-condition");c.innerHTML=nbpIcon("box");c.append(document.createTextNode(item.condition));summary.append(c);}
-      let phone=nbpPhone(item.seller?.phone||item.phone||"");let callButtons=[];
-      function refreshCall(){callButtons.forEach(b=>{b.replaceChildren();b.innerHTML=nbpIcon("phone");b.append(document.createTextNode(currentUser?.id===item.user_id?"Edit listing":phone?nbpMask(phone):"Call Seller"));});}
+      let phone=nbpPhone(item.seller?.phone||item.phone||""),contactProfile={...(item.seller||{})},callButtons=[],chatButtons=[],favButtons=[];
+      const isOwn=()=>String(currentUser?.id)===String(item.user_id);
+      const callText=()=>isOwn()?"Edit listing":phone?nbpMask(phone):"Call Seller";
+      function refreshCall(){callButtons.forEach(b=>{b.innerHTML=nbpIcon("phone");b.append(document.createTextNode(callText()));});}
+      function refreshChat(){chatButtons.forEach(b=>{b.innerHTML=nbpIcon(!isOwn()&&nbpWhatsapp(contactProfile)?"chat-combo":"chat");b.append(document.createTextNode("Chat"));});}
       const call=async()=>{
-        if(currentUser?.id===item.user_id)return openEdit(item);
-        if(!phone&&db){const {data}=await db.from("profiles").select("phone").eq("id",item.user_id).maybeSingle();phone=nbpPhone(data?.phone);refreshCall();}
-        if(phone)window.location.href="tel:"+phone;else await nbAlert("The seller has not added a phone number. You can contact them using Chat.","info");
+        if(isOwn())return openEdit(item);
+        if(!phone&&db){try{const {data}=await db.from("profiles").select("phone").eq("id",item.user_id).maybeSingle();phone=nbpPhone(data?.phone);refreshCall();}catch(_){}}
+        if(phone)window.location.href="tel:+"+phone;else await nbAlert("The seller has not added a phone number. You can contact them using Chat.","info");
       };
-      const chat=()=>{if(currentUser?.id===item.user_id)return openEdit(item);if(!currentUser){openAuth(()=>startConversation(item));return;}startConversation(item);};
-      function callBtn(cls){const b=nbpBtn(currentUser?.id===item.user_id?"Edit listing":phone?nbpMask(phone):"Call Seller",cls,call,"phone",currentUser?.id===item.user_id?"Edit listing":"Call seller");callButtons.push(b);return b;}
-      let favButtons=[];
+      let checkingContact=false;
+      const chat=async()=>{
+        if(isOwn())return openEdit(item);if(checkingContact)return;checkingContact=true;
+        const origin=nbNavTop();
+        try{
+          if(db){const [result,base]=await Promise.all([nbReadWhatsApp(item.user_id),db.from("profiles").select("phone").eq("id",item.user_id).maybeSingle()]);
+            contactProfile={...contactProfile,phone:base.error?"":base.data?.phone||"",whatsapp_enabled:false,whatsapp_number:null,...(result.profile||{})};refreshChat();}
+          if(nbNavTop()!==origin||String(window.__nbActiveProductItem?.id)!==String(item.id))return;
+          nbpContactChooser(item,nbpWhatsapp(contactProfile));
+        }catch(_){if(nbNavTop()===origin)nbpSiteChat(item);}finally{checkingContact=false;}
+      };
+      function callBtn(cls){if(page.isConnected)callButtons=callButtons.filter(b=>b.isConnected);const b=nbpBtn(callText(),cls,call,"phone",isOwn()?"Edit listing":"Call seller");callButtons.push(b);return b;}
+      function chatBtn(cls){if(page.isConnected)chatButtons=chatButtons.filter(b=>b.isConnected);const b=nbpBtn("Chat",cls,chat,!isOwn()&&nbpWhatsapp(contactProfile)?"chat-combo":"chat");chatButtons.push(b);return b;}
       function refreshFav(){favButtons.forEach(b=>{b.classList.toggle("selected",favoriteIds.has(item.id));b.setAttribute("aria-pressed",String(favoriteIds.has(item.id)));});}
       async function favorite(){if(!currentUser){openAuth(favorite);return;}if(favButtons.some(b=>b.disabled))return;favButtons.forEach(b=>b.disabled=true);const dummy=nbpEl("button");try{await toggleFavorite(item,dummy);refreshFav();}finally{favButtons.forEach(b=>b.disabled=false);}}
-      function favBtn(cls,text){const b=nbpBtn(text,cls,favorite,"heart","Favourite");favButtons.push(b);return b;}
-      const actions=nbpEl("div","nbp-actions"),mainCall=callBtn("nbp-call");actions.append(mainCall,nbpBtn("Chat","nbp-chat",chat,"chat"));const pair=nbpEl("div","nbp-action-pair");pair.append(favBtn("nbp-outline","Favourite"),nbpBtn("Share","nbp-outline",()=>nbpShare(item),"share"));actions.append(pair);summary.append(actions);
+      function favBtn(cls,text){if(page.isConnected)favButtons=favButtons.filter(b=>b.isConnected);const b=nbpBtn(text,cls,favorite,"heart","Favourite");favButtons.push(b);refreshFav();return b;}
+      const galleryActions={call:()=>callBtn("nbp-call"),chat:()=>chatBtn("nbp-chat"),fav:()=>favBtn("nbp-outline",Number.isSafeInteger(Number(item.favorite_count))&&item.favorite_count!=null&&Number(item.favorite_count)>=0?String(item.favorite_count):""),share:()=>nbpShare(item)};
+      const actions=nbpEl("div","nbp-actions"),mainCall=callBtn("nbp-call");actions.append(mainCall,chatBtn("nbp-chat"));const pair=nbpEl("div","nbp-action-pair");pair.append(favBtn("nbp-outline","Favourite"),nbpBtn("Share","nbp-outline nbp-share-action",()=>nbpShare(item),"share"));actions.append(pair);summary.append(actions);
       const sticky=nbpEl("div","nbp-sticky"),stickyInner=nbpEl("div","nbp-sticky-inner"),stickyTop=nbpEl("div","nbp-sticky-top"),textWrap=nbpEl("div","nbp-sticky-text");textWrap.append(nbpEl("strong","nbp-price",nbpMoney(item.price)),nbpEl("span","nbp-truncated",item.title||"Listing"));
-      stickyTop.append(nbpBtn("","nbp-mini-icon",()=>nbNavBack(),"back","Back"),textWrap,favBtn("nbp-mini-icon",""),nbpBtn("","nbp-mini-icon",()=>nbpShare(item),"share","Share"));const stickyActions=nbpEl("div","nbp-sticky-actions");stickyActions.append(callBtn("nbp-call"),nbpBtn("Chat","nbp-chat",chat,"chat"));stickyInner.append(stickyTop,stickyActions);sticky.append(stickyInner);sticky.hidden=true;page.append(sticky);
+      stickyTop.append(nbpBtn("","nbp-mini-icon",()=>nbNavBack(),"back","Back"),textWrap,favBtn("nbp-mini-icon",""),nbpBtn("","nbp-mini-icon",()=>nbpShare(item),"share","Share"));const stickyActions=nbpEl("div","nbp-sticky-actions");stickyActions.append(callBtn("nbp-call"),chatBtn("nbp-chat"));stickyInner.append(stickyTop,stickyActions);sticky.append(stickyInner);sticky.hidden=true;page.append(sticky);
       refreshFav();
-      const specCard=nbpEl("section","nbp-card nbp-specs");nbpSpecRows(item).forEach(([label,value],i)=>{const row=nbpEl("div","nbp-spec-row"+(i%2===0?" alt":""));row.append(nbpEl("span","",label),nbpEl("strong","",value));specCard.append(row);});
+      const specCard=nbpEl("section","nbp-card nbp-specs");specCard.append(nbpEl("h3","","Details"));nbpSpecGroups(item).forEach(([title,rows])=>{const group=nbpEl("div","nbp-spec-group");group.append(nbpEl("h4","",title));rows.forEach(([label,value])=>{const row=nbpEl("div","nbp-spec-row");row.append(nbpEl("span","",label),nbpEl("strong","",value));group.append(row);});specCard.append(group);});
       const desc=nbpEl("section","nbp-card nbp-description");desc.append(nbpEl("h3","","Description"));const description=nbpEl("p","nbp-description-text",item.description||"No description provided.");if(String(item.description||"").length>150)description.classList.add("collapsed");desc.append(description);const descActions=nbpEl("div","nbp-desc-actions");
       if(description.classList.contains("collapsed")){const more=nbpBtn("View More","nbp-text-link",()=>{const collapsed=description.classList.toggle("collapsed");more.textContent=collapsed?"View More ⌄":"View Less ⌃";more.setAttribute("aria-expanded",String(!collapsed));},"down");more.setAttribute("aria-expanded","false");descActions.append(more);}
       descActions.append(nbpBtn("Report this listing","nbp-report-link",()=>nbpReport(item),"flag"));desc.append(descActions);
@@ -7102,8 +7241,9 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
       if(!db)ratingButton.textContent="Not available";
       if(db){
         const jobs=[
-          (async()=>{try{let {data}=await db.from("profiles").select("id,full_name,username,avatar_url,location,is_verified,phone,created_at").eq("id",item.user_id).maybeSingle();if(!data){const r=await db.from("profiles").select("id,full_name,username,avatar_url,location,is_verified,phone").eq("id",item.user_id).maybeSingle();data=r.data;}if(data){profile={...profile,...data};sellerIdentity();sinceValue.textContent=nbpDate(profile.created_at)||"Not available";phone=nbpPhone(profile.phone||phone);refreshCall();}}catch(_){} })(),
+          (async()=>{try{let {data}=await db.from("profiles").select("id,full_name,username,avatar_url,location,is_verified,phone,created_at").eq("id",item.user_id).maybeSingle();if(!data){const r=await db.from("profiles").select("id,full_name,username,avatar_url,location,is_verified,phone").eq("id",item.user_id).maybeSingle();data=r.data;}if(data){profile={...profile,...data};sellerIdentity();sinceValue.textContent=nbpDate(profile.created_at)||"Not available";phone=nbpPhone(profile.phone??phone);contactProfile={...contactProfile,...data};refreshCall();refreshChat();}}catch(_){} })(),
           (async()=>{if(currentUser&&currentUser.id!==item.user_id){const {data}=await db.from("user_follows").select("follower_id").eq("follower_id",currentUser.id).eq("following_id",item.user_id).maybeSingle();follow.textContent=data?"✓ Following":"+ Follow";}})(),
+          (async()=>{const result=await nbReadWhatsApp(item.user_id);contactProfile={...contactProfile,whatsapp_enabled:false,whatsapp_number:null,...(result.profile||{})};refreshChat();})(),
           loadNBReviews()
         ];Promise.allSettled(jobs);
       }
@@ -7214,7 +7354,7 @@ html[data-theme=dark] .nbp-page .nbp-question{background:#173859;color:#cfe5ff}
       const chatBtn = document.createElement("button");
       chatBtn.type = "button";
       chatBtn.className = "os-quick-chat";
-      chatBtn.textContent = "💬 Chat";
+      chatBtn.innerHTML = nbpIcon("chat") + " Chat";
       chatBtn.onclick = e => {
         e.preventDefault();
         e.stopPropagation();
