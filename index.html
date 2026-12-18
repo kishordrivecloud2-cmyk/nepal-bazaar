@@ -4857,6 +4857,183 @@ html[data-theme=dark] #category-list .ed-category-art img{mix-blend-mode:normal;
 @media(max-width:350px){#category-list{grid-template-columns:repeat(3,minmax(0,1fr))}.ed-facets{grid-template-columns:1fr}#product-list .ed-card-action{font-size:11px}#product-list .ed-card-action svg{width:14px;height:14px}}
 @media(prefers-reduced-motion:reduce){#product-list .product,#product-list .lazy-img,#category-list .category{transition:none!important}#product-list .is-loading::before{animation:none!important}}
 
+
+/* Easydeal Nepal V6 — approved homepage and bottom-navigation refinements. */
+/* 1. Hide only the homepage search-saving controls and visible result count. */
+#products .ed-home-count,
+#products #ed-save-search,
+#products #ed-saved-searches { display:none !important; }
+#products .ed-feed-controls { justify-content:flex-end; }
+
+/* 2. Keep the image, price, title and location in both feed view modes.
+   Card content/data and interaction code are retained for the full listing. */
+#product-list .product-media > :not(img),
+#product-list .product-info > :not(.price,h3,.location),
+#product-list .product > :not(.product-media,.product-info) { display:none !important; }
+#product-list.list-view .product-info { padding-right:14px; }
+#product-list.list-view .product h3,
+#product-list.list-view .price { padding-right:0; }
+
+/* 3. Two-row native horizontal carousel, with transparent category tiles.
+   View all still opens the existing full grid; Show less restores the carousel. */
+#category-list:not(.ed-categories-expanded) {
+  grid-template-columns:none;
+  grid-template-rows:repeat(2,minmax(118px,auto));
+  grid-auto-flow:column;
+  grid-auto-columns:max(112px,calc((100% - 70px)/8));
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  padding:3px 3px 7px;
+}
+#category-list.ed-categories-expanded { scroll-snap-type:none; }
+#category-list .category,
+#category-list .category:hover,
+#category-list .category.active-cat { background:transparent; }
+#category-list .category .ed-category-art { background:transparent; }
+
+/* 4. Outer circular shadow only; retain the existing downward shadow. */
+.mobile-nav-item.sell-nav .sell-icon {
+  box-shadow:0 0 6px rgba(0,0,0,.25), 0 4px 12px rgba(0,0,0,.16);
+}
+
+/* 5. Option 7: dark-red camera badge, white outline, red pill.
+   Existing V5 height is 25px icon + 28px padding + 2px border = 55px.
+   Keep original overall width and reduce height exactly 3px. */
+.post-ad-bar button {
+  height:52px;
+  padding:0 30px 0 3px;
+  gap:8px;
+  background:#ef142f;
+  box-shadow:0 4px 12px rgba(141,18,37,.27);
+}
+.post-ad-bar .post-ad-camera-badge {
+  flex:0 0 48px;
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid #fff;
+  border-radius:50%;
+  background:#c90020;
+}
+.post-ad-bar .post-ad-camera-badge svg { flex:0 0 25px; }
+
+/* 6. Trim the painted top edge by exactly 2px without changing layout.
+   Gradient center stays in its original global position; shadow follows
+   the background and all navigation items remain in their current boxes. */
+.mobile-nav,
+html[data-theme="dark"] .mobile-nav {
+  background:transparent;
+  box-shadow:none;
+}
+.mobile-nav::before {
+  content:"";
+  position:absolute;
+  inset:2px 0 0;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:17px 17px 0 0;
+  background:radial-gradient(circle 39px at 50% -2px,transparent 0 35px,#fff 36px);
+  box-shadow:0 -3px 14px rgba(15,23,42,.13);
+}
+html[data-theme="dark"] .mobile-nav::before { background:#161b22; }
+
+@media(max-width:1000px) {
+  #category-list:not(.ed-categories-expanded) {
+    grid-auto-columns:max(108px,calc((100% - 50px)/6));
+  }
+}
+@media(max-width:700px) {
+  #category-list:not(.ed-categories-expanded) {
+    grid-template-rows:repeat(2,minmax(88px,auto));
+    grid-auto-columns:max(92px,calc((100% - 21px)/4));
+  }
+  #product-list.list-view .product-info { padding-right:9px; }
+}
+
+
+/* Easydeal Nepal V7 — approved refinements, scoped to the homepage feed. */
+/* Classic Black: one size token keeps price exactly 1.5px above title in all views. */
+#product-list { --ed-home-title-size:16px; --ed-feed-columns:4; grid-template-columns:repeat(var(--ed-feed-columns),minmax(0,1fr)); }
+#product-list.list-view { --ed-home-title-size:18px; --ed-feed-columns:1; }
+#product-list .price,#product-list.list-view .price {
+  font-size:calc(var(--ed-home-title-size) + 1.5px);
+  font-weight:700;
+  color:#111111;
+}
+#product-list .product h3,#product-list.list-view .product h3 {
+  font-size:var(--ed-home-title-size);
+  font-weight:500;
+  color:#444444;
+}
+/* Preserve readable contrast in the site's existing dark theme. */
+html[data-theme="dark"] #product-list .price { color:#f1f5f9; }
+html[data-theme="dark"] #product-list .product h3 { color:#cbd5e1; }
+
+/* Explore More spans the full grid width; the original controls share one row. */
+#ed-explore-more { grid-column:1/-1; min-width:0; background:transparent; }
+#ed-explore-more .heading { margin:0 0 8px; }
+#products #ed-explore-more .ed-feed-controls {
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  margin:0;
+  min-width:0;
+}
+#ed-explore-more #ed-recently-viewed {
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+#ed-explore-more .ed-explore-sort {
+  flex:0 1 150px;
+  min-width:0;
+  margin-left:auto;
+}
+#ed-explore-more #ed-sort { width:100%; min-width:0; max-width:none; height:40px; }
+#ed-explore-more .ed-view-group { flex:none; gap:4px; }
+#ed-explore-more .ed-tool { height:40px; min-height:40px; }
+
+/* Browse Categories: transparent section and tile surfaces, without card boxes.
+   Keep original icon artwork, sizing, labels, focus outlines and swipe behaviour. */
+#categories,#categories .heading,#category-list,
+#category-list .category,#category-list .category:hover,#category-list .category.active-cat,
+#category-list .category .ed-category-art,#category-list .category .ed-category-art img {
+  background:transparent !important;
+  box-shadow:none;
+}
+#category-list .category,#category-list .category:hover,#category-list .category.active-cat {
+  border-color:transparent;
+}
+/* The embedded artwork itself has a pale matte: blend it into the light
+   homepage without replacing or rewriting the existing image assets. */
+html:not([data-theme="dark"]) #category-list .ed-category-art img {
+  mix-blend-mode:multiply;
+  filter:brightness(1.12);
+}
+
+@media(max-width:1024px) {
+  #product-list { --ed-feed-columns:3; }
+}
+@media(max-width:800px) {
+  #product-list { --ed-feed-columns:2; }
+}
+@media(max-width:700px) {
+  #product-list { --ed-home-title-size:15px; }
+  #product-list.list-view { --ed-home-title-size:16px; }
+  #ed-explore-more #ed-recently-viewed { font-size:12px; padding-inline:8px; }
+  #ed-explore-more .ed-explore-sort { flex-basis:130px; }
+}
+@media(max-width:350px) {
+  #products #ed-explore-more .ed-feed-controls { gap:4px; }
+  #ed-explore-more #ed-recently-viewed,#ed-explore-more #ed-sort { font-size:11px; padding-inline:5px; }
+  #ed-explore-more .ed-view-group { gap:3px; }
+  #ed-explore-more .ed-view-group .ed-tool { width:34px; padding:5px; }
+}
+
 </style>
 </head>
 
@@ -5018,12 +5195,12 @@ html[data-theme=dark] #category-list .ed-category-art img{mix-blend-mode:normal;
   <!-- SPA ROUTE HOST -->
   <main id="spa-route-host" aria-live="polite"></main>
 
-  <!-- CATEGORIES GRID -->
+  <!-- BROWSE CATEGORIES: TWO-ROW CAROUSEL -->
   <section class="container" id="categories">
     <div class="heading">
       <h2>Browse categories</h2><button type="button" class="ed-heading-action" id="ed-all-categories" aria-expanded="false">View all</button>
     </div>
-    <div class="categories" id="category-list"></div>
+    <div class="categories" id="category-list" role="region" aria-label="Browse categories"></div>
   </section>
 
   <!-- CLASSIFIEDS FEED -->
@@ -5047,18 +5224,20 @@ html[data-theme=dark] #category-list .ed-category-art img{mix-blend-mode:normal;
       <div class="os-cat-strip-inner" id="os-top-strip" role="region" aria-label="Categories Carousel">
       </div>
     </div>
-    <div class="ed-feed-controls">
-      <div><span id="results-count-label" class="os-count-label" aria-live="polite">Loading…</span></div>
-      <div>
-        <label><select id="ed-sort" class="ed-sort" aria-label="Sort results"><option value="">Recommended</option><option value="latest">Newest</option><option value="oldest">Oldest</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></label>
-        <div class="ed-view-group"><button type="button" id="ed-grid" class="ed-tool" aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button><button type="button" id="ed-list" class="ed-tool" aria-label="List view" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="5" height="5" rx="1"/><path d="M11 5h10m-10 4h8"/><rect x="3" y="15" width="5" height="5" rx="1"/><path d="M11 16h10m-10 4h8"/></svg></button></div>
-      </div>
-    </div>
-    <div class="ed-search-tools"><button id="ed-save-search" type="button" class="ed-tool">Save search</button><button id="ed-saved-searches" type="button" class="ed-tool">Saved searches</button><button id="ed-recently-viewed" type="button" class="ed-tool">Recently viewed</button></div>
     <div id="ed-filter-chips" class="ed-filter-chips" aria-label="Applied filters"></div>
     </div><!-- /.products-sticky-head -->
 
     <div class="products" id="product-list">
+      <section id="ed-explore-more" aria-labelledby="ed-explore-heading">
+        <div class="heading"><h2 id="ed-explore-heading">Explore More</h2></div>
+        <div class="ed-feed-controls">
+          <div class="ed-home-count" hidden><span id="results-count-label" class="os-count-label" aria-live="polite">Loading…</span></div>
+          <button id="ed-save-search" type="button" class="ed-tool" hidden>Save search</button><button id="ed-saved-searches" type="button" class="ed-tool" hidden>Saved searches</button>
+          <button id="ed-recently-viewed" type="button" class="ed-tool">Recently viewed</button>
+          <label class="ed-explore-sort"><select id="ed-sort" class="ed-sort" aria-label="Sort results"><option value="">Recommended</option><option value="latest">Newest</option><option value="oldest">Oldest</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></label>
+          <div class="ed-view-group"><button type="button" id="ed-grid" class="ed-tool" aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button><button type="button" id="ed-list" class="ed-tool" aria-label="List view" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="5" height="5" rx="1"/><path d="M11 5h10m-10 4h8"/><rect x="3" y="15" width="5" height="5" rx="1"/><path d="M11 16h10m-10 4h8"/></svg></button></div>
+        </div>
+      </section>
       <div class="empty">Connecting to Easydeal Nepal...</div>
     </div>
 
@@ -5178,11 +5357,11 @@ html[data-theme=dark] #category-list .ed-category-art img{mix-blend-mode:normal;
   <!-- FLOATING MOBILE POST AD PILL -->
   <div class="post-ad-bar" id="post-ad-bar">
     <button type="button" onclick="openSell()" aria-label="Post Your Ad">
-      <svg viewBox="0 0 28 28" width="25" height="25" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <span class="post-ad-camera-badge" aria-hidden="true"><svg viewBox="0 0 28 28" width="25" height="25" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4.5 9.2A2.7 2.7 0 0 1 7.2 6.5h3l1.7-2h4.2l1.7 2h3A2.7 2.7 0 0 1 23.5 9.2v10.1a2.7 2.7 0 0 1-2.7 2.7H7.2a2.7 2.7 0 0 1-2.7-2.7z"/>
         <circle cx="14" cy="14" r="4.1"/>
         <path d="M14 11.8v4.4M11.8 14h4.4" stroke-width="2.4"/>
-      </svg>
+      </svg></span>
       <span class="post-ad-label">Post Your Ad</span>
     </button>
   </div>
@@ -7897,6 +8076,33 @@ html[data-theme=dark] #category-list .ed-category-art img{mix-blend-mode:normal;
       return card;
     }
 
+    /* V7: place the single Explore More section after three visible grid rows. */
+    const edExploreSection=$("ed-explore-more");
+    function edPlaceExploreMore(){
+      const list=$("product-list");
+      if(!list||!edExploreSection)return;
+      const cards=Array.from(list.children).filter(node=>node.classList.contains("product"));
+      const columns=list.classList.contains("list-view")?1:(parseInt(getComputedStyle(list).getPropertyValue("--ed-feed-columns"),10)||1);
+      const count=Math.min(cards.length,columns*3);
+      const anchor=count?cards[count-1].nextElementSibling:list.firstElementChild;
+      if(anchor===edExploreSection)return;
+      const focused=document.activeElement;
+      const keepFocus=focused&&edExploreSection.contains(focused);
+      list.insertBefore(edExploreSection,anchor||null);
+      if(keepFocus&&document.activeElement!==focused)focused.focus({preventScroll:true});
+    }
+    function edClearFeedCards(){
+      const list=$("product-list");
+      if(!list)return;
+      for(const node of Array.from(list.children))if(node!==edExploreSection)node.remove();
+      if(edExploreSection.parentNode!==list)list.prepend(edExploreSection);
+    }
+    let edExploreResizeFrame=0;
+    window.addEventListener("resize",()=>{
+      if(edExploreResizeFrame)return;
+      edExploreResizeFrame=requestAnimationFrame(()=>{edExploreResizeFrame=0;edPlaceExploreMore();});
+    },{passive:true});
+
     /* APPEND NEXT BATCH OF LAZY LISTINGS */
     function appendNextListingBatch() {
       const list = $("product-list");
@@ -7906,6 +8112,7 @@ html[data-theme=dark] #category-list .ed-category-art img{mix-blend-mode:normal;
       const nextSlice = filteredListingsCache.slice(renderedCount, renderedCount + LAZY_BATCH_SIZE);
       if (!nextSlice.length) {
         if (footer) footer.hidden = true;
+        edPlaceExploreMore();
         return;
       }
 
@@ -7915,6 +8122,7 @@ html[data-theme=dark] #category-list .ed-category-art img{mix-blend-mode:normal;
       });
       list.appendChild(fragment);
       renderedCount += nextSlice.length;
+      edPlaceExploreMore();
 
       if (footer) {
         footer.hidden = renderedCount >= filteredListingsCache.length;
@@ -7934,7 +8142,7 @@ html[data-theme=dark] #category-list .ed-category-art img{mix-blend-mode:normal;
 
       filteredListingsCache = Array.isArray(items) ? items : [];
       renderedCount = 0;
-      list.replaceChildren();
+      edClearFeedCards();
       if(sentinel)feedLazyObserver.unobserve(sentinel);
 
       if (countLabel) {
@@ -7942,7 +8150,8 @@ html[data-theme=dark] #category-list .ed-category-art img{mix-blend-mode:normal;
       }
 
       if (!filteredListingsCache.length) {
-        list.innerHTML = '<div class="empty">No matching ads found. Try adjusting your filters or post a free ad!</div>';
+        list.append(nbpEl("div","empty","No matching ads found. Try adjusting your filters or post a free ad!"));
+        edPlaceExploreMore();
         if (footer) footer.hidden = true;
         return;
       }
@@ -7980,8 +8189,9 @@ html[data-theme=dark] #category-list .ed-category-art img{mix-blend-mode:normal;
         applyAllFilters();
       }catch(error){
         if(!valid())return;
-        $("product-list").replaceChildren(nbpEl("div","empty","Could not load listings. Check your connection and try again."));
-        const retry=nbpBtn("Retry","ed-tool",loadListings);$("product-list").firstElementChild.append(document.createElement("br"),retry);
+        edClearFeedCards();
+        const empty=nbpEl("div","empty","Could not load listings. Check your connection and try again.");
+        const retry=nbpBtn("Retry","ed-tool",loadListings);empty.append(document.createElement("br"),retry);$("product-list").append(empty);edPlaceExploreMore();
         $("results-count-label").textContent="Unavailable";
       }
     }
@@ -10838,16 +11048,16 @@ html[data-theme=dark] #category-list .ed-category-art img{mix-blend-mode:normal;
       const select=$("category-filter");for(const cat of [...new Set(NB5_ROOT.flatMap(edCategories))])if(cat&&!Array.from(select.options).some(o=>o.value===cat))select.add(new Option(cat,cat));
       const grid=$("category-list"),strip=$("os-top-strip");grid.replaceChildren();strip.replaceChildren();
       const art=(icon)=>{const a=nbpEl("span","ed-category-art");if(NB5_ART[icon]){const im=nbpEl("img");im.src=NB5_ART[icon];im.alt="";im.loading="lazy";im.decoding="async";a.append(im);}else {const im=nbpEl("img");im.src="https://img.icons8.com/color/96/"+encodeURIComponent(icon)+".png";im.alt="";im.loading="lazy";im.onerror=()=>{im.remove();a.textContent=NB5_SYMBOLS[icon]||"📦";};a.append(im);}return a;};
-      tiles.forEach(([label,category,path,icon],i)=>{
-        const b=nbpEl("button","category");b.type="button";b.dataset.category=category;b.dataset.path=path;b.append(art(icon),nbpEl("p","",label));b.hidden=i>=8;grid.append(b);
+      tiles.forEach(([label,category,path,icon])=>{
+        const b=nbpEl("button","category");b.type="button";b.dataset.category=category;b.dataset.path=path;b.append(art(icon),nbpEl("p","",label));grid.append(b);
       });
       const addStrip=(label,category,path)=>{const b=nbpEl("button","os-strip-item",label);b.type="button";b.dataset.stripCat=category;b.dataset.path=path;strip.append(b);};
       addStrip("All ads","","");tiles.forEach(([label,category,path])=>addStrip(label,category,path));
-      $("ed-all-categories").onclick=()=>{const open=$("ed-all-categories").getAttribute("aria-expanded")!=="true";$("ed-all-categories").setAttribute("aria-expanded",String(open));$("ed-all-categories").textContent=open?"Show less":"View all";Array.from(grid.children).forEach((b,i)=>b.hidden=!open&&i>=8);};
+      $("ed-all-categories").onclick=()=>{const open=$("ed-all-categories").getAttribute("aria-expanded")!=="true";$("ed-all-categories").setAttribute("aria-expanded",String(open));$("ed-all-categories").textContent=open?"Show less":"View all";grid.classList.toggle("ed-categories-expanded",open);grid.scrollLeft=0;};
       edBuildPaths("");
     }
     function edSetView(view){
-      const list=view==="list";$("product-list").classList.toggle("list-view",list);$("ed-list").setAttribute("aria-pressed",String(list));$("ed-grid").setAttribute("aria-pressed",String(!list));edStorageSet("ed_market_view",list?"list":"grid");
+      const list=view==="list";$("product-list").classList.toggle("list-view",list);$("ed-list").setAttribute("aria-pressed",String(list));$("ed-grid").setAttribute("aria-pressed",String(!list));edStorageSet("ed_market_view",list?"list":"grid");edPlaceExploreMore();
     }
     function edRememberViewed(item){
       const key=edAccountKey("recent");const raw=edStorageGet(key,[]),ids=Array.isArray(raw)?raw:[];edStorageSet(key,[String(item.id),...ids.filter(x=>String(x)!==String(item.id))].slice(0,30));
@@ -11349,7 +11559,7 @@ html[data-theme=dark] #category-list .ed-category-art img{mix-blend-mode:normal;
 
     init().catch(error=>{
       console.error("Easydeal Nepal could not connect:",error);
-      $("product-list").innerHTML='<div class="empty">Could not connect to Easydeal Nepal. Please check your connection and reload the page.</div>';
+      edClearFeedCards();$("product-list").append(nbpEl("div","empty","Could not connect to Easydeal Nepal. Please check your connection and reload the page."));edPlaceExploreMore();
     });
 
     /* STABLE DIRECTION-BASED NAVIGATION + FLOATING ADD LISTING PILL */
