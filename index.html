@@ -4561,11 +4561,17 @@ html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
 /* V5: international WhatsApp country selector, account cover, and crop editor. */
 .nb-wa-country-select,.nb-wa-number-wrap{width:100%;min-height:48px;border:1px solid var(--border,#d4dde8);border-radius:11px;background:var(--surface-alt,#f6f8fb);color:var(--ink,#172333);display:flex;align-items:center;gap:9px;padding:10px 12px;font:inherit}
 .nb-wa-country-select{cursor:pointer;text-align:left}
-.nb-wa-country-select #nb-wa-selected-label{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px;font-weight:600}
-.nb-wa-country-select #nb-wa-selected-flag{font-size:23px;flex:none}
+.nb-wa-country-select .nb-country-label{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px;font-weight:600}
+.nb-wa-country-select .nb-country-flag{font-size:23px;flex:none}
 .nb-wa-country-select .nbp-icon{width:18px;height:18px;color:var(--muted)}
 .nb-wa-number-wrap{padding:0 12px;gap:10px}
-#nb-wa-prefix{font-size:15px;font-weight:750;white-space:nowrap;border-right:1px solid var(--border,#d4dde8);padding-right:10px}
+.nb-country-prefix{font-size:15px;font-weight:750;white-space:nowrap;border-right:1px solid var(--border,#d4dde8);padding-right:10px}
+.nb-contact-section h4{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font-size:15px;font-weight:750;color:var(--ink)}
+.nb-contact-section h4 span{font-size:12px;color:var(--muted);font-weight:600}
+.nb-wa-country-select:disabled{opacity:.68;cursor:default}
+.nb-wa-number-wrap:has(input:disabled){opacity:.68}
+#nb-wa-link-hint{display:block;margin:9px 0 0;line-height:1.45}
+#edit-whatsapp-status:not(:empty){display:block;color:var(--ink);background:var(--surface-alt,#f1f5fa);padding:10px;border:1px solid var(--border);border-radius:8px;margin-top:10px;line-height:1.45}
 .nb-edit-card .nb-wa-number-wrap input{border:0!important;box-shadow:none!important;background:transparent;flex:1;width:0;min-width:0;padding:11px 0!important}
 #nb-wa-country-modal,#nb-cover-editor-modal{padding:0;background:var(--bg,#f5f7fa)}
 #nb-wa-country-modal .nb-wa-country-dialog,#nb-cover-editor-modal .nb-cover-editor{margin:0 auto;width:100%;max-width:620px;height:100dvh;max-height:none;display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:0;padding:0;background:var(--bg,#f5f7fa)}
@@ -4613,6 +4619,86 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
 .nb-cover-editor-main label{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px;color:var(--ink);margin:16px 0 10px}
 .nb-cover-editor-main input[type=range]{display:block;width:100%;accent-color:#1766d9;height:25px}
 .nb-cover-reset{margin:17px 0;background:var(--surface,#fff);color:#1766d9;border:1px solid var(--border,#e2e9f2);border-radius:9px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}
+
+
+/* V5: Modern Tiles account and exclusive Edit Profile accordion. */
+#profile-modal .nb-account-dialog{display:block;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom);background:var(--bg);scrollbar-width:none}
+#profile-modal .nb-account-dialog::-webkit-scrollbar{display:none}
+#profile-modal .nb-profile-cover{width:100%;aspect-ratio:2/1;min-height:160px;margin:0;border-radius:0;box-shadow:0 4px 12px #0f172a17;background:linear-gradient(130deg,#476e9f,#a9c9e9);color:white}
+html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradient(130deg,#263c58,#476886)}
+#profile-modal .nb-profile-cover>img{position:absolute;inset:0;object-position:center}
+.nb-account-cover-head{position:absolute;inset:0 0 auto;z-index:2;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 22px;color:#fff;background:linear-gradient(180deg,#101b30b0,transparent)}
+.nb-account-cover-head h2{font-size:22px;line-height:1.2;font-weight:800;text-align:center;margin:0;color:#fff;text-shadow:0 1px 4px #0005}
+.nb-account-head-btn{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff45;border-radius:12px;color:white;background:#13254059;cursor:pointer}
+.nb-account-head-btn .nbp-icon{width:23px;height:23px}
+#profile-modal .nb-profile-cover-placeholder{position:absolute;inset:0;display:flex;justify-content:center;padding:28px 10px 44px;gap:5px;font-size:14px;text-shadow:0 1px 3px #14263b50}
+#profile-modal .nb-cover-tools{z-index:3;bottom:21px;right:13px}
+#profile-modal .nb-cover-tools button{font-size:14px;min-height:40px;padding:8px 10px}
+#profile-modal .nb-cover-tools .nb-cover-remove{padding:0}
+.nb-account-card{position:relative;z-index:4;margin:-12px 13px 0;padding:13px 14px 15px;background:var(--surface);border:1px solid var(--border);border-radius:17px;box-shadow:0 4px 10px #18243715,0 1px 3px #1824370c}
+#profile-modal .nb-profile-identity{margin:0;gap:11px;min-height:56px;align-items:flex-start}
+#profile-modal .nb-profile-avatar-wrap{margin-top:-41px}
+#profile-modal .nb-profile-identity #profile-avatar,#profile-modal .nb-profile-identity #profile-avatar-placeholder{width:80px!important;height:80px!important;border:3px solid var(--surface);box-shadow:0 3px 8px #13243b2b;object-fit:cover}
+#profile-modal #profile-avatar-placeholder{align-items:center;justify-content:center;background:#e4efff;color:#1766d9;font-size:30px;font-weight:800}
+.nb-account-name{flex:1;min-width:0}
+#profile-modal #profile-name{font-size:21px;line-height:1.22;font-weight:800;color:var(--ink);margin:0 0 3px;overflow-wrap:anywhere}
+#profile-modal #profile-email{font-size:15px;line-height:1.35;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.nb-account-edit{width:40px;height:40px;display:grid;place-items:center;color:var(--os-blue);border:1px solid var(--border);background:var(--surface-alt);border-radius:11px;flex:none;cursor:pointer}
+.nb-account-edit .nbp-icon{width:20px;height:20px}
+#profile-modal .nb-follow-stats-row{margin-top:11px;gap:8px;justify-content:center}
+#profile-modal .nb-follow-stat-btn{font-size:14.5px;padding:6px 10px;gap:5px;color:var(--ink);background:var(--surface-alt);border:1px solid var(--border)}
+#profile-modal .nb-follow-stat-btn:hover{color:var(--os-blue);border-color:var(--os-blue)}
+#profile-modal .nb-cover-status{font-size:14px;color:var(--muted);margin-top:10px}
+.nb-account-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:15px;padding-top:14px;border-top:1px solid var(--border)}
+.nb-account-metric{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;text-align:center;padding:3px 2px;border-right:1px solid var(--border)}
+.nb-account-metric:last-child{border-right:0}
+.nb-account-metric strong{font-size:27px;line-height:1.1;max-width:100%;overflow-wrap:anywhere;color:#1766d9;font-weight:800}
+.nb-account-metric:nth-child(2) strong{color:#c18119}
+.nb-account-metric:nth-child(3) strong{color:#198754}
+.nb-account-metric:nth-child(4) strong{color:#cf3b50}
+.nb-account-metric span{font-size:14px;line-height:1.2;color:var(--muted);font-weight:650;overflow-wrap:anywhere}
+#profile-modal .profile-body-content{padding:15px 13px 30px}
+#profile-modal #my-follow-list-panel{margin:0 0 12px;box-shadow:0 3px 8px #18243712}
+#profile-modal #my-follow-list-title{font-size:16px!important}
+#profile-modal #my-follow-list-close,#profile-modal .nb-follow-user-row .btn{font-size:14px!important}
+#profile-modal .nb-follow-user-meta{flex:1}
+#profile-modal .nb-follow-user-meta>div:nth-child(2)>div:first-child{font-size:15.5px!important;white-space:normal!important;overflow-wrap:anywhere}
+#profile-modal .nb-follow-user-meta>div:nth-child(2)>div:nth-child(2){font-size:13.5px!important;overflow-wrap:anywhere}
+#profile-modal #my-follow-list-body>div:not(.nb-follow-user-row){font-size:15px!important}
+.nb-account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.nb-account-tile{width:100%;min-width:0;min-height:98px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:8px;padding:13px 14px;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:15px;box-shadow:0 4px 8px #17233a10,0 1px 2px #17233a0a;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s}
+.nb-account-tile:hover{border-color:var(--os-blue-border);background:var(--surface-alt)}
+.nb-account-tile:active{box-shadow:0 1px 3px #18243718}
+.nb-account-tile:focus-visible,.nb-account-head-btn:focus-visible,.nb-account-edit:focus-visible,.nb-edit-accordion-trigger:focus-visible{outline:2px solid #4092ff;outline-offset:2px}
+.nb-account-tile-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:var(--os-blue-soft);color:#1766d9;--nb-chat-cut:var(--os-blue-soft);flex:none}
+.nb-account-tile-icon .nbp-icon{width:22px;height:22px}
+.nb-account-tile-label{font-size:15px;line-height:1.35;font-weight:750;max-width:100%;overflow-wrap:anywhere}
+#profile-modal #profile-post{background:#1766d9!important;color:white;border-color:#1766d9!important;border-radius:15px!important;box-shadow:0 4px 9px #1766d92d}
+#profile-modal #profile-post .nb-account-tile-icon{background:#ffffff26;color:#fff}
+.nb-account-logout .nb-account-tile-icon{background:#fce9eb;color:#c72f45}
+.nb-account-logout .nb-account-tile-label{color:#c72f45}
+#profile-modal #profile-theme-pill{color:var(--muted);font-size:14px;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
+#profile-modal [hidden]{display:none!important}
+@media(max-width:350px){.nb-account-card{margin-inline:9px;padding-inline:10px}.nb-account-tile{padding-inline:10px}.nb-account-metric span{letter-spacing:-.35px}.nb-account-cover-head{padding-inline:10px}#profile-modal .nb-profile-identity #profile-avatar,#profile-modal .nb-profile-identity #profile-avatar-placeholder{width:66px!important;height:66px!important}}
+#nb-cover-editor-modal .nb-cover-crop{aspect-ratio:2/1}
+#edit-profile-modal .nb-edit-accordion{padding:0;overflow:hidden}
+.nb-edit-accordion-trigger{width:100%;display:flex;align-items:center;gap:11px;padding:14px 13px;min-height:76px;background:var(--surface);border:0;color:var(--ink);text-align:left;cursor:pointer}
+.nb-edit-section-icon{width:42px;height:42px;display:grid;place-items:center;color:#1766d9;background:var(--os-blue-soft);border-radius:12px;flex:none}
+.nb-edit-section-icon .nbp-icon{width:22px;height:22px}
+.nb-edit-section-title{flex:1;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.nb-edit-section-title strong{font-size:16px;line-height:1.25;font-weight:800}
+.nb-edit-section-title small{font-size:12px;line-height:1.35;color:var(--muted)}
+.nb-edit-chevron{width:21px;height:21px;flex:none;color:var(--muted);transition:transform .24s ease}
+.nb-edit-accordion.is-open .nb-edit-chevron{transform:rotate(180deg);color:#1766d9}
+.nb-edit-collapse{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .24s ease,opacity .2s ease,visibility 0s linear .24s}
+.nb-edit-accordion.is-open .nb-edit-collapse{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .24s ease,opacity .23s ease,visibility 0s}
+.nb-edit-collapse-inner{min-height:0;overflow:hidden}
+.nb-edit-collapse-padding{border-top:1px solid var(--border);padding:3px 15px 16px}
+.nb-edit-collapse-padding>.nb-contact-section{padding-top:14px}
+.nb-edit-accordion.no-transition .nb-edit-collapse,.nb-edit-accordion.no-transition .nb-edit-chevron{transition:none}
+#edit-profile-message:empty{display:none}
+#edit-profile-message{font-size:13px;line-height:1.4;margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){.nb-edit-collapse,.nb-edit-accordion.is-open .nb-edit-collapse,.nb-edit-chevron,.nb-account-tile{transition:none}}
 
 </style>
 </head>
@@ -5226,31 +5312,43 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
             <button type="button" id="edit-profile-photo" class="nb-edit-photo">Change photo</button>
             <input type="file" id="profile-photo-input" accept="image/*" hidden>
           </section>
-          <section class="nb-edit-card">
-            <h3>Personal information</h3>
+          <section class="nb-edit-card nb-edit-accordion" id="nb-edit-personal">
+            <button type="button" class="nb-edit-accordion-trigger" id="nb-edit-personal-toggle" aria-expanded="false" aria-controls="nb-edit-personal-fields">
+              <span class="nb-edit-section-icon"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v2"/></svg></span><span class="nb-edit-section-title"><strong>Personal information</strong><small>Name, username and location</small></span><svg class="nbp-icon nb-edit-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="nb-edit-collapse" id="nb-edit-personal-fields" role="region" aria-labelledby="nb-edit-personal-toggle" aria-hidden="true" inert><div class="nb-edit-collapse-inner"><div class="nb-edit-collapse-padding">
             <div class="field"><label for="edit-full-name">Full name</label><input id="edit-full-name" type="text" autocomplete="name" placeholder="Your full name" required></div>
             <div class="field"><label for="edit-username">Username</label><input id="edit-username" type="text" autocomplete="username" placeholder="Your username" required></div>
             <div class="field"><label for="edit-location">Location</label><input id="edit-location" type="text" placeholder="Your city or location"></div>
+          </div></div></div>
           </section>
-          <section class="nb-edit-card">
-            <h3>Contact information</h3>
-            <div class="field"><label for="edit-phone">Phone number</label><input id="edit-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+977 98XXXXXXXX"><span class="field-hint">Buyers can call this number from your listings.</span></div>
+          <section class="nb-edit-card nb-edit-accordion" id="nb-edit-contact">
+            <button type="button" class="nb-edit-accordion-trigger" id="nb-edit-contact-toggle" aria-expanded="false" aria-controls="nb-edit-contact-fields">
+              <span class="nb-edit-section-icon"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16v3a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2h3l2 5-3 2a13 13 0 0 0 7 7l2-3 5 2Z"/></svg></span><span class="nb-edit-section-title"><strong>Contact information</strong><small>Phone number and WhatsApp</small></span><svg class="nbp-icon nb-edit-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="nb-edit-collapse" id="nb-edit-contact-fields" role="region" aria-labelledby="nb-edit-contact-toggle" aria-hidden="true" inert><div class="nb-edit-collapse-inner"><div class="nb-edit-collapse-padding">
+            <div class="nb-contact-section">
+              <h4>Phone number <span>Direct calls</span></h4>
+              <div class="field"><label for="nb-call-country-select">Country / region</label><button type="button" class="nb-wa-country-select" id="nb-call-country-select"><span class="nb-country-flag" id="nb-call-selected-flag">🇳🇵</span><span class="nb-country-label" id="nb-call-selected-label">Nepal (+977)</span><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+              <div class="field"><label for="edit-phone">Phone number</label><div class="nb-wa-number-wrap"><span class="nb-country-prefix" id="nb-call-prefix">+977</span><input id="edit-phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="Enter phone number"></div><span class="field-hint">Buyers can call this number from your listings. Paste a full international number beginning with + or 00, or select its country.</span></div>
+            </div>
             <div class="nb-edit-wa">
               <label class="nb-wa-switch"><span class="nb-wa-info"><strong>Allow WhatsApp messages</strong><small>Buyers can contact you on WhatsApp.</small></span><input id="edit-whatsapp-enabled" type="checkbox" role="switch" disabled><span class="nb-wa-switch-track" aria-hidden="true"></span></label>
-              <div id="edit-whatsapp-options" hidden>
-                <label class="nb-wa-same"><input id="edit-whatsapp-same" type="checkbox" checked> Use my phone number</label>
-                <div id="edit-whatsapp-alt" hidden>
-                  <div class="field"><label for="nb-wa-country-select">Country / region</label><button type="button" class="nb-wa-country-select" id="nb-wa-country-select"><span id="nb-wa-selected-flag">🇳🇵</span><span id="nb-wa-selected-label">Nepal (+977)</span><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
-                  <div class="field"><label for="edit-whatsapp-number">WhatsApp number</label><div class="nb-wa-number-wrap"><span id="nb-wa-prefix">+977</span><input id="edit-whatsapp-number" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Enter phone number"></div><span class="field-hint">Use the number registered with WhatsApp. You can also paste a full international number beginning with + or 00.</span></div>
+              <div id="edit-whatsapp-options">
+                <label class="nb-wa-same"><input id="edit-whatsapp-same" type="checkbox" checked> Use my phone number for WhatsApp</label>
+                <div id="edit-whatsapp-alt">
+                  <div class="field"><label for="nb-wa-country-select">Country / region</label><button type="button" class="nb-wa-country-select" id="nb-wa-country-select"><span class="nb-country-flag" id="nb-wa-selected-flag">🇳🇵</span><span class="nb-country-label" id="nb-wa-selected-label">Nepal (+977)</span><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                  <div class="field"><label for="edit-whatsapp-number">WhatsApp number</label><div class="nb-wa-number-wrap"><span class="nb-country-prefix" id="nb-wa-prefix">+977</span><input id="edit-whatsapp-number" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Enter phone number"></div><span class="field-hint">Use the number registered with WhatsApp. You can also paste a full international number beginning with + or 00.</span></div>
                 </div>
+                <p id="nb-wa-link-hint" class="field-hint" aria-live="polite"></p>
                 <p class="nb-wa-consent">Only enable this if this is your active WhatsApp number. Buyers who choose WhatsApp will be able to see the number and open a chat.</p>
               </div>
               <p class="field-hint" id="edit-whatsapp-status" aria-live="polite"></p>
             </div>
+          </div></div></div>
           </section>
-          <p class="message" id="edit-profile-message" role="status"></p>
         </div>
-        <div class="nb-edit-footer"><button class="btn btn-blue" id="edit-profile-save" type="submit">Save Changes</button></div>
+        <div class="nb-edit-footer"><p class="message" id="edit-profile-message" role="status"></p><button class="btn btn-blue" id="edit-profile-save" type="submit">Save Changes</button></div>
       </form>
     </div>
   </div>
@@ -5267,7 +5365,7 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
     <section class="dialog nb-cover-editor">
       <header class="nb-edit-head"><button class="nb-edit-back" type="button" id="nb-cover-editor-close" aria-label="Cancel cover photo"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><h2>Adjust cover photo</h2></header>
       <div class="nb-cover-editor-main">
-        <div id="nb-cover-crop" class="nb-cover-crop" role="img" aria-label="Cover photo cropping preview"><canvas id="nb-cover-canvas" width="1200" height="480"></canvas></div>
+        <div id="nb-cover-crop" class="nb-cover-crop" role="img" aria-label="Cover photo cropping preview"><canvas id="nb-cover-canvas" width="1200" height="600"></canvas></div>
         <p class="nb-cover-instruction">Drag the photo to reposition it, or use the sliders to adjust the visible area.</p>
         <label for="nb-cover-zoom">Zoom <span id="nb-cover-zoom-value">100%</span></label><input type="range" id="nb-cover-zoom" min="1" max="3" step="0.01" value="1">
         <label for="nb-cover-horizontal">Horizontal position</label><input type="range" id="nb-cover-horizontal" min="0" max="100" step="1" value="50">
@@ -5279,33 +5377,33 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
     </section>
   </div>
 
-  <!-- MY PROFILE PAGE -->
+  <!-- MY PROFILE PAGE: Modern Tiles -->
   <div class="modal" id="profile-modal">
-    <div class="dialog">
-      <div class="profile-hero-header">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h2 style="margin:0;color:white;">My Account</h2>
-          <button class="btn light" id="profile-close" style="background:rgba(255,255,255,0.2);color:white;border:none;">✕</button>
-        </div>
-
-     <div class="nb-profile-cover" id="nb-profile-cover">
+    <div class="dialog nb-account-dialog">
+      <div class="nb-profile-cover" id="nb-profile-cover">
+          <header class="nb-account-cover-head">
+            <button type="button" class="nb-account-head-btn" id="profile-close" aria-label="Back"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+            <h2>My Account</h2>
+            <button type="button" class="nb-account-head-btn" id="nb-account-settings-shortcut" aria-label="Account settings"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m9 3-.7 2.3-2.2 1.3-2.3-.5-1.5 2.6L4 10.5v3l-1.7 1.8 1.5 2.6 2.3-.5 2.2 1.3L9 21h3l.7-2.3 2.2-1.3 2.3.5 1.5-2.6-1.7-1.8v-3l1.7-1.8-1.5-2.6-2.3.5-2.2-1.3L12 3Z" transform="translate(1.5 0)"/></svg></button>
+          </header>
        <img id="nb-profile-cover-image" alt="Your cover photograph" hidden>
        <div class="nb-profile-cover-placeholder" id="nb-profile-cover-placeholder"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg><span>Your cover photo</span></div>
        <div class="nb-cover-tools"><button type="button" id="nb-cover-remove" class="nb-cover-remove" hidden aria-label="Remove cover photo"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6m4-6v6"/></svg></button><button type="button" id="nb-cover-change" class="nb-cover-change" disabled><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11H2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span id="nb-cover-change-label">Add cover</span></button></div>
        <input type="file" id="nb-cover-file" accept="image/*" hidden>
      </div>
-     <p id="nb-cover-status" aria-live="polite" class="nb-cover-status" hidden></p>
-
+      <section class="nb-account-card" aria-label="Your profile">
         <div class="nb-profile-identity">
           <div class="nb-profile-avatar-wrap">
-            <img id="profile-avatar" src="" alt="Profile Picture" style="width:72px;height:72px;border-radius:50%;background:white;border:3px solid white;object-fit:cover;display:none;">
-            <div id="profile-avatar-placeholder" style="width:72px;height:72px;border-radius:50%;background:white;color:var(--os-blue);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;">👤</div>
+            <img id="profile-avatar" alt="Profile picture" style="display:none">
+            <div id="profile-avatar-placeholder" style="display:flex">👤</div>
           </div>
-
-          <div style="min-width:0;flex:1;">
-            <h2 id="profile-name" style="margin:0 0 3px;color:white;">My Account</h2>
-            <p id="profile-email" style="font-size:13px;color:rgba(255,255,255,0.9);"></p>
-            <div class="nb-follow-stats-row">
+          <div class="nb-account-name">
+            <h2 id="profile-name">My Account</h2>
+            <p id="profile-email"></p>
+          </div>
+          <button type="button" class="nb-account-edit" id="profile-edit" aria-label="Edit profile" title="Edit profile"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L21 7a2.8 2.8 0 0 0-4-4L5 15l-1 5Z"/></svg></button>
+        </div>
+        <div class="nb-follow-stats-row">
               <button type="button" class="nb-follow-stat-btn" id="my-followers-btn">
                 <strong id="my-followers-count">0</strong>
                 <span>Followers</span>
@@ -5315,10 +5413,9 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
                 <span>Following</span>
               </button>
             </div>
-          </div>
-        </div>
-      </div>
-
+        <p id="nb-cover-status" aria-live="polite" class="nb-cover-status" hidden></p>
+        <div class="nb-account-metrics" aria-label="Listing totals"><div class="nb-account-metric"><strong id="profile-active-count">0</strong><span>Active</span></div><div class="nb-account-metric"><strong id="profile-pending-count">0</strong><span>Pending</span></div><div class="nb-account-metric"><strong id="profile-sold-count">0</strong><span>Sold</span></div><div class="nb-account-metric"><strong id="profile-rejected-count">0</strong><span>Rejected</span></div></div>
+      </section>
       <div class="profile-body-content">
         <div class="nb-follow-list-panel" id="my-follow-list-panel">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
@@ -5327,40 +5424,19 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
           </div>
           <div id="my-follow-list-body" style="max-height:240px;overflow-y:auto;"></div>
         </div>
-        <button class="btn primary" id="profile-post" style="width:100%;padding:13px;margin-bottom:20px;font-size:14.5px;">📷 Post a New Ad</button>
-
-        <h3>📊 My Ads Overview</h3>
-        <div class="profile-stats-grid">
-          <div class="profile-stat-card"><h2 id="profile-active-count">0</h2><p>Active Ads</p></div>
-          <div class="profile-stat-card"><h2 id="profile-pending-count" style="color:var(--os-orange);">0</h2><p>Pending Ads</p></div>
-          <div class="profile-stat-card"><h2 id="profile-sold-count" style="color:var(--os-green);">0</h2><p>Sold Ads</p></div>
-          <div class="profile-stat-card"><h2 id="profile-rejected-count" style="color:#dc2626;">0</h2><p>Rejected Ads</p></div>
+        <div class="nb-account-grid">
+          <button type="button" class="nb-account-tile nb-account-post" id="profile-post" ><span class="nb-account-tile-icon"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/></svg></span><span class="nb-account-tile-label">Post ad</span></button>
+<button type="button" class="nb-account-tile " id="profile-my-listings" ><span class="nb-account-tile-icon"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="nb-account-tile-label">My listings</span></button>
+<button type="button" class="nb-account-tile " id="profile-messages" ><span class="nb-account-tile-icon"><svg class="nbp-icon nb-chat-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M13.3 8.1c5.1 0 9 3 9 7.1 0 1.8-.8 3.4-2.1 4.6l.6 3-3.9-2.1a10 10 0 0 1-3.6.6c-5.1 0-9.1-3-9.1-7.1s4-6.1 9.1-6.1Z"/><path fill="currentColor" stroke="var(--nb-chat-cut,#fff)" stroke-width="1.55" d="M10.2 1.5C5.1 1.5 1 4.7 1 8.9c0 1.9.9 3.7 2.4 5L2.6 17l4.2-2.3c1.1.4 2.2.6 3.4.6 5.1 0 9.2-3.2 9.2-7.4s-4.1-6.4-9.2-6.4Z"/></svg></span><span class="nb-account-tile-label">Messages</span></button>
+<button type="button" class="nb-account-tile " id="profile-favorites" ><span class="nb-account-tile-icon"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 4.3-8.8 10.2-8.8 10.2S3.2 12.9 3.2 8.6a4.9 4.9 0 0 1 8.8-3 4.9 4.9 0 0 1 8.8 3Z"/></svg></span><span class="nb-account-tile-label">Favourites</span></button>
+<button type="button" class="nb-account-tile " id="seller-promo-button" ><span class="nb-account-tile-icon"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h5l11 5V4L8 9H3Zm5 6 2 6h3l-2.6-5M22 9v6"/></svg></span><span class="nb-account-tile-label">Promote product</span></button>
+<button type="button" class="nb-account-tile " id="nb-account-verification" ><span class="nb-account-tile-icon"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-4.3 8.2-8 9-3.7-.8-8-4-8-9V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg></span><span class="nb-account-tile-label">Seller verification</span></button>
+<button type="button" class="nb-account-tile " id="profile-settings" ><span class="nb-account-tile-icon"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m9 3-.7 2.3-2.2 1.3-2.3-.5-1.5 2.6L4 10.5v3l-1.7 1.8 1.5 2.6 2.3-.5 2.2 1.3L9 21h3l.7-2.3 2.2-1.3 2.3.5 1.5-2.6-1.7-1.8v-3l1.7-1.8-1.5-2.6-2.3.5-2.2-1.3L12 3Z" transform="translate(1.5 0)"/></svg></span><span class="nb-account-tile-label">Settings</span><span id="profile-theme-pill">White Theme</span></button>
+<button type="button" class="nb-account-tile nb-account-logout" id="profile-logout" ><span class="nb-account-tile-icon"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4m-5-4h11"/></svg></span><span class="nb-account-tile-label">Log out</span></button>
+<button type="button" class="nb-account-tile " id="admin-panel-button" style="display:none"><span class="nb-account-tile-icon"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-4.3 8.2-8 9-3.7-.8-8-4-8-9V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></svg></span><span class="nb-account-tile-label">Seller Verification Admin</span></button>
+<button type="button" class="nb-account-tile " id="admin-ads-button" style="display:none"><span class="nb-account-tile-icon"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h5l11 5V4L8 9H3Zm5 6 2 6h3l-2.6-5M22 9v6"/></svg></span><span class="nb-account-tile-label">Advertisement Manager</span></button>
         </div>
-
-        <h3>⚡ Quick Access</h3>
-        <div class="profile-quick-grid">
-          <button type="button" class="profile-quick-btn" id="profile-quick-ads"><span class="quick-icon">📦</span><span>My Ads</span></button>
-          <button type="button" class="profile-quick-btn" id="profile-quick-favorites"><span class="quick-icon">♥</span><span>Favorites</span></button>
-          <button type="button" class="profile-quick-btn" id="profile-quick-messages"><span class="quick-icon"><svg class="nbp-icon nb-chat-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M13.3 8.1c5.1 0 9 3 9 7.1 0 1.8-.8 3.4-2.1 4.6l.6 3-3.9-2.1a10 10 0 0 1-3.6.6c-5.1 0-9.1-3-9.1-7.1s4-6.1 9.1-6.1Z"/><path fill="currentColor" stroke="var(--nb-chat-cut,#fff)" stroke-width="1.55" d="M10.2 1.5C5.1 1.5 1 4.7 1 8.9c0 1.9.9 3.7 2.4 5L2.6 17l4.2-2.3c1.1.4 2.2.6 3.4.6 5.1 0 9.2-3.2 9.2-7.4s-4.1-6.4-9.2-6.4Z"/></svg></span><span>Messages</span></button>
-          <button type="button" class="profile-quick-btn" id="profile-quick-post"><span class="quick-icon">＋</span><span>Post Ad</span></button>
-        </div>
-
-        <h3>👤 Account &amp; Preferences</h3>
-        <div class="profile-menu-list">
-          <button class="btn profile-menu-btn" id="profile-edit">✏️ Edit Profile</button>
-          <button class="btn profile-menu-btn" id="profile-settings" style="justify-content:space-between;">
-            <span>⚙️ Settings</span>
-            <span id="profile-theme-pill" style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:9999px;background:var(--os-blue-soft);color:var(--os-blue);">☀️ White Theme</span>
-          </button>
-          <button class="btn profile-menu-btn" id="seller-promo-button">📣 Promote My Product</button>
-          <button class="btn profile-menu-btn" id="profile-my-listings">📦 My Published Ads</button>
-          <button class="btn profile-menu-btn" id="profile-favorites">♥ Favorite Ads</button>
-          <button class="btn profile-menu-btn" id="profile-messages"><svg class="nbp-icon nb-chat-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M13.3 8.1c5.1 0 9 3 9 7.1 0 1.8-.8 3.4-2.1 4.6l.6 3-3.9-2.1a10 10 0 0 1-3.6.6c-5.1 0-9.1-3-9.1-7.1s4-6.1 9.1-6.1Z"/><path fill="currentColor" stroke="var(--nb-chat-cut,#fff)" stroke-width="1.55" d="M10.2 1.5C5.1 1.5 1 4.7 1 8.9c0 1.9.9 3.7 2.4 5L2.6 17l4.2-2.3c1.1.4 2.2.6 3.4.6 5.1 0 9.2-3.2 9.2-7.4s-4.1-6.4-9.2-6.4Z"/></svg> Messages</button>
-          <button class="btn profile-menu-btn" id="admin-panel-button" style="display:none;border-color:var(--os-blue);color:var(--os-blue);background:var(--os-blue-soft);">🛡️ Seller Verification Admin</button>
-          <button class="btn profile-menu-btn" id="admin-ads-button" style="display:none;border-color:var(--os-blue);color:var(--os-blue);background:var(--os-blue-soft);">📣 Advertisement Manager</button>
-        </div>
-
-        <button class="btn light" id="profile-logout" style="width:100%;margin-top:20px;color:#dc2626;padding:13px;">Logout</button>
+        <div hidden aria-hidden="true"><button type="button" id="profile-quick-ads"></button><button type="button" id="profile-quick-favorites"></button><button type="button" id="profile-quick-messages"></button><button type="button" id="profile-quick-post"></button></div>
       </div>
     </div>
   </div>
@@ -6597,6 +6673,20 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
     $("profile-quick-post").onclick = () => $("profile-post").click();
 
     $("profile-close").onclick = () => hideModal("profile-modal");
+    $("nb-account-settings-shortcut").onclick=()=>$("profile-settings").click();
+    $("nb-account-verification").onclick=async()=>{
+      if(!db||!currentUser)return;
+      const uid=currentUser.id,button=$("nb-account-verification");
+      if(button.disabled)return;
+      button.disabled=true;
+      try{
+        const {data,error}=await db.from("profiles").select("is_verified").eq("id",uid).maybeSingle();
+        if(currentUser?.id!==uid)return;
+        if(error||!data)throw error||Error("Profile unavailable.");
+        await nbAlert(data.is_verified?"Your seller account is verified.":"Your seller account has not been verified yet.",data.is_verified?"success":"info","Seller verification");
+      }catch(_){if(currentUser?.id===uid)await nbAlert("Verification status could not be loaded. Please try again.","error","Seller verification");}
+      finally{button.disabled=false;}
+    };
 
     $("profile-post").onclick = () => {
       openSell();
@@ -6740,6 +6830,27 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
       iso,code,name,area:area.split(" ").filter(Boolean),aliases,flag:[...iso].map(c=>String.fromCodePoint(127397+c.charCodeAt(0))).join("")
     })).sort((a,b)=>a.name.localeCompare(b.name,"en"));
     let nbWaCountry=NB_WA_COUNTRIES.find(c=>c.iso==="NP"),nbWaCountryAvailable=false;
+    let nbCallCountry=NB_WA_COUNTRIES.find(c=>c.iso==="NP"),nbCountryTarget="wa",nbWaMirroring=false,nbWaSeparateDraft=null;
+    function nbCountryDraw(target,country){
+      const prefix=target==="call"?"nb-call":"nb-wa";
+      $(prefix+"-selected-flag").textContent=country.flag;
+      $(prefix+"-selected-label").textContent=country.name+" (+"+country.code+")";
+      $(prefix+"-prefix").textContent="+"+country.code;
+    }
+    function nbCallSelected(country){
+      nbCallCountry=country||NB_WA_COUNTRIES.find(c=>c.iso==="NP");nbCountryDraw("call",nbCallCountry);
+    }
+    function nbCallLoadNumber(value,preferred){
+      const raw=String(value||"").trim(),number=nbpPhone(raw);
+      if(number&&nbWaValidInternational(number)){
+        const country=nbWaDetectCountry(number,preferred);nbCallSelected(country);
+        $("edit-phone").value=number.slice(country.code.length);
+      }else{nbCallSelected(nbWaDetectCountry("",preferred));$("edit-phone").value=raw;}
+    }
+    function nbCallNumber(){
+      const raw=$("edit-phone").value.trim();if(!raw)return "";
+      const d=nbWaBuildNumber(raw,nbCallCountry);return d?"+"+d:"";
+    }
     function nbCanonicalInternational(value){
       const raw=String(value||"").trim();if(!raw||!/^\+?[\d\s().-]+$/.test(raw))return "";
       let digits=raw.replace(/\D/g,"");if(raw.startsWith("00"))digits=digits.slice(2);
@@ -6766,9 +6877,7 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
     }
     function nbWaSelected(country){
       nbWaCountry=country||NB_WA_COUNTRIES.find(c=>c.iso==="NP");
-      $("nb-wa-selected-flag").textContent=nbWaCountry.flag;
-      $("nb-wa-selected-label").textContent=nbWaCountry.name+" (+"+nbWaCountry.code+")";
-      $("nb-wa-prefix").textContent="+"+nbWaCountry.code;
+      nbCountryDraw("wa",nbWaCountry);
     }
     function nbWaLoadNumber(value,preferred){
       const d=nbCanonicalInternational(value),country=nbWaDetectCountry(d,preferred);nbWaSelected(country);
@@ -6804,8 +6913,12 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
         if(!countries.length)return;
         const heading=nbpEl("h3","nb-wa-group-title",title);list.append(heading);
         countries.forEach(c=>{
-          const selected=c.iso===nbWaCountry.iso,button=nbpBtn("","nb-wa-country-row",()=>{
-            nbWaSelected(c);hideModal("nb-wa-country-modal");$("edit-whatsapp-number").focus({preventScroll:true});
+          const selected=c.iso===(nbCountryTarget==="call"?nbCallCountry:nbWaCountry).iso,button=nbpBtn("","nb-wa-country-row",()=>{
+            const target=nbCountryTarget;
+            if(target==="call"){nbCallSelected(c);nbEditWhatsAppUI();}else nbWaSelected(c);
+            hideModal("nb-wa-country-modal");
+            // Return to the relevant field without covering the page with a keyboard.
+            $(target==="call"?"nb-call-country-select":"nb-wa-country-select").focus({preventScroll:true});
           },null,c.name+" +"+c.code);
           const flag=nbpEl("span","nb-wa-flag",c.flag),name=nbpEl("span","nb-wa-name",c.name),code=nbpEl("span","nb-wa-code","+"+c.code),icon=nbpEl("span","nb-wa-country-icon");icon.innerHTML=nbpIcon(selected?"check":"next");
           button.classList.toggle("selected",selected);button.setAttribute("aria-pressed",String(selected));button.append(flag,name,code,icon);list.append(button);
@@ -6814,11 +6927,24 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
       if(query){group(results.length+" matching "+(results.length===1?"country":"countries"),results);if(!results.length)list.append(nbpEl("p","nb-wa-no-results","No countries match your search."));}
       else{group("Popular countries",NB_WA_POPULAR.map(iso=>results.find(c=>c.iso===iso)).filter(Boolean));group("All countries and territories",results.filter(c=>!NB_WA_POPULAR.includes(c.iso)));}
     }
-    $("nb-wa-country-select").onclick=()=>{if(!nbWhatsAppSettingsAvailable)return;$("nb-wa-country-search").value="";nbWaRenderCountries();showModal("nb-wa-country-modal");$("nb-wa-country-results").scrollTop=0;};
+    function nbOpenCountryPicker(target){
+      if(target==="wa"&&(!nbWhatsAppSettingsAvailable||$("edit-whatsapp-same").checked||!$("edit-whatsapp-enabled").checked))return;
+      nbCountryTarget=target;
+      $("nb-wa-country-modal").setAttribute("aria-label",target==="call"?"Select phone country":"Select WhatsApp country");
+      $("nb-wa-country-search").value="";nbWaRenderCountries();showModal("nb-wa-country-modal");$("nb-wa-country-results").scrollTop=0;
+    }
+    $("nb-call-country-select").onclick=()=>nbOpenCountryPicker("call");
+    $("nb-wa-country-select").onclick=()=>nbOpenCountryPicker("wa");
     $("nb-wa-country-close").onclick=()=>hideModal("nb-wa-country-modal");
     $("nb-wa-country-search").addEventListener("input",()=>{nbWaRenderCountries();$("nb-wa-country-results").scrollTop=0;});
     $("edit-whatsapp-number").addEventListener("change",()=>{
-      const v=$("edit-whatsapp-number").value.trim();if(v.startsWith("+")||v.startsWith("00")){const d=nbCanonicalInternational(v);if(d)nbWaLoadNumber(d,nbWaCountry.iso);}
+      if(nbWaMirroring)return;
+      const v=$("edit-whatsapp-number").value.trim();if(v.startsWith("+")||v.startsWith("00")){const d=nbWaValidInternational(v);if(d)nbWaLoadNumber(d,nbWaCountry.iso);}
+    });
+    $("edit-phone").addEventListener("input",()=>{if($("edit-whatsapp-same").checked)nbEditWhatsAppUI();});
+    $("edit-phone").addEventListener("change",()=>{
+      const raw=$("edit-phone").value.trim();if(raw.startsWith("+")||raw.startsWith("00")){const d=nbWaValidInternational(raw);if(d){nbCallSelected(nbWaDetectCountry(d,nbCallCountry.iso));$("edit-phone").value=d.slice(nbCallCountry.code.length);}}
+      nbEditWhatsAppUI();
     });
 
     /* Account cover images: edit the crop locally, then store the rendered JPEG
@@ -6970,11 +7096,47 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
     function nbEditWhatsAppUI(){
       const enabled=nbWhatsAppSettingsAvailable&&$("edit-whatsapp-enabled").checked,same=$("edit-whatsapp-same").checked;
       $("edit-whatsapp-enabled").disabled=!nbWhatsAppSettingsAvailable;
-      $("edit-whatsapp-options").hidden=!enabled;$("edit-whatsapp-alt").hidden=!enabled||same;
+      $("edit-whatsapp-same").disabled=!nbWhatsAppSettingsAvailable||!enabled;
+      // Always show both fields. A linked WhatsApp contact mirrors the call number;
+      // turning linking off restores the user's independently-entered alternate number.
+      $("edit-whatsapp-options").hidden=false;$("edit-whatsapp-alt").hidden=false;
+      if(same){
+        if(!nbWaMirroring){nbWaSeparateDraft={country:nbWaCountry,value:$("edit-whatsapp-number").value};nbWaMirroring=true;}
+        nbCountryDraw("wa",nbCallCountry);$("edit-whatsapp-number").value=$("edit-phone").value;
+      }else if(nbWaMirroring){
+        nbWaMirroring=false;const draft=nbWaSeparateDraft;nbWaSeparateDraft=null;
+        nbWaSelected(draft?.country||nbCallCountry);$("edit-whatsapp-number").value=draft?.value||"";
+      }
       $("edit-whatsapp-number").disabled=!enabled||same;
       $("nb-wa-country-select").disabled=!enabled||same;
-      $("edit-whatsapp-status").textContent=nbWhatsAppSettingsAvailable?"":"WhatsApp settings are not available yet. You can still save your other profile details.";
+      $("nb-wa-link-hint").textContent=!nbWhatsAppSettingsAvailable?"WhatsApp setup is required before this number can be saved.":!enabled?"Enable WhatsApp messages to edit and use this number.":same?"WhatsApp uses your direct-call number. Uncheck the box to choose a separate country or number.":"Choose the country code for your active WhatsApp number.";
+      $("edit-whatsapp-status").textContent=nbWhatsAppSettingsAvailable?"":"WhatsApp database fields are unavailable or not readable. Ask the site administrator to complete the WhatsApp setup. Your direct-call number can still be saved.";
     }
+    function nbEditAccordionSet(which=null,instant=false){
+      for(const name of ["personal","contact"]){
+        const card=$("nb-edit-"+name),trigger=$("nb-edit-"+name+"-toggle"),fields=$("nb-edit-"+name+"-fields"),open=name===which;
+        if(instant)card.classList.add("no-transition");
+        card.classList.toggle("is-open",open);
+        trigger.setAttribute("aria-expanded",String(open));
+        fields.setAttribute("aria-hidden",String(!open));
+        fields.inert=!open;
+        if(instant){
+          // Flush styles before a native invalid field is focused.
+          void fields.offsetHeight;
+          card.classList.remove("no-transition");
+        }
+      }
+    }
+    for(const name of ["personal","contact"]){
+      $("nb-edit-"+name+"-toggle").onclick=()=>{
+        nbEditAccordionSet($("nb-edit-"+name).classList.contains("is-open")?null:name);
+      };
+    }
+    $("edit-profile-form").addEventListener("invalid",e=>{
+      const id=e.target?.id;
+      if(["edit-full-name","edit-username","edit-location"].includes(id))nbEditAccordionSet("personal",true);
+      else if(["edit-phone","edit-whatsapp-number"].includes(id))nbEditAccordionSet("contact",true);
+    },true);
     $("edit-profile-photo").onclick=()=>$("profile-photo-input").click();
     $("edit-whatsapp-enabled").onchange=nbEditWhatsAppUI;
     $("edit-whatsapp-same").onchange=nbEditWhatsAppUI;
@@ -6991,14 +7153,18 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
         const profile=base.data||{};
         $("edit-full-name").value=profile.full_name||currentUser.user_metadata?.full_name||"";
         $("edit-username").value=profile.username||"";
-        $("edit-phone").value=profile.phone||currentUser.user_metadata?.phone||"";
+        const storedPhone=profile.phone??currentUser.user_metadata?.phone??"";
+        const savedPreference=nbpPhone(storedPhone)===nbpPhone(currentUser.user_metadata?.phone)?currentUser.user_metadata?.phone_country:null;
+        nbCallLoadNumber(storedPhone,savedPreference);
         $("edit-location").value=profile.location||"";
         nbWhatsAppSettingsAvailable=wa.available;
         $("edit-whatsapp-enabled").checked=wa.profile?.whatsapp_enabled===true;
         $("edit-whatsapp-same").checked=!wa.profile?.whatsapp_number;
+        nbWaMirroring=false;nbWaSeparateDraft=null;
         nbWaCountryAvailable=country.available;nbWaLoadNumber(wa.profile?.whatsapp_number,country.country||null);
         $("edit-profile-message").textContent="";
         nbEditAvatar($("edit-full-name").value,profile.avatar_url);nbEditWhatsAppUI();
+        nbEditAccordionSet(null,true);
         showModal("edit-profile-modal");
       }catch(e){await nbAlert("Could not load profile: "+(e.message||"Try again."),"error");}
       finally{button.disabled=false;}
@@ -7007,13 +7173,14 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
     $("edit-profile-form").addEventListener("submit",async e=>{
       e.preventDefault();if(!currentUser||!db)return;
       const button=$("edit-profile-save");if(button.disabled)return;
-      const fullName=$("edit-full-name").value.trim(),username=$("edit-username").value.trim(),phone=$("edit-phone").value.trim(),location=$("edit-location").value.trim(),uid=currentUser.id;
+      const fullName=$("edit-full-name").value.trim(),username=$("edit-username").value.trim(),rawPhone=$("edit-phone").value.trim(),phone=nbCallNumber(),location=$("edit-location").value.trim(),uid=currentUser.id;
       const message=$("edit-profile-message");
-      if(!fullName||!username){message.textContent="Please enter your name and username.";return;}
+      if(!fullName||!username){nbEditAccordionSet("personal",true);message.textContent="Please enter your name and username.";return;}
+      if(rawPhone&&!phone){nbEditAccordionSet("contact",true);message.textContent="Enter a valid direct-call number and select its country code.";return;}
       const changes={full_name:fullName,username,phone,location};
       if(nbWhatsAppSettingsAvailable){
         const enabled=$("edit-whatsapp-enabled").checked,same=$("edit-whatsapp-same").checked,number=same?nbpPhone(phone):nbWaBuildNumber($("edit-whatsapp-number").value);
-        if(enabled&&!number){message.textContent="Enter a valid WhatsApp phone number with its country code (Nepal mobile numbers can be entered without +977).";return;}
+        if(enabled&&!number){nbEditAccordionSet("contact",true);message.textContent="Enter a valid WhatsApp phone number with its country code (Nepal mobile numbers can be entered without +977).";return;}
         changes.whatsapp_enabled=enabled;changes.whatsapp_number=enabled&&!same?number:null;
         if(nbWaCountryAvailable)changes.whatsapp_country=enabled&&!same?nbWaDetectCountry(number,nbWaCountry.iso).iso:null;
       }
@@ -7022,7 +7189,7 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
         const {error}=await db.from("profiles").upsert({id:uid,...changes},{onConflict:"id"});if(error)throw error;
         if(currentUser?.id!==uid)return;
         // The public profile is authoritative; metadata is just a convenience.
-        try{await db.auth.updateUser({data:{full_name:fullName,phone}});}catch(_){}
+        try{await db.auth.updateUser({data:{full_name:fullName,phone,phone_country:phone?nbWaDetectCountry(phone,nbCallCountry.iso).iso:null}});}catch(_){}
         allListings=allListings.map(l=>l.user_id===uid?{...l,seller:{...(l.seller||{id:uid}),...changes}}:l);
         if(window.__nbActiveProductItem?.user_id===uid)window.__nbActiveProductItem.seller={...(window.__nbActiveProductItem.seller||{id:uid}),...changes};
         await showSubmitResult("Profile updated successfully.","edit-profile-modal");await openProfile();
@@ -7275,7 +7442,7 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
       const raw=String(value||"").trim();if(!raw||!/^[+\d\s().-]+$/.test(raw))return "";
       let digits=raw.replace(/\D/g,"");if(digits.startsWith("00"))digits=digits.slice(2);
       if(!raw.startsWith("+")&&!raw.startsWith("00")){if(/^9\d{9}$/.test(digits))digits="977"+digits;else if(/^0[1-9]\d{6,8}$/.test(digits))digits="977"+digits.slice(1);}
-      return /^[1-9]\d{7,14}$/.test(digits)?digits:"";
+      return /^[1-9]\d{6,14}$/.test(digits)?digits:"";
     }
     function nbpMask(value){const d=nbpPhone(value);return d?d.slice(0,5)+"XXX":"";}
     function nbpWhatsapp(profile){return profile?.whatsapp_enabled===true?(profile.whatsapp_number?nbCanonicalInternational(profile.whatsapp_number):nbpPhone(profile.phone)):"";}
@@ -7497,7 +7664,7 @@ html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e5
       if(nb5ConditionApplies(item)&&item.condition){const c=nbpEl("div","nbp-condition");c.innerHTML=nbpIcon("box");c.append(document.createTextNode(item.condition));summary.append(c);}
       let phone=nbpPhone(item.seller?.phone||item.phone||""),contactProfile={...(item.seller||{})},callButtons=[],chatButtons=[],favButtons=[];
       const isOwn=()=>String(currentUser?.id)===String(item.user_id);
-      const callText=()=>isOwn()?"Edit listing":phone?nbpMask(phone):"Call Seller";
+      const callText=()=>isOwn()?"Edit listing":phone?nbpMask("+"+phone):"Call Seller";
       function refreshCall(){callButtons.forEach(b=>{b.innerHTML=nbpIcon("phone");b.append(document.createTextNode(callText()));});}
       function refreshChat(){chatButtons.forEach(b=>{b.innerHTML=nbpIcon(!isOwn()&&nbpWhatsapp(contactProfile)?"chat-combo":"chat");b.append(document.createTextNode("Chat"));});}
       const call=async()=>{
