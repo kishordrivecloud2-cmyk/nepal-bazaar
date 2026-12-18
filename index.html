@@ -4558,6 +4558,62 @@ html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
 .nb-edit-footer .btn{width:100%;min-height:48px;border-radius:11px;background:#1766d9;color:white;font-weight:750}
 @media(prefers-reduced-motion:reduce){.nbp-page .nbp-call::after,.nb-gv-actions .nbp-call::after,.nb-contact-panel{animation:none}.nb-wa-switch-track,.nb-wa-switch-track:after{transition:none}}
 
+/* V5: international WhatsApp country selector, account cover, and crop editor. */
+.nb-wa-country-select,.nb-wa-number-wrap{width:100%;min-height:48px;border:1px solid var(--border,#d4dde8);border-radius:11px;background:var(--surface-alt,#f6f8fb);color:var(--ink,#172333);display:flex;align-items:center;gap:9px;padding:10px 12px;font:inherit}
+.nb-wa-country-select{cursor:pointer;text-align:left}
+.nb-wa-country-select #nb-wa-selected-label{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px;font-weight:600}
+.nb-wa-country-select #nb-wa-selected-flag{font-size:23px;flex:none}
+.nb-wa-country-select .nbp-icon{width:18px;height:18px;color:var(--muted)}
+.nb-wa-number-wrap{padding:0 12px;gap:10px}
+#nb-wa-prefix{font-size:15px;font-weight:750;white-space:nowrap;border-right:1px solid var(--border,#d4dde8);padding-right:10px}
+.nb-edit-card .nb-wa-number-wrap input{border:0!important;box-shadow:none!important;background:transparent;flex:1;width:0;min-width:0;padding:11px 0!important}
+#nb-wa-country-modal,#nb-cover-editor-modal{padding:0;background:var(--bg,#f5f7fa)}
+#nb-wa-country-modal .nb-wa-country-dialog,#nb-cover-editor-modal .nb-cover-editor{margin:0 auto;width:100%;max-width:620px;height:100dvh;max-height:none;display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:0;padding:0;background:var(--bg,#f5f7fa)}
+.nb-wa-country-head{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 15px 12px;background:var(--surface,#fff);border-bottom:1px solid var(--border,#e5e9ef);flex:none}
+.nb-wa-country-head h2{font-size:21px;margin:0;color:var(--ink)}
+.nb-wa-search-wrap{display:flex;align-items:center;gap:10px;margin:14px 13px 4px;padding:0 12px;background:var(--surface,#fff);border:1px solid var(--border,#d4dde8);border-radius:12px;flex:none}
+.nb-wa-search-wrap .nbp-icon{color:var(--muted);width:21px;height:21px}
+#nb-wa-country-search{border:0;background:transparent;box-shadow:none;min-height:48px;padding:10px 0;flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink)}
+#nb-wa-country-results{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 13px calc(15px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.nb-wa-group-title{font-size:13px;color:var(--muted,#64748b);margin:15px 3px 1px;font-weight:750;flex:none}
+.nb-wa-country-row{display:grid;grid-template-columns:31px minmax(0,1fr) auto 20px;gap:9px;align-items:center;min-height:57px;padding:10px 12px;border:1px solid var(--border,#e0e6ed);background:var(--surface,#fff);color:var(--ink,#172333);box-shadow:0 2px 6px #17233a08;border-radius:12px;text-align:left;font:inherit;cursor:pointer;flex:none}
+.nb-wa-country-row.selected{border-color:#1766d9;background:#ebf3ff}
+html[data-theme=dark] .nb-wa-country-row.selected{background:#1d3654}
+.nb-wa-flag{font-size:24px;line-height:1}
+.nb-wa-name{font-size:15px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.nb-wa-code{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nb-wa-country-icon{color:var(--muted);display:flex;justify-content:center}
+.nb-wa-country-row.selected .nb-wa-country-icon{color:#1766d9}
+.nb-wa-country-icon .nbp-icon{width:18px;height:18px}
+.nb-wa-no-results{padding:20px 8px;color:var(--muted)}
+#profile-modal .profile-hero-header{padding-inline:18px;padding-bottom:20px}
+.nb-profile-cover{position:relative;aspect-ratio:2.5/1;min-height:112px;border-radius:15px;margin:16px 0 0;background:linear-gradient(125deg,#dceaff,#edf3fa);overflow:hidden;color:#607899;isolation:isolate}
+html[data-theme=dark] .nb-profile-cover{background:linear-gradient(125deg,#283e56,#3a5066);color:#c3d3e9}
+.nb-profile-cover>img{display:block;width:100%;height:100%;object-fit:cover}
+.nb-profile-cover-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-bottom:8px;font-size:12px;font-weight:650}
+.nb-profile-cover-placeholder .nbp-icon{width:24px;height:24px}
+.nb-cover-tools{position:absolute;right:9px;bottom:9px;display:flex;align-items:center;gap:6px}
+.nb-cover-tools button{display:flex;align-items:center;gap:6px;min-height:40px;border:1px solid #ffffffb0;border-radius:9px;box-shadow:0 2px 8px #17233a18;background:#fff;color:#253951;font:inherit;font-weight:700;font-size:12px;padding:8px 10px;cursor:pointer}
+.nb-cover-tools .nbp-icon{width:17px;height:17px}
+.nb-cover-tools button:disabled{opacity:.6;cursor:default}
+.nb-cover-tools button.nb-cover-remove{width:40px;justify-content:center;color:#c42f41;padding:0}
+.nb-profile-cover [hidden],.nb-cover-status[hidden]{display:none!important}
+.nb-cover-status{font-size:12px;line-height:1.35;margin:6px 0 0;color:#fff}
+.nb-profile-identity{display:flex;align-items:flex-start;gap:13px;margin-top:9px;min-height:75px}
+.nb-profile-avatar-wrap{text-align:center;flex:none;position:relative;margin-top:-31px;z-index:1}
+.nb-profile-identity #profile-avatar,.nb-profile-identity #profile-avatar-placeholder{width:78px!important;height:78px!important;border:3px solid white;border-radius:50%;box-shadow:0 3px 9px #0002}
+.nb-profile-identity #profile-name{overflow-wrap:anywhere}
+.nb-profile-identity #profile-email{overflow-wrap:anywhere;margin-bottom:4px}
+#nb-cover-editor-modal .nb-cover-editor{max-width:720px}
+.nb-cover-editor-main{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:15px}
+.nb-cover-crop{width:100%;aspect-ratio:2.5/1;overflow:hidden;border-radius:13px;background:#e6edf5;touch-action:none;cursor:grab;border:1px solid var(--border,#e5e9ef)}
+.nb-cover-crop:active{cursor:grabbing}
+#nb-cover-canvas{display:block;width:100%;height:100%}
+.nb-cover-instruction{color:var(--muted);font-size:13px;line-height:1.5;margin:12px 0 20px}
+.nb-cover-editor-main label{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px;color:var(--ink);margin:16px 0 10px}
+.nb-cover-editor-main input[type=range]{display:block;width:100%;accent-color:#1766d9;height:25px}
+.nb-cover-reset{margin:17px 0;background:var(--surface,#fff);color:#1766d9;border:1px solid var(--border,#e2e9f2);border-radius:9px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}
+
 </style>
 </head>
 
@@ -5168,6 +5224,7 @@ html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
             <div class="nb-edit-avatar"><img id="edit-profile-avatar" alt="Your profile picture" hidden><span id="edit-profile-initial"></span></div>
             <strong id="edit-profile-display">Your profile</strong>
             <button type="button" id="edit-profile-photo" class="nb-edit-photo">Change photo</button>
+            <input type="file" id="profile-photo-input" accept="image/*" hidden>
           </section>
           <section class="nb-edit-card">
             <h3>Personal information</h3>
@@ -5182,7 +5239,10 @@ html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
               <label class="nb-wa-switch"><span class="nb-wa-info"><strong>Allow WhatsApp messages</strong><small>Buyers can contact you on WhatsApp.</small></span><input id="edit-whatsapp-enabled" type="checkbox" role="switch" disabled><span class="nb-wa-switch-track" aria-hidden="true"></span></label>
               <div id="edit-whatsapp-options" hidden>
                 <label class="nb-wa-same"><input id="edit-whatsapp-same" type="checkbox" checked> Use my phone number</label>
-                <div class="field" id="edit-whatsapp-alt" hidden><label for="edit-whatsapp-number">WhatsApp number</label><input id="edit-whatsapp-number" type="tel" inputmode="tel" placeholder="+977 98XXXXXXXX"><span class="field-hint">Include the country code for international numbers.</span></div>
+                <div id="edit-whatsapp-alt" hidden>
+                  <div class="field"><label for="nb-wa-country-select">Country / region</label><button type="button" class="nb-wa-country-select" id="nb-wa-country-select"><span id="nb-wa-selected-flag">🇳🇵</span><span id="nb-wa-selected-label">Nepal (+977)</span><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+                  <div class="field"><label for="edit-whatsapp-number">WhatsApp number</label><div class="nb-wa-number-wrap"><span id="nb-wa-prefix">+977</span><input id="edit-whatsapp-number" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Enter phone number"></div><span class="field-hint">Use the number registered with WhatsApp. You can also paste a full international number beginning with + or 00.</span></div>
+                </div>
                 <p class="nb-wa-consent">Only enable this if this is your active WhatsApp number. Buyers who choose WhatsApp will be able to see the number and open a chat.</p>
               </div>
               <p class="field-hint" id="edit-whatsapp-status" aria-live="polite"></p>
@@ -5195,6 +5255,30 @@ html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
     </div>
   </div>
 
+    <div class="modal" id="nb-wa-country-modal" role="dialog" aria-modal="true" aria-label="Select country">
+      <section class="dialog nb-wa-country-dialog">
+        <header class="nb-wa-country-head"><button type="button" class="nb-edit-back" id="nb-wa-country-close" aria-label="Back to Edit Profile"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><h2>Select country</h2></header>
+        <div class="nb-wa-search-wrap"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="nb-wa-country-search" type="search" autocomplete="off" placeholder="Search country or code" aria-label="Search country or dialling code"></div>
+        <div id="nb-wa-country-results" aria-live="polite"></div>
+      </section>
+    </div>
+
+  <div class="modal" id="nb-cover-editor-modal" role="dialog" aria-modal="true" aria-label="Adjust cover image">
+    <section class="dialog nb-cover-editor">
+      <header class="nb-edit-head"><button class="nb-edit-back" type="button" id="nb-cover-editor-close" aria-label="Cancel cover photo"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><h2>Adjust cover photo</h2></header>
+      <div class="nb-cover-editor-main">
+        <div id="nb-cover-crop" class="nb-cover-crop" role="img" aria-label="Cover photo cropping preview"><canvas id="nb-cover-canvas" width="1200" height="480"></canvas></div>
+        <p class="nb-cover-instruction">Drag the photo to reposition it, or use the sliders to adjust the visible area.</p>
+        <label for="nb-cover-zoom">Zoom <span id="nb-cover-zoom-value">100%</span></label><input type="range" id="nb-cover-zoom" min="1" max="3" step="0.01" value="1">
+        <label for="nb-cover-horizontal">Horizontal position</label><input type="range" id="nb-cover-horizontal" min="0" max="100" step="1" value="50">
+        <label for="nb-cover-vertical">Vertical position</label><input type="range" id="nb-cover-vertical" min="0" max="100" step="1" value="50">
+        <button type="button" class="nb-cover-reset" id="nb-cover-reset">Reset crop</button>
+        <p id="nb-cover-editor-message" class="message" role="status"></p>
+      </div>
+      <footer class="nb-edit-footer"><button type="button" class="btn btn-blue" id="nb-cover-save">Save cover photo</button></footer>
+    </section>
+  </div>
+
   <!-- MY PROFILE PAGE -->
   <div class="modal" id="profile-modal">
     <div class="dialog">
@@ -5204,12 +5288,18 @@ html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
           <button class="btn light" id="profile-close" style="background:rgba(255,255,255,0.2);color:white;border:none;">✕</button>
         </div>
 
-        <div style="display:flex;align-items:center;gap:14px;margin-top:20px;">
-          <div style="text-align:center;flex-shrink:0;">
+     <div class="nb-profile-cover" id="nb-profile-cover">
+       <img id="nb-profile-cover-image" alt="Your cover photograph" hidden>
+       <div class="nb-profile-cover-placeholder" id="nb-profile-cover-placeholder"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg><span>Your cover photo</span></div>
+       <div class="nb-cover-tools"><button type="button" id="nb-cover-remove" class="nb-cover-remove" hidden aria-label="Remove cover photo"><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6m4-6v6"/></svg></button><button type="button" id="nb-cover-change" class="nb-cover-change" disabled><svg class="nbp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11H2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span id="nb-cover-change-label">Add cover</span></button></div>
+       <input type="file" id="nb-cover-file" accept="image/*" hidden>
+     </div>
+     <p id="nb-cover-status" aria-live="polite" class="nb-cover-status" hidden></p>
+
+        <div class="nb-profile-identity">
+          <div class="nb-profile-avatar-wrap">
             <img id="profile-avatar" src="" alt="Profile Picture" style="width:72px;height:72px;border-radius:50%;background:white;border:3px solid white;object-fit:cover;display:none;">
             <div id="profile-avatar-placeholder" style="width:72px;height:72px;border-radius:50%;background:white;color:var(--os-blue);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;">👤</div>
-            <label for="profile-photo-input" style="display:block;margin-top:6px;font-size:11px;color:white;cursor:pointer;text-decoration:underline;">Change Photo</label>
-            <input type="file" id="profile-photo-input" accept="image/*" style="display:none;">
           </div>
 
           <div style="min-width:0;flex:1;">
@@ -5932,7 +6022,7 @@ html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
       const m=$(id);if(!m)return;
       m.classList.add("open");
       if(!nbNavApplying&&nbNavStack.findLastIndex(n=>n.kind==="modal"&&n.id===id)<=nbNavStack.findLastIndex(n=>["product","gallery","sheet"].includes(n.kind))){
-        nbNavPush({kind:"modal",id,close:()=>{m.classList.remove("open");m.style.zIndex="";if(id==="chat-modal")nbChatCleanup();if(id==="auth-modal")nbAuthResume=null;}});
+        nbNavPush({kind:"modal",id,close:()=>{m.classList.remove("open");m.style.zIndex="";if(id==="chat-modal")nbChatCleanup();if(id==="auth-modal")nbAuthResume=null;if(id==="nb-cover-editor-modal")nbCoverReset();}});
       }
       nbNavLayers();
     }
@@ -6448,6 +6538,7 @@ html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
       }
 
       showModal("profile-modal");
+      nbCoverLoadAccount(currentUser.id);
 
       const email = currentUser.email || "";
       let name = currentUser.user_metadata?.full_name || email.split("@")[0];
@@ -6642,6 +6733,233 @@ html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
       e.target.value = "";
     });
 
+    const NB_WA_REGIONS=[["US","1","United States","","USA America"],["CA","1","Canada","",""],["AG","1","Antigua and Barbuda","1268",""],["AI","1","Anguilla","1264",""],["AS","1","American Samoa","1684",""],["BB","1","Barbados","1246",""],["BM","1","Bermuda","1441",""],["BS","1","Bahamas","1242",""],["DM","1","Dominica","1767",""],["DO","1","Dominican Republic","1809 1829 1849",""],["GD","1","Grenada","1473",""],["GU","1","Guam","1671",""],["JM","1","Jamaica","1876 1658",""],["KN","1","Saint Kitts and Nevis","1869",""],["KY","1","Cayman Islands","1345",""],["LC","1","Saint Lucia","1758",""],["MP","1","Northern Mariana Islands","1670",""],["MS","1","Montserrat","1664",""],["PR","1","Puerto Rico","1787 1939",""],["SX","1","Sint Maarten (Dutch part)","1721",""],["TC","1","Turks and Caicos Islands","1649",""],["TT","1","Trinidad and Tobago","1868",""],["VC","1","Saint Vincent and the Grenadines","1784",""],["VG","1","Virgin Islands, British","1284",""],["VI","1","Virgin Islands, U.S.","1340",""],["RU","7","Russia","",""],["KZ","7","Kazakhstan","76 77",""],["EG","20","Egypt","",""],["ZA","27","South Africa","",""],["GR","30","Greece","",""],["NL","31","Netherlands","","Holland"],["BE","32","Belgium","",""],["FR","33","France","",""],["ES","34","Spain","",""],["HU","36","Hungary","",""],["IT","39","Italy","",""],["VA","39","Holy See (Vatican City State)","3906698",""],["RO","40","Romania","",""],["CH","41","Switzerland","",""],["AT","43","Austria","",""],["GB","44","United Kingdom","","UK Britain England Scotland Wales Northern Ireland"],["GG","44","Guernsey","441481",""],["IM","44","Isle of Man","441624",""],["JE","44","Jersey","441534",""],["DK","45","Denmark","",""],["SE","46","Sweden","",""],["NO","47","Norway","",""],["SJ","47","Svalbard and Jan Mayen","",""],["PL","48","Poland","",""],["DE","49","Germany","",""],["PE","51","Peru","",""],["MX","52","Mexico","",""],["CU","53","Cuba","",""],["AR","54","Argentina","",""],["BR","55","Brazil","",""],["CL","56","Chile","",""],["CO","57","Colombia","",""],["VE","58","Venezuela","",""],["MY","60","Malaysia","",""],["AU","61","Australia","",""],["CC","61","Cocos (Keeling) Islands","6189162",""],["CX","61","Christmas Island","6189164",""],["ID","62","Indonesia","",""],["PH","63","Philippines","",""],["NZ","64","New Zealand","",""],["PN","64","Pitcairn","",""],["SG","65","Singapore","",""],["TH","66","Thailand","",""],["JP","81","Japan","",""],["KR","82","South Korea","","Korea Republic of Korea"],["VN","84","Vietnam","","Viet Nam"],["CN","86","China","",""],["TR","90","Türkiye","","Turkey Türkiye"],["IN","91","India","","India भारत"],["PK","92","Pakistan","",""],["AF","93","Afghanistan","",""],["LK","94","Sri Lanka","",""],["MM","95","Myanmar","","Burma"],["IR","98","Iran","",""],["SS","211","South Sudan","",""],["MA","212","Morocco","",""],["EH","212","Western Sahara","",""],["DZ","213","Algeria","",""],["TN","216","Tunisia","",""],["LY","218","Libya","",""],["GM","220","Gambia","",""],["SN","221","Senegal","",""],["MR","222","Mauritania","",""],["ML","223","Mali","",""],["GN","224","Guinea","",""],["CI","225","Côte d'Ivoire","","Ivory Coast"],["BF","226","Burkina Faso","",""],["NE","227","Niger","",""],["TG","228","Togo","",""],["BJ","229","Benin","",""],["MU","230","Mauritius","",""],["LR","231","Liberia","",""],["SL","232","Sierra Leone","",""],["GH","233","Ghana","",""],["NG","234","Nigeria","",""],["TD","235","Chad","",""],["CF","236","Central African Republic","",""],["CM","237","Cameroon","",""],["CV","238","Cabo Verde","","Cape Verde"],["ST","239","Sao Tome and Principe","",""],["GQ","240","Equatorial Guinea","",""],["GA","241","Gabon","",""],["CG","242","Republic of the Congo","","Congo Brazzaville"],["CD","243","DR Congo","","Democratic Republic Congo DRC"],["AO","244","Angola","",""],["GW","245","Guinea-Bissau","",""],["IO","246","British Indian Ocean Territory","",""],["AC","247","Ascension Island","",""],["SC","248","Seychelles","",""],["SD","249","Sudan","",""],["RW","250","Rwanda","",""],["ET","251","Ethiopia","",""],["SO","252","Somalia","",""],["DJ","253","Djibouti","",""],["KE","254","Kenya","",""],["TZ","255","Tanzania","",""],["UG","256","Uganda","",""],["BI","257","Burundi","",""],["MZ","258","Mozambique","",""],["ZM","260","Zambia","",""],["MG","261","Madagascar","",""],["RE","262","Réunion","",""],["YT","262","Mayotte","",""],["TF","262","French Southern Territories","",""],["ZW","263","Zimbabwe","",""],["NA","264","Namibia","",""],["MW","265","Malawi","",""],["LS","266","Lesotho","",""],["BW","267","Botswana","",""],["SZ","268","Eswatini","","Swaziland"],["KM","269","Comoros","",""],["SH","290","Saint Helena, Ascension and Tristan da Cunha","2902 2905",""],["TA","290","Tristan da Cunha","2908",""],["ER","291","Eritrea","",""],["AW","297","Aruba","",""],["FO","298","Faroe Islands","",""],["GL","299","Greenland","",""],["GI","350","Gibraltar","",""],["PT","351","Portugal","",""],["LU","352","Luxembourg","",""],["IE","353","Ireland","",""],["IS","354","Iceland","",""],["AL","355","Albania","",""],["MT","356","Malta","",""],["CY","357","Cyprus","",""],["FI","358","Finland","",""],["AX","358","Åland Islands","35818",""],["BG","359","Bulgaria","",""],["LT","370","Lithuania","",""],["LV","371","Latvia","",""],["EE","372","Estonia","",""],["MD","373","Moldova","",""],["AM","374","Armenia","",""],["BY","375","Belarus","",""],["AD","376","Andorra","",""],["MC","377","Monaco","",""],["SM","378","San Marino","",""],["UA","380","Ukraine","",""],["RS","381","Serbia","",""],["ME","382","Montenegro","",""],["XK","383","Kosovo","",""],["HR","385","Croatia","",""],["SI","386","Slovenia","",""],["BA","387","Bosnia and Herzegovina","",""],["MK","389","North Macedonia","","Macedonia"],["CZ","420","Czechia","","Czech Republic"],["SK","421","Slovakia","",""],["LI","423","Liechtenstein","",""],["FK","500","Falkland Islands (Malvinas)","",""],["GS","500","South Georgia and the South Sandwich Islands","",""],["BZ","501","Belize","",""],["GT","502","Guatemala","",""],["SV","503","El Salvador","",""],["HN","504","Honduras","",""],["NI","505","Nicaragua","",""],["CR","506","Costa Rica","",""],["PA","507","Panama","",""],["PM","508","Saint Pierre and Miquelon","",""],["HT","509","Haiti","",""],["GP","590","Guadeloupe","",""],["BL","590","Saint Barthélemy","",""],["MF","590","Saint Martin (French part)","",""],["BO","591","Bolivia","",""],["GY","592","Guyana","",""],["EC","593","Ecuador","",""],["GF","594","French Guiana","",""],["PY","595","Paraguay","",""],["MQ","596","Martinique","",""],["SR","597","Suriname","",""],["UY","598","Uruguay","",""],["CW","599","Curaçao","5999",""],["BQ","599","Bonaire, Sint Eustatius and Saba","5993 5994 5997",""],["TL","670","Timor-Leste","",""],["NF","672","Norfolk Island","6723",""],["BN","673","Brunei","",""],["NR","674","Nauru","",""],["PG","675","Papua New Guinea","",""],["TO","676","Tonga","",""],["SB","677","Solomon Islands","",""],["VU","678","Vanuatu","",""],["FJ","679","Fiji","",""],["PW","680","Palau","",""],["WF","681","Wallis and Futuna","",""],["CK","682","Cook Islands","",""],["NU","683","Niue","",""],["WS","685","Samoa","",""],["KI","686","Kiribati","",""],["NC","687","New Caledonia","",""],["TV","688","Tuvalu","",""],["PF","689","French Polynesia","",""],["TK","690","Tokelau","",""],["FM","691","Micronesia, Federated States of","",""],["MH","692","Marshall Islands","",""],["KP","850","North Korea","","Korea DPRK"],["HK","852","Hong Kong","","Hong Kong SAR"],["MO","853","Macao","","Macau"],["KH","855","Cambodia","",""],["LA","856","Laos","",""],["BD","880","Bangladesh","",""],["TW","886","Taiwan","","Taiwan ROC"],["MV","960","Maldives","",""],["LB","961","Lebanon","",""],["JO","962","Jordan","",""],["SY","963","Syria","",""],["IQ","964","Iraq","",""],["KW","965","Kuwait","",""],["SA","966","Saudi Arabia","",""],["YE","967","Yemen","",""],["OM","968","Oman","",""],["PS","970","Palestine","","Palestinian Territories"],["AE","971","United Arab Emirates","","UAE Dubai Abu Dhabi"],["IL","972","Israel","",""],["BH","973","Bahrain","",""],["QA","974","Qatar","",""],["BT","975","Bhutan","",""],["MN","976","Mongolia","",""],["NP","977","Nepal","","Nepal नेपाल"],["TJ","992","Tajikistan","",""],["TM","993","Turkmenistan","",""],["AZ","994","Azerbaijan","",""],["GE","995","Georgia","",""],["KG","996","Kyrgyzstan","",""],["UZ","998","Uzbekistan","",""]];
+    // International WhatsApp country picker (offline country and dialling-code list).
+    const NB_WA_POPULAR=["NP","IN","KW","AE","QA","SA","MY","BH","OM"];
+    const NB_WA_COUNTRIES=NB_WA_REGIONS.map(([iso,code,name,area,aliases])=>({
+      iso,code,name,area:area.split(" ").filter(Boolean),aliases,flag:[...iso].map(c=>String.fromCodePoint(127397+c.charCodeAt(0))).join("")
+    })).sort((a,b)=>a.name.localeCompare(b.name,"en"));
+    let nbWaCountry=NB_WA_COUNTRIES.find(c=>c.iso==="NP"),nbWaCountryAvailable=false;
+    function nbCanonicalInternational(value){
+      const raw=String(value||"").trim();if(!raw||!/^\+?[\d\s().-]+$/.test(raw))return "";
+      let digits=raw.replace(/\D/g,"");if(raw.startsWith("00"))digits=digits.slice(2);
+      return /^[1-9]\d{6,14}$/.test(digits)?digits:"";
+    }
+    function nbWaCountryMatches(query){
+      const normalize=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+      const q=normalize(query),digits=q.replace(/^\+/,"").replace(/[\s()-]/g,"").replace(/^00/,"");
+      if(!q)return NB_WA_COUNTRIES;
+      if(/^\d+$/.test(digits))return NB_WA_COUNTRIES.filter(c=>c.code.startsWith(digits)||c.area.some(n=>n.startsWith(digits)));
+      if(q==="+")return NB_WA_COUNTRIES;
+      return NB_WA_COUNTRIES.filter(c=>normalize(c.name+" "+c.iso+" "+c.aliases).includes(q));
+    }
+    function nbWaDetectCountry(value,preferred){
+      const d=nbCanonicalInternational(value);
+      if(!d)return NB_WA_COUNTRIES.find(c=>c.iso===preferred)||NB_WA_COUNTRIES.find(c=>c.iso==="NP");
+      const preferredCountry=NB_WA_COUNTRIES.find(c=>c.iso===preferred&&d.startsWith(c.code));
+      if(preferredCountry)return preferredCountry;
+      const areaMatches=NB_WA_COUNTRIES.flatMap(c=>c.area.filter(a=>d.startsWith(a)).map(a=>({country:c,length:a.length}))).sort((a,b)=>b.length-a.length);
+      if(areaMatches.length)return areaMatches[0].country;
+      const defaults={1:"US",7:"RU",39:"IT",44:"GB",47:"NO",61:"AU",64:"NZ",212:"MA",262:"RE",290:"SH",358:"FI",500:"FK",590:"GP",599:"CW"};
+      const matches=NB_WA_COUNTRIES.filter(c=>d.startsWith(c.code)).sort((a,b)=>b.code.length-a.code.length);
+      return matches.find(c=>c.code===matches[0].code&&defaults[c.code]===c.iso)||matches[0]||NB_WA_COUNTRIES.find(c=>c.iso==="NP");
+    }
+    function nbWaSelected(country){
+      nbWaCountry=country||NB_WA_COUNTRIES.find(c=>c.iso==="NP");
+      $("nb-wa-selected-flag").textContent=nbWaCountry.flag;
+      $("nb-wa-selected-label").textContent=nbWaCountry.name+" (+"+nbWaCountry.code+")";
+      $("nb-wa-prefix").textContent="+"+nbWaCountry.code;
+    }
+    function nbWaLoadNumber(value,preferred){
+      const d=nbCanonicalInternational(value),country=nbWaDetectCountry(d,preferred);nbWaSelected(country);
+      $("edit-whatsapp-number").value=d&&d.startsWith(country.code)?d.slice(country.code.length):"";
+    }
+    function nbWaValidInternational(value){
+      const number=nbCanonicalInternational(value);if(!number)return "";
+      const country=nbWaDetectCountry(number,null);
+      if(!number.startsWith(country.code)||number.length-country.code.length<4)return "";
+      if(country.code==="1"&&number.length!==11)return "";
+      return number;
+    }
+    function nbWaBuildNumber(value,country=nbWaCountry){
+      const raw=String(value||"").trim();if(!raw||!/^\+?[\d\s().-]+$/.test(raw))return "";
+      if(raw.startsWith("+")||raw.startsWith("00"))return nbWaValidInternational(raw);
+      let d=raw.replace(/\D/g,"");
+      if(country.iso==="NP"&&/^0[1-9]\d{6,8}$/.test(d))d=d.slice(1);
+      // Common domestic trunk prefixes are not part of the international number.
+      // Italy and Vatican numbers deliberately retain their national leading zero.
+      const zeroTrunk=new Set(["GB","GG","JE","IM","FR","DE","AT","CH","NL","BE","IE","AU","NZ","JP","KR","CN","IN","PK","BD","LK","MY","ID","PH","TH","VN","ZA","EG","NG","KE","TZ","UG","TR","IR","IL","JO","SA","AE","MA","DZ","TN","FI","SE","RO","BG","HR","RS","SI","SK"]);
+      // Some regions in this set have no trunk zero in normal numbers; drop only when
+      // provided, and leave all other countries' national significant numbers unchanged.
+      if(d.startsWith("0")&&zeroTrunk.has(country.iso))d=d.slice(1);
+      return nbWaValidInternational(country.code+d);
+    }
+    async function nbReadWaCountry(uid){
+      try{const {data,error}=await db.from("profiles").select("whatsapp_country").eq("id",uid).maybeSingle();return {available:!error,country:error?null:data?.whatsapp_country};}catch(_){return {available:false,country:null};}
+    }
+    function nbWaRenderCountries(){
+      const query=$("nb-wa-country-search").value.trim(),list=$("nb-wa-country-results"),results=nbWaCountryMatches(query);
+      list.replaceChildren();
+      function group(title,countries){
+        if(!countries.length)return;
+        const heading=nbpEl("h3","nb-wa-group-title",title);list.append(heading);
+        countries.forEach(c=>{
+          const selected=c.iso===nbWaCountry.iso,button=nbpBtn("","nb-wa-country-row",()=>{
+            nbWaSelected(c);hideModal("nb-wa-country-modal");$("edit-whatsapp-number").focus({preventScroll:true});
+          },null,c.name+" +"+c.code);
+          const flag=nbpEl("span","nb-wa-flag",c.flag),name=nbpEl("span","nb-wa-name",c.name),code=nbpEl("span","nb-wa-code","+"+c.code),icon=nbpEl("span","nb-wa-country-icon");icon.innerHTML=nbpIcon(selected?"check":"next");
+          button.classList.toggle("selected",selected);button.setAttribute("aria-pressed",String(selected));button.append(flag,name,code,icon);list.append(button);
+        });
+      }
+      if(query){group(results.length+" matching "+(results.length===1?"country":"countries"),results);if(!results.length)list.append(nbpEl("p","nb-wa-no-results","No countries match your search."));}
+      else{group("Popular countries",NB_WA_POPULAR.map(iso=>results.find(c=>c.iso===iso)).filter(Boolean));group("All countries and territories",results.filter(c=>!NB_WA_POPULAR.includes(c.iso)));}
+    }
+    $("nb-wa-country-select").onclick=()=>{if(!nbWhatsAppSettingsAvailable)return;$("nb-wa-country-search").value="";nbWaRenderCountries();showModal("nb-wa-country-modal");$("nb-wa-country-results").scrollTop=0;};
+    $("nb-wa-country-close").onclick=()=>hideModal("nb-wa-country-modal");
+    $("nb-wa-country-search").addEventListener("input",()=>{nbWaRenderCountries();$("nb-wa-country-results").scrollTop=0;});
+    $("edit-whatsapp-number").addEventListener("change",()=>{
+      const v=$("edit-whatsapp-number").value.trim();if(v.startsWith("+")||v.startsWith("00")){const d=nbCanonicalInternational(v);if(d)nbWaLoadNumber(d,nbWaCountry.iso);}
+    });
+
+    /* Account cover images: edit the crop locally, then store the rendered JPEG
+       in the existing per-user profile-photos storage folder. */
+    let nbCoverUserId=null,nbCoverUrl="",nbCoverAvailable=false,nbCoverState=null,nbCoverBusy=false,nbCoverLoadId=0;
+    function nbCoverRender(url,available=nbCoverAvailable,message=""){
+      nbCoverUrl=safeHttpUrl(url);nbCoverAvailable=!!available;
+      const image=$("nb-profile-cover-image"),placeholder=$("nb-profile-cover-placeholder"),status=$("nb-cover-status");
+      image.hidden=!nbCoverUrl;placeholder.hidden=!!nbCoverUrl;if(nbCoverUrl)image.src=nbCoverUrl;else image.removeAttribute("src");
+      $("nb-cover-change-label").textContent=nbCoverUrl?"Change cover":"Add cover";
+      $("nb-cover-change").disabled=!nbCoverAvailable||nbCoverBusy;
+      $("nb-cover-remove").hidden=!nbCoverUrl||!nbCoverAvailable;$("nb-cover-remove").disabled=nbCoverBusy;
+      status.textContent=message;status.hidden=!message;
+    }
+    $("nb-profile-cover-image").onerror=()=>{$("nb-profile-cover-image").hidden=true;$("nb-profile-cover-placeholder").hidden=false;};
+    async function nbCoverLoadAccount(uid){
+      const stamp=++nbCoverLoadId,changed=nbCoverUserId!==uid;nbCoverUserId=uid;
+      if(changed||!nbCoverBusy)nbCoverRender("",false);
+      try{
+        const {data,error}=await db.from("profiles").select("cover_url").eq("id",uid).maybeSingle();
+        if(stamp!==nbCoverLoadId||currentUser?.id!==uid)return;
+        nbCoverRender(error?"":data?.cover_url,!error,error?"Cover photos are not available yet.":"");
+      }catch(_){if(stamp===nbCoverLoadId&&currentUser?.id===uid&&!nbCoverBusy)nbCoverRender("",false,"Could not load cover photos.");}
+    }
+    function nbCoverGeometry(imageWidth,imageHeight,outputWidth,outputHeight,zoom,horizontal,vertical){
+      const scale=Math.max(outputWidth/imageWidth,outputHeight/imageHeight)*Math.max(1,Math.min(3,zoom));
+      const width=imageWidth*scale,height=imageHeight*scale,overflowX=Math.max(0,width-outputWidth),overflowY=Math.max(0,height-outputHeight);
+      const clamp=v=>Math.max(0,Math.min(100,v))/100;
+      return {width,height,x:-overflowX*clamp(horizontal),y:-overflowY*clamp(vertical),overflowX,overflowY};
+    }
+    function nbCoverPaint(){
+      if(!nbCoverState)return;
+      const canvas=$("nb-cover-canvas"),ctx=canvas.getContext("2d"),image=nbCoverState.image;
+      const zoom=Number($("nb-cover-zoom").value),x=Number($("nb-cover-horizontal").value),y=Number($("nb-cover-vertical").value);
+      const crop=nbCoverGeometry(image.naturalWidth,image.naturalHeight,canvas.width,canvas.height,zoom,x,y);
+      ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(image,crop.x,crop.y,crop.width,crop.height);
+      $("nb-cover-zoom-value").textContent=Math.round(zoom*100)+"%";
+      $("nb-cover-horizontal").disabled=crop.overflowX<1||nbCoverBusy;$("nb-cover-vertical").disabled=crop.overflowY<1||nbCoverBusy;
+      return crop;
+    }
+    function nbCoverResetCrop(){
+      $("nb-cover-zoom").value="1";$("nb-cover-horizontal").value="50";$("nb-cover-vertical").value="50";nbCoverPaint();
+    }
+    function nbCoverReset(){
+      const state=nbCoverState;nbCoverState=null;if(state?.objectUrl)URL.revokeObjectURL(state.objectUrl);
+      $("nb-cover-file").value="";$("nb-cover-editor-message").textContent="";
+      const canvas=$("nb-cover-canvas");canvas.getContext("2d")?.clearRect(0,0,canvas.width,canvas.height);
+    }
+    function nbCoverSetBusy(busy){
+      nbCoverBusy=!!busy;
+      $("nb-cover-save").disabled=busy;$("nb-cover-save").textContent=busy?"Saving…":"Save cover photo";
+      $("nb-cover-editor-close").disabled=busy;$("nb-cover-zoom").disabled=busy;$("nb-cover-reset").disabled=busy;
+      $("nb-cover-change").disabled=busy||!nbCoverAvailable;$("nb-cover-remove").disabled=busy;
+      if(nbCoverState)nbCoverPaint();
+    }
+    // Only remove assets from the authenticated user's own cover namespace, never avatars.
+    function nbCoverOwnedPath(url,uid){
+      try{
+        const u=new URL(url),base=new URL(SUPABASE_URL);
+        if(u.origin!==base.origin)return "";
+        const prefix="/storage/v1/object/public/profile-photos/";
+        if(!u.pathname.startsWith(prefix))return "";
+        const path=decodeURIComponent(u.pathname.slice(prefix.length));
+        return path.startsWith(uid+"/cover-")&&/^cover-[a-zA-Z0-9-]+\.jpg$/.test(path.slice(uid.length+1))?path:"";
+      }catch(_){return "";}
+    }
+    async function nbCoverRemoveStored(url,uid){
+      const path=nbCoverOwnedPath(url,uid);if(!path)return true;
+      try{const {data,error}=await db.storage.from("profile-photos").remove([path]);return !error&&(!Array.isArray(data)||data.length>0);}catch(_){return false;}
+    }
+    $("nb-cover-change").onclick=()=>{if(currentUser?.id===nbCoverUserId&&nbCoverAvailable&&!nbCoverBusy)$("nb-cover-file").click();};
+    $("nb-cover-file").addEventListener("change",async e=>{
+      const file=e.target.files?.[0],uid=currentUser?.id,origin=nbNavTop();
+      e.target.value="";if(!file||!uid||uid!==nbCoverUserId||!nbCoverAvailable||nbCoverBusy)return;
+      if(!file.type.startsWith("image/")){await nbAlert("Please choose an image file.","error");return;}
+      if(file.size>10*1024*1024){await nbAlert("Choose a cover image smaller than 10 MB.","error");return;}
+      const objectUrl=URL.createObjectURL(file),image=new Image();
+      let keep=false;
+      try{
+        await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(Error("This image format could not be opened."));image.src=objectUrl;});
+        if(currentUser?.id!==uid||nbNavTop()!==origin||nbCoverBusy)return;
+        if(!image.naturalWidth||!image.naturalHeight||image.naturalWidth*image.naturalHeight>60000000)throw Error("Choose an image with fewer than 60 million pixels.");
+        nbCoverReset();nbCoverState={uid,objectUrl,image,previousUrl:nbCoverUrl};keep=true;
+        showModal("nb-cover-editor-modal");nbCoverResetCrop();
+      }catch(error){await nbAlert(error.message||"The photo could not be opened.","error");}
+      finally{if(!keep)URL.revokeObjectURL(objectUrl);}
+    });
+    ["nb-cover-zoom","nb-cover-horizontal","nb-cover-vertical"].forEach(id=>$(id).addEventListener("input",nbCoverPaint));
+    $("nb-cover-reset").onclick=nbCoverResetCrop;
+    $("nb-cover-editor-close").onclick=()=>{if(!nbCoverBusy)hideModal("nb-cover-editor-modal");};
+    let nbCoverDrag=null;
+    $("nb-cover-crop").addEventListener("pointerdown",e=>{
+      if(!nbCoverState||nbCoverBusy)return;const crop=nbCoverPaint(),rect=$("nb-cover-canvas").getBoundingClientRect();
+      nbCoverDrag={x:e.clientX,y:e.clientY,h:Number($("nb-cover-horizontal").value),v:Number($("nb-cover-vertical").value),crop,sx:$("nb-cover-canvas").width/Math.max(1,rect.width),sy:$("nb-cover-canvas").height/Math.max(1,rect.height)};
+      $("nb-cover-crop").setPointerCapture?.(e.pointerId);
+    });
+    $("nb-cover-crop").addEventListener("pointermove",e=>{
+      const d=nbCoverDrag;if(!d||!nbCoverState||nbCoverBusy)return;const clamp=v=>Math.max(0,Math.min(100,v));
+      if(d.crop.overflowX>0)$("nb-cover-horizontal").value=String(clamp(d.h-(e.clientX-d.x)*d.sx*100/d.crop.overflowX));
+      if(d.crop.overflowY>0)$("nb-cover-vertical").value=String(clamp(d.v-(e.clientY-d.y)*d.sy*100/d.crop.overflowY));nbCoverPaint();
+    });
+    ["pointerup","pointercancel","lostpointercapture"].forEach(event=>$("nb-cover-crop").addEventListener(event,()=>{nbCoverDrag=null;}));
+    $("nb-cover-save").onclick=async()=>{
+      const state=nbCoverState,uid=currentUser?.id;if(!state||state.uid!==uid||nbCoverBusy||!db)return;
+      nbCoverSetBusy(true);$("nb-cover-editor-message").textContent="";
+      const path=uid+"/cover-"+Date.now()+"-"+Math.random().toString(36).slice(2)+".jpg";
+      let uploadedUrl="",committed=false,writeStarted=false;
+      try{
+        const blob=await new Promise((resolve,reject)=>$("nb-cover-canvas").toBlob(b=>b?resolve(b):reject(Error("Could not prepare cover image.")),"image/jpeg",.88));
+        if(currentUser?.id!==uid||nbCoverState!==state)return;
+        const bucket=db.storage.from("profile-photos"),{error:uploadError}=await bucket.upload(path,blob,{contentType:"image/jpeg",upsert:false});
+        if(uploadError)throw uploadError;uploadedUrl=bucket.getPublicUrl(path).data.publicUrl;
+        if(currentUser?.id!==uid||nbCoverState!==state){await nbCoverRemoveStored(uploadedUrl,uid);return;}
+        writeStarted=true;const {error}=await db.from("profiles").upsert({id:uid,cover_url:uploadedUrl},{onConflict:"id"});if(error)throw error;committed=true;
+        if(currentUser?.id===uid&&nbCoverUserId===uid){++nbCoverLoadId;nbCoverRender(uploadedUrl,true);if(nbCoverState===state)hideModal("nb-cover-editor-modal");}
+        if(state.previousUrl&&state.previousUrl!==uploadedUrl)await nbCoverRemoveStored(state.previousUrl,uid);
+        if(currentUser?.id===uid&&$("profile-modal").classList.contains("open"))await nbAlert("Cover photo saved successfully.","success");
+      }catch(error){
+        if(uploadedUrl&&!committed){
+          if(!writeStarted)await nbCoverRemoveStored(uploadedUrl,uid);
+          else if(currentUser?.id===uid){try{const {data,error:readError}=await db.from("profiles").select("cover_url").eq("id",uid).maybeSingle();if(!readError&&data?.cover_url!==uploadedUrl)await nbCoverRemoveStored(uploadedUrl,uid);else if(data?.cover_url===uploadedUrl){nbCoverRender(uploadedUrl,true);if(nbCoverState===state)hideModal("nb-cover-editor-modal");return;}}catch(_){}}
+        }
+        if(nbCoverState===state)$("nb-cover-editor-message").textContent=error.message||"Could not save the cover photo.";
+        else if(currentUser?.id===uid)await nbAlert("Could not save the cover photo.","error");
+      }finally{nbCoverSetBusy(false);}
+    };
+    $("nb-cover-remove").onclick=async()=>{
+      const uid=currentUser?.id,old=nbCoverUrl;if(!uid||uid!==nbCoverUserId||!old||nbCoverBusy||!nbCoverAvailable)return;
+      if(!await nbConfirm("Your profile will return to the default cover.",{title:"Remove cover photo?",confirmText:"Remove"}))return;
+      if(currentUser?.id!==uid||nbCoverUrl!==old||nbCoverBusy)return;
+      nbCoverSetBusy(true);
+      try{
+        const {data,error}=await db.from("profiles").update({cover_url:null}).eq("id",uid).select("cover_url").maybeSingle();if(error||!data)throw error||Error("The cover could not be removed. Try again.");
+        if(currentUser?.id===uid&&nbCoverUserId===uid){++nbCoverLoadId;nbCoverRender("",true);}
+        const cleaned=await nbCoverRemoveStored(old,uid);
+        if(currentUser?.id===uid)await nbAlert(cleaned?"Cover photo removed.":"Cover removed from your profile, but the old image could not be deleted from storage.",cleaned?"success":"info");
+      }catch(error){if(currentUser?.id===uid)await nbAlert("Could not remove cover photo: "+(error.message||"Try again."),"error");}
+      finally{nbCoverSetBusy(false);}
+    };
+
     /* Premium profile form with optional WhatsApp contact consent. */
     let nbWhatsAppSettingsAvailable=false;
     function nbEditAvatar(name,url){
@@ -6654,6 +6972,7 @@ html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
       $("edit-whatsapp-enabled").disabled=!nbWhatsAppSettingsAvailable;
       $("edit-whatsapp-options").hidden=!enabled;$("edit-whatsapp-alt").hidden=!enabled||same;
       $("edit-whatsapp-number").disabled=!enabled||same;
+      $("nb-wa-country-select").disabled=!enabled||same;
       $("edit-whatsapp-status").textContent=nbWhatsAppSettingsAvailable?"":"WhatsApp settings are not available yet. You can still save your other profile details.";
     }
     $("edit-profile-photo").onclick=()=>$("profile-photo-input").click();
@@ -6666,6 +6985,7 @@ html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
       const button=$("profile-edit");button.disabled=true;
       try{
         const [base,wa]=await Promise.all([db.from("profiles").select("full_name,username,phone,location,avatar_url").eq("id",uid).maybeSingle(),nbReadWhatsApp(uid)]);
+        const country=wa.available?await nbReadWaCountry(uid):{available:false,country:null};
         if(currentUser?.id!==uid||nbNavTop()!==origin)return;
         if(base.error)throw base.error;
         const profile=base.data||{};
@@ -6676,7 +6996,7 @@ html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
         nbWhatsAppSettingsAvailable=wa.available;
         $("edit-whatsapp-enabled").checked=wa.profile?.whatsapp_enabled===true;
         $("edit-whatsapp-same").checked=!wa.profile?.whatsapp_number;
-        $("edit-whatsapp-number").value=wa.profile?.whatsapp_number?"+"+wa.profile.whatsapp_number:"";
+        nbWaCountryAvailable=country.available;nbWaLoadNumber(wa.profile?.whatsapp_number,country.country||null);
         $("edit-profile-message").textContent="";
         nbEditAvatar($("edit-full-name").value,profile.avatar_url);nbEditWhatsAppUI();
         showModal("edit-profile-modal");
@@ -6692,9 +7012,10 @@ html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
       if(!fullName||!username){message.textContent="Please enter your name and username.";return;}
       const changes={full_name:fullName,username,phone,location};
       if(nbWhatsAppSettingsAvailable){
-        const enabled=$("edit-whatsapp-enabled").checked,same=$("edit-whatsapp-same").checked,number=nbpPhone(same?phone:$("edit-whatsapp-number").value);
+        const enabled=$("edit-whatsapp-enabled").checked,same=$("edit-whatsapp-same").checked,number=same?nbpPhone(phone):nbWaBuildNumber($("edit-whatsapp-number").value);
         if(enabled&&!number){message.textContent="Enter a valid WhatsApp phone number with its country code (Nepal mobile numbers can be entered without +977).";return;}
         changes.whatsapp_enabled=enabled;changes.whatsapp_number=enabled&&!same?number:null;
+        if(nbWaCountryAvailable)changes.whatsapp_country=enabled&&!same?nbWaDetectCountry(number,nbWaCountry.iso).iso:null;
       }
       button.disabled=true;button.textContent="Saving…";message.textContent="";
       try{
@@ -6957,13 +7278,13 @@ html[data-theme=dark] .nbp-spec-group h4{background:#1e3550;color:#a7cbff}
       return /^[1-9]\d{7,14}$/.test(digits)?digits:"";
     }
     function nbpMask(value){const d=nbpPhone(value);return d?d.slice(0,5)+"XXX":"";}
-    function nbpWhatsapp(profile){return profile?.whatsapp_enabled===true?nbpPhone(profile.whatsapp_number||profile.phone):"";}
+    function nbpWhatsapp(profile){return profile?.whatsapp_enabled===true?(profile.whatsapp_number?nbCanonicalInternational(profile.whatsapp_number):nbpPhone(profile.phone)):"";}
     async function nbReadWhatsApp(id){
       if(!db||!id)return {available:false,profile:null};
       try{const {data,error}=await db.from("profiles").select("whatsapp_enabled,whatsapp_number").eq("id",id).maybeSingle();return {available:!error,profile:error?null:data};}
       catch(_){return {available:false,profile:null};}
     }
-    function nbpWhatsAppUrl(item,number){const d=nbpPhone(number);if(!d)return "";return "https://wa.me/"+d+"?text="+encodeURIComponent("Hi, I'm interested in your Nepal Bazaar listing: "+(item.title||"Listing")+"\n"+nbpShareUrl(item));}
+    function nbpWhatsAppUrl(item,number){const d=nbCanonicalInternational(number);if(!d)return "";return "https://wa.me/"+d+"?text="+encodeURIComponent("Hi, I'm interested in your Nepal Bazaar listing: "+(item.title||"Listing")+"\n"+nbpShareUrl(item));}
     function nbpSiteChat(item){if(currentUser?.id===item.user_id)return openEdit(item);if(!currentUser){openAuth(()=>startConversation(item));return;}return startConversation(item);}
     function nbpContactChooser(item,number){
       if(!number)return nbpSiteChat(item);
