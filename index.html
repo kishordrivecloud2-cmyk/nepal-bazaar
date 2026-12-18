@@ -4716,6 +4716,147 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
 .nb-contact-panel .nb-contact-retry{padding:6px 12px;border-radius:8px;border:1px solid var(--border,#e1e5ec);background:var(--surface-alt,#f1f4f8);font-size:13px;color:var(--os-blue);font-weight:700}
 @media(prefers-reduced-motion:reduce){.nb-contact-sheet.open,.nb-contact-spinner{animation:none}}
 
+
+/* Easydeal Nepal: unified marketplace design (single layout, compatible with dark mode). */
+:root{--ed-action:#1766d9;--ed-price:#c62d38;--ed-text:16px;--ed-heading:22px;--ed-radius:14px;}
+html[data-theme=dark]{--ed-action:#75aaff;--ed-price:#fb7185}
+#categories .heading h2,#products .heading h2{font-size:var(--ed-heading);font-weight:800;letter-spacing:-.35px;line-height:1.25}
+#categories .heading{align-items:center;gap:12px}
+.ed-heading-action{flex:none;font:inherit;font-size:14px;font-weight:750;color:var(--os-blue);background:none;border:0;cursor:pointer}
+#category-list{display:grid;grid-template-rows:none;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;overflow:visible;padding:0 1px 5px}
+#category-list .category{width:100%;min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:7px;min-height:118px;padding:12px 7px 11px;border-radius:var(--ed-radius);background:var(--surface);border:1px solid var(--border);box-shadow:none;transition:background .16s,border-color .16s}
+#category-list .category:hover,#category-list .category.active-cat{background:var(--os-blue-soft);border-color:var(--os-blue-border);transform:none}
+#category-list .category[hidden]{display:none}
+#category-list .category .ed-category-art{width:62px;height:53px;border-radius:0;background:transparent;margin:0;display:grid;place-items:center;font-size:30px}
+#category-list .category .ed-category-art img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+html[data-theme=dark] #category-list .ed-category-art img{mix-blend-mode:normal;border-radius:6px}
+#category-list .category p{margin:0;font-size:14px;font-weight:720;line-height:1.22;overflow-wrap:anywhere}
+#os-top-strip .os-strip-item{min-width:max-content;width:auto;min-height:36px;padding:8px 12px;font-size:14px;border-radius:10px;white-space:nowrap;flex:0 0 auto}
+#products .products-sticky-head{position:static}
+#products .nb-browse-toolbar{display:flex;gap:8px;padding:8px 10px;margin:0 0 6px;box-shadow:none}
+#products .product-tabs{gap:4px}
+#products .product-tab{font-size:14px;padding:8px 11px;white-space:nowrap}
+.ed-feed-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+.ed-feed-controls>div{display:flex;align-items:center;gap:6px;min-width:0}
+.ed-feed-controls .os-count-label{font-size:13px}
+.ed-tool,.ed-sort{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:9px;font:inherit;font-size:13px;font-weight:650;min-height:40px;padding:8px 10px;cursor:pointer}
+.ed-tool:hover,.ed-tool[aria-pressed=true]{border-color:var(--os-blue-border);background:var(--os-blue-soft);color:var(--os-blue)}
+.ed-tool svg{width:19px;height:19px;vertical-align:middle;display:inline-block}
+.ed-view-group{display:flex;gap:4px}
+.ed-view-group .ed-tool{display:grid;place-items:center;width:40px;padding:6px}
+.ed-search-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:7px 0 10px}
+.ed-filter-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 1px 6px}
+.ed-filter-chips:empty{display:none}
+.ed-chip{border-radius:20px;border:1px solid var(--os-blue-border);background:var(--os-blue-soft);color:var(--ink);font-size:13px;padding:6px 11px;white-space:nowrap;min-height:34px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ed-chip b{color:var(--os-blue);font-size:16px}
+#filter-panel .nb-filter-grid{max-height:none}
+#filter-panel{max-height:min(74vh,680px);overflow:auto;overscroll-behavior:contain}
+#filter-panel .nb-filter-actions{position:sticky;bottom:-1px;background:var(--surface);padding:10px 0 2px;z-index:2}
+.ed-facets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.ed-facets:empty{display:none}
+.ed-facets label,.ed-path-field{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--ink)}
+.ed-facets select,.ed-path-field select{width:100%;min-height:42px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;padding:8px}
+.ed-facet-title{margin:12px 0 7px;font-size:15px;font-weight:780}
+.ed-facet-title[hidden]{display:none}
+#product-list .product{border-radius:var(--ed-radius);box-shadow:0 2px 5px #16253c09;transition:box-shadow .18s,border-color .18s}
+#product-list .product:hover{transform:none}
+#product-list .product-media{background:var(--surface-alt);aspect-ratio:4/3}
+#product-list .product-info{padding:12px;gap:6px}
+#product-list .price{font-size:20px;font-weight:820;color:var(--ed-price);margin:0;line-height:1.25;overflow-wrap:anywhere}
+#product-list .product h3{font-size:16px;font-weight:730;line-height:1.35;margin:0;overflow-wrap:anywhere}
+#product-list .os-card-desc{font-size:14px;line-height:1.45;margin:0}
+#product-list .os-card-tags{gap:4px;margin:0}
+#product-list .os-tag{font-size:12px;border:0;background:var(--surface-alt);border-radius:6px;padding:4px 7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#product-list .location{display:flex!important;font-size:13px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;color:var(--ink-secondary)}
+#product-list .seller-row{margin:0;padding-top:6px;min-width:0;font-size:13px;gap:5px;border-color:var(--border)}
+#product-list .ed-card-time{font-size:12px;color:var(--muted);line-height:1.3}
+#product-list .ed-card-action-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:3px}
+#product-list .ed-card-action{min-height:38px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:720;display:flex;align-items:center;justify-content:center;gap:5px;padding:4px;white-space:nowrap;min-width:0;cursor:pointer}
+#product-list .ed-card-action .nbp-icon{width:19px;height:19px;flex:none;color:var(--ed-action)}
+#product-list .ed-card-call{background:#1766d9;border-color:#1766d9;color:white}
+#product-list .ed-card-call .nbp-icon{color:white}
+#product-list .ed-card-action:disabled{opacity:.55;cursor:wait}
+#product-list .ed-card-action-row .ed-card-edit{grid-column:1/-1}
+#product-list .ed-seller-name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#product-list .heart,#product-list .edit-listing{width:34px;height:34px;top:8px;right:8px}
+#product-list .heart{font-size:21px}
+#product-list .ed-card-photo-count{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.2;padding:4px 6px}
+#product-list .ed-card-photo-count svg{width:14px;height:14px}
+#product-list .ed-card-delivery{position:absolute;bottom:8px;left:8px;z-index:2;border-radius:7px;padding:4px 6px;background:#e9f8ef;color:#16713a;display:flex;align-items:center;gap:3px;font-size:11px;font-weight:700}
+#product-list .ed-card-delivery svg{width:15px;height:15px}
+#product-list.list-view .product{align-items:stretch;min-height:205px}
+#product-list.list-view .product-media{width:min(30%,250px);aspect-ratio:auto;min-height:175px}
+#product-list.list-view .product-info{padding:14px 48px 14px 14px}
+#product-list.list-view .product h3{font-size:18px}
+#product-list.list-view .price{font-size:22px}
+#product-list.list-view .ed-card-action-row{grid-template-columns:repeat(2,minmax(0,180px));margin-top:auto}
+#product-list.list-view .ed-card-time{order:-1}
+#product-list .product:focus-visible,.ed-tool:focus-visible,.ed-chip:focus-visible,#category-list .category:focus-visible{outline:2px solid var(--os-blue);outline-offset:2px}
+.ed-market-modal .dialog{width:min(650px,100%);max-height:90dvh;overflow:auto;padding:18px;border-radius:18px;background:var(--surface);color:var(--ink)}
+.ed-market-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ed-market-head h2{font-size:22px;margin:0}
+.ed-market-head button{width:40px;height:40px;border-radius:10px;background:var(--surface-alt);color:var(--ink);border:1px solid var(--border)}
+.ed-market-modal #ed-market-body{display:grid;gap:10px}
+.ed-market-row{border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px;min-width:0;background:var(--surface)}
+.ed-market-row .ed-market-row-info{flex:1;min-width:0;display:grid;gap:4px;text-align:left}
+.ed-market-row img{width:82px;height:70px;object-fit:cover;border-radius:8px;flex:none;background:var(--surface-alt)}
+.ed-market-row strong{font-size:15px;overflow-wrap:anywhere}
+.ed-market-row small{font-size:13px;color:var(--muted)}
+.ed-market-row .ed-tool{flex:none}
+.ed-status-tabs{display:flex;overflow:auto;gap:7px;padding-bottom:6px}
+.ed-status-tabs button{white-space:nowrap}
+.ed-status-pill{font-size:12px;font-weight:740;padding:4px 7px;border-radius:8px;background:var(--surface-alt);color:var(--ink)}
+.ed-status-pill[data-status=active]{background:#e4f6e9;color:#18663b}
+.ed-status-pill[data-status=pending],.ed-status-pill[data-status=pending_review]{background:#fff3dc;color:#915a0a}
+.ed-market-note{font-size:13px;color:var(--muted);line-height:1.5}
+.nbp-price{color:var(--ed-price);font-size:24px}
+.nbp-title{font-size:21px;font-weight:790}
+.nbp-card h3{font-size:20px}
+.nbp-spec-group h4{font-size:14px}
+.nbp-spec-group .nbp-spec-row{font-size:16px;padding:8px 10px;min-height:41px}
+.nbp-description-text{font-size:16px;line-height:1.6}
+.nbp-page .nbp-text-link,.nbp-page .nbp-question{font-size:15px}
+.nbp-page .nbp-call,.nbp-page .nbp-chat,.nbp-page .nbp-outline{font-size:16px}
+.nbp-page .nbp-report-link{font-size:14px}
+.nbp-related-title{font-size:14px}
+.nbp-related-price{color:var(--ed-price)}
+#sell-modal .nb5-row .nb5-label{font-size:17px}
+@media(max-width:1000px){#category-list{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:700px){
+#category-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#category-list .category{min-height:88px;padding:8px 3px;gap:4px}
+#category-list .category .ed-category-art{width:46px;height:39px}
+#category-list .category p{font-size:11.5px}
+#products .heading h2,#categories .heading h2{font-size:20px}
+#products .products-sticky-head{position:static}
+#products .product-tabs{gap:3px}
+#products .product-tab{font-size:13px;padding:8px 10px}
+.ed-feed-controls{margin:7px 0}
+.ed-feed-controls .ed-sort{min-width:90px;max-width:130px;font-size:12px}
+#product-list .product-info{padding:9px;gap:5px}
+#product-list .price{font-size:18px}
+#product-list .product h3{font-size:15px}
+#product-list .ed-card-action{font-size:12px;gap:3px}
+#product-list .ed-card-action svg{width:16px;height:16px}
+#product-list .os-tag{font-size:11px;padding:3px 5px}
+#product-list .seller-row,#product-list .location{font-size:12px}
+#product-list.list-view .product{min-height:180px}
+#product-list.list-view .product-media{width:35%;min-height:160px}
+#product-list.list-view .product-info{padding:9px;min-width:0}
+#product-list.list-view .product h3{font-size:16px;padding-right:28px}
+#product-list.list-view .price{font-size:19px;padding-right:28px}
+#product-list.list-view .ed-card-action-row{grid-template-columns:1fr 1fr}
+#product-list.list-view .os-card-desc{display:none}
+.ed-market-modal{padding:10px}
+.ed-market-modal .dialog{padding:14px;max-height:90dvh}
+.ed-market-row{padding:9px;gap:8px;flex-wrap:wrap}
+.ed-market-row img{width:65px;height:62px}
+.ed-market-row .ed-market-row-info{min-width:125px}
+.ed-market-row .ed-tool{font-size:12px;min-height:38px}
+}
+@media(max-width:350px){#category-list{grid-template-columns:repeat(3,minmax(0,1fr))}.ed-facets{grid-template-columns:1fr}#product-list .ed-card-action{font-size:11px}#product-list .ed-card-action svg{width:14px;height:14px}}
+@media(prefers-reduced-motion:reduce){#product-list .product,#product-list .lazy-img,#category-list .category{transition:none!important}#product-list .is-loading::before{animation:none!important}}
+
 </style>
 </head>
 
@@ -4814,6 +4955,8 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
             <input id="max-price-filter" type="number" min="0" inputmode="numeric" placeholder="No limit">
           </label>
         </div>
+        <label class="ed-path-field">Subcategory<select id="ed-category-path"><option value="">All subcategories</option></select></label>
+        <div id="ed-facet-title" class="ed-facet-title" hidden>Product specifications</div><div id="ed-facets" class="ed-facets"></div>
         <div id="filter-error" class="nb-filter-error" role="status" aria-live="polite"></div>
         <div class="nb-filter-actions">
           <button type="button" id="filter-reset" class="nb-filter-reset">Reset All</button>
@@ -4878,22 +5021,9 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
   <!-- CATEGORIES GRID -->
   <section class="container" id="categories">
     <div class="heading">
-      <h2>Browse by Category</h2>
+      <h2>Browse categories</h2><button type="button" class="ed-heading-action" id="ed-all-categories" aria-expanded="false">View all</button>
     </div>
-    <div class="categories" id="category-list">
-      <div class="category" data-category="Mobiles"><span><img src="https://img.icons8.com/color/96/smartphone-tablet.png" alt=""></span><p>Mobiles</p></div>
-      <div class="category" data-category="Electronics"><span><img src="https://img.icons8.com/color/96/laptop.png" alt=""></span><p>Electronics</p></div>
-      <div class="category" data-category="Fashion"><span><img src="https://img.icons8.com/color/96/clothes.png" alt=""></span><p>Fashion</p></div>
-      <div class="category" data-category="Vehicles"><span><img src="https://img.icons8.com/color/96/car.png" alt=""></span><p>Vehicles</p></div>
-      <div class="category" data-category="Furniture"><span><img src="https://img.icons8.com/color/96/armchair.png" alt=""></span><p>Furniture</p></div>
-      <div class="category" data-category="Home & Living"><span><img src="https://img.icons8.com/color/96/interior.png" alt=""></span><p>Home &amp; Living</p></div>
-      <div class="category" data-category="Sports"><span><img src="https://img.icons8.com/color/96/soccer-ball.png" alt=""></span><p>Sports</p></div>
-      <div class="category" data-category="Books"><span><img src="https://img.icons8.com/color/96/book-shelf.png" alt=""></span><p>Books</p></div>
-      <div class="category" data-category="Kids"><span><img src="https://img.icons8.com/color/96/toy.png" alt=""></span><p>Kids</p></div>
-      <div class="category" data-category="Property"><span><img src="https://img.icons8.com/color/96/cottage.png" alt=""></span><p>Property</p></div>
-      <div class="category" data-category="Services"><span><img src="https://img.icons8.com/color/96/services.png" alt=""></span><p>Services</p></div>
-      <div class="category" data-category="Other"><span><img src="https://img.icons8.com/color/96/star.png" alt=""></span><p>Other</p></div>
-    </div>
+    <div class="categories" id="category-list"></div>
   </section>
 
   <!-- CLASSIFIEDS FEED -->
@@ -4915,91 +5045,17 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
     <!-- CATEGORY CAROUSEL: moved from the top of the page -->
     <div class="os-cat-strip">
       <div class="os-cat-strip-inner" id="os-top-strip" role="region" aria-label="Categories Carousel">
-        <div class="os-strip-item active" data-strip-cat="">
-          <div class="os-strip-icon-box">
-            <img class="cat-png-icon" src="https://img.icons8.com/color/96/circled-menu.png" alt="All Ads">
-          </div>
-          <span>All Ads</span>
-        </div>
-
-        <div class="os-strip-item" data-strip-cat="Mobiles">
-          <div class="os-strip-icon-box">
-            <img class="cat-png-icon" src="https://img.icons8.com/color/96/smartphone-tablet.png" alt="Mobiles">
-          </div>
-          <span>Mobiles</span>
-        </div>
-
-        <div class="os-strip-item" data-strip-cat="Vehicles">
-          <div class="os-strip-icon-box">
-            <img class="cat-png-icon" src="https://img.icons8.com/color/96/car.png" alt="Vehicles">
-          </div>
-          <span>Vehicles</span>
-        </div>
-
-        <div class="os-strip-item" data-strip-cat="Property">
-          <div class="os-strip-icon-box">
-            <img class="cat-png-icon" src="https://img.icons8.com/color/96/cottage.png" alt="Property">
-          </div>
-          <span>Property</span>
-        </div>
-
-        <div class="os-strip-item" data-strip-cat="Electronics">
-          <div class="os-strip-icon-box">
-            <img class="cat-png-icon" src="https://img.icons8.com/color/96/laptop.png" alt="Electronics">
-          </div>
-          <span>Electronics</span>
-        </div>
-
-        <div class="os-strip-item" data-strip-cat="Furniture">
-          <div class="os-strip-icon-box">
-            <img class="cat-png-icon" src="https://img.icons8.com/color/96/armchair.png" alt="Furniture">
-          </div>
-          <span>Furniture</span>
-        </div>
-
-        <div class="os-strip-item" data-strip-cat="Fashion">
-          <div class="os-strip-icon-box">
-            <img class="cat-png-icon" src="https://img.icons8.com/color/96/clothes.png" alt="Fashion">
-          </div>
-          <span>Fashion</span>
-        </div>
-
-        <div class="os-strip-item" data-strip-cat="Home & Living">
-          <div class="os-strip-icon-box">
-            <img class="cat-png-icon" src="https://img.icons8.com/color/96/interior.png" alt="Home & Living">
-          </div>
-          <span>Home &amp; Living</span>
-        </div>
-
-        <div class="os-strip-item" data-strip-cat="Services">
-          <div class="os-strip-icon-box">
-            <img class="cat-png-icon" src="https://img.icons8.com/color/96/services.png" alt="Services">
-          </div>
-          <span>Services</span>
-        </div>
-
-        <div class="os-strip-item" data-strip-cat="Sports">
-          <div class="os-strip-icon-box">
-            <img class="cat-png-icon" src="https://img.icons8.com/color/96/soccer-ball.png" alt="Sports">
-          </div>
-          <span>Sports</span>
-        </div>
-
-        <div class="os-strip-item" data-strip-cat="Books">
-          <div class="os-strip-icon-box">
-            <img class="cat-png-icon" src="https://img.icons8.com/color/96/book-shelf.png" alt="Books">
-          </div>
-          <span>Books</span>
-        </div>
-
-        <div class="os-strip-item" data-strip-cat="Kids">
-          <div class="os-strip-icon-box">
-            <img class="cat-png-icon" src="https://img.icons8.com/color/96/toy.png" alt="Kids">
-          </div>
-          <span>Kids</span>
-        </div>
       </div>
     </div>
+    <div class="ed-feed-controls">
+      <div><span id="results-count-label" class="os-count-label" aria-live="polite">Loading…</span></div>
+      <div>
+        <label><select id="ed-sort" class="ed-sort" aria-label="Sort results"><option value="">Recommended</option><option value="latest">Newest</option><option value="oldest">Oldest</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></label>
+        <div class="ed-view-group"><button type="button" id="ed-grid" class="ed-tool" aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button><button type="button" id="ed-list" class="ed-tool" aria-label="List view" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="5" height="5" rx="1"/><path d="M11 5h10m-10 4h8"/><rect x="3" y="15" width="5" height="5" rx="1"/><path d="M11 16h10m-10 4h8"/></svg></button></div>
+      </div>
+    </div>
+    <div class="ed-search-tools"><button id="ed-save-search" type="button" class="ed-tool">Save search</button><button id="ed-saved-searches" type="button" class="ed-tool">Saved searches</button><button id="ed-recently-viewed" type="button" class="ed-tool">Recently viewed</button></div>
+    <div id="ed-filter-chips" class="ed-filter-chips" aria-label="Applied filters"></div>
     </div><!-- /.products-sticky-head -->
 
     <div class="products" id="product-list">
@@ -5671,6 +5727,9 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
     </div>
   </div>
 
+  <div class="modal ed-market-modal" id="ed-market-modal" role="dialog" aria-modal="true" aria-labelledby="ed-market-title">
+    <div class="dialog"><div class="ed-market-head"><h2 id="ed-market-title">My listings</h2><button type="button" id="ed-market-close" aria-label="Close">✕</button></div><div id="ed-market-body"></div></div>
+  </div>
   <script>
     (function setupPromoSearchBar() {
       const slot = document.getElementById("promo-search-slot");
@@ -5702,51 +5761,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
         searchButton.setAttribute("aria-label", "Search");
       }
 
-      // Animated English hint: type, pause, erase, and rotate through search suggestions.
-      if (!input || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const hints = [
-        "Search products, brands, or prices...",
-        "Find mobiles, laptops, and electronics...",
-        "Search cars, bikes, and vehicles...",
-        "Discover fashion, furniture, and more..."
-      ];
-      let hintIndex = 0;
-      let charIndex = 0;
-      let deleting = false;
-      let timer = null;
-
-      const animateHint = () => {
-        if (document.activeElement === input || input.value.trim()) {
-          timer = setTimeout(animateHint, 500);
-          return;
-        }
-        const phrase = hints[hintIndex];
-        charIndex += deleting ? -1 : 1;
-        input.placeholder = phrase.slice(0, Math.max(0, charIndex));
-        let delay = deleting ? 28 : 48;
-        if (!deleting && charIndex >= phrase.length) {
-          deleting = true;
-          delay = 1500;
-        } else if (deleting && charIndex <= 0) {
-          deleting = false;
-          hintIndex = (hintIndex + 1) % hints.length;
-          delay = 350;
-        }
-        timer = setTimeout(animateHint, delay);
-      };
-
-      input.addEventListener("focus", () => {
-        if (timer) clearTimeout(timer);
-        input.placeholder = "Type to search Easydeal Nepal...";
-      });
-      input.addEventListener("blur", () => {
-        if (!input.value.trim()) {
-          charIndex = 0;
-          deleting = false;
-          timer = setTimeout(animateHint, 300);
-        }
-      });
-      animateHint();
+      // Stable placeholder avoids periodic main-thread work and layout shifts.
     })();
   </script>
   <script>
@@ -6137,9 +6152,9 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
     // Feed filters and result views survive navigation, including scroll positions.
     function nbFeedSnapshot(mode="filters",items=null){
       const fields={};["search","category-filter","province-filter","district-filter","location-search-filter","condition-filter","min-price-filter","max-price-filter"].forEach(id=>{fields[id]=$(id)?.value||"";});
-      return {fields,mode,items:items?items.map(x=>String(x.id)):null,heading:$("product-heading")?.textContent||"",latest:$("latest-tab")?.classList.contains("active"),scroll:window.scrollY};
+      return {fields,ed:edSnapshot(),mode,items:items?items.map(x=>String(x.id)):null,heading:$("product-heading")?.textContent||"",latest:$("latest-tab")?.classList.contains("active"),scroll:window.scrollY};
     }
-    function nbFeedSignature(f){return JSON.stringify([f.fields,f.mode,f.items,f.latest]);}
+    function nbFeedSignature(f){return JSON.stringify([f.fields,f.ed,f.mode,f.items,f.latest]);}
     function nbNavRememberFeed(mode="filters",items=null,immediate=false){
       if(nbNavApplying||nbNavStack.some(n=>["modal","product","wizard"].includes(n.kind)))return;
       if(mode==="filters"&&nbNavStack.some(n=>n.kind==="transient"&&n.id==="filter-panel"))return;
@@ -6160,9 +6175,10 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       d.innerHTML='<option value="">All Districts</option>';
       (nepalLocations[p.value]||[]).forEach(v=>{const op=document.createElement("option");op.value=v;op.textContent=v;d.append(op);});d.disabled=!p.value;
       Object.entries(f.fields).forEach(([id,value])=>{if($(id))$(id).value=value;});
+      edRestore(f.ed);
       $("latest-tab")?.classList.toggle("active",!!f.latest);$("trending-tab")?.classList.toggle("active",!f.latest);
       if(f.mode==="filters")applyAllFilters();
-      else{const wanted=new Set(f.items||[]);$("product-heading").textContent=f.heading;renderListings(allListings.filter(x=>wanted.has(String(x.id))));}
+      else{const wanted=new Set(f.items||[]);$("product-heading").textContent=f.heading;$("ed-filter-chips")?.replaceChildren();renderListings(allListings.filter(x=>wanted.has(String(x.id))));}
       requestAnimationFrame(()=>window.scrollTo({top:f.scroll||0,behavior:"instant"}));
     }
     let nbDialogQueue=[],nbDialogCurrent=null;
@@ -6708,13 +6724,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       openSell();
     };
 
-    $("profile-my-listings").onclick = () => {
-      hideModal("profile-modal");
-      $("product-heading").textContent = "My Published Ads";
-      $("search").value = "";
-      const mine=allListings.filter(item => item.user_id === currentUser.id);renderListings(mine);nbNavRememberFeed("listings",mine,true);
-      $("products").scrollIntoView({ behavior: "smooth" });
-    };
+    $("profile-my-listings").onclick = () => {hideModal("profile-modal");edOpenMyListings();};
 
     $("profile-favorites").onclick = () => {
       hideModal("profile-modal");
@@ -7374,7 +7384,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
 
           if (error) throw error;
           favoriteIds.delete(item.id);
-          button.textContent = "♡";
+          button.textContent = "♡";button.setAttribute("aria-pressed","false");
         } else {
           const { error } = await db.from("favorites")
             .insert({
@@ -7384,7 +7394,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
 
           if (error) throw error;
           favoriteIds.add(item.id);
-          button.textContent = "♥";
+          button.textContent = "♥";button.setAttribute("aria-pressed","true");
         }
       } catch (error) {
         nbAlert("Favorite error: " + error.message);
@@ -7403,7 +7413,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       await loadFavorites();
       $("product-heading").textContent = "My Favorite Ads";
       $("search").value = "";
-      const favs=allListings.filter(item => favoriteIds.has(item.id));renderListings(favs);nbNavRememberFeed("favorites",favs,true);
+      const favs=allListings.filter(item => favoriteIds.has(item.id));$("ed-filter-chips").replaceChildren();renderListings(favs);nbNavRememberFeed("favorites",favs,true);
       $("products").scrollIntoView({ behavior: "smooth" });
     }
 
@@ -7444,6 +7454,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
     }
     function showProductDetails(item,options={}){
       if(!item)return;
+      edRememberViewed(item);
       nbNavFlushFeed();
       const top=nbNavTop();
       if(top?.kind==="product"&&String(top.item.id)===String(item.id))return renderNBProduct(item,{scroll:$("nbp-scroll")?.scrollTop||0});
@@ -7509,7 +7520,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       })();
       return entry.pending;
     }
-    function nbpContactChooser(item,onContact=()=>{}){
+    function nbpContactChooser(item,onContact=()=>{},isContext=()=>String(window.__nbActiveProductItem?.id)===String(item.id)){
       let modal=$("nb-contact-sheet");
       if(modal?.classList.contains("open"))return;
       if(!modal){modal=nbpEl("div","nb-contact-sheet");modal.id="nb-contact-sheet";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-label","Send a message");document.body.append(modal);}
@@ -7517,7 +7528,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       const scope=nbpContactScope(),sheet=nbpEl("section","nb-contact-panel"),head=nbpEl("div","nb-contact-head");
       let alive=true,requestId=0;
       const close=()=>nbNavRemoveNode("sheet","nb-contact-sheet");
-      const current=()=>alive&&sheet.isConnected&&modal.classList.contains("open")&&nbNavTop()?.kind==="sheet"&&nbNavTop()?.id===modal.id&&String(window.__nbActiveProductItem?.id)===String(item.id)&&nbpContactScope()===scope;
+      const current=()=>alive&&sheet.isConnected&&modal.classList.contains("open")&&nbNavTop()?.kind==="sheet"&&nbNavTop()?.id===modal.id&&isContext()&&nbpContactScope()===scope;
       head.append(nbpEl("h2","","Send a message"),nbpBtn("","nb-contact-close",close,"close","Close message options"));
       const choice=(icon,title,detail,action)=>{const b=nbpBtn("","nb-contact-option",action);const glyph=nbpEl("span","nb-contact-glyph");glyph.innerHTML=nbpIcon(icon);const content=nbpEl("span","nb-contact-label");content.append(nbpEl("strong","",title),nbpEl("small","",detail));const arrow=nbpEl("span","nb-contact-arrow");arrow.innerHTML=nbpIcon("next");b.append(glyph,content,arrow);return b;};
       // The website chat option is ready before any network request.
@@ -7762,7 +7773,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       if(images.length)cover.append(nbpBtn("","nbp-cover-zoom",()=>openProductGalleryView(images,item.title,slide,showSlide,galleryActions),"zoomin","Open full screen photos"));
       const summary=nbpEl("section","nbp-summary"),priceRow=nbpEl("div","nbp-price-row");priceRow.append(nbpEl("strong","nbp-price",nbpMoney(item.price)));
       const alertKey="nb_price_alert_"+item.id;
-      const notify=nbpBtn(localStorage.getItem(alertKey)?"✓ Price alert set":"Notify me if price drops","nbp-text-link",()=>{if(localStorage.getItem(alertKey)){localStorage.removeItem(alertKey);notify.textContent="Notify me if price drops";}else{localStorage.setItem(alertKey,String(item.price));notify.textContent="✓ Price alert set";nbAlert("Price tracking is enabled in this browser. You will see a notice here when the listing price drops.","info","Price tracking");}});
+      const notify=nbpBtn(localStorage.getItem(alertKey)?"✓ Price alert set":"Notify me if price drops","nbp-text-link",()=>{if(localStorage.getItem(alertKey)){localStorage.removeItem(alertKey);notify.textContent="Notify me if price drops";}else{localStorage.setItem(alertKey,String(item.price));notify.textContent="✓ Price alert set";nbAlert("This browser will check the price the next time you open this listing. Background notifications are not enabled.","info","Price tracking");}});
       priceRow.append(notify);summary.append(priceRow,nbpEl("h1","nbp-title",item.title||"Listing"));
       if(nb5ConditionApplies(item)&&item.condition){const c=nbpEl("div","nbp-condition");c.innerHTML=nbpIcon("box");c.append(document.createTextNode(item.condition));summary.append(c);}
       let phone=nbpPhone(item.seller?.phone||item.phone||""),callButtons=[],chatButtons=[],favButtons=[];
@@ -7840,146 +7851,49 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
     }
 
     /* BUILD SINGLE LISTING CARD WITH LAZY IMAGE LOADING */
+
     function createListingCard(item) {
-      const card = document.createElement("article");
-      card.className = "product";
-
-      const media = document.createElement("div");
-      media.className = "product-media is-loading";
-
-      const placeholderUrl = "https://placehold.co/500x375/e9eef5/718096?text=Easydeal+Nepal";
-      const targetSrc = item.image_urls?.[0] || placeholderUrl;
-
-      const img = document.createElement("img");
-      img.className = "lazy-img";
-      img.alt = item.title;
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.dataset.src = targetSrc;
-
-      img.onload = () => {
-        img.classList.add("loaded");
-        media.classList.remove("is-loading");
-      };
-
-      img.onerror = () => {
-        img.onerror = null;
-        img.src = placeholderUrl;
-        img.classList.add("loaded");
-        media.classList.remove("is-loading");
-      };
-
-      imageLazyObserver.observe(img);
-
-      const condText = item.condition || "Used";
-      const condBadge = document.createElement("span");
-      condBadge.className = "condition-pill" + (condText.toLowerCase() === "new" ? " is-new" : "");
-      condBadge.textContent = condText;
-
-      media.append(img);
-      if(nb5ConditionApplies(item))media.append(condBadge);
-
-      if (Array.isArray(item.image_urls) && item.image_urls.length > 1) {
-        const photoCount = document.createElement("span");
-        photoCount.className = "os-photo-count";
-        photoCount.textContent = "📷 " + item.image_urls.length;
-        media.appendChild(photoCount);
+      const card=nbpEl("article","product");card.tabIndex=0;card.dataset.listingId=String(item.id);
+      card.setAttribute("aria-label",item.title||"Listing");
+      const media=nbpEl("div","product-media is-loading"),img=nbpEl("img","lazy-img");
+      const target=nbpPhotos(item)[0]||NBP_EMPTY_ART;
+      img.alt=item.title||"Listing photo";img.loading="lazy";img.decoding="async";
+      img.onload=()=>{img.classList.add("loaded");media.classList.remove("is-loading");};
+      img.onerror=()=>{img.onerror=null;img.src=NBP_EMPTY_ART;img.classList.add("loaded");media.classList.remove("is-loading");};
+      img.src=target;media.append(img);
+      if(nb5ConditionApplies(item)&&item.condition){const cond=nbpEl("span","condition-pill"+(item.condition.toLowerCase()==="new"?" is-new":""),item.condition);media.append(cond);}
+      const count=nbpPhotos(item).length;if(count){const c=nbpEl("span","os-photo-count ed-card-photo-count");c.innerHTML=nbpIcon("camera");c.append(document.createTextNode(String(count)));media.append(c);}
+      if(nbpDelivery(item)){const d=nbpEl("span","ed-card-delivery");d.innerHTML=nbpIcon("truck");d.append(document.createTextNode("Delivery"));media.append(d);}
+      const info=nbpEl("div","product-info"),price=nbpEl("div","price",nbpMoney(item.price)),title=nbpEl("h3","",item.title||"Listing");
+      const desc=nbpEl("p","os-card-desc",item.description||"");
+      const tags=nbpEl("div","os-card-tags"),path=nbpPath(item);
+      const specs=item.specifications||{},tagValues=[path.at(-1)||item.category];
+      const priority=["Brand","Model","Year","Storage Size","RAM","Mileage (km)","Fuel Type","Bedrooms","Bathrooms","Listing Type","Area"];
+      for(const k of priority){if(specs[k]!==undefined&&String(specs[k]).trim())tagValues.push(String(specs[k]));if(tagValues.length>=4)break;}
+      if(tagValues.length<3)for(const [k,v] of Object.entries(specs)){if(k!=="Category Path"&&k!=="Delivery"&&!priority.includes(k)&&v){tagValues.push(String(v));if(tagValues.length>=3)break;}}
+      [...new Set(tagValues.filter(Boolean))].forEach(v=>tags.append(nbpEl("span","os-tag",v)));
+      const location=nbpEl("div","location",item.location?"📍 "+item.location:"Location not specified");
+      const sellerRow=nbpEl("div","seller-row"),seller=nbpEl("div","ed-seller-name");
+      const sellerName=item.seller?.full_name||item.seller?.username||"Advertiser";
+      if(item.seller?.is_verified)seller.append(createVerifiedUserElement(sellerName));else seller.textContent=sellerName;
+      sellerRow.append(seller);const date=nbpDate(item.created_at);if(date)sellerRow.append(nbpEl("span","ed-card-time",date));
+      const actions=nbpEl("div","ed-card-action-row"),own=String(currentUser?.id)===String(item.user_id);
+      function control(label,icon,act,cls=""){const b=nbpBtn(label,"ed-card-action "+cls,e=>{e.preventDefault();e.stopPropagation();act(b);},icon);return b;}
+      if(own){actions.append(control("Edit listing","box",()=>openEdit(item),"ed-card-edit"));}
+      else{
+        const chat=control("Chat",nbpPeekContact(item.user_id)?.number?"chat-combo":"chat",()=>nbpContactChooser(item,()=>{if(chat.isConnected){chat.innerHTML=nbpIcon(nbpPeekContact(item.user_id)?.number?"chat-combo":"chat");chat.append(document.createTextNode("Chat"));}},()=>card.isConnected&&!document.body.classList.contains("product-route")));
+        const call=control("Call","phone",async b=>{
+          const known=nbpPhone(item.seller?.phone||item.phone);if(known){window.location.href="tel:+"+known;return;}
+          b.disabled=true;try{const result=await nbpReadContact(item.user_id);if(!card.isConnected)return;
+            if(result.phone)window.location.href="tel:+"+result.phone;
+            else await nbAlert(result.available?"The seller has not added a phone number. Try Chat instead.":"Could not load the phone number. Try again or use Chat.","info");
+          }finally{b.disabled=false;}
+        },"ed-card-call");actions.append(call,chat);
       }
-
-      const info = document.createElement("div");
-      info.className = "product-info";
-
-      const price = document.createElement("div");
-      price.className = "price";
-      price.textContent = money(item.price);
-
-      const title = document.createElement("h3");
-      title.textContent = item.title;
-
-      const desc = document.createElement("p");
-      desc.className = "os-card-desc";
-      desc.textContent = item.description || "Contact advertiser for full details.";
-
-      const tags = document.createElement("div");
-      tags.className = "os-card-tags";
-      const catTag = document.createElement("span");
-      catTag.className = "os-tag";
-      catTag.textContent = String(item.specifications?.["Category Path"]||"").split(" / ").filter(Boolean).at(-1) || item.category || "Other";
-      tags.appendChild(catTag);
-
-      if (item.specifications && typeof item.specifications === "object") {
-        Object.entries(item.specifications).filter(([key,val])=>key!=="Category Path"&&Boolean(val)).map(([,val])=>val).slice(0, 2).forEach(val => {
-          const t = document.createElement("span");
-          t.className = "os-tag";
-          t.textContent = val;
-          tags.appendChild(t);
-        });
-      }
-
-      const location = document.createElement("div");
-      location.className = "location";
-      location.textContent = "📍 " + (item.location || "Nepal");
-
-      const sellerRow = document.createElement("div");
-      sellerRow.className = "seller-row";
-
-      const sellerWrap = document.createElement("div");
-      sellerWrap.style.cssText = "display:flex;align-items:center;min-width:0;overflow:hidden;";
-
-      if (item.seller) {
-        const displayName = item.seller.full_name || item.seller.username || "User";
-        if (item.seller.is_verified) {
-          sellerWrap.appendChild(createVerifiedUserElement(displayName));
-        } else {
-          const name = document.createElement("span");
-          name.textContent = displayName;
-          name.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
-          sellerWrap.appendChild(name);
-        }
-      } else {
-        sellerWrap.textContent = "Advertiser";
-      }
-
-      const chatBtn = document.createElement("button");
-      chatBtn.type = "button";
-      chatBtn.className = "os-quick-chat";
-      chatBtn.innerHTML = nbpIcon("chat") + " Chat";
-      chatBtn.onclick = e => {
-        e.preventDefault();
-        e.stopPropagation();
-        startConversation(item);
-      };
-
-      sellerRow.append(sellerWrap, chatBtn);
-      info.append(price, title, desc, tags, location, sellerRow);
-      card.append(media, info);
-
-      if (currentUser && item.user_id === currentUser.id) {
-        const edit = document.createElement("button");
-        edit.type = "button";
-        edit.className = "edit-listing";
-        edit.title = "Edit Ad";
-        edit.textContent = "✏️";
-        edit.onclick = e => {
-          e.preventDefault();
-          e.stopPropagation();
-          openEdit(item);
-        };
-        card.appendChild(edit);
-      }
-
-      const heart = document.createElement("button");
-      heart.type = "button";
-      heart.className = "heart";
-      heart.textContent = favoriteIds.has(item.id) ? "♥" : "♡";
-      heart.onclick = e => {
-        e.preventDefault();
-        e.stopPropagation();
-        toggleFavorite(item, heart);
-      };
-      card.appendChild(heart);
-
-      card.addEventListener("click", () => showProductDetails(item));
+      info.append(price,title);if(item.description)info.append(desc);info.append(tags,location,sellerRow,actions);card.append(media,info);
+      const heart=nbpEl("button","heart",favoriteIds.has(item.id)?"♥":"♡");heart.type="button";heart.setAttribute("aria-label","Favourite "+(item.title||"listing"));heart.setAttribute("aria-pressed",String(favoriteIds.has(item.id)));
+      heart.onclick=async e=>{e.preventDefault();e.stopPropagation();await toggleFavorite(item,heart);heart.setAttribute("aria-pressed",String(favoriteIds.has(item.id)));};card.append(heart);
+      card.addEventListener("click",()=>showProductDetails(item));card.addEventListener("keydown",e=>{if(e.target===card&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showProductDetails(item);}});
       return card;
     }
 
@@ -8020,7 +7934,8 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
 
       filteredListingsCache = Array.isArray(items) ? items : [];
       renderedCount = 0;
-      list.innerHTML = "";
+      list.replaceChildren();
+      if(sentinel)feedLazyObserver.unobserve(sentinel);
 
       if (countLabel) {
         countLabel.textContent = filteredListingsCache.length + (filteredListingsCache.length === 1 ? " ad" : " ads");
@@ -8042,43 +7957,33 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       }
     }
 
-    /* LOAD LISTINGS */
-    async function loadListings() {
-      if (!db) return;
-
-      const { data, error } = await db
-        .from("listings")
-        .select("*")
-        .eq("status", "active")
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        $("product-list").innerHTML = `<div class="empty">Could not load ads: ${escapeHtml(error.message)}</div>`;
-        return;
+    /* LOAD LISTINGS — reject stale account requests and keep profile requests bounded. */
+    let edLoadGeneration=0;
+    async function loadListings(){
+      if(!db)return;
+      const owner=currentUser?.id||null,stamp=++edLoadGeneration;
+      const valid=()=>stamp===edLoadGeneration&&(currentUser?.id||null)===owner;
+      try{
+        const {data,error}=await db.from("listings").select("*").eq("status","active").order("created_at",{ascending:false});
+        if(!valid())return;if(error)throw error;
+        const listings=data||[],ids=[...new Set(listings.map(x=>x.user_id).filter(Boolean))],sellerMap=new Map();
+        // Fetch only the necessary seller fields, and in small batches to avoid oversized URLs.
+        const batches=[];for(let i=0;i<ids.length;i+=80)batches.push(ids.slice(i,i+80));
+        for(let i=0;i<batches.length;i+=3){
+          const outcomes=await Promise.allSettled(batches.slice(i,i+3).map(group=>db.from("profiles").select("id,full_name,username,location,is_verified,phone").in("id",group)));
+          if(!valid())return;
+          for(const outcome of outcomes)if(outcome.status==="fulfilled"&&!outcome.value.error)for(const seller of outcome.value.data||[])sellerMap.set(seller.id,seller);
+        }
+        if(!valid())return;
+        allListings=listings.map(item=>({...item,seller:sellerMap.get(item.user_id)||null}));
+        edBuildPaths($("category-filter").value);
+        applyAllFilters();
+      }catch(error){
+        if(!valid())return;
+        $("product-list").replaceChildren(nbpEl("div","empty","Could not load listings. Check your connection and try again."));
+        const retry=nbpBtn("Retry","ed-tool",loadListings);$("product-list").firstElementChild.append(document.createElement("br"),retry);
+        $("results-count-label").textContent="Unavailable";
       }
-
-      allListings = data || [];
-
-      const sellerIds = [...new Set(allListings.map(item => item.user_id))];
-      let sellerMap = {};
-
-      if (sellerIds.length) {
-        const { data: sellers } = await db
-          .from("profiles")
-          .select("id,full_name,username,location,is_verified,phone")
-          .in("id", sellerIds);
-
-        (sellers || []).forEach(seller => {
-          sellerMap[seller.id] = seller;
-        });
-      }
-
-      allListings = allListings.map(item => ({
-        ...item,
-        seller: sellerMap[item.user_id] || null
-      }));
-
-      applyAllFilters();
     }
 
     /* ==========================================================================
@@ -10842,6 +10747,192 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       }
     });
 
+    /* Easydeal marketplace controls: one taxonomy and one feed, no duplicate data tables. */
+    let edFacets=Object.create(null),edContext="",edPathCategory=null,edFacetSignature="",edMarketKind="",edMyRequest=0;
+    const edPathNodes=[];
+    (function walk(nodes,prefix=[]){
+      for(const node of nodes){const path=[...prefix,node.name];if(node.name!=="Everything Else")edPathNodes.push({node,path:path.join(" / "),categories:node.children?null:[node.category]});if(node.children)walk(node.children,path);}
+    })(NB5_ROOT);
+    function edCategories(node){return node.children?[...new Set(node.children.flatMap(edCategories))]:[node.category];}
+    function edStorageGet(key,fallback){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}catch(_){return fallback;}}
+    function edStorageSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(_){return false;}}
+    const edAccountKey=(suffix)=>"ed_market_"+suffix+"_"+String(currentUser?.id||"guest");
+    const edPathMatches=(item,path)=>{const actual=String(item.specifications?.["Category Path"]||"");return actual===path||actual.startsWith(path+" / ");};
+    const edLabelPath=path=>path.replace(/^Everything Else \/ /,"").replaceAll(" / "," › ");
+    function edBuildPaths(category){
+      const select=$("ed-category-path"),previous=select.value;select.replaceChildren(new Option("All subcategories",""));
+      const list=edPathNodes.filter(x=>!category||edCategories(x.node).includes(category)).map(x=>x.path);
+      allListings.forEach(item=>{const path=String(item.specifications?.["Category Path"]||"");if(path&&(!category||item.category===category)&&!list.includes(path))list.push(path);});
+      list.forEach(path=>select.add(new Option(edLabelPath(path),path)));
+      if(list.includes(previous))select.value=previous;edPathCategory=category;
+    }
+    function edSnapshot(){return {path:$("ed-category-path")?.value||"",facets:{...edFacets},sort:$("ed-sort")?.value||""};}
+    function edRestore(state){
+      const category=$("category-filter").value;
+      edBuildPaths(category);$("ed-category-path").value=state?.path||"";
+      edFacets=Object.create(null);for(const [key,value] of Object.entries(state?.facets||{}))if(typeof value==="string"&&value&&key!=="__proto__")edFacets[key]=value;
+      $("ed-sort").value=state?.sort||"";edContext=category+"|"+$("ed-category-path").value;edFacetSignature="";
+    }
+    function edSyncContext(){
+      const cat=$("category-filter").value;if(cat!==edPathCategory){edBuildPaths(cat);$("ed-category-path").value="";}
+      const context=cat+"|"+$("ed-category-path").value;if(context!==edContext){edFacets=Object.create(null);edContext=context;edFacetSignature="";}
+    }
+    function edChooseCategory(cat,path){
+      $("category-filter").value=cat;edBuildPaths(cat);$("ed-category-path").value=path;
+      edContext=cat+"|"+$("ed-category-path").value;edFacets=Object.create(null);edFacetSignature="";applyAllFilters();
+    }
+    // Use real listing values, not guessed inventory; selected attributes only match the actual stored specifications.
+    const edFacetPriority=["Brand","Model","Year","Storage Size","RAM","Color","Fuel Type","Transmission","Body Type","Engine Capacity","Mileage (km)","Listing Type","Property Type","Bedrooms","Bathrooms","Furnished","Furnishing","Area","Delivery","Device Age","Warranty","Job Type","Employment Type","Experience","Service Type","Food Type","Quantity","Unit","Size"];
+    const edIgnoreFacet=new Set(["category path","condition","public_listing_id","listing id","published date","category","subcategory","sub category","province","district","location","description","title","phone number","contact number","vip phone number","serial number","imei","__proto__","constructor","prototype"]);
+    function edValueList(value){return Array.isArray(value)?value.map(String).map(v=>v.trim()).filter(Boolean):value==null?[]:[String(value).trim()].filter(Boolean);}
+    function edMatchesFacets(item,facets){return Object.entries(facets).every(([key,val])=>edValueList(item.specifications?.[key]).some(v=>v.toLowerCase()===val.toLowerCase()));}
+    function edBuildFacets(items){
+      const isCategory=!!($("category-filter").value||$("ed-category-path").value);
+      const host=$("ed-facets"),heading=$("ed-facet-title");
+      const values=new Map();
+      if(isCategory)for(const item of items){
+        for(const [key,val] of Object.entries(item.specifications||{})){
+          if(edIgnoreFacet.has(key.toLowerCase())||key.length>65)continue;
+          const entries=edValueList(val).filter(v=>v.length<=90);if(!entries.length)continue;
+          if(!values.has(key))values.set(key,new Set());
+          const set=values.get(key);for(const v of entries)if(set.size<150)set.add(v);
+        }
+      }
+      for(const [key,value] of Object.entries(edFacets)){if(!values.has(key))values.set(key,new Set());values.get(key).add(value);}
+      const keys=[...values.keys()].sort((a,b)=>{const ai=edFacetPriority.indexOf(a),bi=edFacetPriority.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b);});
+      const data=keys.map(key=>[key,[...values.get(key)].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"}))]);
+      const signature=JSON.stringify([data,edFacets]);if(signature===edFacetSignature)return;edFacetSignature=signature;
+      host.replaceChildren();heading.hidden=!data.length;
+      data.forEach(([key,choices])=>{
+        const label=nbpEl("label","",key),select=nbpEl("select");select.setAttribute("aria-label",key);select.add(new Option("Any "+key.toLowerCase(),""));
+        for(const value of choices)select.add(new Option(value,value));
+        select.value=edFacets[key]||"";
+        select.onchange=()=>{if(select.value)edFacets[key]=select.value;else delete edFacets[key];applyAllFilters();};
+        label.append(select);host.append(label);
+      });
+      updateFilterCount();
+    }
+    function edRenderChips(){
+      const box=$("ed-filter-chips");box.replaceChildren();
+      const chip=(label,clear)=>{const b=nbpEl("button","ed-chip",label);b.type="button";b.append(nbpEl("b","","×"));b.setAttribute("aria-label","Remove "+label);b.onclick=()=>{clear();applyAllFilters();};box.append(b);};
+      const cat=$("category-filter").value,path=$("ed-category-path").value;
+      if(cat)chip(cat,()=>{$("category-filter").value="";edBuildPaths("");$("ed-category-path").value="";});
+      if(path)chip(path.split(" / ").at(-1),()=>{$("ed-category-path").value="";});
+      [["province-filter",""],["district-filter",""],["location-search-filter","Area: "],["condition-filter",""],["min-price-filter","Min NPR "],["max-price-filter","Max NPR "]].forEach(([id,pre])=>{
+        const v=$(id).value;if(v)chip(pre+v,()=>{$(id).value="";if(id==="province-filter"){$("district-filter").replaceChildren(new Option("All Districts",""));$("district-filter").disabled=true;}});
+      });
+      if($("search").value.trim())chip("“"+$("search").value.trim()+"”",()=>{$("search").value="";$("search-results").style.display="none";nbNavTransient("search-suggestions",false);});
+      for(const [k,v] of Object.entries(edFacets))chip(k+": "+v,()=>{delete edFacets[k];});
+    }
+    function edBuildCategoryTiles(){
+      // Use the original generated art already included in V5, not third-party marketplace assets.
+      const E="Everything Else / ",EP=E+"Electronics & Appliances / ";
+      const tiles=[
+        ["Motors","Vehicles","","car"],["Property","Property","","cottage"],["Phones & Tablets","Mobiles","","smartphone-tablet"],["Computers","",""+EP+"Computers & Laptops","laptop"],
+        ["Electronics","",""+EP+"Electronics","tv"],["Home & Garden","",""+E+"Home & Garden","armchair"],["Jobs","Other","Jobs","briefcase"],["Services","Services","","services"],
+        ["Motorcycles","Vehicles","Motors / Motorcycles","motorcycle"],["Household Appliances","Electronics",EP+"Household Appliances","washing-machine"],["Gaming & Toys","",E+"Gaming & Toys","controller"],["Fashion & Kids","",E+"Fashion & Kids","clothes"],
+        ["Food","Other",E+"Food","hamburger"],["Pets & Accessories","Other",E+"Pets & Accessories","cat"],["Sports & Outdoors","Sports","","soccer-ball"],["Beauty & Health","Other",E+"Beauty & Health","perfume"],
+        ["Books & Stationery","Books","","book-shelf"],["Business & Industrial","Other",E+"Business & Industrial","services"],["Other Items","Other",E+"Other Items","star"]
+      ];
+      // Jobs is present in the seller taxonomy even if there are currently no ads.
+      const select=$("category-filter");for(const cat of [...new Set(NB5_ROOT.flatMap(edCategories))])if(cat&&!Array.from(select.options).some(o=>o.value===cat))select.add(new Option(cat,cat));
+      const grid=$("category-list"),strip=$("os-top-strip");grid.replaceChildren();strip.replaceChildren();
+      const art=(icon)=>{const a=nbpEl("span","ed-category-art");if(NB5_ART[icon]){const im=nbpEl("img");im.src=NB5_ART[icon];im.alt="";im.loading="lazy";im.decoding="async";a.append(im);}else {const im=nbpEl("img");im.src="https://img.icons8.com/color/96/"+encodeURIComponent(icon)+".png";im.alt="";im.loading="lazy";im.onerror=()=>{im.remove();a.textContent=NB5_SYMBOLS[icon]||"📦";};a.append(im);}return a;};
+      tiles.forEach(([label,category,path,icon],i)=>{
+        const b=nbpEl("button","category");b.type="button";b.dataset.category=category;b.dataset.path=path;b.append(art(icon),nbpEl("p","",label));b.hidden=i>=8;grid.append(b);
+      });
+      const addStrip=(label,category,path)=>{const b=nbpEl("button","os-strip-item",label);b.type="button";b.dataset.stripCat=category;b.dataset.path=path;strip.append(b);};
+      addStrip("All ads","","");tiles.forEach(([label,category,path])=>addStrip(label,category,path));
+      $("ed-all-categories").onclick=()=>{const open=$("ed-all-categories").getAttribute("aria-expanded")!=="true";$("ed-all-categories").setAttribute("aria-expanded",String(open));$("ed-all-categories").textContent=open?"Show less":"View all";Array.from(grid.children).forEach((b,i)=>b.hidden=!open&&i>=8);};
+      edBuildPaths("");
+    }
+    function edSetView(view){
+      const list=view==="list";$("product-list").classList.toggle("list-view",list);$("ed-list").setAttribute("aria-pressed",String(list));$("ed-grid").setAttribute("aria-pressed",String(!list));edStorageSet("ed_market_view",list?"list":"grid");
+    }
+    function edRememberViewed(item){
+      const key=edAccountKey("recent");const raw=edStorageGet(key,[]),ids=Array.isArray(raw)?raw:[];edStorageSet(key,[String(item.id),...ids.filter(x=>String(x)!==String(item.id))].slice(0,30));
+    }
+    function edShowMarket(kind,title){
+      edMarketKind=kind;$("ed-market-title").textContent=title;const body=$("ed-market-body");body.replaceChildren();showModal("ed-market-modal");return body;
+    }
+    function edCloseMarket(){edMarketKind="";edMyRequest++;hideModal("ed-market-modal");}
+    function edEmpty(body,message){body.append(nbpEl("div","empty",message));}
+    function edReadSaved(){const raw=edStorageGet(edAccountKey("saved"),[]);return Array.isArray(raw)?raw.filter(x=>x&&x.fields&&x.ed):[];}
+    function edSaveSearch(){
+      if(!validatePriceBounds().valid)return;
+      const snap=nbFeedSnapshot(),name=$("product-heading").textContent||"Marketplace search";
+      const records=edReadSaved(),signature=nbFeedSignature(snap);
+      if(records.some(x=>nbFeedSignature(x)===signature)){nbAlert("This search is already saved on this device.","info","Saved search");return;}
+      const entry={...snap,heading:name,scroll:0,mode:"filters",items:null,id:String(Date.now())};
+      if(edStorageSet(edAccountKey("saved"),[entry,...records].slice(0,30)))nbAlert("Search saved on this device. Find it in Saved searches.","success","Saved search");else nbAlert("This browser could not save the search.","error");
+    }
+    function edOpenSaved(){
+      const body=edShowMarket("saved","Saved searches");body.append(nbpEl("p","ed-market-note","Saved on this device. Search alerts are not sent in the background."));
+      const records=edReadSaved();if(!records.length){edEmpty(body,"No saved searches yet.");return;}
+      for(const entry of records){
+        const row=nbpEl("div","ed-market-row"),info=nbpEl("div","ed-market-row-info");
+        info.append(nbpEl("strong","",entry.heading||"Saved search"),nbpEl("small","","Open these filters again"));
+        const use=nbpBtn("Open","ed-tool",()=>{edCloseMarket();nbNavRestoreFeed(entry);nbNavRememberFeed("filters",null,true);requestAnimationFrame(()=>$("products").scrollIntoView({behavior:"smooth"}));});
+        const remove=nbpBtn("Remove","ed-tool",()=>{edStorageSet(edAccountKey("saved"),edReadSaved().filter(x=>x.id!==entry.id));edOpenSaved();});
+        row.append(info,use,remove);body.append(row);
+      }
+    }
+    function edListingRow(item){
+      const row=nbpEl("div","ed-market-row"),image=nbpEl("img");image.alt="";image.src=nbpPhotos(item)[0]||NBP_EMPTY_ART;image.loading="lazy";image.onerror=()=>{image.onerror=null;image.src=NBP_EMPTY_ART;};
+      const info=nbpEl("div","ed-market-row-info");info.append(nbpEl("strong","",item.title||"Listing"),nbpEl("small","",nbpMoney(item.price)));row.append(image,info);return {row,info};
+    }
+    function edOpenRecent(){
+      const body=edShowMarket("recent","Recently viewed"),ids=edStorageGet(edAccountKey("recent"),[]);
+      body.append(nbpEl("p","ed-market-note","Your recently viewed active listings on this device."));
+      const byId=new Map(allListings.map(i=>[String(i.id),i])),items=(Array.isArray(ids)?ids:[]).map(id=>byId.get(String(id))).filter(Boolean);
+      if(!items.length){edEmpty(body,"No recently viewed listings.");return;}
+      body.append(nbpBtn("Clear history","ed-tool",async()=>{if(await nbConfirm("Clear your recently viewed listings?",{title:"Clear history",confirmText:"Clear"})){edStorageSet(edAccountKey("recent"),[]);edOpenRecent();}}));
+      items.forEach(item=>{const {row}=edListingRow(item);row.append(nbpBtn("View","ed-tool",()=>{edCloseMarket();showProductDetails(item);}));body.append(row);});
+    }
+    const edStatusKey=v=>String(v||"unknown").trim().toLowerCase().replace(/[\s-]+/g,"_");
+    const edStatusLabel=v=>({active:"Active",pending:"Pending review",pending_review:"Pending review",submitted:"Submitted",draft:"Draft",sold:"Sold",rejected:"Rejected",expired:"Expired",inactive:"Inactive",unknown:"Unknown"}[v]||v.replaceAll("_"," "));
+    async function edOpenMyListings(){
+      if(!currentUser){openAuth(edOpenMyListings);return;}
+      const uid=currentUser.id,stamp=++edMyRequest,body=edShowMarket("my","My listings");
+      body.append(nbpEl("div","empty","Loading your listings…"));
+      const current=()=>stamp===edMyRequest&&currentUser?.id===uid&&edMarketKind==="my"&&$("ed-market-modal").classList.contains("open");
+      let records;
+      try{const {data,error}=await db.from("listings").select("*").eq("user_id",uid).order("created_at",{ascending:false});if(error)throw error;records=(data||[]).filter(x=>String(x.user_id)===String(uid));}
+      catch(_){if(current()){body.replaceChildren();edEmpty(body,"Could not load your listings. Please retry.");body.append(nbpBtn("Retry","ed-tool",edOpenMyListings));}return;}
+      if(!current())return;
+      let type="all";const statuses=["active","pending","sold","draft","rejected","expired"];const groupKey=x=>{const key=edStatusKey(x.status);return key==="pending_review"||key==="submitted"?"pending":key;};
+      const categories=[...new Set([...statuses,...records.map(groupKey)])];
+      function render(){
+        if(!current())return;body.replaceChildren();
+        const tabs=nbpEl("div","ed-status-tabs");
+        for(const k of ["all",...categories]){const count=k==="all"?records.length:records.filter(x=>groupKey(x)===k).length,b=nbpBtn((k==="all"?"All":edStatusLabel(k))+" ("+count+")","ed-tool",()=>{type=k;render();});b.setAttribute("aria-pressed",String(k===type));tabs.append(b);}
+        body.append(tabs);
+        if(nb5State.dirty&&!nb5State.edit&&nb5State.owner===uid){const r=nbpEl("div","ed-market-row"),info=nbpEl("div","ed-market-row-info");info.append(nbpEl("strong","","Unfinished listing"),nbpEl("small","","Current session draft"));r.append(info,nbpBtn("Resume","ed-tool",()=>{edCloseMarket();openSell();}));body.append(r);}
+        const subset=records.filter(x=>type==="all"||groupKey(x)===type);
+        if(!subset.length){edEmpty(body,"No "+(type==="all"?"":edStatusLabel(type).toLowerCase()+" ")+"listings.");}
+        for(const item of subset){const {row,info}=edListingRow(item),k=edStatusKey(item.status),status=nbpEl("span","ed-status-pill",edStatusLabel(k));status.dataset.status=k;info.append(status);
+          const metrics=[];if(item.view_count!=null&&Number.isFinite(Number(item.view_count)))metrics.push(Number(item.view_count)+" views");if(item.favorite_count!=null&&Number.isFinite(Number(item.favorite_count)))metrics.push(Number(item.favorite_count)+" favourites");if(metrics.length)info.append(nbpEl("small","",metrics.join(" • ")));
+          row.append(nbpBtn("Edit","ed-tool",()=>{edCloseMarket();openEdit(item);}));
+          if(k==="active"){row.append(nbpBtn("View","ed-tool",()=>{edCloseMarket();showProductDetails(item);}));
+            const sold=nbpBtn("Mark sold","ed-tool",async()=>{if(!await nbConfirm("Mark this listing as sold? It will no longer appear in active listings.",{title:"Mark as sold",confirmText:"Mark sold"}))return;
+              if(currentUser?.id!==uid||!current())return;sold.disabled=true;
+              try{const {data,error}=await db.from("listings").update({status:"sold"}).eq("id",item.id).eq("user_id",uid).eq("status","active").select("id,status").maybeSingle();if(error||data?.status!=="sold")throw error||new Error("Status update was not confirmed.");item.status="sold";render();await loadListings();}
+              catch(_){await nbAlert("The listing could not be marked sold. Your database may require a supported sold status or update permission.","error","Status unchanged");}finally{sold.disabled=false;}
+            });row.append(sold);
+          }body.append(row);
+        }
+        body.append(nbpBtn("Add new listing","ed-tool",()=>{edCloseMarket();openSell();}));
+      }
+      render();
+    }
+    edBuildCategoryTiles();
+    edSetView(edStorageGet("ed_market_view","grid"));
+    $("ed-grid").onclick=()=>edSetView("grid");$("ed-list").onclick=()=>edSetView("list");
+    $("ed-sort").onchange=()=>applyAllFilters();$("ed-category-path").onchange=()=>applyAllFilters();
+    $("ed-save-search").onclick=edSaveSearch;$("ed-saved-searches").onclick=edOpenSaved;$("ed-recently-viewed").onclick=edOpenRecent;
+    $("ed-market-close").onclick=edCloseMarket;
+    $("ed-market-modal").addEventListener("click",event=>{if(event.target===$("ed-market-modal"))edCloseMarket();});
+
     /* FILTER POPOVER & FILTERING */
     const FILTER_INPUT_IDS = [
       "category-filter",
@@ -10876,8 +10967,8 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
         return total + (field && field.value.trim() !== "" ? 1 : 0);
       }, 0);
 
-      badge.textContent = count;
-      badge.hidden = count === 0;
+      const total=count+Object.keys(edFacets).length+($("ed-category-path").value?1:0);
+      badge.textContent=total;badge.hidden=total===0;
     }
 
     function readPriceBound(id) {
@@ -10905,10 +10996,10 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
 
     function syncActiveCategoryHighlights(category) {
       document.querySelectorAll(".category").forEach(tile => {
-        tile.classList.toggle("active-cat", tile.dataset.category === category);
+        tile.classList.toggle("active-cat", !!(category||$("ed-category-path").value)&&tile.dataset.category===category&&(tile.dataset.path||"")===$("ed-category-path").value);
       });
       document.querySelectorAll(".os-strip-item").forEach(strip => {
-        strip.classList.toggle("active", (strip.dataset.stripCat || "") === category);
+        strip.classList.toggle("active", (strip.dataset.stripCat||"")===category&&(strip.dataset.path||"")===$("ed-category-path").value);
       });
     }
 
@@ -10924,9 +11015,11 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       const locationText = $("location-search-filter").value.trim().toLowerCase();
       const condition = $("condition-filter").value.toLowerCase();
 
+      edSyncContext();
       syncActiveCategoryHighlights(category);
+      const subpath=$("ed-category-path").value;
 
-      const results = allListings.filter(item => {
+      const base = allListings.filter(item => {
         const title = (item.title || "").toLowerCase();
         const description = (item.description || "").toLowerCase();
         const location = (item.location || "").toLowerCase();
@@ -10942,7 +11035,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
           itemCategory.includes(query) ||
           Object.values(item.specifications||{}).some(value=>String(value).toLowerCase().includes(query));
 
-        const matchesCategory = !category || item.category === category;
+        const matchesCategory = (!category || item.category === category)&&(!subpath||edPathMatches(item,subpath));
         const matchesProvince = !province || location.includes(province.toLowerCase());
         const matchesDistrict = !district || location.includes(district.toLowerCase());
         const matchesLocationText = !locationText || location.includes(locationText);
@@ -10960,8 +11053,11 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
           matchesMaxPrice;
       });
 
+      edBuildFacets(base);
+      const results=base.filter(item=>edMatchesFacets(item,edFacets));
+      edRenderChips();
       const headingParts = [];
-      if (category) headingParts.push(category);
+      if (subpath) headingParts.push(subpath.split(" / ").at(-1));else if (category) headingParts.push(category);
       if (district) headingParts.push(district);
       else if (province) headingParts.push(province);
       if (locationText) headingParts.push(`"${$("location-search-filter").value.trim()}"`);
@@ -10976,8 +11072,11 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
         ? headingParts.join(" • ")
         : latestMode ? "Latest Ads" : "Featured & Fresh Ads";
 
+      const sort=$("ed-sort").value;
       results.sort((a,b)=>{
-        if(!latestMode){
+        if(sort==="low"||sort==="high"){const d=Number(a.price)-Number(b.price);if(Number.isFinite(d)&&d)return sort==="low"?d:-d;}
+        if(sort==="oldest")return new Date(a.created_at)-new Date(b.created_at);
+        if(!latestMode&&!sort){
           const aScore=(a.seller?.is_verified?2:0)+(a.image_urls?.length?1:0);
           const bScore=(b.seller?.is_verified?2:0)+(b.image_urls?.length?1:0);
           if(aScore!==bScore) return bScore-aScore;
@@ -10988,8 +11087,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
     }
 
     function quickSelectCategory(cat) {
-      $("category-filter").value = cat;
-      applyAllFilters();
+      edChooseCategory(cat,"");
     }
 
     function quickSelectProvince(prov) {
@@ -11038,8 +11136,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
           e.preventDefault();
           return;
         }
-        $("category-filter").value = btn.dataset.stripCat || "";
-        applyAllFilters();
+        edChooseCategory(btn.dataset.stripCat||"",btn.dataset.path||"");
         btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
         $("products").scrollIntoView({ behavior: "smooth" });
       });
@@ -11048,6 +11145,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
     function resetAllFilters() {
       $("search").value = "";
       $("category-filter").value = "";
+      edFacets={};edContext="";$("ed-sort").value="";edBuildPaths("");$("ed-category-path").value="";
       $("province-filter").value = "";
       $("district-filter").innerHTML = '<option value="">All Districts</option>';
       $("district-filter").disabled = true;
@@ -11060,8 +11158,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       if ($("filter-error")) $("filter-error").textContent = "";
       updateFilterCount();
       syncActiveCategoryHighlights("");
-      $("product-heading").textContent = "Featured & Fresh Ads";
-      renderListings(allListings);nbNavRememberFeed("filters",null,true);
+      applyAllFilters();nbNavRememberFeed("filters",null,true);
     }
 
     $("filter-toggle").addEventListener("click", () => {
@@ -11098,11 +11195,13 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
 
     $("category-filter").addEventListener("change", applyAllFilters);
     $("condition-filter").addEventListener("change", applyAllFilters);
-    $("location-search-filter").addEventListener("input", applyAllFilters);
-    $("min-price-filter").addEventListener("input", applyAllFilters);
-    $("max-price-filter").addEventListener("input", applyAllFilters);
+    let edFilterTimer;const edDebouncedFilter=()=>{clearTimeout(edFilterTimer);edFilterTimer=setTimeout(applyAllFilters,150);};
+    ["location-search-filter","min-price-filter","max-price-filter"].forEach(id=>$(id).addEventListener("input",edDebouncedFilter));
 
-    $("search").addEventListener("input", () => {
+    let edSearchTimer;
+    $("search").addEventListener("input",()=>{clearTimeout(edSearchTimer);edSearchTimer=setTimeout(edSearchInput,140);});
+    $("search").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();clearTimeout(edSearchTimer);$("search-results").style.display="none";nbNavTransient("search-suggestions",false);applyAllFilters();$("products").scrollIntoView({behavior:"smooth"});}});
+    function edSearchInput(){
       const query = $("search").value.trim().toLowerCase();
       const box = $("search-results");
       nbNavTransient("search-suggestions",false);
@@ -11132,7 +11231,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
           row.className = "search-result-item";
 
           const img = document.createElement("img");
-          img.src = item.image_urls?.[0] || "https://placehold.co/92x92/eef5ff/0165e1?text=Ad";
+          img.src=nbpPhotos(item)[0]||NBP_EMPTY_ART;img.loading="lazy";img.onerror=()=>{img.onerror=null;img.src=NBP_EMPTY_ART;};
           img.alt = item.title;
 
           const text = document.createElement("div");
@@ -11155,7 +11254,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
 
       box.style.display = "block";
       nbNavFlushFeed();nbNavTransient("search-suggestions",true,()=>{box.style.display="none";});
-    });
+    }
 
     document.addEventListener("click", e => {
       if (!e.target.closest(".search-wrap")) {
@@ -11165,18 +11264,19 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
 
     document.querySelectorAll(".category").forEach(button => {
       button.onclick = () => {
-        $("category-filter").value = button.dataset.category;
-        applyAllFilters();
+        edChooseCategory(button.dataset.category||"",button.dataset.path||"");
         $("products").scrollIntoView({ behavior: "smooth" });
       };
     });
 
     function showTrendingProducts() {
+      $("ed-sort").value="";
       $("trending-tab").classList.add("active");
       $("latest-tab").classList.remove("active");
       applyAllFilters();
     }
     function showLatestProducts() {
+      $("ed-sort").value="";
       $("latest-tab").classList.add("active");
       $("trending-tab").classList.remove("active");
       applyAllFilters();
@@ -11195,10 +11295,10 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
       currentUser = session?.user || null;
 
       updateAccount();
-      await setupGlobalMessagesWatcher();
-      await setupFollowNotificationWatcher();
+      const watchReady=Promise.allSettled([setupGlobalMessagesWatcher(),setupFollowNotificationWatcher()]);
       await loadFavorites();
       await loadListings();
+      void watchReady;
 
       const initialListingId = getListingIdFromUrl();
       if (initialListingId) {
@@ -11223,6 +11323,7 @@ html[data-theme=dark] #profile-modal .nb-profile-cover{background:linear-gradien
           try {
             updateAccount();
             if(changed) {
+              hideModal("ed-market-modal");
               if(nbNavTop()?.kind==="sheet"&&nbNavTop()?.id==="nb-contact-sheet")nbNavRemoveNode("sheet","nb-contact-sheet");
               if ($("chat-modal").classList.contains("open")) closeChatModal({fromPopState:true});
               $("chat-body").textContent="";
